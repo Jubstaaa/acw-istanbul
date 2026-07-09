@@ -20,7 +20,10 @@ export function CookieConsent({ locale }: { locale: Locale }) {
     const [show, setShow] = useState(false)
 
     useEffect(() => {
-        if (!localStorage.getItem(KEY)) setShow(true)
+        const check = () => {
+            if (!localStorage.getItem(KEY)) setShow(true)
+        }
+        check()
     }, [])
 
     if (!show) return null
