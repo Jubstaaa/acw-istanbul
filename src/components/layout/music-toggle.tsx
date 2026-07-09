@@ -24,36 +24,34 @@ export function MusicToggle({ locale, dark = false }: { locale: Locale; dark?: b
         audio.preload = 'none'
         audioRef.current = audio
 
-        const start = () => {
-            audio
-                .play()
-                .then(() => setPlaying(true))
-                .catch(() => setPlaying(false))
-        }
-
         // Respect the visitor's saved choice: if they turned music off before,
         // never auto-start it again (even after a refresh).
         const optedOut = () => localStorage.getItem(MUSIC_OFF) === '1'
 
-        const onFirstInteract = () => {
-            if (audio.paused && !optedOut()) start()
-            cleanup()
-        }
-        const cleanup = () => {
-            window.removeEventListener('pointerdown', onFirstInteract)
-            window.removeEventListener('keydown', onFirstInteract)
-            window.removeEventListener('scroll', onFirstInteract)
+        // Browsers only unlock audio on a real gesture (click/tap/key — NOT scroll),
+        // so keep listening until a play() actually succeeds.
+        const events = ['pointerdown', 'touchstart', 'keydown'] as const
+        const remove = () => events.forEach((e) => window.removeEventListener(e, tryStart))
+        function tryStart() {
+            if (optedOut() || !audio.paused) {
+                remove()
+                return
+            }
+            audio
+                .play()
+                .then(() => {
+                    setPlaying(true)
+                    remove()
+                })
+                .catch(() => {})
         }
 
         if (!optedOut()) {
-            start()
-            window.addEventListener('pointerdown', onFirstInteract, { once: true })
-            window.addEventListener('keydown', onFirstInteract, { once: true })
-            window.addEventListener('scroll', onFirstInteract, { once: true, passive: true })
+            events.forEach((e) => window.addEventListener(e, tryStart, { passive: true }))
         }
 
         return () => {
-            cleanup()
+            remove()
             audio.pause()
             audioRef.current = null
         }
