@@ -5,7 +5,7 @@ import { ArrowRight, Check } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { routing, type Locale } from '@/i18n/routing'
 import { services, serviceBySlug } from '@/lib/site-config'
-import { getServiceContent, pick, pickList } from '@/lib/content'
+import { getServiceContent, pick } from '@/lib/content'
 import { PageHero } from '@/components/layout/page-hero'
 import { ServiceIcon } from '@/components/ui/service-icon'
 import { Button } from '@/components/ui/button'
@@ -48,10 +48,11 @@ export default async function ServicePage({
     setRequestLocale(locale)
 
     const c = getServiceContent(service)
-    const title = c ? pick(c.title, locale) : meta.title[locale]
-    const intro = c ? pick(c.intro, locale) : meta.tagline[locale]
-    const sections = c?.sections ?? []
-    const features = c ? pickList(c.features, locale) : []
+    const title = meta.title[locale]
+    const intro = c?.intro?.[locale] || meta.tagline[locale]
+    // Only render body sections/features that exist for this locale (RU has none → clean fallback).
+    const sections = (c?.sections ?? []).filter((s) => s.body?.[locale])
+    const features = c?.features?.[locale] ?? []
     const others = services.filter((s) => s.slug !== service)
 
     return (

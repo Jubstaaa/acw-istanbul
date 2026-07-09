@@ -4,19 +4,23 @@ import type { Locale } from '@/i18n/routing'
 interface L {
     tr: string
     en: string
+    ru?: string
+}
+
+interface LList {
+    tr: string[]
+    en: string[]
+    ru?: string[]
 }
 
 export function pick(value: L | undefined, locale: Locale): string {
     if (!value) return ''
-    return (locale === 'en' ? value.en : value.tr) || value.tr || value.en || ''
+    return value[locale] || value.tr || value.en || ''
 }
 
-export function pickList(
-    value: { tr: string[]; en: string[] } | undefined,
-    locale: Locale
-): string[] {
+export function pickList(value: LList | undefined, locale: Locale): string[] {
     if (!value) return []
-    const primary = locale === 'en' ? value.en : value.tr
+    const primary = value[locale]
     if (primary && primary.length) return primary
     return value.tr?.length ? value.tr : value.en || []
 }
@@ -28,7 +32,7 @@ export interface ServiceContent {
     subtitle: L
     intro: L
     sections: { heading: L; body: L }[]
-    features: { tr: string[]; en: string[] }
+    features: LList
 }
 
 export const content = data as unknown as {
@@ -40,7 +44,7 @@ export const content = data as unknown as {
         whoWeAre: L
         whatWeDoIntro: L
     }
-    about: { title: L; paragraphs: { tr: string[]; en: string[] } }
+    about: { title: L; paragraphs: LList }
     services: ServiceContent[]
     team: { name: string; role: L; code: string }[]
     references: string[]

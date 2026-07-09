@@ -10,8 +10,8 @@ import { cn } from '@/lib/utils'
 import { Logo } from './logo'
 import { Button } from '@/components/ui/button'
 
-const quoteLabel = { tr: 'Hemen Teklif Al', en: 'Get a Quote' }
-const servicesLabel = { tr: 'Hizmetler', en: 'Services' }
+const quoteLabel = { tr: 'Hemen Teklif Al', en: 'Get a Quote', ru: 'Получить предложение' }
+const servicesLabel = { tr: 'Hizmetler', en: 'Services', ru: 'Услуги' }
 
 export function SiteHeader({ locale }: { locale: Locale }) {
     const [scrolled, setScrolled] = useState(false)
