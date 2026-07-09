@@ -46,7 +46,6 @@ export function Hero({ locale }: { locale: Locale }) {
                     loop
                     playsInline
                     preload="none"
-                    poster={POSTER}
                 >
                     <source src="/media/video/istanbul.mp4" type="video/mp4" />
                 </video>
