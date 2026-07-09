@@ -25,7 +25,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <div className="container-x grid gap-12 py-16 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
                 <div className="max-w-xs">
                     <Logo onDark />
-                    <p className="text-ink-400 mt-5 text-sm leading-relaxed">{t('tagline')}</p>
+                    <p className="text-ink-400 mt-5 text-sm leading-relaxed">{t('followUs')}</p>
                     <div className="mt-6 flex gap-3">
                         {socialIcons.map(({ key, href }) => (
                             <a

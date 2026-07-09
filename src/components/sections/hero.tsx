@@ -1,19 +1,23 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { useTranslations } from 'next-intl'
-import { Link } from '@/i18n/navigation'
-import { Button } from '@/components/ui/button'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import type { Locale } from '@/i18n/routing'
+import { heroQuotes, heroTitle } from '@/lib/site-config'
 
-const ease = [0.16, 1, 0.3, 1] as const
+export function Hero({ locale }: { locale: Locale }) {
+    const [i, setI] = useState(0)
 
-export function Hero() {
-    const t = useTranslations('home')
-    const tn = useTranslations('nav')
+    useEffect(() => {
+        const id = setInterval(() => setI((v) => (v + 1) % heroQuotes.length), 3800)
+        return () => clearInterval(id)
+    }, [])
+
+    const quote = heroQuotes[i]
+    const [brand, rest] = heroTitle[locale].split('♥')
 
     return (
-        <section className="bg-ink-950 relative overflow-hidden text-white">
+        <section className="bg-ink-950 relative -mt-18 flex min-h-[88vh] items-center overflow-hidden text-white">
             <video
                 className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"
                 autoPlay
@@ -25,62 +29,38 @@ export function Hero() {
             >
                 <source src="/media/video/istanbul.mp4" type="video/mp4" />
             </video>
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/40" />
-            <div className="bg-brand/15 pointer-events-none absolute -top-40 -right-40 size-[42rem] rounded-full blur-[120px]" />
-            <div className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)] [background-size:64px_64px] opacity-[0.04]" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink-950/80 via-ink-950/55 to-ink-950/90" />
 
-            <div className="container-x relative py-24 md:py-36">
-                <motion.div
+            <div className="container-x relative z-10 pt-20">
+                <motion.h1
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, ease }}
-                    className="text-brand inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] uppercase"
+                    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                    className="font-display max-w-3xl text-2xl leading-[1.15] font-bold tracking-tight uppercase sm:text-3xl md:text-4xl"
                 >
-                    <span className="bg-brand size-1.5 rounded-full" />
-                    {t('heroKicker')}
-                </motion.div>
-
-                <motion.h1
-                    initial={{ opacity: 0, y: 28 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.05, ease }}
-                    className="text-hero font-display mt-6 max-w-4xl font-bold"
-                >
-                    {t('heroTitle')}
+                    {brand}
+                    <span className="text-brand">♥</span>
+                    {rest}
                 </motion.h1>
 
-                <motion.p
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7, delay: 0.15, ease }}
-                    className="text-ink-200 mt-7 max-w-xl text-lg leading-relaxed"
-                >
-                    {t('heroSubtitle')}
-                </motion.p>
-
-                <motion.div
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7, delay: 0.25, ease }}
-                    className="mt-10 flex flex-wrap items-center gap-4"
-                >
-                    <Link href="/iletisim">
-                        <Button size="lg" variant="primary" className="group">
-                            {tn('getQuote')}
-                            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                        </Button>
-                    </Link>
-                    <Link href="/neler-yapiyoruz">
-                        <Button
-                            size="lg"
-                            variant="onDark"
-                            className="group hover:!text-ink-900 !bg-transparent !text-white ring-1 ring-white/20 ring-inset hover:!bg-white"
+                <div className="mt-12 h-28 max-w-2xl">
+                    <AnimatePresence mode="wait">
+                        <motion.blockquote
+                            key={i}
+                            initial={{ opacity: 0, y: 14 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -14 }}
+                            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                         >
-                            {tn('whatWeDo')}
-                            <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </Button>
-                    </Link>
-                </motion.div>
+                            <p className="font-display text-3xl leading-tight font-medium text-white italic md:text-5xl">
+                                “{quote.text[locale]}”
+                            </p>
+                            <footer className="text-brand mt-4 text-sm font-semibold tracking-[0.2em] uppercase">
+                                — {quote.author[locale]}
+                            </footer>
+                        </motion.blockquote>
+                    </AnimatePresence>
+                </div>
             </div>
         </section>
     )

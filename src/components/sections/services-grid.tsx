@@ -7,23 +7,20 @@ import { Reveal } from '@/components/ui/reveal'
 
 export function ServicesGrid({ locale }: { locale: Locale }) {
     return (
-        <div className="border-ink-900/10 bg-ink-900/10 grid gap-px overflow-hidden rounded-2xl border sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-px overflow-hidden rounded-2xl border border-ink-900/10 bg-ink-900/10 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => (
                 <Reveal key={s.slug} delay={(i % 3) * 0.06} y={16}>
                     <Link
                         href={`/${s.slug}`}
-                        className="group bg-paper flex h-full flex-col p-7 transition-colors hover:bg-white"
+                        className="group flex h-full items-center justify-between gap-4 bg-paper p-7 transition-colors hover:bg-white"
                     >
-                        <div className="flex items-center justify-between">
-                            <span className="bg-ink-900 text-brand group-hover:bg-brand group-hover:text-ink-900 grid size-12 place-items-center rounded-xl transition-colors">
+                        <div className="flex items-center gap-4">
+                            <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-ink-900 text-brand transition-colors group-hover:bg-brand group-hover:text-ink-900">
                                 <ServiceIcon name={s.icon} />
                             </span>
-                            <ArrowUpRight className="text-ink-400 group-hover:text-ink-900 size-5 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                            <h3 className="text-lg font-bold text-ink-900">{s.title[locale]}</h3>
                         </div>
-                        <h3 className="text-ink-900 mt-6 text-xl font-bold">{s.title[locale]}</h3>
-                        <p className="text-ink-600 mt-3 text-sm leading-relaxed">
-                            {s.tagline[locale]}
-                        </p>
+                        <ArrowUpRight className="size-5 shrink-0 text-ink-400 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink-900" />
                     </Link>
                 </Reveal>
             ))}

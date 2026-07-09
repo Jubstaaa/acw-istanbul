@@ -17,41 +17,26 @@
         "backToBlog": "Bloga Dön",
         "relatedPosts": "İlgili Yazılar",
         "categories": "Kategoriler",
-        "viewAllServices": "Tüm Hizmetler",
-        "letsTalk": "Projenizi Konuşalım",
-        "sinceYear": "1999’dan beri",
         "phone": "Telefon",
         "email": "E-Posta",
         "address": "Adres"
     },
     "home": {
-        "heroKicker": "İstanbul Reklam & Dijital Ajansı",
-        "heroTitle": "Markaları geleceğe taşıyan yaratıcı iş ortağınız",
-        "heroSubtitle": "Strateji, tasarım, yazılım ve dijital pazarlamayı tek çatı altında birleştiren 360° reklam ajansı.",
-        "servicesKicker": "Neler Yapıyoruz",
-        "servicesTitle": "Uçtan uca dijital hizmetler",
-        "philosophyKicker": "Felsefemiz",
-        "statsClients": "Mutlu Marka",
-        "statsProjects": "Tamamlanan Proje",
-        "statsYears": "Yıllık Deneyim",
-        "statsTeam": "Uzman Ekip",
-        "ctaTitle": "Bir sonraki büyük işi birlikte yapalım",
-        "ctaText": "Projeniz için hızlı teklif alın, uzman ekibimiz kısa sürede size dönsün."
+        "philosophyKicker": "Felsefemiz"
     },
     "blog": {
         "title": "Blog",
-        "subtitle": "Reklam, dijital pazarlama, SEO ve markalaşma üzerine güncel içerikler.",
+        "subtitle": "Bu Blog, ACW İSTANBUL REKLAM AJANSI Resmi Yayın Organıdır.",
         "allCategories": "Tümü",
         "empty": "Bu kategoride henüz yazı yok.",
         "minRead": "dk okuma"
     },
     "contact": {
         "title": "İletişim",
-        "subtitle": "Projeniz, teklifiniz veya sorularınız için bize ulaşın.",
         "formName": "Ad Soyad",
         "formEmail": "E-posta",
         "formPhone": "Telefon",
-        "formService": "İlgilendiğiniz Hizmet",
+        "formService": "Teklif Almak İstediğiniz Hizmet",
         "formBudget": "Aylık Reklam Bütçeniz",
         "formMessage": "Projenizi kısaca anlatın",
         "formSelect": "Seçiniz...",
@@ -62,11 +47,11 @@
         "privacyNote": "Bilgileriniz gizli tutulur ve üçüncü kişilerle paylaşılmaz."
     },
     "footer": {
-        "tagline": "İstanbul merkezli 360° reklam ve dijital pazarlama ajansı.",
-        "explore": "Keşfet",
+        "explore": "Menü",
         "servicesTitle": "Hizmetler",
         "rights": "Tüm Hakları Saklıdır.",
-        "privacy": "Gizlilik Politikası"
+        "privacy": "Gizlilik Politikası",
+        "followUs": "Sosyal medyada bizi takip ediniz"
     },
     "notFound": {
         "title": "Sayfa Bulunamadı",

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
-import { MapPin, Phone, Mail, Clock } from 'lucide-react'
+import { MapPin, Phone, Mail } from 'lucide-react'
 import type { Locale } from '@/i18n/routing'
 import { siteConfig } from '@/lib/site-config'
 import { PageHero } from '@/components/layout/page-hero'
@@ -12,10 +12,8 @@ export async function generateMetadata({
     params: Promise<{ locale: string }>
 }): Promise<Metadata> {
     const { locale } = await params
-    const t = await getTranslations({ locale, namespace: 'contact' })
     return {
-        title: t('title'),
-        description: t('subtitle'),
+        title: locale === 'en' ? 'Contact' : 'İletişim',
         alternates: { canonical: '/iletisim' },
     }
 }
@@ -29,7 +27,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
 
     return (
         <>
-            <PageHero kicker={t('title')} title={t('title')} description={t('subtitle')} />
+            <PageHero title={t('title')} />
 
             <section className="container-x grid gap-12 py-20 md:py-28 lg:grid-cols-[1fr_1.3fr]">
                 <div className="space-y-8">
@@ -50,20 +48,9 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                         </div>
                     </InfoRow>
                     <InfoRow icon={<Mail className="size-5" />} label={tc('email')}>
-                        <a
-                            href={`mailto:${siteConfig.contact.email}`}
-                            className="hover:text-ink-900"
-                        >
+                        <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-ink-900">
                             {siteConfig.contact.email}
                         </a>
-                    </InfoRow>
-                    <InfoRow
-                        icon={<Clock className="size-5" />}
-                        label={locale === 'tr' ? 'Çalışma Saatleri' : 'Working Hours'}
-                    >
-                        {locale === 'tr'
-                            ? 'Pazartesi – Cuma, 09:00 – 18:00'
-                            : 'Monday – Friday, 09:00 – 18:00'}
                     </InfoRow>
 
                     <div className="border-ink-900/10 overflow-hidden rounded-2xl border">

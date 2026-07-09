@@ -17,41 +17,26 @@
         "backToBlog": "Back to Blog",
         "relatedPosts": "Related Posts",
         "categories": "Categories",
-        "viewAllServices": "All Services",
-        "letsTalk": "Let’s Talk",
-        "sinceYear": "Since 1999",
         "phone": "Phone",
         "email": "Email",
         "address": "Address"
     },
     "home": {
-        "heroKicker": "Istanbul Advertising & Digital Agency",
-        "heroTitle": "Your creative partner carrying brands into the future",
-        "heroSubtitle": "A 360° advertising agency uniting strategy, design, software and digital marketing under one roof.",
-        "servicesKicker": "What We Do",
-        "servicesTitle": "End-to-end digital services",
-        "philosophyKicker": "Our Philosophy",
-        "statsClients": "Happy Brands",
-        "statsProjects": "Completed Projects",
-        "statsYears": "Years of Experience",
-        "statsTeam": "Expert Team",
-        "ctaTitle": "Let’s build the next big thing together",
-        "ctaText": "Get a fast quote for your project and our expert team will get back to you shortly."
+        "philosophyKicker": "Our Philosophy"
     },
     "blog": {
         "title": "Blog",
-        "subtitle": "Fresh insights on advertising, digital marketing, SEO and branding.",
+        "subtitle": "The official publication of ACW İstanbul Advertising Agency.",
         "allCategories": "All",
         "empty": "No posts in this category yet.",
         "minRead": "min read"
     },
     "contact": {
         "title": "Contact",
-        "subtitle": "Reach out for your project, a quote or any questions.",
         "formName": "Full Name",
         "formEmail": "Email",
         "formPhone": "Phone",
-        "formService": "Service of Interest",
+        "formService": "Service You Want a Quote For",
         "formBudget": "Monthly Ad Budget",
         "formMessage": "Briefly describe your project",
         "formSelect": "Select...",
@@ -62,11 +47,11 @@
         "privacyNote": "Your information is kept confidential and never shared with third parties."
     },
     "footer": {
-        "tagline": "Istanbul-based 360° advertising and digital marketing agency.",
-        "explore": "Explore",
+        "explore": "Menu",
         "servicesTitle": "Services",
         "rights": "All Rights Reserved.",
-        "privacy": "Privacy Policy"
+        "privacy": "Privacy Policy",
+        "followUs": "Follow us on social media"
     },
     "notFound": {
         "title": "Page Not Found",

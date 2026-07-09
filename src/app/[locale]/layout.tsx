@@ -13,22 +13,33 @@ export function generateStaticParams() {
     return routing.locales.map((locale) => ({ locale }))
 }
 
-export const metadata: Metadata = {
-    metadataBase: new URL(siteConfig.domain),
-    title: {
-        default: 'ACW İstanbul Reklam Ajansı | Dijital Pazarlama & Web Yazılım',
-        template: '%s | ACW İstanbul',
-    },
-    description:
-        'İstanbul merkezli 360° reklam ajansı. Web tasarım, e-ticaret yazılım, sosyal medya yönetimi, SEO, grafik tasarım ve dijital pazarlama.',
-    alternates: { canonical: '/' },
-    openGraph: {
-        type: 'website',
-        siteName: 'ACW İstanbul',
-        locale: 'tr_TR',
-    },
-    robots: { index: true, follow: true },
-    icons: { icon: '/media/images/fav.png', apple: '/media/images/fav.png' },
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+    const { locale } = await params
+    const en = locale === 'en'
+    return {
+        metadataBase: new URL(siteConfig.domain),
+        title: {
+            default: en
+                ? 'ACW İstanbul | Advertising Agency, Social Media Agency, Web Software'
+                : 'ACW İstanbul | Reklam Ajansı, Sosyal Medya Ajansı, Web Yazılım',
+            template: '%s | ACW İstanbul',
+        },
+        description: en
+            ? 'ACW Advertising Agency in Istanbul offers web software, web design, corporate identity, social media management and film production services with its creative team.'
+            : "İstanbul'daki ACW Reklam Ajansı, yaratıcı ekibiyle web yazılım, web tasarım, kurumsal kimlik, sosyal medya yönetimi ve film prodüksiyonu hizmetleri sunar.",
+        alternates: { canonical: '/' },
+        openGraph: {
+            type: 'website',
+            siteName: 'ACW İstanbul',
+            locale: en ? 'en_US' : 'tr_TR',
+        },
+        robots: { index: true, follow: true },
+        icons: { icon: '/media/images/fav.png', apple: '/media/images/fav.png' },
+    }
 }
 
 export default async function LocaleLayout({

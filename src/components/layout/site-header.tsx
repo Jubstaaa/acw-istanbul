@@ -8,10 +8,11 @@ import type { Locale } from '@/i18n/routing'
 import { mainNav, services } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 import { Logo } from './logo'
+import { MusicToggle } from './music-toggle'
 import { Button } from '@/components/ui/button'
 
-const quoteLabel = { tr: 'Hemen Teklif Al', en: 'Get a Quote', ru: 'Получить предложение' }
-const servicesLabel = { tr: 'Hizmetler', en: 'Services', ru: 'Услуги' }
+const quoteLabel = { tr: 'Hemen Teklif Al', en: 'Get a Quote' }
+const servicesLabel = { tr: 'Hizmetler', en: 'Services' }
 
 export function SiteHeader({ locale }: { locale: Locale }) {
     const [scrolled, setScrolled] = useState(false)
@@ -71,14 +72,9 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                                     <Link
                                         key={s.slug}
                                         href={`/${s.slug}`}
-                                        className="hover:bg-paper-200 rounded-xl px-4 py-3 transition-colors"
+                                        className="hover:bg-paper-200 rounded-xl px-4 py-2.5 text-sm font-semibold text-ink-900 transition-colors"
                                     >
-                                        <div className="text-ink-900 text-sm font-semibold">
-                                            {s.title[locale]}
-                                        </div>
-                                        <div className="text-ink-400 mt-0.5 line-clamp-1 text-xs">
-                                            {s.tagline[locale]}
-                                        </div>
+                                        {s.title[locale]}
                                     </Link>
                                 ))}
                             </div>
@@ -100,6 +96,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 </nav>
 
                 <div className="flex items-center gap-2">
+                    <MusicToggle locale={locale} dark={dark} />
                     <div
                         className={cn(
                             'hidden items-center rounded-full border p-0.5 text-xs font-semibold sm:flex',

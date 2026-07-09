@@ -15,8 +15,6 @@ export async function generateMetadata({
     const { locale } = await params
     return {
         title: locale === 'en' ? 'References' : 'Referanslar',
-        description:
-            locale === 'en' ? 'Brands that trust ACW İstanbul.' : 'ACW İstanbul’a güvenen markalar.',
         alternates: { canonical: '/referanslar' },
     }
 }
@@ -29,22 +27,14 @@ export default async function ReferencesPage({ params }: { params: Promise<{ loc
 
     return (
         <>
-            <PageHero
-                kicker={locale === 'tr' ? 'Referanslar' : 'References'}
-                title={locale === 'tr' ? 'Bize güvenen markalar' : 'Brands that trust us'}
-                description={
-                    locale === 'tr'
-                        ? `${logos.length}+ marka ile global ölçekte projeler ürettik.`
-                        : `We have delivered projects at global scale with ${logos.length}+ brands.`
-                }
-            />
+            <PageHero title={locale === 'en' ? 'References' : 'Referanslar'} />
 
             <section className="container-x py-20 md:py-28">
-                <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-ink-900/10 bg-ink-900/10 sm:grid-cols-3 lg:grid-cols-5">
+                <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-ink-900/10 bg-ink-900/10 sm:grid-cols-3 lg:grid-cols-4">
                     {logos.map((logo, i) => (
-                        <Reveal key={logo.src} delay={(i % 5) * 0.02} y={10}>
-                            <div className="group grid h-28 place-items-center bg-white px-6 transition-colors hover:bg-paper">
-                                <div className="relative h-14 w-full">
+                        <Reveal key={logo.src} delay={(i % 4) * 0.02} y={10}>
+                            <div className="group grid h-40 place-items-center bg-white px-8 transition-colors hover:bg-paper">
+                                <div className="relative h-24 w-full">
                                     <Image
                                         src={logo.src}
                                         alt={logo.name}
@@ -59,7 +49,7 @@ export default async function ReferencesPage({ params }: { params: Promise<{ loc
                 </div>
             </section>
 
-            <CTA />
+            <CTA locale={locale} />
         </>
     )
 }

@@ -26,8 +26,10 @@ export async function generateMetadata({
     const c = getServiceContent(service)
     if (!meta) return {}
     const l = locale as Locale
-    const title = c ? pick(c.title, l) : meta.title[l]
-    const description = c ? pick(c.subtitle, l) || pick(c.intro, l).slice(0, 155) : meta.tagline[l]
+    const title = pick(c?.title, l) || meta.title[l]
+    const description = (pick(c?.subtitle, l) || pick(c?.intro, l))
+        .replace(/\s+/g, ' ')
+        .slice(0, 155)
     return {
         title,
         description,
@@ -48,20 +50,15 @@ export default async function ServicePage({
     setRequestLocale(locale)
 
     const c = getServiceContent(service)
-    const title = meta.title[locale]
-    const intro = c?.intro?.[locale] || meta.tagline[locale]
-    // Only render body sections/features that exist for this locale (RU has none → clean fallback).
+    const title = pick(c?.title, locale) || meta.title[locale]
+    const intro = pick(c?.intro, locale)
     const sections = (c?.sections ?? []).filter((s) => s.body?.[locale])
     const features = c?.features?.[locale] ?? []
     const others = services.filter((s) => s.slug !== service)
 
     return (
         <>
-            <PageHero
-                kicker={locale === 'tr' ? 'Hizmet' : 'Service'}
-                title={title}
-                description={intro}
-            >
+            <PageHero kicker={meta.title[locale]} title={title} description={intro}>
                 <div className="mt-8">
                     <Link href="/iletisim">
                         <Button variant="primary" className="group">
@@ -132,7 +129,7 @@ export default async function ServicePage({
                 </aside>
             </section>
 
-            <CTA />
+            <CTA locale={locale} />
         </>
     )
 }

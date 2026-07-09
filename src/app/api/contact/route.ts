@@ -23,8 +23,8 @@ export async function POST(request: Request) {
     }
 
     const apiKey = process.env.RESEND_API_KEY
-    const to = process.env.CONTACT_TO ?? siteConfig.contact.email
-    const from = process.env.CONTACT_FROM ?? 'ACW İstanbul <onboarding@resend.dev>'
+    const to = siteConfig.contact.email
+    const from = `ACW İstanbul <${siteConfig.contact.email}>`
 
     const html = `
         <h2>Yeni İletişim Talebi</h2>

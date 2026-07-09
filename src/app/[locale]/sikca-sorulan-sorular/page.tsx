@@ -56,7 +56,7 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
                     <FaqAccordion items={items} />
                 </div>
             </section>
-            <CTA />
+            <CTA locale={locale} />
         </>
     )
 }

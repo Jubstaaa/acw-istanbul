@@ -82,7 +82,7 @@ export default async function PostPage({
                 </div>
             </PageHero>
 
-            <article className="container-x py-16 md:py-20">
+            <article className="container-x mx-auto max-w-3xl py-16 md:py-20">
                 <Link
                     href="/blog"
                     className="text-ink-600 hover:text-ink-900 mb-10 inline-flex items-center gap-2 text-sm font-semibold"
@@ -133,7 +133,7 @@ export default async function PostPage({
                 </section>
             )}
 
-            <CTA />
+            <CTA locale={locale} />
         </>
     )
 }

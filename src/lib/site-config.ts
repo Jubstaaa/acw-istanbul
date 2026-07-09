@@ -7,7 +7,7 @@ export const siteConfig = {
     legalName: 'ACW İstanbul Reklam Ajansı',
     domain: 'https://www.acwistanbul.com',
     creativeDirector: 'Cüneyt Şekerci',
-    foundedYear: 1999,
+    foundedYear: 2000,
     contact: {
         address: 'Mecidiyeköy Mah. Şehit Ahmet Sk. İz Çınar Konakları No:12/14 D:1, Şişli / İstanbul',
         phones: ['+90 212 216 0119', '+90 532 645 33 80'],
@@ -23,142 +23,98 @@ export const siteConfig = {
         youtube: 'https://www.youtube.com/channel/UCLX7uF7CBQyblR5yl9E0Wnw',
         behance: 'https://www.behance.net/acwistanbul',
         pinterest: 'https://tr.pinterest.com/acwistanbul/',
+        presentation: '/acw-sunum.pdf',
     },
 } as const
+
+// Hero slider quotes — exact strings from the original site (TR: welcome.php, EN: /en).
+export const heroTitle: L = {
+    tr: 'ACW ♥ İSTANBUL CREATIVE WORKSHOP REKLAM AJANSI',
+    en: 'ACW ♥ ISTANBUL CREATIVE WORKSHOP ADVERTISING AGENCY',
+}
+
+export const heroQuotes: { text: L; author: L }[] = [
+    { text: { tr: 'Show must go on...', en: 'Show must go on' }, author: { tr: 'F. Mercury', en: 'F. Mercury' } },
+    {
+        text: { tr: 'Logoyu bi tık büyütsek mi?', en: 'Should we enlarge the logo?' },
+        author: { tr: 'Müşteri', en: 'Customer' },
+    },
+    {
+        text: { tr: 'Akşama Teslim Edebilir miyiz', en: 'Can we deliver in the evening?' },
+        author: { tr: 'Müşteri Temsilcisi', en: 'Customer Representative' },
+    },
+    {
+        text: { tr: 'Bunun maliyetini düşürmemiz gerekir', en: 'We need to reduce the cost of those' },
+        author: { tr: 'Patron', en: 'Boss' },
+    },
+    {
+        text: {
+            tr: 'Demografide konseptin dışa vurumsal rasyonalitesi',
+            en: 'Expressive rationality of the concept in demography',
+        },
+        author: { tr: 'Art Traktör', en: 'Art Tractor' },
+    },
+    {
+        text: { tr: 'Gugıl da bizi görecek mi?', en: 'Will the google see us too?' },
+        author: { tr: 'Müşteri', en: 'Customer' },
+    },
+    {
+        text: { tr: 'O ayrı bir yazılım ister', en: 'Wants a separate software' },
+        author: { tr: 'Webçi', en: 'Web-developer' },
+    },
+]
 
 export interface ServiceMeta {
     slug: string
     icon: string
     title: L
-    tagline: L
 }
 
 export const services: ServiceMeta[] = [
     {
         slug: 'web-tasarim-ve-e-ticaret-yazilim',
         icon: 'Code2',
-        title: {
-            tr: 'Web Tasarım & E-Ticaret Yazılım',
-            en: 'Web Design & E-Commerce',
-            ru: 'Веб-дизайн и e-commerce',
-        },
-        tagline: {
-            tr: 'Kodlarla kurulan dijital mimari; hızlı, ölçeklenebilir ve dönüşüm odaklı web deneyimleri.',
-            en: 'Digital architecture built with code; fast, scalable and conversion-focused web experiences.',
-            ru: 'Цифровая архитектура на коде: быстрые, масштабируемые и конверсионные веб-решения.',
-        },
+        title: { tr: 'Web Sitesi Yazılım', en: 'Web Development' },
     },
     {
         slug: 'grafik-tasarim',
         icon: 'PenTool',
-        title: {
-            tr: 'Grafik Tasarım & Kurumsal Kimlik',
-            en: 'Graphic Design & Branding',
-            ru: 'Графический дизайн и брендинг',
-        },
-        tagline: {
-            tr: 'Markanızın görsel dilini kuran, akılda kalıcı kurumsal kimlik ve tasarım çözümleri.',
-            en: 'Memorable identity and design systems that build your brand’s visual language.',
-            ru: 'Запоминающийся фирменный стиль и дизайн-системы для визуального языка бренда.',
-        },
+        title: { tr: 'Grafik Tasarım', en: 'Graphic Design' },
     },
     {
         slug: 'sosyal-medya-yonetimi',
         icon: 'Share2',
-        title: {
-            tr: 'Sosyal Medya Yönetimi',
-            en: 'Social Media Management',
-            ru: 'Управление соцсетями',
-        },
-        tagline: {
-            tr: 'İçerik, topluluk ve strateji ile markanızı sosyal mecralarda büyütüyoruz.',
-            en: 'Growing your brand on social platforms through content, community and strategy.',
-            ru: 'Развиваем ваш бренд в соцсетях через контент, сообщество и стратегию.',
-        },
+        title: { tr: 'Sosyal Medya Yönetimi', en: 'Social Media Management' },
     },
     {
         slug: 'icerik-yonetimi-ve-seo-calismalari',
         icon: 'Search',
-        title: {
-            tr: 'İçerik Yönetimi & SEO',
-            en: 'Content & SEO',
-            ru: 'Контент и SEO',
-        },
-        tagline: {
-            tr: 'Arama motorlarında görünürlük ve doğru içerikle kalıcı organik büyüme.',
-            en: 'Lasting organic growth through search visibility and the right content.',
-            ru: 'Устойчивый органический рост за счёт видимости в поиске и правильного контента.',
-        },
+        title: { tr: 'İçerik Yönetimi ve SEO Çalışmaları', en: 'Content Management & SEO' },
     },
     {
         slug: 'tanitim-ve-reklam-filmi',
         icon: 'Clapperboard',
-        title: {
-            tr: 'Tanıtım & Reklam Filmi',
-            en: 'Commercials & Video',
-            ru: 'Ролики и видеопродакшн',
-        },
-        tagline: {
-            tr: 'Fikirden kurguya, hikâyenizi anlatan prodüksiyon ve reklam filmleri.',
-            en: 'From concept to edit, productions and commercials that tell your story.',
-            ru: 'От идеи до монтажа — продакшн и ролики, которые рассказывают вашу историю.',
-        },
+        title: { tr: 'Tanıtım ve Reklam Filmi', en: 'Promotional Film' },
     },
     {
         slug: 'reklam-fotografciligi',
         icon: 'Camera',
-        title: {
-            tr: 'Reklam Fotoğrafçılığı',
-            en: 'Advertising Photography',
-            ru: 'Рекламная фотография',
-        },
-        tagline: {
-            tr: 'Ürün ve markanızı en güçlü şekilde anlatan profesyonel çekimler.',
-            en: 'Professional shoots that present your product and brand at their strongest.',
-            ru: 'Профессиональная съёмка, которая выгодно представляет продукт и бренд.',
-        },
+        title: { tr: 'Reklam Fotoğrafçılığı', en: 'Advertising Photography' },
     },
     {
         slug: 'pr-ve-organizasyon',
         icon: 'Megaphone',
-        title: {
-            tr: 'PR & Organizasyon',
-            en: 'PR & Events',
-            ru: 'PR и мероприятия',
-        },
-        tagline: {
-            tr: 'Markanızı doğru kitleye, doğru mesajla ulaştıran halkla ilişkiler ve etkinlikler.',
-            en: 'Public relations and events that reach the right audience with the right message.',
-            ru: 'PR и мероприятия, доносящие нужное сообщение до нужной аудитории.',
-        },
+        title: { tr: 'PR ve Organizasyon', en: 'PR & Organization' },
     },
     {
         slug: 'bt-hizmetleri',
         icon: 'Server',
-        title: {
-            tr: 'BT Hizmetleri',
-            en: 'IT Services',
-            ru: 'ИТ-услуги',
-        },
-        tagline: {
-            tr: 'Altyapı, güvenlik ve sunucu çözümleriyle dijital operasyonunuzun teknik omurgası.',
-            en: 'The technical backbone of your digital operation: infrastructure, security and servers.',
-            ru: 'Техническая основа вашего цифрового бизнеса: инфраструктура, безопасность и серверы.',
-        },
+        title: { tr: 'BT Hizmetleri', en: 'IT Services' },
     },
     {
         slug: 'yapay-zeka',
         icon: 'Sparkles',
-        title: {
-            tr: 'Yapay Zekâ Çözümleri',
-            en: 'AI Solutions',
-            ru: 'ИИ-решения',
-        },
-        tagline: {
-            tr: 'Yapay zekâ destekli üretim, otomasyon ve veriye dayalı pazarlama uygulamaları.',
-            en: 'AI-assisted production, automation and data-driven marketing applications.',
-            ru: 'Производство с ИИ, автоматизация и маркетинг на основе данных.',
-        },
+        title: { tr: 'Yapay Zeka', en: 'Artificial Intelligence' },
     },
 ]
 
@@ -172,10 +128,10 @@ export interface NavItem {
 }
 
 export const mainNav: NavItem[] = [
-    { href: '/hakkimizda', label: { tr: 'Biz Kimiz', en: 'About', ru: 'О нас' } },
-    { href: '/neler-yapiyoruz', label: { tr: 'Neler Yapıyoruz', en: 'What We Do', ru: 'Услуги' } },
-    { href: '/referanslar', label: { tr: 'Referanslar', en: 'References', ru: 'Клиенты' } },
-    { href: '/ekip', label: { tr: 'Ekip', en: 'Team', ru: 'Команда' } },
-    { href: '/blog', label: { tr: 'Blog', en: 'Blog', ru: 'Блог' } },
-    { href: '/iletisim', label: { tr: 'İletişim', en: 'Contact', ru: 'Контакты' } },
+    { href: '/hakkimizda', label: { tr: 'Biz Kimiz', en: 'About' } },
+    { href: '/neler-yapiyoruz', label: { tr: 'Neler Yapıyoruz', en: 'What We Do' } },
+    { href: '/referanslar', label: { tr: 'Referanslar', en: 'References' } },
+    { href: '/ekip', label: { tr: 'Ekip', en: 'Team' } },
+    { href: '/blog', label: { tr: 'Blog', en: 'Blog' } },
+    { href: '/iletisim', label: { tr: 'İletişim', en: 'Contact' } },
 ]

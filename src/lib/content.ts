@@ -4,13 +4,11 @@ import type { Locale } from '@/i18n/routing'
 interface L {
     tr: string
     en: string
-    ru?: string
 }
 
 interface LList {
     tr: string[]
     en: string[]
-    ru?: string[]
 }
 
 export function pick(value: L | undefined, locale: Locale): string {

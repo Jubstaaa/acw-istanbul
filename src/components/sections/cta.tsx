@@ -1,34 +1,38 @@
-import { ArrowRight } from 'lucide-react'
-import { useTranslations } from 'next-intl'
+import { ArrowRight, Phone } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
+import type { Locale } from '@/i18n/routing'
 import { siteConfig } from '@/lib/site-config'
 import { Button } from '@/components/ui/button'
 
-export function CTA() {
-    const t = useTranslations('home')
-    const tn = useTranslations('nav')
+export function CTA({ locale }: { locale: Locale }) {
+    const callUs = locale === 'en' ? 'Call Us' : 'Bizi Arayınız'
+    const quote = locale === 'en' ? 'Get a Quote' : 'Hemen Teklif Al'
 
     return (
-        <section className="container-x py-20 md:py-28">
-            <div className="bg-brand relative overflow-hidden rounded-2xl px-8 py-16 md:px-16 md:py-20">
-                <div className="bg-ink-900/10 pointer-events-none absolute -right-10 -bottom-20 size-72 rounded-full blur-3xl" />
-                <div className="relative max-w-2xl">
-                    <h2 className="display-title font-display text-ink-900">{t('ctaTitle')}</h2>
-                    <p className="text-ink-900/70 mt-5 text-lg">{t('ctaText')}</p>
-                    <div className="mt-9 flex flex-wrap items-center gap-4">
-                        <Link href="/iletisim">
-                            <Button size="lg" variant="ink" className="group">
-                                {tn('getQuote')}
-                                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                            </Button>
-                        </Link>
-                        <a
-                            href={`tel:${siteConfig.contact.phones[0].replace(/\s/g, '')}`}
-                            className="text-ink-900 decoration-ink-900/30 hover:decoration-ink-900 font-semibold underline underline-offset-4"
-                        >
-                            {siteConfig.contact.phones[0]}
-                        </a>
+        <section className="container-x pt-0 pb-20 md:pb-28">
+            <div className="relative overflow-hidden rounded-2xl bg-brand px-8 py-14 md:px-16 md:py-16">
+                <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+                    <div>
+                        <h2 className="display-title font-display text-ink-900">“{callUs}”</h2>
+                        <div className="mt-5 flex flex-wrap gap-x-8 gap-y-2">
+                            {siteConfig.contact.phones.map((p) => (
+                                <a
+                                    key={p}
+                                    href={`tel:${p.replace(/\s/g, '')}`}
+                                    className="flex items-center gap-2 text-lg font-semibold text-ink-900"
+                                >
+                                    <Phone className="size-4" />
+                                    {p}
+                                </a>
+                            ))}
+                        </div>
                     </div>
+                    <Link href="/iletisim" className="shrink-0">
+                        <Button size="lg" variant="ink" className="group">
+                            {quote}
+                            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                        </Button>
+                    </Link>
                 </div>
             </div>
         </section>
