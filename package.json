@@ -7,9 +7,7 @@
     "build": "velite && next build",
     "start": "next start",
     "lint": "eslint",
-    "velite": "velite",
-    "blog:import": "bun scripts/import-blog.mjs",
-    "team:build": "bun scripts/build-team.mjs"
+    "velite": "velite"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.11",

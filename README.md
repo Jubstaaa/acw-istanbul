@@ -1,60 +1,77 @@
 # ACW İstanbul — acwistanbul.com
 
-Eski PHP (CodeIgniter) ana site + ayrı WordPress blog, **tek bir modern Next.js projesinde** birleştirildi. Kurumsal site ve blog artık aynı tasarım sistemini ve kod tabanını paylaşıyor.
+The legacy PHP (CodeIgniter) marketing site **and** the separate WordPress blog, rebuilt and merged into a **single modern Next.js application**. The corporate site and blog now share one design system and one codebase, with all original content preserved 1:1.
 
 ## Tech Stack
 
 - **Next.js 16** (App Router, Turbopack) + **TypeScript**
-- **Tailwind CSS v4** (design tokens `src/app/globals.css` içinde)
-- **next-intl** — TR (varsayılan, öneksiz) + EN (`/en`) i18n
-- **Framer Motion** — scroll reveal, sayaç, mobil menü animasyonları
-- **react-hook-form + zod** — iletişim/teklif formu
-- **Resend** — form e-posta gönderimi (`app/api/contact`)
-- **MDX + react-markdown** — 222 blog yazısı statik (SSG)
-- **ESLint + Prettier** (4-space, single quote, no semicolon)
+- **Tailwind CSS v4** (design tokens in `src/app/globals.css`)
+- **next-intl** — TR (default, no prefix) + EN (`/en`) i18n
+- **Velite** — type-safe MDX content layer for the blog (222 posts)
+- **Framer Motion** — hero slider, reveals, mobile menu, chat widget
+- **Vercel AI SDK** + Google Gemini — on-site AI chatbot with blog RAG
+- **react-hook-form + zod** — contact form; **Resend** — transactional email
+- **Bun** package manager · **ESLint + Prettier** (4-space, single quote, no semicolon)
 
-## Yapı
+## Features
+
+- Home, About, What We Do, References (170 brand logos), Team (18 members with photos + bios), FAQ, Contact, Privacy, Careers (İnsan Kaynakları)
+- 9 data-driven service pages
+- Blog: list, post, category — 222 posts imported from WordPress to MDX (SSG)
+- **AI chatbot** with access to all site content + blog articles (RAG), streaming, TR/EN
+- Contact + CV application forms (Resend, file attachments)
+- Cookie consent, WhatsApp button, scroll-to-top, background music toggle
+- SEO: per-page localized metadata, sitemap, robots, JSON-LD; original slugs preserved + legacy redirects
+- Analytics-ready (GTM / GA4 via env), per-IP rate limiting on all API routes
+
+## Getting Started
+
+```bash
+bun install
+cp .env.example .env.local   # add keys (all optional for local dev)
+bun dev                      # http://localhost:3000  (runs Velite, then Next)
+bun run build && bun start   # production
+bun run lint
+```
+
+## Environment Variables
+
+All optional — the app runs without them (forms log instead of sending, chatbot returns 503).
+
+| Variable | Purpose |
+|---|---|
+| `RESEND_API_KEY` | Contact / careers email delivery (Resend) |
+| `GOOGLE_GENERATIVE_AI_API_KEY` | AI chatbot via Google Gemini free tier |
+| `AI_GATEWAY_API_KEY` | AI chatbot via Vercel AI Gateway (auto on Vercel) |
+| `NEXT_PUBLIC_GTM_ID` / `NEXT_PUBLIC_GA_ID` | Analytics (legacy GTM was `GTM-5BFN4GL`) |
+
+The chatbot auto-detects a working Gemini model at runtime (no version pinning). Sender/recipient email addresses are constants in code (`acw@acwistanbul.com`).
+
+## Project Structure
 
 ```
 src/
-├── app/[locale]/          # tüm sayfalar (tr/en), slug'lar orijinalle birebir
-│   ├── page.tsx           # anasayfa
-│   ├── [service]/         # 9 hizmet sayfası (data-driven)
-│   ├── hakkimizda, ekip, referanslar, neler-yapiyoruz, iletisim, ...
-│   └── blog/              # liste, [slug] detay, kategori/[slug]
-├── app/api/contact/       # form gönderimi (Resend)
-├── components/            # ui / layout / sections / blog / contact
-├── content/
-│   ├── blog/*.mdx         # WordPress'ten import edilmiş 222 yazı
-│   ├── categories.json
-│   └── site-content.json  # kurumsal/hizmet/SSS/gizlilik metinleri (TR+EN)
-├── lib/                   # site-config, content, blog, utils, fonts
-├── i18n/                  # next-intl routing/navigation/request
-└── messages/{tr,en}.json  # UI metinleri
+├── app/[locale]/          # all pages (tr/en) — original slugs preserved
+│   ├── page.tsx           # home (hero → team → philosophy → about → services → references → faq → contact)
+│   ├── [service]/         # 9 service pages (data-driven)
+│   ├── hakkimizda, ekip, referanslar, neler-yapiyoruz, iletisim,
+│   │   sikca-sorulan-sorular, insan-kaynaklari, gizlilik-politikasi
+│   └── blog/              # list, [slug], kategori/[slug]
+├── app/api/               # chat (AI), contact, careers — all rate-limited
+├── components/            # ui / layout / sections / blog / contact / chatbot
+├── content/               # site-content.json, team.json, categories.json, blog/*.mdx
+├── lib/                   # content, blog (Velite), site-config, ai-model, rate-limit, …
+├── i18n/                  # next-intl routing / navigation / request
+└── messages/{tr,en}.json  # UI strings
 ```
 
-## Geliştirme
+## Content
 
-```bash
-npm install
-cp .env.example .env.local   # Resend anahtarını girin (opsiyonel)
-npm run dev                  # http://localhost:3000
-npm run build && npm start   # production
-npm run lint
-```
+- **Blog:** MDX files in `src/content/blog/` (Velite validates & compiles). Cover images in `public/images/blog/`.
+- **Corporate/service copy:** `src/content/site-content.json` (TR/EN).
+- **Nav, services, contact:** `src/lib/site-config.ts`.
+- **Media** (logo, hero video, brand logos, team photos, music): `public/media/`.
 
-## İçerik güncelleme
+## Deployment
 
-- **Blog:** yeni yazı = `src/content/blog/<slug>.mdx` (frontmatter: title, date, excerpt, categories, cover…).
-  Eski WordPress'ten yeniden import: `node scripts/import-blog.mjs`.
-- **Kurumsal/hizmet metinleri:** `src/content/site-content.json`.
-- **Hizmet listesi / menü / iletişim:** `src/lib/site-config.ts`.
-
-## SEO
-
-- Tüm eski slug'lar korundu (TR top-level, EN `/en` önekli), eski EN slug'ları için `next.config.ts` redirect'leri.
-- `app/sitemap.ts`, `app/robots.ts`, sayfa bazlı `metadata`, blog + SSS için JSON-LD.
-
-## Deploy
-
-Vercel'e hazır. `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` ortam değişkenlerini ekleyin.
+Deploys to **Vercel** with zero config. Add the environment variables above in the Vercel dashboard. The AI chatbot works out of the box on Vercel via the AI Gateway free tier.

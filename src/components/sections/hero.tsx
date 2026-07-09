@@ -1,16 +1,27 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
 import type { Locale } from '@/i18n/routing'
 import { heroQuotes, heroTitle } from '@/lib/site-config'
 
+const POSTER = '/media/video/istanbul-reklam-ajanslari.webp'
+
 export function Hero({ locale }: { locale: Locale }) {
     const [i, setI] = useState(0)
+    const [showVideo, setShowVideo] = useState(false)
 
     useEffect(() => {
         const id = setInterval(() => setI((v) => (v + 1) % heroQuotes.length), 3800)
         return () => clearInterval(id)
+    }, [])
+
+    // Load the background video after first paint (all devices) so the poster
+    // image stays the LCP element and page load isn't blocked by the video.
+    useEffect(() => {
+        const id = window.setTimeout(() => setShowVideo(true), 1200)
+        return () => window.clearTimeout(id)
     }, [])
 
     const quote = heroQuotes[i]
@@ -18,18 +29,29 @@ export function Hero({ locale }: { locale: Locale }) {
 
     return (
         <section className="bg-ink-950 relative -mt-18 flex min-h-dvh items-center overflow-hidden text-white">
-            <video
-                className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="none"
-                poster="/media/video/istanbul-reklam-ajanslari.webp"
-            >
-                <source src="/media/video/istanbul.mp4" type="video/mp4" />
-            </video>
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink-950/80 via-ink-950/55 to-ink-950/90" />
+            <Image
+                src={POSTER}
+                alt=""
+                fill
+                priority
+                fetchPriority="high"
+                sizes="100vw"
+                className="pointer-events-none object-cover opacity-40"
+            />
+            {showVideo && (
+                <video
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="none"
+                    poster={POSTER}
+                >
+                    <source src="/media/video/istanbul.mp4" type="video/mp4" />
+                </video>
+            )}
+            <div className="from-ink-950/80 via-ink-950/55 to-ink-950/90 pointer-events-none absolute inset-0 bg-gradient-to-b" />
 
             <div className="container-x relative z-10 pt-20">
                 <motion.h1

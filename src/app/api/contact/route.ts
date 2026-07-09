@@ -2,8 +2,12 @@ import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { contactSchema } from '@/lib/contact-schema'
 import { siteConfig } from '@/lib/site-config'
+import { rateLimit, tooMany } from '@/lib/rate-limit'
 
 export async function POST(request: Request) {
+    const limit = rateLimit(request, 'contact', 5, 60)
+    if (!limit.ok) return tooMany(limit.retryAfter)
+
     let body: unknown
     try {
         body = await request.json()

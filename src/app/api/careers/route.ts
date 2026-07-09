@@ -1,10 +1,14 @@
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { siteConfig } from '@/lib/site-config'
+import { rateLimit, tooMany } from '@/lib/rate-limit'
 
 const MAX_CV_BYTES = 8 * 1024 * 1024
 
 export async function POST(request: Request) {
+    const limit = rateLimit(request, 'careers', 3, 300)
+    if (!limit.ok) return tooMany(limit.retryAfter)
+
     let form: FormData
     try {
         form = await request.formData()

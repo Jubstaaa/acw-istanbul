@@ -42,7 +42,6 @@ export async function generateMetadata({
             locale: en ? 'en_US' : 'tr_TR',
         },
         robots: { index: true, follow: true },
-        icons: { icon: '/media/images/fav.png', apple: '/media/images/fav.png' },
     }
 }
 

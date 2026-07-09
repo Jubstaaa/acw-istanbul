@@ -21,6 +21,7 @@ export function MusicToggle({ locale, dark = false }: { locale: Locale; dark?: b
         const audio = new Audio('/media/acwistanbul.mp3')
         audio.loop = true
         audio.volume = 0.5
+        audio.preload = 'none'
         audioRef.current = audio
 
         const start = () => {
