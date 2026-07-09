@@ -6,8 +6,11 @@ import { setRequestLocale } from 'next-intl/server'
 import { routing, type Locale } from '@/i18n/routing'
 import { fontDisplay, fontSans } from '@/lib/fonts'
 import { siteConfig } from '@/lib/site-config'
+import { GoogleTagManager, GoogleAnalytics } from '@next/third-parties/google'
 import { SiteHeader } from '@/components/layout/site-header'
 import { SiteFooter } from '@/components/layout/site-footer'
+import { FloatingActions } from '@/components/layout/floating-actions'
+import { CookieConsent } from '@/components/layout/cookie-consent'
 
 export function generateStaticParams() {
     return routing.locales.map((locale) => ({ locale }))
@@ -53,6 +56,9 @@ export default async function LocaleLayout({
     if (!hasLocale(routing.locales, locale)) notFound()
     setRequestLocale(locale as Locale)
 
+    const gtmId = process.env.NEXT_PUBLIC_GTM_ID
+    const gaId = process.env.NEXT_PUBLIC_GA_ID
+
     return (
         <html lang={locale} className={`${fontDisplay.variable} ${fontSans.variable}`}>
             <body className="bg-paper text-ink-900 flex min-h-dvh flex-col">
@@ -60,7 +66,11 @@ export default async function LocaleLayout({
                     <SiteHeader locale={locale as Locale} />
                     <main className="flex-1">{children}</main>
                     <SiteFooter locale={locale as Locale} />
+                    <FloatingActions />
+                    <CookieConsent locale={locale as Locale} />
                 </NextIntlClientProvider>
+                {gtmId && <GoogleTagManager gtmId={gtmId} />}
+                {gaId && <GoogleAnalytics gaId={gaId} />}
             </body>
         </html>
     )

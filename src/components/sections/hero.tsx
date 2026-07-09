@@ -17,7 +17,7 @@ export function Hero({ locale }: { locale: Locale }) {
     const [brand, rest] = heroTitle[locale].split('♥')
 
     return (
-        <section className="bg-ink-950 relative -mt-18 flex min-h-[88vh] items-center overflow-hidden text-white">
+        <section className="bg-ink-950 relative -mt-18 flex min-h-dvh items-center overflow-hidden text-white">
             <video
                 className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"
                 autoPlay
