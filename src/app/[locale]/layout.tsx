@@ -60,7 +60,11 @@ export default async function LocaleLayout({
     const gaId = process.env.NEXT_PUBLIC_GA_ID
 
     return (
-        <html lang={locale} className={`${fontDisplay.variable} ${fontSans.variable}`}>
+        <html
+            lang={locale}
+            data-scroll-behavior="smooth"
+            className={`${fontDisplay.variable} ${fontSans.variable}`}
+        >
             <body className="bg-paper text-ink-900 flex min-h-dvh flex-col">
                 <NextIntlClientProvider>
                     <SiteHeader locale={locale as Locale} />
