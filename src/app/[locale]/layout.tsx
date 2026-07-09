@@ -11,6 +11,7 @@ import { SiteHeader } from '@/components/layout/site-header'
 import { SiteFooter } from '@/components/layout/site-footer'
 import { FloatingActions } from '@/components/layout/floating-actions'
 import { CookieConsent } from '@/components/layout/cookie-consent'
+import { ChatWidget } from '@/components/chatbot/chat-widget'
 
 export function generateStaticParams() {
     return routing.locales.map((locale) => ({ locale }))
@@ -71,6 +72,7 @@ export default async function LocaleLayout({
                     <main className="flex-1">{children}</main>
                     <SiteFooter locale={locale as Locale} />
                     <FloatingActions />
+                    <ChatWidget locale={locale as Locale} />
                     <CookieConsent locale={locale as Locale} />
                 </NextIntlClientProvider>
                 {gtmId && <GoogleTagManager gtmId={gtmId} />}
