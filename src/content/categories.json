@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "dijital-pazarlama",
+    "name": "Dijital Pazarlama",
+    "count": 55,
+    "description": ""
+  },
+  {
+    "slug": "e-ticaret",
+    "name": "E-Ticaret",
+    "count": 7,
+    "description": ""
+  },
+  {
+    "slug": "reklam",
+    "name": "Reklam",
+    "count": 66,
+    "description": ""
+  },
+  {
+    "slug": "reklam-ajansi",
+    "name": "Reklam Ajansı",
+    "count": 47,
+    "description": ""
+  },
+  {
+    "slug": "seo",
+    "name": "Seo",
+    "count": 22,
+    "description": ""
+  },
+  {
+    "slug": "sosyal-medya",
+    "name": "Sosyal Medya",
+    "count": 40,
+    "description": ""
+  },
+  {
+    "slug": "teknoloji",
+    "name": "Teknoloji",
+    "count": 11,
+    "description": ""
+  },
+  {
+    "slug": "web-tasarim",
+    "name": "Web Tasarım",
+    "count": 31,
+    "description": ""
+  }
+]

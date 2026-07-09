@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ACW İstanbul — acwistanbul.com
 
-## Getting Started
+Eski PHP (CodeIgniter) ana site + ayrı WordPress blog, **tek bir modern Next.js projesinde** birleştirildi. Kurumsal site ve blog artık aynı tasarım sistemini ve kod tabanını paylaşıyor.
 
-First, run the development server:
+## Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Next.js 16** (App Router, Turbopack) + **TypeScript**
+- **Tailwind CSS v4** (design tokens `src/app/globals.css` içinde)
+- **next-intl** — TR (varsayılan, öneksiz) + EN (`/en`) i18n
+- **Framer Motion** — scroll reveal, sayaç, mobil menü animasyonları
+- **react-hook-form + zod** — iletişim/teklif formu
+- **Resend** — form e-posta gönderimi (`app/api/contact`)
+- **MDX + react-markdown** — 222 blog yazısı statik (SSG)
+- **ESLint + Prettier** (4-space, single quote, no semicolon)
+
+## Yapı
+
+```
+src/
+├── app/[locale]/          # tüm sayfalar (tr/en), slug'lar orijinalle birebir
+│   ├── page.tsx           # anasayfa
+│   ├── [service]/         # 9 hizmet sayfası (data-driven)
+│   ├── hakkimizda, ekip, referanslar, neler-yapiyoruz, iletisim, ...
+│   └── blog/              # liste, [slug] detay, kategori/[slug]
+├── app/api/contact/       # form gönderimi (Resend)
+├── components/            # ui / layout / sections / blog / contact
+├── content/
+│   ├── blog/*.mdx         # WordPress'ten import edilmiş 222 yazı
+│   ├── categories.json
+│   └── site-content.json  # kurumsal/hizmet/SSS/gizlilik metinleri (TR+EN)
+├── lib/                   # site-config, content, blog, utils, fonts
+├── i18n/                  # next-intl routing/navigation/request
+└── messages/{tr,en}.json  # UI metinleri
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Geliştirme
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+cp .env.example .env.local   # Resend anahtarını girin (opsiyonel)
+npm run dev                  # http://localhost:3000
+npm run build && npm start   # production
+npm run lint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## İçerik güncelleme
 
-## Learn More
+- **Blog:** yeni yazı = `src/content/blog/<slug>.mdx` (frontmatter: title, date, excerpt, categories, cover…).
+  Eski WordPress'ten yeniden import: `node scripts/import-blog.mjs`.
+- **Kurumsal/hizmet metinleri:** `src/content/site-content.json`.
+- **Hizmet listesi / menü / iletişim:** `src/lib/site-config.ts`.
 
-To learn more about Next.js, take a look at the following resources:
+## SEO
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Tüm eski slug'lar korundu (TR top-level, EN `/en` önekli), eski EN slug'ları için `next.config.ts` redirect'leri.
+- `app/sitemap.ts`, `app/robots.ts`, sayfa bazlı `metadata`, blog + SSS için JSON-LD.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Vercel'e hazır. `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` ortam değişkenlerini ekleyin.

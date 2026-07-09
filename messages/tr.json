@@ -1,0 +1,76 @@
+{
+    "nav": {
+        "about": "Biz Kimiz",
+        "whatWeDo": "Neler Yapıyoruz",
+        "services": "Hizmetler",
+        "references": "Referanslar",
+        "team": "Ekip",
+        "blog": "Blog",
+        "contact": "İletişim",
+        "getQuote": "Hemen Teklif Al",
+        "menu": "Menü",
+        "close": "Kapat"
+    },
+    "common": {
+        "readMore": "Devamını Oku",
+        "allPosts": "Tüm Yazılar",
+        "backToBlog": "Bloga Dön",
+        "relatedPosts": "İlgili Yazılar",
+        "categories": "Kategoriler",
+        "viewAllServices": "Tüm Hizmetler",
+        "letsTalk": "Projenizi Konuşalım",
+        "sinceYear": "1999’dan beri",
+        "phone": "Telefon",
+        "email": "E-Posta",
+        "address": "Adres"
+    },
+    "home": {
+        "heroKicker": "İstanbul Reklam & Dijital Ajansı",
+        "heroTitle": "Markaları geleceğe taşıyan yaratıcı iş ortağınız",
+        "heroSubtitle": "Strateji, tasarım, yazılım ve dijital pazarlamayı tek çatı altında birleştiren 360° reklam ajansı.",
+        "servicesKicker": "Neler Yapıyoruz",
+        "servicesTitle": "Uçtan uca dijital hizmetler",
+        "philosophyKicker": "Felsefemiz",
+        "statsClients": "Mutlu Marka",
+        "statsProjects": "Tamamlanan Proje",
+        "statsYears": "Yıllık Deneyim",
+        "statsTeam": "Uzman Ekip",
+        "ctaTitle": "Bir sonraki büyük işi birlikte yapalım",
+        "ctaText": "Projeniz için hızlı teklif alın, uzman ekibimiz kısa sürede size dönsün."
+    },
+    "blog": {
+        "title": "Blog",
+        "subtitle": "Reklam, dijital pazarlama, SEO ve markalaşma üzerine güncel içerikler.",
+        "allCategories": "Tümü",
+        "empty": "Bu kategoride henüz yazı yok.",
+        "minRead": "dk okuma"
+    },
+    "contact": {
+        "title": "İletişim",
+        "subtitle": "Projeniz, teklifiniz veya sorularınız için bize ulaşın.",
+        "formName": "Ad Soyad",
+        "formEmail": "E-posta",
+        "formPhone": "Telefon",
+        "formService": "İlgilendiğiniz Hizmet",
+        "formBudget": "Aylık Reklam Bütçeniz",
+        "formMessage": "Projenizi kısaca anlatın",
+        "formSelect": "Seçiniz...",
+        "submit": "Gönder",
+        "sending": "Gönderiliyor...",
+        "success": "Mesajınız alındı. En kısa sürede size döneceğiz.",
+        "error": "Bir hata oluştu. Lütfen tekrar deneyin.",
+        "privacyNote": "Bilgileriniz gizli tutulur ve üçüncü kişilerle paylaşılmaz."
+    },
+    "footer": {
+        "tagline": "İstanbul merkezli 360° reklam ve dijital pazarlama ajansı.",
+        "explore": "Keşfet",
+        "servicesTitle": "Hizmetler",
+        "rights": "Tüm Hakları Saklıdır.",
+        "privacy": "Gizlilik Politikası"
+    },
+    "notFound": {
+        "title": "Sayfa Bulunamadı",
+        "text": "Aradığınız sayfa taşınmış veya kaldırılmış olabilir.",
+        "home": "Anasayfaya Dön"
+    }
+}
