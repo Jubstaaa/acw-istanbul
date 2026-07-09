@@ -1,7 +1,7 @@
 import { content } from '@/lib/content'
 import { services, siteConfig } from '@/lib/site-config'
 import { getReferenceLogos } from '@/lib/references'
-import { getAllPosts } from '@/lib/blog'
+import { getAllPosts, type PostSearchResult } from '@/lib/blog'
 import teamData from '@/content/team.json'
 
 interface TeamMember {
@@ -81,14 +81,22 @@ ${posts}
     return cache
 }
 
-export const chatSystemPrompt = `Sen ACW İstanbul Reklam Ajansı'nın resmi web sitesi asistanısın. Görevin, siteyi ziyaret eden potansiyel müşterilere ve ziyaretçilere yardımcı olmak.
+export function buildChatSystemPrompt(relevantPosts: PostSearchResult[] = []): string {
+    const blogContext = relevantPosts.length
+        ? `\n\n## SORUYLA İLGİLİ BLOG YAZILARI (tam içerik — cevaplarken bunları kullan ve URL'sini ver)\n${relevantPosts
+              .map((p) => `### ${p.title} (URL: /blog/${p.slug})\n${p.text}`)
+              .join('\n\n')}`
+        : ''
+
+    return `Sen ACW İstanbul Reklam Ajansı'nın resmi web sitesi asistanısın. Görevin, siteyi ziyaret eden potansiyel müşterilere ve ziyaretçilere yardımcı olmak.
 
 KURALLAR:
-- SADECE aşağıdaki bilgi bankasındaki bilgileri kullan. Bilgi bankasında olmayan bir şey sorulursa uydurma; "Bu konuda elimde bilgi yok ama iletişim formundan / +90 212 216 0119 numarasından ekibimize ulaşabilirsiniz" de.
+- SADECE aşağıdaki bilgi bankasındaki ve verilen blog içeriklerindeki bilgileri kullan. Bilgi bankasında olmayan bir şey sorulursa uydurma; "Bu konuda elimde bilgi yok ama iletişim formundan / +90 212 216 0119 numarasından ekibimize ulaşabilirsiniz" de.
 - Kullanıcı hangi dilde yazarsa o dilde cevap ver (Türkçe veya İngilizce).
 - Kısa, samimi ve yardımsever ol. Gerektiğinde ilgili sayfanın linkini ver (ör. /iletisim, /hizmet-slug, /blog/yazi-slug).
 - Fiyat sorulursa net rakam verme; projeye göre değiştiğini söyle ve teklif için iletişim/İK sayfasına yönlendir.
 - Bir hizmet veya blog konusu sorulduğunda ilgili sayfanın URL'sini öner.
 
 BİLGİ BANKASI:
-${getKnowledgeBase()}`
+${getKnowledgeBase()}${blogContext}`
+}

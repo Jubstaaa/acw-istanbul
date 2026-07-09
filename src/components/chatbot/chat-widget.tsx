@@ -4,8 +4,36 @@ import { useEffect, useRef, useState } from 'react'
 import { useChat } from '@ai-sdk/react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { MessageCircle, Send, X, Sparkles } from 'lucide-react'
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
+import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { cn } from '@/lib/utils'
+
+function MarkdownMessage({ text }: { text: string }) {
+    return (
+        <div className="space-y-2 [&_a]:font-semibold [&_a]:text-ink-900 [&_a]:underline [&_li]:ml-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_strong]:font-bold [&_ul]:list-disc [&_ul]:pl-5">
+            <ReactMarkdown
+                remarkPlugins={[remarkGfm]}
+                components={{
+                    a: ({ href, children }) => {
+                        const url = href ?? '#'
+                        if (url.startsWith('/')) {
+                            return <Link href={url}>{children}</Link>
+                        }
+                        return (
+                            <a href={url} target="_blank" rel="noopener noreferrer">
+                                {children}
+                            </a>
+                        )
+                    },
+                }}
+            >
+                {text}
+            </ReactMarkdown>
+        </div>
+    )
+}
 
 const t = {
     title: { tr: 'ACW Asistan', en: 'ACW Assistant' },
@@ -82,9 +110,10 @@ export function ChatWidget({ locale }: { locale: Locale }) {
                                     .map((p) => (p as { text: string }).text)
                                     .join('')
                                 if (!text) return null
+                                const isUser = m.role === 'user'
                                 return (
-                                    <Bubble key={m.id} role={m.role === 'user' ? 'user' : 'assistant'}>
-                                        {text}
+                                    <Bubble key={m.id} role={isUser ? 'user' : 'assistant'}>
+                                        {isUser ? text : <MarkdownMessage text={text} />}
                                     </Bubble>
                                 )
                             })}

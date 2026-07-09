@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 import type { Locale } from '@/i18n/routing'
 import { cn } from '@/lib/utils'
 
+const MUSIC_OFF = 'acw-music-off'
+
 export function MusicToggle({ locale, dark = false }: { locale: Locale; dark?: boolean }) {
     const audioRef = useRef<HTMLAudioElement | null>(null)
     const [playing, setPlaying] = useState(false)
@@ -28,11 +30,12 @@ export function MusicToggle({ locale, dark = false }: { locale: Locale; dark?: b
                 .catch(() => setPlaying(false))
         }
 
-        // Try to start immediately; browsers usually block audio autoplay,
-        // so fall back to starting on the visitor's first interaction.
-        start()
+        // Respect the visitor's saved choice: if they turned music off before,
+        // never auto-start it again (even after a refresh).
+        const optedOut = () => localStorage.getItem(MUSIC_OFF) === '1'
+
         const onFirstInteract = () => {
-            if (audio.paused) start()
+            if (audio.paused && !optedOut()) start()
             cleanup()
         }
         const cleanup = () => {
@@ -40,9 +43,13 @@ export function MusicToggle({ locale, dark = false }: { locale: Locale; dark?: b
             window.removeEventListener('keydown', onFirstInteract)
             window.removeEventListener('scroll', onFirstInteract)
         }
-        window.addEventListener('pointerdown', onFirstInteract, { once: true })
-        window.addEventListener('keydown', onFirstInteract, { once: true })
-        window.addEventListener('scroll', onFirstInteract, { once: true, passive: true })
+
+        if (!optedOut()) {
+            start()
+            window.addEventListener('pointerdown', onFirstInteract, { once: true })
+            window.addEventListener('keydown', onFirstInteract, { once: true })
+            window.addEventListener('scroll', onFirstInteract, { once: true, passive: true })
+        }
 
         return () => {
             cleanup()
@@ -57,7 +64,9 @@ export function MusicToggle({ locale, dark = false }: { locale: Locale; dark?: b
         if (playing) {
             audio.pause()
             setPlaying(false)
+            localStorage.setItem(MUSIC_OFF, '1')
         } else {
+            localStorage.removeItem(MUSIC_OFF)
             audio
                 .play()
                 .then(() => setPlaying(true))
