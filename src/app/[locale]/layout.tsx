@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         locale: 'tr_TR',
     },
     robots: { index: true, follow: true },
-    icons: { icon: '/favicon.ico' },
+    icons: { icon: '/media/images/fav.png', apple: '/media/images/fav.png' },
 }
 
 export default async function LocaleLayout({

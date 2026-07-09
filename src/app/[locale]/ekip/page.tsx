@@ -1,10 +1,22 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import { setRequestLocale } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
-import { content, pick } from '@/lib/content'
+import { pick } from '@/lib/content'
+import teamData from '@/content/team.json'
 import { PageHero } from '@/components/layout/page-hero'
 import { CTA } from '@/components/sections/cta'
 import { Reveal } from '@/components/ui/reveal'
+
+interface TeamMember {
+    name: string
+    role: { tr: string; en: string }
+    code: string
+    bio: string
+    photo: string | null
+}
+
+const team = teamData as TeamMember[]
 
 export async function generateMetadata({
     params,
@@ -14,26 +26,15 @@ export async function generateMetadata({
     const { locale } = await params
     return {
         title: locale === 'en' ? 'Team' : 'Ekip',
-        description:
-            locale === 'en' ? 'Meet the ACW İstanbul team.' : 'ACW İstanbul ekibiyle tanışın.',
+        description: locale === 'en' ? 'Meet the ACW İstanbul team.' : 'ACW İstanbul ekibiyle tanışın.',
         alternates: { canonical: '/ekip' },
     }
-}
-
-function initials(name: string) {
-    return name
-        .split(/\s+/)
-        .slice(0, 2)
-        .map((w) => w[0])
-        .join('')
-        .toUpperCase()
 }
 
 export default async function TeamPage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale: raw } = await params
     const locale = raw as Locale
     setRequestLocale(locale)
-    const team = content.team.filter((m) => m.name)
 
     return (
         <>
@@ -42,31 +43,44 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
                 title={locale === 'tr' ? 'İşin arkasındaki insanlar' : 'The people behind the work'}
                 description={
                     locale === 'tr'
-                        ? 'Stratejist, tasarımcı, yazılımcı ve içerik üreticilerinden oluşan uzman ekibimiz.'
-                        : 'Our expert team of strategists, designers, developers and content creators.'
+                        ? 'Stratejist, tasarımcı, yazılımcı, içerik üreticileri… ve bir de güvenlik uzmanımız Odin.'
+                        : 'Strategists, designers, developers, content creators… and Odin, our security officer.'
                 }
             />
 
             <section className="container-x py-20 md:py-28">
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {team.map((m, i) => (
-                        <Reveal key={`${m.name}-${i}`} delay={(i % 3) * 0.06} y={16}>
-                            <div className="group border-ink-900/10 hover:border-ink-900/25 flex h-full items-center gap-5 rounded-2xl border bg-white p-6 transition-colors">
-                                <div className="bg-ink-900 font-display text-brand group-hover:bg-brand group-hover:text-ink-900 grid size-16 shrink-0 place-items-center rounded-2xl text-xl font-bold transition-colors">
-                                    {initials(m.name)}
-                                </div>
-                                <div>
-                                    <div className="text-ink-900 text-lg font-bold">{m.name}</div>
-                                    <div className="text-ink-600 text-sm font-medium">
-                                        {pick(m.role, locale)}
-                                    </div>
-                                    {m.code && (
-                                        <div className="text-brand-600 mt-1 text-xs font-semibold tracking-wider uppercase">
-                                            {m.code}
+                        <Reveal key={`${m.name}-${i}`} delay={(i % 3) * 0.05} y={16}>
+                            <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-ink-900/10 bg-white transition-all hover:border-ink-900/25 hover:shadow-xl hover:shadow-ink-900/5">
+                                <div className="relative aspect-[4/5] overflow-hidden bg-ink-100">
+                                    {m.photo ? (
+                                        <Image
+                                            src={m.photo}
+                                            alt={m.name}
+                                            fill
+                                            sizes="(max-width: 768px) 100vw, 33vw"
+                                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                        />
+                                    ) : (
+                                        <div className="grid h-full place-items-center font-display text-4xl font-bold text-ink-300">
+                                            {m.name.charAt(0)}
                                         </div>
                                     )}
+                                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/90 to-transparent p-5 pt-16">
+                                        <div className="text-lg font-bold text-white">{m.name}</div>
+                                        <div className="text-sm font-medium text-brand">{pick(m.role, locale)}</div>
+                                    </div>
                                 </div>
-                            </div>
+                                <div className="flex flex-1 flex-col p-5">
+                                    {m.code && (
+                                        <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-400">
+                                            {locale === 'tr' ? 'Kod adı' : 'Codename'}: {m.code}
+                                        </div>
+                                    )}
+                                    <p className="line-clamp-4 text-sm leading-relaxed text-ink-600">{m.bio}</p>
+                                </div>
+                            </article>
                         </Reveal>
                     ))}
                 </div>

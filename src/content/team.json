@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Ali E. Kızıl",
+    "role": {
+      "tr": "Kreatif Direktör",
+      "en": "Creative Director"
+    },
+    "code": "Mr. Boss",
+    "bio": "Patronlukta 25 yıllık deneyim! İkna yeteneği üst seviyede. İkna olmuyorsanız olmuş gibi yapın o zaman susar. Diplomalı tasarımcı, ödül avcısı, maket araba koleksiyoncusu… 6 para sayma makinası, 30 ayakkabı kutusu sahibi. Çalışanın dostu, kaytaranın korkulu rüyası. Hızlımı hızlı gönüllü trafik canavarı.",
+    "photo": "/media/personel/IMG_9708.webp"
+  },
+  {
+    "name": "Hakan Yıldırım",
+    "role": {
+      "tr": "Genel Koordinatör",
+      "en": "General Coordinator"
+    },
+    "code": "Joker",
+    "bio": "Ses sanatçısı, türkü dosto rakı masalarının başrolü. Organizasyondaki yeteneğinin her dilde ( ensturman olarak düşünmeyin ) bağlama çalabilmesinden kaynaklanıyor. Programlara hakimiyeti ve tasarım yeteneğinin olması onu ayrıcalıklı kılıyor. Ayağını kaydırmak için yapılan bir çok operasyondan patronun yeğeni olmasından dolayı yırttı.",
+    "photo": "/media/personel/IMG_9699h.webp"
+  },
+  {
+    "name": "Ayşe Çalışkan",
+    "role": {
+      "tr": "Kreatif Direktör",
+      "en": "Creative Director"
+    },
+    "code": "Geronimo",
+    "bio": "Komançilerin Karadeniz şubesi. Anne adı \"Hızlı Mouse\", baba adı \"Oturan Adobe\" Komut+Alt+Shift yaparak yemek pişirebiliyor, taksi çağırabiliyor. Tersine gitmemek lazım, daha geçen gün işleri yanlış basan matbaacının kafa derisini yüzmeye kalktı. Süvariler gelmeseydi cabriole matbaacımız olacaktı.",
+    "photo": "/media/personel/IMG_9691.webp"
+  },
+  {
+    "name": "Talha Ceylan",
+    "role": {
+      "tr": "Kreatif Direktör",
+      "en": "Creative Director"
+    },
+    "code": "Kovalski",
+    "bio": "Tembel tasarımcı, çalışkan ukala. Yönetmenlik ve dünyayı ele geçirme teşebbüsleri yarım kalınca yazmaya çizmeye yöneldi. Richter ölçeğine göre 8,3 şiddetinde fırça atabiliyor, 200 desibel düşünüyor tasarlıyor uygulatıyor.",
+    "photo": "/media/personel/IMG_9690.webp"
+  },
+  {
+    "name": "Gamze Şakrak",
+    "role": {
+      "tr": "Metin Yazarı",
+      "en": "Copywriter"
+    },
+    "code": "Letraset",
+    "bio": "Yangında ilk kurtarılacak şahıs, uyurken bile yazmayı kafasına koymuş ise uyandıramazsınız. Sözcüklerin dans hocası. Çokta iyi çizer ama öyle böyle değil sıkıysa verdiği makalenin görsellerini yetiştirme harbi çizer. Ne zaman bir şey sorsanız; elinizdeki işin durumunu sorar ve yeni bir senaryoyu elinize mutlaka kitler...",
+    "photo": "/media/personel/IMG_9689.webp"
+  },
+  {
+    "name": "Zeynep Bektaş",
+    "role": {
+      "tr": "Müşteri Temsilcisi",
+      "en": "Client Representative"
+    },
+    "code": "Duracell",
+    "bio": "Paralel yapı, derin devlet. Beyaz Saray'dan Real Madrid'e kadar her yerde tanıdığı olan arkadaş fabrikatörü. Reklam verenlerin çalışkan dostu. Uyuyan tasarımcıların avcısı. Öyle demedim böyle dedimin savunucusu. Pozitif enerjik ve yardım sever. Bi'yerlere bağışta bulunun.",
+    "photo": "/media/personel/IMG_96881.webp"
+  },
+  {
+    "name": "Sedat Kutay Akdeniz",
+    "role": {
+      "tr": "Video Editör / Yapay Zeka",
+      "en": "Video Editor / AI"
+    },
+    "code": "Sanalcı",
+    "bio": "Montajcının kıralı, bukalemun denizaltısı. Sessiz ve derinden! Her konuda sizi meşhur edebilecek videolar editleyebilir. Onunla iyi geçinmekte fayda vardır. Ters düşerseniz bir montaj videoyla gözlerinizde bat önünüzde masa üstünde kaçak ürünlerle kendinizi akşam haberlerinde izleyebilirsiniz. :)",
+    "photo": "/media/personel/IMG_9687.webp"
+  },
+  {
+    "name": "Rabia Servin",
+    "role": {
+      "tr": "Grafik Tasarım / İlistratör",
+      "en": "Graphic Designer / Illustrator"
+    },
+    "code": "Ölü Gelin",
+    "bio": "Tasarım sihirbazı, uslanmaz wacombaz. Çizime duyduğu ilgiden dolayı, en son patronun arabasını çizdiği her- kesin malumu. Tim Burton'a yaptığı 198 evlenme teklifinden birinin olumlu cevabını bekliyor.",
+    "photo": "/media/personel/IMG_9686.webp"
+  },
+  {
+    "name": "Ercan Alkan",
+    "role": {
+      "tr": "3D Artist",
+      "en": "3D Artist"
+    },
+    "code": "Taklitçi",
+    "bio": "Sürat sekmesi, rötar kapağı. Yaptığı modellemeler ve facebook profili ile NASA'nın ve genç kızların düşlerini süsleyen karizma kumkuması. Taklit yeteneğiyle ofistekileri trollemekle ünlü. 21. yüzyılın render efsanesi. Kopyalama prensi. En son 100 doları inceliyordu bi şüphelenmedik değil.",
+    "photo": "/media/personel/IMG_9692.webp"
+  },
+  {
+    "name": "Nurcan Gününör",
+    "role": {
+      "tr": "Video Editör",
+      "en": "Video Editor"
+    },
+    "code": "Susukun",
+    "bio": "Montajcının kıralı, bukalemun denizaltısı. Sessiz ve derinden! Her konuda sizi meşhur edebilecek videolar editleyebilir. Onunla iyi geçinmekte fayda vardır. Ters düşerseniz bir montaj videoyla gözlerinizde bat önünüzde masa üstünde kaçak ürünlerle kendinizi akşam haberlerinde izleyebilirsiniz. :)",
+    "photo": "/media/personel/IMG_9693.webp"
+  },
+  {
+    "name": "Rabiya Bozkuş",
+    "role": {
+      "tr": "Grafik Tasarım",
+      "en": "Graphic Designer"
+    },
+    "code": "Cimcime",
+    "bio": "Süper enerji, ergen fırtına. Kundakta başladığı ACW kariyerine tasarımcı ve kahkaha operatörü olarak devam ediyor. Kreatifi devirip yerine geçmek için CIA ile işbirliğinde yakalanıp ömür boyu çekirgeliğe mahkum edildi.",
+    "photo": "/media/personel/IMG_9694.webp"
+  },
+  {
+    "name": "Emir Türkoğlu",
+    "role": {
+      "tr": "Grafik Tasarım",
+      "en": "Graphic Designer"
+    },
+    "code": "Mini Balboa",
+    "bio": "Müşteri için bulunmaz nimettir. Hastalıktan fırsat bulup işe geldiğinde arı gibi çalışıp patronun gözüne girer. Yetenekleri ile vazgeçilmezdir. Son zamanlarda koordinatörün ayağını kaydıracak projeler ürettiği duyulmuştur. Bir eliyle tasarım yaparken diğer eliyle Dj performansında dinletiler sunabilir.",
+    "photo": "/media/personel/IMG_9707.webp"
+  },
+  {
+    "name": "Mehmet User",
+    "role": {
+      "tr": "Web Yazılım",
+      "en": "Web Developer"
+    },
+    "code": "Memocan",
+    "bio": "Dijital zenci, sanatsal münzevi. Her dilden yazabiliyor, her telden programlayabiliyor. Geçen hafta boyun fıtığı için çektirdiği röntgen- de 1-0-1 lerden oluşmuş organizmalara rastlandı. Çok programlı bir hayatı olduğu söylenemez. Diğer yazılımcılara nazaran tahtasının daha çok eksik olduğunu gösteren emareler taşıyor.",
+    "photo": "/media/personel/IMG_9696.webp"
+  },
+  {
+    "name": "Zeki Okur",
+    "role": {
+      "tr": "Web Yazılım",
+      "en": "Web Developer"
+    },
+    "code": "Kodcu",
+    "bio": "Dijital dünyanın efendisi. Okadar saygılıki yazdığı kodlar bile çalışırken müsade istiyor, eminmisiniz bakın yapıyorum.... Yapamayız dediğini, yetişmez dediğini duymadık işe başlar gerisi hak getire. Nezaman biter kelimesi en sevmediği cümle. İlişmiyoruz. Ammaaa yazdığı ve proğramladığı her proje sonsuza kadar çalışabilecek kalitede. Onun için suyuna gidiyoruz.",
+    "photo": "/media/personel/IMG_9697.webp"
+  },
+  {
+    "name": "Yavuz Çubuk",
+    "role": {
+      "tr": "Sosyal Medya Uzmanı",
+      "en": "Social Media Expert"
+    },
+    "code": "Hoştek",
+    "bio": "Like lamaya doyamadığımız sosyal medya karıncası. Sanal alemlerin sosyal alimi. Arttırdığı takipçi sayıları, topladığı beğeniler ve etiketlemeler sayesinde işyerine bile günde 3-4 görücü geliyor. Ajans çikolata manyağı oldu. Çikolata falan tamam da lütfen çiçek getirmeyin, bi'yerlere bağışta bulunun.",
+    "photo": "/media/personel/IMG_9698.webp"
+  },
+  {
+    "name": "Umut Bektaş",
+    "role": {
+      "tr": "Finans",
+      "en": "Finance"
+    },
+    "code": "",
+    "bio": "Falan Yokisim taktığımızı öğrenirse avans çekemeyiz! Her ay çıkardığı vergilerle bizim ajansın mı Maliye Bakanlığının mı elemanı olduğunu çözemediğimiz gizemli varlık. Nadiren çıktığı kuytu köşesinden göründüğünde Odin bile (bkz: itimiz) mama tabağından kısıntıya gidilmesin diye saklanıyor. Zam isteme gafletinde bulunanları \"Matrah\", \"konşimento\", \"muhtasar\", \"endoplazmik retikulum” gibi egzantrik kelimelerle şaşırtarak maaş indirimine gidebiliyor.",
+    "photo": "/media/personel/IMG_9700.webp"
+  },
+  {
+    "name": "Hanım Dervişoğlu",
+    "role": {
+      "tr": "Hizmetli",
+      "en": "Support Staff"
+    },
+    "code": "Sıcak Hoşaf",
+    "bio": "İllaki bize yemeklerde onun tabiriyle bi hoşaf yapacak ekibin anası babası herşeyi oğlum şu lokmanıda bitir aman tabağında yemek bırakma gibi lafları annenizden çok ondan duyarsınız. Çalşırken aman terlediniz deyip sırtımıza havlu koymadığı kaldı ajans olarak hanım hanımcık dinliyoruz tırsmıyoruzda değil...",
+    "photo": "/media/personel/IMG_9701.webp"
+  },
+  {
+    "name": "Odin",
+    "role": {
+      "tr": "Güvenlik Uzmanı",
+      "en": "Security Expert"
+    },
+    "code": "Dul",
+    "bio": "Şimdi Allah'ı var; karakterli hayvan. Logosunu bi tık büyüttürmek isteyen müşteriden ve geç gelen kuryeden başkasını ısırmıyor. Her türlü sevimli numarayı yapabiliyor, bir de patronun arabası dahil her şeyi kemirmese iyi olur. Mouse kullanmayı öğrenir gibi oldu. Patron yavrularını grafiker olarak yetiştirip mama masrafını çıkartmayı düşünüyor.",
+    "photo": "/media/personel/IMG_9702.webp"
+  }
+]

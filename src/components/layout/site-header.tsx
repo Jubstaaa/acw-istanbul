@@ -35,6 +35,11 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
     const switchLocale = (next: Locale) => router.replace(pathname, { locale: next })
 
+    const dark = !scrolled
+    const navItem = dark
+        ? 'text-white/90 hover:bg-white/10'
+        : 'text-ink-900 hover:bg-ink-900/5'
+
     return (
         <header
             className={cn(
@@ -46,12 +51,17 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         >
             <div className="container-x flex h-18 items-center justify-between py-3">
                 <Link href="/" aria-label="ACW İstanbul" className="shrink-0">
-                    <Logo />
+                    <Logo onDark={dark} />
                 </Link>
 
                 <nav className="hidden items-center gap-1 lg:flex">
                     <div className="group relative">
-                        <button className="text-ink-900 hover:bg-ink-900/5 flex items-center gap-1 rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors">
+                        <button
+                            className={cn(
+                                'flex items-center gap-1 rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors',
+                                navItem
+                            )}
+                        >
                             {servicesLabel[locale]}
                             <ChevronDown className="size-4 transition-transform group-hover:rotate-180" />
                         </button>
@@ -79,7 +89,10 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                         <Link
                             key={item.href}
                             href={item.href}
-                            className="text-ink-900 hover:bg-ink-900/5 rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors"
+                            className={cn(
+                                'rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors',
+                                navItem
+                            )}
                         >
                             {item.label[locale]}
                         </Link>
@@ -87,7 +100,12 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 </nav>
 
                 <div className="flex items-center gap-2">
-                    <div className="border-ink-900/15 hidden items-center rounded-full border p-0.5 text-xs font-semibold sm:flex">
+                    <div
+                        className={cn(
+                            'hidden items-center rounded-full border p-0.5 text-xs font-semibold sm:flex',
+                            dark ? 'border-white/25' : 'border-ink-900/15'
+                        )}
+                    >
                         {(['tr', 'en'] as const).map((l) => (
                             <button
                                 key={l}
@@ -95,8 +113,12 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                                 className={cn(
                                     'rounded-full px-2.5 py-1 uppercase transition-colors',
                                     locale === l
-                                        ? 'bg-ink-900 text-white'
-                                        : 'text-ink-600 hover:text-ink-900'
+                                        ? dark
+                                            ? 'bg-white text-ink-900'
+                                            : 'bg-ink-900 text-white'
+                                        : dark
+                                          ? 'text-white/70 hover:text-white'
+                                          : 'text-ink-600 hover:text-ink-900'
                                 )}
                             >
                                 {l}
@@ -110,7 +132,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
                     <button
                         onClick={() => setOpen(true)}
-                        className="text-ink-900 rounded-full p-2 lg:hidden"
+                        className={cn('rounded-full p-2 lg:hidden', dark ? 'text-white' : 'text-ink-900')}
                         aria-label="Menu"
                     >
                         <Menu className="size-6" />

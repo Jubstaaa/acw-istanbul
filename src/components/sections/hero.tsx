@@ -14,6 +14,18 @@ export function Hero() {
 
     return (
         <section className="bg-ink-950 relative overflow-hidden text-white">
+            <video
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="none"
+                poster="/media/video/istanbul-reklam-ajanslari.webp"
+            >
+                <source src="/media/video/istanbul.mp4" type="video/mp4" />
+            </video>
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/40" />
             <div className="bg-brand/15 pointer-events-none absolute -top-40 -right-40 size-[42rem] rounded-full blur-[120px]" />
             <div className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)] [background-size:64px_64px] opacity-[0.04]" />
 

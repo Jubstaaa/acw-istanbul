@@ -1,19 +1,23 @@
-import { content } from '@/lib/content'
+import Image from 'next/image'
+import { getReferenceLogos } from '@/lib/references'
 
 export function ReferenceMarquee() {
-    const refs = content.references.filter(Boolean)
-    const row = [...refs, ...refs]
+    const logos = getReferenceLogos().slice(0, 28)
+    const row = [...logos, ...logos]
 
     return (
-        <div className="border-ink-900/10 bg-paper relative flex overflow-hidden border-y [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] py-6">
-            <div className="animate-marquee flex shrink-0 items-center gap-12 pr-12">
-                {row.map((name, i) => (
-                    <span
-                        key={`${name}-${i}`}
-                        className="font-display text-ink-400 text-xl font-semibold whitespace-nowrap"
-                    >
-                        {name}
-                    </span>
+        <div className="relative flex overflow-hidden border-y border-ink-900/10 bg-white py-8 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+            <div className="flex shrink-0 animate-marquee items-center gap-12 pr-12">
+                {row.map((logo, i) => (
+                    <div key={`${logo.name}-${i}`} className="relative h-10 w-28 shrink-0">
+                        <Image
+                            src={logo.src}
+                            alt={logo.name}
+                            fill
+                            sizes="112px"
+                            className="object-contain opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0"
+                        />
+                    </div>
                 ))}
             </div>
         </div>
