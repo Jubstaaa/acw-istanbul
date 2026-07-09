@@ -98,7 +98,12 @@ async function main() {
 
     let n = 0
     for (const p of posts) {
-        const slug = p.slug
+        // Sanitize slug to a URL-safe route segment (WP occasionally emits %-encoded chars).
+        const slug = decodeURIComponent(p.slug)
+            .toLowerCase()
+            .replace(/[^a-z0-9-]+/g, '-')
+            .replace(/-+/g, '-')
+            .replace(/^-|-$/g, '')
         const title = decode(p.title?.rendered)
         const excerpt = decode(p.excerpt?.rendered).replace(/\s+/g, ' ').slice(0, 300)
         const cats = (p.categories || []).map((id) => catMap[id]?.slug).filter(Boolean)
