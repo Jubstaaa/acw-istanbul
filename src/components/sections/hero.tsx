@@ -17,10 +17,10 @@ export function Hero({ locale }: { locale: Locale }) {
         return () => clearInterval(id)
     }, [])
 
-    // Load the background video after first paint (all devices) so the poster
-    // image stays the LCP element and page load isn't blocked by the video.
+    // Load the background video shortly after first paint so the priority poster
+    // image is the LCP element and the video download doesn't compete with it.
     useEffect(() => {
-        const id = window.setTimeout(() => setShowVideo(true), 1200)
+        const id = window.setTimeout(() => setShowVideo(true), 500)
         return () => window.clearTimeout(id)
     }, [])
 
@@ -36,11 +36,11 @@ export function Hero({ locale }: { locale: Locale }) {
                 priority
                 fetchPriority="high"
                 sizes="100vw"
-                className="pointer-events-none object-cover opacity-40"
+                className="pointer-events-none object-cover"
             />
             {showVideo && (
                 <video
-                    className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover"
                     autoPlay
                     muted
                     loop
@@ -50,7 +50,7 @@ export function Hero({ locale }: { locale: Locale }) {
                     <source src="/media/video/istanbul.mp4" type="video/mp4" />
                 </video>
             )}
-            <div className="from-ink-950/80 via-ink-950/55 to-ink-950/90 pointer-events-none absolute inset-0 bg-gradient-to-b" />
+            <div className="from-ink-950/85 via-ink-950/70 to-ink-950/95 pointer-events-none absolute inset-0 bg-gradient-to-b" />
 
             <div className="container-x relative z-10 pt-20">
                 <motion.h1
