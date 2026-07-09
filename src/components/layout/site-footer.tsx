@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl'
 import { MapPin, Phone, Mail } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
-import { mainNav, services, siteConfig } from '@/lib/site-config'
+import { mainNav, moreNav, presentationPdf, services, siteConfig } from '@/lib/site-config'
 import { SocialIcon } from '@/components/ui/social-icon'
 import { Logo } from './logo'
 
@@ -47,7 +47,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                         {t('explore')}
                     </h3>
                     <ul className="mt-5 space-y-3 text-sm">
-                        {mainNav.map((item) => (
+                        {[...mainNav, ...moreNav].map((item) => (
                             <li key={item.href}>
                                 <Link
                                     href={item.href}
@@ -57,6 +57,16 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                                 </Link>
                             </li>
                         ))}
+                        <li>
+                            <a
+                                href={presentationPdf.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-ink-400 hover:text-brand transition-colors"
+                            >
+                                {presentationPdf.label[locale]}
+                            </a>
+                        </li>
                     </ul>
                 </div>
 
@@ -65,7 +75,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                         {t('servicesTitle')}
                     </h3>
                     <ul className="mt-5 space-y-3 text-sm">
-                        {services.slice(0, 6).map((s) => (
+                        {services.map((s) => (
                             <li key={s.slug}>
                                 <Link
                                     href={`/${s.slug}`}

@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { Link, usePathname, useRouter } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
-import { mainNav, services } from '@/lib/site-config'
+import { mainNav, moreNav, presentationPdf, services } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 import { Logo } from './logo'
 import { MusicToggle } from './music-toggle'
@@ -171,7 +171,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                                 className="mt-6 flex flex-col gap-1 overflow-y-auto"
                                 onClick={() => setOpen(false)}
                             >
-                                {mainNav.map((item) => (
+                                {[...mainNav, ...moreNav].map((item) => (
                                     <Link
                                         key={item.href}
                                         href={item.href}
@@ -180,6 +180,14 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                                         {item.label[locale]}
                                     </Link>
                                 ))}
+                                <a
+                                    href={presentationPdf.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-ink-900 hover:bg-ink-900/5 rounded-xl px-3 py-3 text-lg font-medium"
+                                >
+                                    {presentationPdf.label[locale]}
+                                </a>
                                 <div className="text-ink-400 mt-3 px-3 text-xs font-semibold tracking-widest uppercase">
                                     {servicesLabel[locale]}
                                 </div>

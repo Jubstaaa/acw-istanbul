@@ -127,6 +127,7 @@ export interface NavItem {
     label: L
 }
 
+// Primary navigation shown in the desktop header.
 export const mainNav: NavItem[] = [
     { href: '/hakkimizda', label: { tr: 'Biz Kimiz', en: 'About' } },
     { href: '/neler-yapiyoruz', label: { tr: 'Neler Yapıyoruz', en: 'What We Do' } },
@@ -134,4 +135,23 @@ export const mainNav: NavItem[] = [
     { href: '/ekip', label: { tr: 'Ekip', en: 'Team' } },
     { href: '/blog', label: { tr: 'Blog', en: 'Blog' } },
     { href: '/iletisim', label: { tr: 'İletişim', en: 'Contact' } },
+]
+
+// Secondary navigation — footer + mobile drawer (from the original menu).
+export const moreNav: NavItem[] = [
+    { href: '/sikca-sorulan-sorular', label: { tr: 'S.S.S.', en: 'FAQ' } },
+    { href: '/insan-kaynaklari', label: { tr: 'İnsan Kaynakları', en: 'Careers' } },
+]
+
+// External / static PDF link (not a localized route) from the original menu.
+export const presentationPdf = { href: '/acw-sunum.pdf', label: { tr: 'Sunum Kataloğu', en: 'Presentation' } }
+
+// Position options for the Human Resources (İnsan Kaynakları) application form.
+export const hrPositions = [
+    'Web Yazılım',
+    'Grafiker',
+    '3D Artist',
+    'Sosyal Medya Yönetimi',
+    'Metin Yazarı',
+    'Kreatif Direktör',
 ]

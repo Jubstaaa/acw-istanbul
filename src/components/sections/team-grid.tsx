@@ -16,7 +16,7 @@ const team = teamData as TeamMember[]
 
 export function TeamGrid({ locale }: { locale: Locale }) {
     return (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {team.map((m, i) => (
                 <Reveal key={`${m.name}-${i}`} delay={(i % 3) * 0.05} y={16}>
                     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-ink-900/10 bg-white transition-all hover:border-ink-900/25 hover:shadow-xl hover:shadow-ink-900/5">
