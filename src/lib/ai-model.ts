@@ -3,13 +3,14 @@ import type { LanguageModel } from 'ai'
 
 const GATEWAY = 'https://ai-gateway.vercel.sh/v1'
 
-// Ordered candidates (best first). The resolver probes and picks the first that
-// actually works on the current key/tier, so we never chase exact version ids.
+// Ordered candidates. The resolver probes and picks the first that actually
+// works on the current key/tier. The known free-tier model is first so a warm
+// pick needs a single probe (fast cold starts).
 const CANDIDATES = [
-    'google/gemini-2.5-flash',
     'google/gemini-2.5-flash-lite',
-    'google/gemini-2.0-flash',
+    'google/gemini-2.5-flash',
     'google/gemini-2.0-flash-lite',
+    'google/gemini-2.0-flash',
 ]
 
 const FALLBACK = 'google/gemini-2.5-flash-lite'
@@ -30,6 +31,7 @@ async function probe(model: string, key: string): Promise<boolean> {
             method: 'POST',
             headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
             body: JSON.stringify({ model, messages: [{ role: 'user', content: 'ok' }], max_tokens: 1 }),
+            signal: AbortSignal.timeout(6000),
         })
         return res.ok
     } catch {

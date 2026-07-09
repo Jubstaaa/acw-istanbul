@@ -54,7 +54,7 @@ export async function POST(req: Request) {
         model: await resolveChatModel(),
         system: buildChatSystemPrompt(relevant),
         messages: await convertToModelMessages(messages),
-        maxOutputTokens: 900,
+        maxOutputTokens: 2000,
     })
 
     return createUIMessageStreamResponse({
