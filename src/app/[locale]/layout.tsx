@@ -44,6 +44,7 @@ export async function generateMetadata({
             type: 'website',
             siteName: 'ACW İstanbul',
             locale: en ? 'en_US' : 'tr_TR',
+            alternateLocale: en ? 'tr_TR' : 'en_US',
             images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'ACW İstanbul' }],
         },
         twitter: {

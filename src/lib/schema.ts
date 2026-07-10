@@ -136,6 +136,68 @@ export function serviceSchema(locale: Locale, opts: { name: string; description:
     }
 }
 
+export function videoSchema(opts: {
+    name: string
+    description: string
+    thumbnail: string
+    contentUrl: string
+    uploadDate: string
+}) {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'VideoObject',
+        name: opts.name,
+        description: opts.description,
+        thumbnailUrl: `${siteConfig.domain}${opts.thumbnail}`,
+        contentUrl: `${siteConfig.domain}${opts.contentUrl}`,
+        uploadDate: opts.uploadDate,
+        publisher: { '@id': ORG_ID },
+    }
+}
+
+export function blogListSchema(locale: Locale, posts: { title: string; slug: string }[]) {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: locale === 'en' ? 'Blog' : 'Blog',
+        url: absoluteUrl(locale, '/blog'),
+        isPartOf: { '@id': WEBSITE_ID },
+        mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: posts.map((p, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                url: absoluteUrl(locale, `/blog/${p.slug}`),
+                name: p.title,
+            })),
+        },
+    }
+}
+
+interface TeamMember {
+    name: string
+    role: { tr: string; en: string }
+    photo: string
+}
+
+export function teamSchema(locale: Locale, members: TeamMember[]) {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        itemListElement: members.map((m, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            item: {
+                '@type': 'Person',
+                name: m.name,
+                jobTitle: m.role[locale],
+                image: `${siteConfig.domain}${m.photo}`,
+                worksFor: { '@id': ORG_ID },
+            },
+        })),
+    }
+}
+
 export function faqPageSchema(items: { q: string; a: string }[]) {
     return {
         '@context': 'https://schema.org',

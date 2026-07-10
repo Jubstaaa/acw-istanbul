@@ -2,6 +2,9 @@ import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
 import { localizedAlternates } from '@/lib/seo'
+import { teamSchema } from '@/lib/schema'
+import teamData from '@/content/team.json'
+import { JsonLd } from '@/components/seo/json-ld'
 import { PageHero } from '@/components/layout/page-hero'
 import { TeamGrid } from '@/components/sections/team-grid'
 import { CTA } from '@/components/sections/cta'
@@ -29,6 +32,7 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
 
     return (
         <>
+            <JsonLd data={teamSchema(locale, teamData)} />
             <PageHero title={locale === 'en' ? 'Team' : 'Ekip'} />
             <section className="container-x py-20 md:py-28">
                 <TeamGrid locale={locale} />

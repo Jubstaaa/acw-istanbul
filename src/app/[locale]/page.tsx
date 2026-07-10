@@ -1,6 +1,8 @@
 import { setRequestLocale } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
 import { cleanFaqQuestion, content, pick, pickList } from '@/lib/content'
+import { videoSchema } from '@/lib/schema'
+import { JsonLd } from '@/components/seo/json-ld'
 import { Hero } from '@/components/sections/hero'
 import { ReferenceMarquee } from '@/components/sections/reference-marquee'
 import { ServicesGrid } from '@/components/sections/services-grid'
@@ -31,6 +33,21 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
     return (
         <>
+            <JsonLd
+                data={videoSchema({
+                    name:
+                        locale === 'en'
+                            ? 'ACW İstanbul — Creative Workshop'
+                            : 'ACW İstanbul — Creative Workshop',
+                    description:
+                        locale === 'en'
+                            ? 'ACW İstanbul advertising agency showreel.'
+                            : 'ACW İstanbul reklam ajansı tanıtım videosu.',
+                    thumbnail: '/media/video/istanbul-reklam-ajanslari.webp',
+                    contentUrl: '/media/video/istanbul.mp4',
+                    uploadDate: '2023-01-01T00:00:00+03:00',
+                })}
+            />
             {/* Original order: hero → team → philosophy → about → what we do → references → faq → contact */}
             <Hero locale={locale} />
 
