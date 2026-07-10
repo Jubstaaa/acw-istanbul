@@ -1,19 +1,28 @@
 import { useTranslations } from 'next-intl'
 import { MapPin, Phone, Mail } from 'lucide-react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+    faBehance,
+    faFacebookF,
+    faInstagram,
+    faLinkedinIn,
+    faPinterestP,
+    faXTwitter,
+    faYoutube,
+} from '@fortawesome/free-brands-svg-icons'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { mainNav, moreNav, presentationPdf, services, siteConfig } from '@/lib/site-config'
-import { SocialIcon } from '@/components/ui/social-icon'
 import { Logo } from './logo'
 
 const socialIcons = [
-    { key: 'instagram', href: siteConfig.socials.instagram },
-    { key: 'linkedin', href: siteConfig.socials.linkedin },
-    { key: 'behance', href: siteConfig.socials.behance },
-    { key: 'facebook', href: siteConfig.socials.facebook },
-    { key: 'twitter', href: siteConfig.socials.twitter },
-    { key: 'youtube', href: siteConfig.socials.youtube },
-    { key: 'pinterest', href: siteConfig.socials.pinterest },
+    { key: 'instagram', href: siteConfig.socials.instagram, icon: faInstagram },
+    { key: 'linkedin', href: siteConfig.socials.linkedin, icon: faLinkedinIn },
+    { key: 'behance', href: siteConfig.socials.behance, icon: faBehance },
+    { key: 'facebook', href: siteConfig.socials.facebook, icon: faFacebookF },
+    { key: 'twitter', href: siteConfig.socials.twitter, icon: faXTwitter },
+    { key: 'youtube', href: siteConfig.socials.youtube, icon: faYoutube },
+    { key: 'pinterest', href: siteConfig.socials.pinterest, icon: faPinterestP },
 ] as const
 
 export function SiteFooter({ locale }: { locale: Locale }) {
@@ -26,17 +35,17 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 <div className="max-w-xs">
                     <Logo onDark />
                     <p className="text-ink-400 mt-5 text-sm leading-relaxed">{t('followUs')}</p>
-                    <div className="mt-6 flex gap-3">
-                        {socialIcons.map(({ key, href }) => (
+                    <div className="mt-6 flex flex-wrap gap-3">
+                        {socialIcons.map(({ key, href, icon }) => (
                             <a
                                 key={key}
                                 href={href}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={key}
-                                className="text-ink-200 hover:border-brand hover:bg-brand hover:text-ink-900 grid size-10 place-items-center rounded-full border border-white/10 transition-colors"
+                                className="text-ink-200 hover:border-brand hover:bg-brand hover:text-ink-900 grid size-10 place-items-center rounded-full border border-white/10 transition-colors shrink-0"
                             >
-                                <SocialIcon name={key} className="size-4" />
+                                <FontAwesomeIcon icon={icon} className="size-4!" />
                             </a>
                         ))}
                     </div>
