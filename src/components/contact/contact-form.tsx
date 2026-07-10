@@ -1,5 +1,6 @@
 'use client'
 
+import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslations } from 'next-intl'
@@ -13,6 +14,9 @@ const inputClass =
     'w-full rounded-xl border border-ink-900/15 bg-white px-4 py-3 text-[0.95rem] text-ink-900 outline-none transition-colors placeholder:text-ink-400 focus:border-ink-900'
 
 export function ContactForm({ locale }: { locale: Locale }) {
+    // Localize Zod's built-in validation messages to the active site language.
+    z.config(locale === 'en' ? z.locales.en() : z.locales.tr())
+
     const t = useTranslations('contact')
     const {
         register,
