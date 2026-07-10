@@ -8,7 +8,7 @@ interface TeamMember {
     name: string
     role: { tr: string; en: string }
     code: string
-    bio: string
+    bio: { tr: string; en: string }
     photo: string | null
 }
 
@@ -45,7 +45,9 @@ export function TeamGrid({ locale }: { locale: Locale }) {
                                     {locale === 'en' ? 'Codename' : 'Kod adı'}: {m.code}
                                 </div>
                             )}
-                            <p className="text-ink-600 text-sm leading-relaxed">{m.bio}</p>
+                            <p className="text-ink-600 text-sm leading-relaxed">
+                                {pick(m.bio, locale)}
+                            </p>
                         </div>
                     </article>
                 </Reveal>
