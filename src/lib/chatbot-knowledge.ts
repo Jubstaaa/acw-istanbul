@@ -1,6 +1,6 @@
 import { content } from '@/lib/content'
 import { services, siteConfig } from '@/lib/site-config'
-import { getReferenceLogos } from '@/lib/references'
+import { references } from '@/lib/references'
 import { getAllPosts, type PostSearchResult } from '@/lib/blog'
 import teamData from '@/content/team.json'
 
@@ -30,9 +30,7 @@ export function getKnowledgeBase(): string {
         .map((f) => `S: ${f.q.tr.replace(/^\s*\d+[.)]\s*/, '')}\nC: ${f.a.tr}`)
         .join('\n\n')
 
-    const refs = getReferenceLogos()
-        .map((r) => r.name)
-        .join(', ')
+    const refs = references.map((r) => r.name).join(', ')
 
     const posts = getAllPosts()
         .map((p) => `- "${p.title}" [${p.categoryNames.join(', ')}] URL: /blog/${p.slug}`)

@@ -1,8 +1,8 @@
 import Image from 'next/image'
-import { getReferenceLogos } from '@/lib/references'
+import { references } from '@/lib/references'
 
 export function ReferenceMarquee() {
-    const logos = getReferenceLogos().slice(0, 30)
+    const logos = references.slice(0, 30)
     const row = [...logos, ...logos]
 
     return (
