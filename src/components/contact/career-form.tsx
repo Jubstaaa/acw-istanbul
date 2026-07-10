@@ -1,15 +1,16 @@
 'use client'
 
 import { useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
 import { Send, CheckCircle2, Upload } from 'lucide-react'
 import type { Locale } from '@/i18n/routing'
 import { hrPositions } from '@/lib/site-config'
+import { makeCareerSchema, type CareerInput } from '@/lib/career-schema'
 import { cn } from '@/lib/utils'
 
 const inputClass =
     'w-full rounded-xl border border-ink-900/15 bg-white px-4 py-3 text-[0.95rem] text-ink-900 outline-none transition-colors placeholder:text-ink-400 focus:border-ink-900'
-
-type Status = 'idle' | 'sending' | 'success' | 'error'
 
 const t = {
     name: { tr: 'Adınız Soyadınız', en: 'Full Name' },
@@ -30,24 +31,28 @@ const t = {
 }
 
 export function CareerForm({ locale }: { locale: Locale }) {
-    const [status, setStatus] = useState<Status>('idle')
-    const [fileName, setFileName] = useState('')
+    const {
+        register,
+        handleSubmit,
+        setError,
+        formState: { errors, isSubmitting, isSubmitSuccessful },
+    } = useForm<CareerInput>({ resolver: zodResolver(makeCareerSchema(locale)) })
 
-    const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault()
-        setStatus('sending')
-        try {
-            const res = await fetch('/api/careers', {
-                method: 'POST',
-                body: new FormData(e.currentTarget),
-            })
-            setStatus(res.ok ? 'success' : 'error')
-        } catch {
-            setStatus('error')
-        }
+    const [fileName, setFileName] = useState('')
+    const cvReg = register('cv')
+
+    const onSubmit = async (values: CareerInput) => {
+        const fd = new FormData()
+        fd.append('ad', values.ad)
+        fd.append('telefon', values.telefon)
+        fd.append('email', values.email)
+        fd.append('pozisyon', values.pozisyon)
+        if (values.cv?.[0]) fd.append('cv', values.cv[0])
+        const res = await fetch('/api/careers', { method: 'POST', body: fd })
+        if (!res.ok) setError('root', { message: t.error[locale] })
     }
 
-    if (status === 'success') {
+    if (isSubmitSuccessful && !errors.root) {
         return (
             <div className="border-brand/40 bg-brand/10 flex flex-col items-center justify-center rounded-2xl border p-10 text-center">
                 <CheckCircle2 className="text-ink-900 size-12" />
@@ -58,24 +63,20 @@ export function CareerForm({ locale }: { locale: Locale }) {
 
     return (
         <form
-            onSubmit={onSubmit}
+            onSubmit={handleSubmit(onSubmit)}
             className="border-ink-900/10 bg-paper grid gap-4 rounded-2xl border p-6 sm:grid-cols-2 md:p-8"
         >
-            <label className="flex flex-col gap-2">
-                <span className="text-ink-800 text-sm font-medium">{t.name[locale]}</span>
-                <input name="ad" required className={inputClass} />
-            </label>
-            <label className="flex flex-col gap-2">
-                <span className="text-ink-800 text-sm font-medium">{t.phone[locale]}</span>
-                <input name="telefon" type="tel" required className={inputClass} />
-            </label>
-            <label className="flex flex-col gap-2">
-                <span className="text-ink-800 text-sm font-medium">{t.email[locale]}</span>
-                <input name="email" type="email" required className={inputClass} />
-            </label>
-            <label className="flex flex-col gap-2">
-                <span className="text-ink-800 text-sm font-medium">{t.position[locale]}</span>
-                <select name="pozisyon" required defaultValue="" className={cn(inputClass, 'appearance-none')}>
+            <Field label={t.name[locale]} error={errors.ad}>
+                <input className={inputClass} {...register('ad')} />
+            </Field>
+            <Field label={t.phone[locale]} error={errors.telefon}>
+                <input type="tel" className={inputClass} {...register('telefon')} />
+            </Field>
+            <Field label={t.email[locale]} error={errors.email}>
+                <input type="email" className={inputClass} {...register('email')} />
+            </Field>
+            <Field label={t.position[locale]} error={errors.pozisyon}>
+                <select className={cn(inputClass, 'appearance-none')} defaultValue="" {...register('pozisyon')}>
                     <option value="" disabled>
                         {t.select[locale]}
                     </option>
@@ -85,10 +86,10 @@ export function CareerForm({ locale }: { locale: Locale }) {
                         </option>
                     ))}
                 </select>
-            </label>
-            <div className="flex flex-col gap-2 sm:col-span-2">
-                <span className="text-ink-800 text-sm font-medium">{t.cv[locale]}</span>
-                <label className="border-ink-900/15 bg-white flex cursor-pointer items-center gap-3 rounded-xl border p-2 pr-4">
+            </Field>
+
+            <Field label={t.cv[locale]} error={errors.cv} className="sm:col-span-2">
+                <label className="border-ink-900/15 flex cursor-pointer items-center gap-3 rounded-xl border bg-white p-2 pr-4">
                     <span className="bg-ink-900 hover:bg-ink-800 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition-colors">
                         <Upload className="size-4" />
                         {t.choose[locale]}
@@ -97,28 +98,49 @@ export function CareerForm({ locale }: { locale: Locale }) {
                         {fileName || t.noFile[locale]}
                     </span>
                     <input
-                        name="cv"
                         type="file"
-                        required
                         accept=".pdf,.doc,.docx,.odt"
-                        onChange={(e) => setFileName(e.target.files?.[0]?.name ?? '')}
                         className="sr-only"
+                        {...cvReg}
+                        onChange={(e) => {
+                            cvReg.onChange(e)
+                            setFileName(e.target.files?.[0]?.name ?? '')
+                        }}
                     />
                 </label>
-            </div>
+            </Field>
+
             <div className="sm:col-span-2">
                 <button
                     type="submit"
-                    disabled={status === 'sending'}
+                    disabled={isSubmitting}
                     className="bg-ink-900 hover:bg-ink-800 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full font-semibold text-white transition-colors disabled:opacity-60"
                 >
-                    {status === 'sending' ? t.sending[locale] : t.submit[locale]}
-                    {status !== 'sending' && <Send className="size-4" />}
+                    {isSubmitting ? t.sending[locale] : t.submit[locale]}
+                    {!isSubmitting && <Send className="size-4" />}
                 </button>
-                {status === 'error' && (
-                    <p className="mt-3 text-center text-sm text-red-600">{t.error[locale]}</p>
-                )}
+                {errors.root && <p className="mt-3 text-center text-sm text-red-600">{errors.root.message}</p>}
             </div>
         </form>
+    )
+}
+
+function Field({
+    label,
+    error,
+    className,
+    children,
+}: {
+    label: string
+    error?: { message?: string }
+    className?: string
+    children: React.ReactNode
+}) {
+    return (
+        <label className={cn('flex flex-col gap-2', className)}>
+            <span className="text-ink-800 text-sm font-medium">{label}</span>
+            {children}
+            {error && <span className="text-xs text-red-600">{error.message}</span>}
+        </label>
     )
 }

@@ -42,12 +42,8 @@ async function probe(model: string, key: string): Promise<boolean> {
 export async function resolveChatModel(): Promise<LanguageModel> {
     if (cached) return cached
 
-    // Direct Google key: use the auto-updating "latest" alias.
-    if (process.env.GOOGLE_GENERATIVE_AI_API_KEY) {
-        cached = google('gemini-flash-latest')
-        return cached
-    }
-
+    // Prefer the Vercel AI Gateway — its free tier serves gemini-2.5-flash-lite
+    // reliably, whereas the direct Google free tier is heavily restricted for new keys.
     const key = process.env.AI_GATEWAY_API_KEY
     if (key) {
         for (const model of CANDIDATES) {
@@ -56,6 +52,13 @@ export async function resolveChatModel(): Promise<LanguageModel> {
                 return cached
             }
         }
+    }
+
+    // Direct Google key (last resort): only "gemini-flash-latest" is available to
+    // new free-tier keys (≈20 req/day) — usable for a demo but limited.
+    if (process.env.GOOGLE_GENERATIVE_AI_API_KEY) {
+        cached = google('gemini-flash-latest')
+        return cached
     }
 
     cached = FALLBACK
