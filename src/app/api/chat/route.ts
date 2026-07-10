@@ -54,7 +54,12 @@ export async function POST(req: Request) {
         model: await resolveChatModel(),
         system: buildChatSystemPrompt(relevant),
         messages: await convertToModelMessages(messages),
-        maxOutputTokens: 2000,
+        maxOutputTokens: 1500,
+        // Gemini 2.5 "thinking" tokens were eating the whole budget and truncating
+        // replies — disable thinking so the full budget goes to the answer.
+        providerOptions: {
+            google: { thinkingConfig: { thinkingBudget: 0 } },
+        },
     })
 
     return createUIMessageStreamResponse({
