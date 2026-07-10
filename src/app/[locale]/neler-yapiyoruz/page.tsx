@@ -3,6 +3,7 @@ import { setRequestLocale } from 'next-intl/server'
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import { localizedAlternates } from '@/lib/seo'
 import { services } from '@/lib/site-config'
 import { content, pick } from '@/lib/content'
 import { PageHero } from '@/components/layout/page-hero'
@@ -20,7 +21,7 @@ export async function generateMetadata({
     return {
         title: l === 'en' ? 'What We Do' : 'Neler Yapıyoruz',
         description: pick(content.home.whatWeDoIntro, l).replace(/\s+/g, ' ').slice(0, 155),
-        alternates: { canonical: '/neler-yapiyoruz' },
+        alternates: localizedAlternates(locale as Locale, '/neler-yapiyoruz'),
     }
 }
 

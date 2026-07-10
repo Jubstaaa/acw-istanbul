@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
+import { localizedAlternates } from '@/lib/seo'
 import { content, pick } from '@/lib/content'
 import { PageHero } from '@/components/layout/page-hero'
 
@@ -12,7 +13,7 @@ export async function generateMetadata({
     const { locale } = await params
     return {
         title: pick(content.privacy.title, locale as Locale) || 'Gizlilik Politikası',
-        alternates: { canonical: '/gizlilik-politikasi' },
+        alternates: localizedAlternates(locale as Locale, '/gizlilik-politikasi'),
         robots: { index: false, follow: true },
     }
 }

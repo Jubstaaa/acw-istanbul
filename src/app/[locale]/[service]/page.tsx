@@ -6,6 +6,9 @@ import { Link } from '@/i18n/navigation'
 import { routing, type Locale } from '@/i18n/routing'
 import { services, serviceBySlug } from '@/lib/site-config'
 import { getServiceContent, pick } from '@/lib/content'
+import { localizedAlternates, localizedPath } from '@/lib/seo'
+import { breadcrumbSchema, serviceSchema } from '@/lib/schema'
+import { JsonLd } from '@/components/seo/json-ld'
 import { PageHero } from '@/components/layout/page-hero'
 import { ServiceIcon } from '@/components/ui/service-icon'
 import { Button } from '@/components/ui/button'
@@ -33,8 +36,8 @@ export async function generateMetadata({
     return {
         title,
         description,
-        alternates: { canonical: `/${service}` },
-        openGraph: { title, description },
+        alternates: localizedAlternates(l, `/${service}`),
+        openGraph: { title, description, url: localizedPath(l, `/${service}`) },
     }
 }
 
@@ -58,6 +61,20 @@ export default async function ServicePage({
 
     return (
         <>
+            <JsonLd
+                data={serviceSchema(locale, {
+                    name: title,
+                    description: intro.replace(/\s+/g, ' ').slice(0, 300),
+                    slug: service,
+                })}
+            />
+            <JsonLd
+                data={breadcrumbSchema(locale, [
+                    { name: locale === 'tr' ? 'Ana Sayfa' : 'Home', path: '/' },
+                    { name: locale === 'tr' ? 'Neler Yapıyoruz' : 'What We Do', path: '/neler-yapiyoruz' },
+                    { name: title, path: `/${service}` },
+                ])}
+            />
             <PageHero kicker={meta.title[locale]} title={title} description={intro}>
                 <div className="mt-8">
                     <Link href="/iletisim">

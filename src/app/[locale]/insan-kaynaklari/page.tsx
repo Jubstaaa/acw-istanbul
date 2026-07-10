@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
+import { localizedAlternates } from '@/lib/seo'
 import { PageHero } from '@/components/layout/page-hero'
 import { CareerForm } from '@/components/contact/career-form'
 
@@ -12,7 +13,7 @@ export async function generateMetadata({
     const { locale } = await params
     return {
         title: locale === 'en' ? 'Careers' : 'İnsan Kaynakları',
-        alternates: { canonical: '/insan-kaynaklari' },
+        alternates: localizedAlternates(locale as Locale, '/insan-kaynaklari'),
     }
 }
 

@@ -6,6 +6,9 @@ import { setRequestLocale } from 'next-intl/server'
 import { routing, type Locale } from '@/i18n/routing'
 import { fontDisplay, fontSans } from '@/lib/fonts'
 import { siteConfig } from '@/lib/site-config'
+import { localizedAlternates } from '@/lib/seo'
+import { siteGraph } from '@/lib/schema'
+import { JsonLd } from '@/components/seo/json-ld'
 import { GoogleTagManager, GoogleAnalytics } from '@next/third-parties/google'
 import { SiteHeader } from '@/components/layout/site-header'
 import { SiteFooter } from '@/components/layout/site-footer'
@@ -22,7 +25,8 @@ export async function generateMetadata({
 }: {
     params: Promise<{ locale: string }>
 }): Promise<Metadata> {
-    const { locale } = await params
+    const { locale: raw } = await params
+    const locale = raw as Locale
     const en = locale === 'en'
     return {
         metadataBase: new URL(siteConfig.domain),
@@ -35,13 +39,23 @@ export async function generateMetadata({
         description: en
             ? 'ACW Advertising Agency in Istanbul offers web software, web design, corporate identity, social media management and film production services with its creative team.'
             : "İstanbul'daki ACW Reklam Ajansı, yaratıcı ekibiyle web yazılım, web tasarım, kurumsal kimlik, sosyal medya yönetimi ve film prodüksiyonu hizmetleri sunar.",
-        alternates: { canonical: '/' },
+        alternates: localizedAlternates(locale, '/'),
         openGraph: {
             type: 'website',
             siteName: 'ACW İstanbul',
             locale: en ? 'en_US' : 'tr_TR',
+            images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'ACW İstanbul' }],
         },
-        robots: { index: true, follow: true },
+        twitter: {
+            card: 'summary_large_image',
+            site: '@acwistanbul',
+            images: ['/opengraph-image'],
+        },
+        robots: {
+            index: true,
+            follow: true,
+            googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
+        },
     }
 }
 
@@ -66,6 +80,7 @@ export default async function LocaleLayout({
             className={`${fontDisplay.variable} ${fontSans.variable}`}
         >
             <body className="bg-paper text-ink-900 flex min-h-dvh flex-col">
+                <JsonLd data={siteGraph(locale as Locale)} />
                 <NextIntlClientProvider>
                     <SiteHeader locale={locale as Locale} />
                     <main className="flex-1">{children}</main>

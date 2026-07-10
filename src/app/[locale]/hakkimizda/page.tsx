@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
+import { localizedAlternates } from '@/lib/seo'
 import { content, pick, pickList } from '@/lib/content'
 import { PageHero } from '@/components/layout/page-hero'
 import { CTA } from '@/components/sections/cta'
@@ -16,7 +17,7 @@ export async function generateMetadata({
     return {
         title: l === 'en' ? 'About' : 'Biz Kimiz',
         description: pickList(content.about.paragraphs, l)[0]?.slice(0, 155),
-        alternates: { canonical: '/hakkimizda' },
+        alternates: localizedAlternates(locale as Locale, '/hakkimizda'),
     }
 }
 

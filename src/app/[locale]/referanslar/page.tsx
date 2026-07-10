@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { setRequestLocale } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
+import { localizedAlternates } from '@/lib/seo'
 import references from '@/content/references.json'
 import { PageHero } from '@/components/layout/page-hero'
 import { CTA } from '@/components/sections/cta'
@@ -15,7 +16,7 @@ export async function generateMetadata({
     const { locale } = await params
     return {
         title: locale === 'en' ? 'References' : 'Referanslar',
-        alternates: { canonical: '/referanslar' },
+        alternates: localizedAlternates(locale as Locale, '/referanslar'),
     }
 }
 

@@ -1,8 +1,8 @@
 import type { MetadataRoute } from 'next'
-import { routing } from '@/i18n/routing'
 import { siteConfig } from '@/lib/site-config'
 import { services } from '@/lib/site-config'
-import { getPostSlugs, getCategoriesWithCounts } from '@/lib/blog'
+import { getAllPosts, getPostSlugs, getCategoriesWithCounts } from '@/lib/blog'
+import { localizedPath } from '@/lib/seo'
 
 const staticPaths = [
     '',
@@ -12,18 +12,16 @@ const staticPaths = [
     'ekip',
     'iletisim',
     'sikca-sorulan-sorular',
-    'gizlilik-politikasi',
     'blog',
 ]
 
-function url(locale: string, path: string) {
-    const prefix = locale === routing.defaultLocale ? '' : `/${locale}`
-    const suffix = path ? `/${path}` : ''
-    return `${siteConfig.domain}${prefix}${suffix}`
+function abs(locale: 'tr' | 'en', path: string) {
+    return `${siteConfig.domain}${localizedPath(locale, path)}`
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const entries: MetadataRoute.Sitemap = []
+    const postDates = new Map(getAllPosts().map((p) => [p.slug, p.modified || p.date]))
+
     const paths = [
         ...staticPaths,
         ...services.map((s) => s.slug),
@@ -31,14 +29,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ...getPostSlugs().map((slug) => `blog/${slug}`),
     ]
 
-    for (const locale of routing.locales) {
-        for (const path of paths) {
-            entries.push({
-                url: url(locale, path),
-                changeFrequency: path.startsWith('blog/') ? 'monthly' : 'weekly',
-                priority: path === '' ? 1 : path.startsWith('blog/') ? 0.6 : 0.8,
-            })
+    return paths.map((path) => {
+        const slug = path.startsWith('blog/') && !path.startsWith('blog/kategori/')
+            ? path.slice('blog/'.length)
+            : null
+        const isPost = slug !== null && postDates.has(slug)
+        return {
+            url: abs('tr', path),
+            lastModified: isPost ? postDates.get(slug!) : new Date(),
+            changeFrequency: isPost ? 'monthly' : 'weekly',
+            priority: path === '' ? 1 : isPost ? 0.6 : 0.8,
+            alternates: {
+                languages: {
+                    tr: abs('tr', path),
+                    en: abs('en', path),
+                },
+            },
         }
-    }
-    return entries
+    })
 }

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { MapPin, Phone, Mail } from 'lucide-react'
 import type { Locale } from '@/i18n/routing'
+import { localizedAlternates } from '@/lib/seo'
 import { siteConfig } from '@/lib/site-config'
 import { PageHero } from '@/components/layout/page-hero'
 import { ContactForm } from '@/components/contact/contact-form'
@@ -14,7 +15,7 @@ export async function generateMetadata({
     const { locale } = await params
     return {
         title: locale === 'en' ? 'Contact' : 'İletişim',
-        alternates: { canonical: '/iletisim' },
+        alternates: localizedAlternates(locale as Locale, '/iletisim'),
     }
 }
 

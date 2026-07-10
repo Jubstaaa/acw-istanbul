@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
+import { localizedAlternates } from '@/lib/seo'
+import { breadcrumbSchema, faqPageSchema } from '@/lib/schema'
 import { cleanFaqQuestion, content, pick } from '@/lib/content'
+import { JsonLd } from '@/components/seo/json-ld'
 import { PageHero } from '@/components/layout/page-hero'
 import { FaqAccordion } from '@/components/sections/faq-accordion'
 import { CTA } from '@/components/sections/cta'
@@ -18,7 +21,7 @@ export async function generateMetadata({
             locale === 'en'
                 ? 'Frequently asked questions about ACW İstanbul.'
                 : 'ACW İstanbul hakkında sıkça sorulan sorular.',
-        alternates: { canonical: '/sikca-sorulan-sorular' },
+        alternates: localizedAlternates(locale as Locale, '/sikca-sorulan-sorular'),
     }
 }
 
@@ -31,26 +34,18 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
         .map((f) => ({ q: cleanFaqQuestion(pick(f.q, locale)), a: pick(f.a, locale) }))
         .filter((f) => f.q && f.a)
 
-    const jsonLd = {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: items.map((f) => ({
-            '@type': 'Question',
-            name: f.q,
-            acceptedAnswer: { '@type': 'Answer', text: f.a },
-        })),
-    }
+    const title = locale === 'tr' ? 'Sıkça Sorulan Sorular' : 'Frequently Asked Questions'
 
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            <JsonLd data={faqPageSchema(items)} />
+            <JsonLd
+                data={breadcrumbSchema(locale, [
+                    { name: locale === 'tr' ? 'Ana Sayfa' : 'Home', path: '/' },
+                    { name: title, path: '/sikca-sorulan-sorular' },
+                ])}
             />
-            <PageHero
-                kicker="S.S.S."
-                title={locale === 'tr' ? 'Sıkça Sorulan Sorular' : 'Frequently Asked Questions'}
-            />
+            <PageHero kicker="S.S.S." title={title} />
             <section className="container-x py-20 md:py-28">
                 <div className="mx-auto max-w-3xl">
                     <FaqAccordion items={items} />

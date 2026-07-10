@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
+import { localizedAlternates } from '@/lib/seo'
 import { getAllPosts, getCategoriesWithCounts } from '@/lib/blog'
 import { PageHero } from '@/components/layout/page-hero'
 import { BlogIndex } from '@/components/blog/blog-index'
@@ -15,7 +16,7 @@ export async function generateMetadata({
     return {
         title: t('title'),
         description: t('subtitle'),
-        alternates: { canonical: '/blog' },
+        alternates: localizedAlternates(locale as Locale, '/blog'),
     }
 }
 

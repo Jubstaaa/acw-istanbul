@@ -6,8 +6,10 @@ import { ArrowLeft } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { routing, type Locale } from '@/i18n/routing'
 import { getPost, getPostSlugs, getRelatedPosts } from '@/lib/blog'
-import { siteConfig } from '@/lib/site-config'
+import { localizedAlternates, localizedPath } from '@/lib/seo'
+import { blogPostingSchema, breadcrumbSchema } from '@/lib/schema'
 import { formatDate } from '@/lib/utils'
+import { JsonLd } from '@/components/seo/json-ld'
 import { PageHero } from '@/components/layout/page-hero'
 import { PostBody } from '@/components/blog/post-body'
 import { PostCard } from '@/components/blog/post-card'
@@ -22,17 +24,20 @@ export async function generateMetadata({
 }: {
     params: Promise<{ locale: string; slug: string }>
 }): Promise<Metadata> {
-    const { slug } = await params
+    const { locale, slug } = await params
+    const l = locale as Locale
     const post = getPost(slug)
     if (!post) return {}
     return {
         title: post.title,
         description: post.description,
-        alternates: { canonical: `/blog/${slug}` },
+        alternates: localizedAlternates(l, `/blog/${slug}`),
         openGraph: {
             type: 'article',
             title: post.title,
             description: post.description,
+            url: localizedPath(l, `/blog/${slug}`),
+            locale: l === 'en' ? 'en_US' : 'tr_TR',
             publishedTime: post.date,
             modifiedTime: post.modified,
             images: post.cover ? [post.cover] : undefined,
@@ -53,24 +58,25 @@ export default async function PostPage({
     const t = await getTranslations('common')
     const related = getRelatedPosts(slug)
 
-    const jsonLd = {
-        '@context': 'https://schema.org',
-        '@type': 'BlogPosting',
-        headline: post.title,
-        description: post.description,
-        datePublished: post.date,
-        dateModified: post.modified,
-        image: post.cover ? `${siteConfig.domain}${post.cover}` : undefined,
-        author: { '@type': 'Organization', name: siteConfig.legalName },
-        publisher: { '@type': 'Organization', name: siteConfig.legalName },
-        mainEntityOfPage: `${siteConfig.domain}/blog/${slug}`,
-    }
-
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            <JsonLd
+                data={blogPostingSchema({
+                    title: post.title,
+                    description: post.description,
+                    slug,
+                    date: post.date,
+                    modified: post.modified,
+                    cover: post.cover,
+                    locale,
+                })}
+            />
+            <JsonLd
+                data={breadcrumbSchema(locale, [
+                    { name: locale === 'tr' ? 'Ana Sayfa' : 'Home', path: '/' },
+                    { name: 'Blog', path: '/blog' },
+                    { name: post.title, path: `/blog/${slug}` },
+                ])}
             />
             <PageHero kicker={post.categoryNames[0] ?? 'Blog'} title={post.title}>
                 <div className="text-ink-300 mt-6 flex items-center gap-3 text-sm">

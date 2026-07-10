@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
+import { localizedAlternates } from '@/lib/seo'
 import { PageHero } from '@/components/layout/page-hero'
 import { TeamGrid } from '@/components/sections/team-grid'
 import { CTA } from '@/components/sections/cta'
@@ -13,7 +14,7 @@ export async function generateMetadata({
     const { locale } = await params
     return {
         title: locale === 'en' ? 'Team' : 'Ekip',
-        alternates: { canonical: '/ekip' },
+        alternates: localizedAlternates(locale as Locale, '/ekip'),
     }
 }
 
