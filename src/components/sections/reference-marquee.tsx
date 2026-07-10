@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { references } from '@/lib/references'
+import references from '@/content/references.json'
 
 export function ReferenceMarquee() {
     const logos = references.slice(0, 30)

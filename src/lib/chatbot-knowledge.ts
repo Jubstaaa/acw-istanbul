@@ -1,6 +1,6 @@
 import { content } from '@/lib/content'
 import { services, siteConfig } from '@/lib/site-config'
-import { references } from '@/lib/references'
+import references from '@/content/references.json'
 import { getAllPosts, type PostSearchResult } from '@/lib/blog'
 import teamData from '@/content/team.json'
 
