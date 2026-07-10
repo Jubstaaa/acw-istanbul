@@ -33,7 +33,7 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: 'chat_unavailable' }, { status: 503 })
     }
 
-    const limit = rateLimit(req, 'chat', 12, 60)
+    const limit = rateLimit(req, 'chat', 30, 60)
     if (!limit.ok) return tooMany(limit.retryAfter)
 
     const { messages }: { messages: UIMessage[] } = await req.json()
