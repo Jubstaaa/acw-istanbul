@@ -37,7 +37,13 @@ export async function generateMetadata({
         title,
         description,
         alternates: localizedAlternates(l, `/${service}`),
-        openGraph: { title, description, url: localizedPath(l, `/${service}`) },
+        openGraph: {
+            title,
+            description,
+            siteName: 'ACW İstanbul',
+            locale: l === 'en' ? 'en_US' : 'tr_TR',
+            url: localizedPath(l, `/${service}`),
+        },
     }
 }
 

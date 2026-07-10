@@ -6,7 +6,7 @@ import { ArrowLeft } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { routing, type Locale } from '@/i18n/routing'
 import { getPost, getPostSlugs, getRelatedPosts } from '@/lib/blog'
-import { localizedAlternates, localizedPath } from '@/lib/seo'
+import { localizedAlternates, localizedPath, metaDescription } from '@/lib/seo'
 import { blogPostingSchema, breadcrumbSchema } from '@/lib/schema'
 import { formatDate } from '@/lib/utils'
 import { JsonLd } from '@/components/seo/json-ld'
@@ -28,14 +28,16 @@ export async function generateMetadata({
     const l = locale as Locale
     const post = getPost(slug)
     if (!post) return {}
+    const description = metaDescription(post.description)
     return {
         title: post.title,
-        description: post.description,
+        description,
         alternates: localizedAlternates(l, `/blog/${slug}`),
         openGraph: {
             type: 'article',
             title: post.title,
-            description: post.description,
+            description,
+            siteName: 'ACW İstanbul',
             url: localizedPath(l, `/blog/${slug}`),
             locale: l === 'en' ? 'en_US' : 'tr_TR',
             publishedTime: post.date,

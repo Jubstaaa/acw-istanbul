@@ -2,10 +2,19 @@ import type { Locale } from '@/i18n/routing'
 
 type L = Record<Locale, string>
 
+// Canonical base URL. Prefer an explicit NEXT_PUBLIC_SITE_URL (set to the
+// final domain in production), otherwise fall back to the Vercel-provided
+// production domain so previews/deploys self-reference correctly.
+const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : 'https://www.acwistanbul.com')
+
 export const siteConfig = {
     name: 'ACW İstanbul',
     legalName: 'ACW İstanbul Reklam Ajansı',
-    domain: 'https://www.acwistanbul.com',
+    domain: siteUrl,
     creativeDirector: 'Cüneyt Şekerci',
     foundedYear: 2000,
     contact: {

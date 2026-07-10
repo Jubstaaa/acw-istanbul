@@ -16,6 +16,10 @@ export async function generateMetadata({
     const { locale } = await params
     return {
         title: locale === 'en' ? 'References' : 'Referanslar',
+        description:
+            locale === 'en'
+                ? 'Brands that trust ACW İstanbul — a selection of clients across retail, hospitality, industry and more.'
+                : 'ACW İstanbul’a güvenen markalar — perakende, otelcilik, sanayi ve daha fazlasından seçme referanslar.',
         alternates: localizedAlternates(locale as Locale, '/referanslar'),
     }
 }

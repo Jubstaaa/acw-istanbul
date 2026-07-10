@@ -13,6 +13,10 @@ export async function generateMetadata({
     const { locale } = await params
     return {
         title: locale === 'en' ? 'Careers' : 'İnsan Kaynakları',
+        description:
+            locale === 'en'
+                ? 'Join the ACW İstanbul team. Explore open roles in design, development, social media and content, and send your application.'
+                : 'ACW İstanbul ekibine katılın. Tasarım, yazılım, sosyal medya ve içerik pozisyonlarına CV’nizle başvurun.',
         alternates: localizedAlternates(locale as Locale, '/insan-kaynaklari'),
     }
 }

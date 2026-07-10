@@ -15,6 +15,16 @@ export function absoluteUrl(locale: Locale, path = '/'): string {
     return `${siteConfig.domain}${localizedPath(locale, path)}`
 }
 
+// Collapse whitespace and clamp a meta description to a search-friendly length
+// (~155 chars), trimming at a word boundary and adding an ellipsis if cut.
+export function metaDescription(text: string, max = 155): string {
+    const clean = text.replace(/\s+/g, ' ').trim()
+    if (clean.length <= max) return clean
+    const slice = clean.slice(0, max)
+    const cut = slice.slice(0, slice.lastIndexOf(' '))
+    return `${(cut || slice).replace(/[.,;:\s]+$/, '')}…`
+}
+
 // canonical (self) + hreflang alternates for both locales + x-default.
 export function localizedAlternates(locale: Locale, path = '/'): Metadata['alternates'] {
     return {

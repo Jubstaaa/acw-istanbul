@@ -15,6 +15,10 @@ export async function generateMetadata({
     const { locale } = await params
     return {
         title: locale === 'en' ? 'Contact' : 'İletişim',
+        description:
+            locale === 'en'
+                ? 'Get in touch with ACW İstanbul advertising agency — Şişli, İstanbul. Call, email or send us your project brief.'
+                : 'ACW İstanbul reklam ajansına ulaşın — Şişli, İstanbul. Arayın, e-posta gönderin veya projenizi iletin.',
         alternates: localizedAlternates(locale as Locale, '/iletisim'),
     }
 }

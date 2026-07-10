@@ -14,6 +14,10 @@ export async function generateMetadata({
     const { locale } = await params
     return {
         title: locale === 'en' ? 'Team' : 'Ekip',
+        description:
+            locale === 'en'
+                ? 'Meet the creative team behind ACW İstanbul — strategists, designers, developers and filmmakers.'
+                : 'ACW İstanbul’un yaratıcı ekibiyle tanışın — stratejist, tasarımcı, yazılımcı ve film ekibi.',
         alternates: localizedAlternates(locale as Locale, '/ekip'),
     }
 }
