@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown, Menu, X } from 'lucide-react'
-import { Link, usePathname, useRouter } from '@/i18n/navigation'
+import { Link, usePathname } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { mainNav, moreNav, presentationPdf, services } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
@@ -18,7 +18,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     const [scrolled, setScrolled] = useState(false)
     const [open, setOpen] = useState(false)
     const pathname = usePathname()
-    const router = useRouter()
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 12)
@@ -33,8 +32,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             document.body.style.overflow = ''
         }
     }, [open])
-
-    const switchLocale = (next: Locale) => router.replace(pathname, { locale: next })
 
     const dark = !scrolled
     const navItem = dark
@@ -104,9 +101,12 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                         )}
                     >
                         {(['tr', 'en'] as const).map((l) => (
-                            <button
+                            <Link
                                 key={l}
-                                onClick={() => switchLocale(l)}
+                                href={pathname}
+                                locale={l}
+                                replace
+                                aria-current={locale === l ? 'true' : undefined}
                                 className={cn(
                                     'rounded-full px-2.5 py-1 uppercase transition-colors',
                                     locale === l
@@ -119,7 +119,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                                 )}
                             >
                                 {l}
-                            </button>
+                            </Link>
                         ))}
                     </div>
 
@@ -205,9 +205,13 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                             <div className="mt-auto flex items-center justify-between pt-6">
                                 <div className="border-ink-900/15 flex items-center rounded-full border p-0.5 text-sm font-semibold">
                                     {(['tr', 'en'] as const).map((l) => (
-                                        <button
+                                        <Link
                                             key={l}
-                                            onClick={() => switchLocale(l)}
+                                            href={pathname}
+                                            locale={l}
+                                            replace
+                                            onClick={() => setOpen(false)}
+                                            aria-current={locale === l ? 'true' : undefined}
                                             className={cn(
                                                 'rounded-full px-3 py-1 uppercase',
                                                 locale === l
@@ -216,7 +220,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                                             )}
                                         >
                                             {l}
-                                        </button>
+                                        </Link>
                                     ))}
                                 </div>
                                 <Link href="/iletisim">
