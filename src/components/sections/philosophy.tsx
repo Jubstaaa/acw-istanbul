@@ -1,31 +1,40 @@
-import { Quote } from 'lucide-react'
-import { useTranslations } from 'next-intl'
 import type { Locale } from '@/i18n/routing'
-import { content, pick } from '@/lib/content'
+import { content, pick, pickList } from '@/lib/content'
 import { Reveal } from '@/components/ui/reveal'
 
 export function Philosophy({ locale }: { locale: Locale }) {
-    const t = useTranslations('home')
-    const quote = pick(content.home.philosophyQuote, locale)
+    const title = pick(content.about.title, locale)
+    const paragraphs = pickList(content.about.paragraphs, locale)
 
     return (
-        <section className="bg-ink-950 py-24 text-white md:py-32">
-            <div className="container-x">
-                <Reveal className="mx-auto max-w-4xl text-center">
-                    <div className="text-brand mb-6 inline-flex items-center gap-2 text-sm font-semibold tracking-[0.18em] uppercase">
-                        <span className="bg-brand h-px w-8" />
-                        {t('philosophyKicker')}
-                        <span className="bg-brand h-px w-8" />
-                    </div>
-                    <Quote className="text-brand mx-auto size-10" />
-                    <blockquote className="font-display mt-6 text-3xl leading-tight font-bold text-white md:text-[2.75rem] md:leading-[1.1]">
-                        “{quote}”
-                    </blockquote>
-                    <div className="text-ink-400 mt-8 text-sm font-semibold tracking-widest uppercase">
-                        {content.home.philosophyAuthor}
-                    </div>
-                </Reveal>
-            </div>
+        <section
+            id="bizkimiz"
+            className="panel bg-[url('/assets/images/bg-bizkimiz.jpg')] bg-black text-white"
+        >
+            <Reveal className="panel-content !static px-4 py-12 md:!absolute md:right-auto md:w-[1000px] md:px-0 md:py-0 w-auto right-4 max-w-[calc(100vw-2rem)]">
+                <h2 className="divider-line w-full pb-3 text-[24px] font-bold text-brand uppercase md:pl-[100px] md:text-[32px]">
+                    {title}
+                </h2>
+                <div className="mt-4 space-y-4 text-[13px] leading-6 text-muted md:max-w-[850px] md:pl-[100px] md:text-lg md:leading-normal">
+                    {paragraphs.map((paragraph, i) => {
+                        const lines = paragraph.split('\n')
+                        if (lines.length > 1) {
+                            const [lead, ...rest] = lines
+                            return (
+                                <p key={i}>
+                                    <strong className="block font-bold text-brand">{lead}</strong>
+                                    {rest.map((line, j) => (
+                                        <span key={j} className="block">
+                                            {line}
+                                        </span>
+                                    ))}
+                                </p>
+                            )
+                        }
+                        return <p key={i}>{paragraph}</p>
+                    })}
+                </div>
+            </Reveal>
         </section>
     )
 }
