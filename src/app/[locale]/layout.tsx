@@ -77,7 +77,10 @@ export default async function LocaleLayout({
             data-scroll-behavior="smooth"
             className={`${fontDisplay.variable} ${fontSans.variable}`}
         >
-            <body className="bg-paper text-ink-900 flex min-h-dvh flex-col">
+            <body
+                className="bg-paper text-ink-900 flex min-h-dvh flex-col"
+                suppressHydrationWarning
+            >
                 <JsonLd data={siteGraph(locale as Locale)} />
                 <NextIntlClientProvider>
                     <SiteHeader locale={locale as Locale} />
