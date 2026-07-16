@@ -194,27 +194,44 @@
 
     .prose-acw {
         width: 100%;
-        font-size: 1.075rem;
-        line-height: 1.75;
-        color: var(--color-ink-800);
+        font-size: 1.0625rem;
+        line-height: 1.8;
+        color: var(--color-ink-700);
     }
     .prose-acw h2 {
-        font-size: 1.6rem;
-        margin-top: 2.4rem;
-        margin-bottom: 0.9rem;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--color-ink-950);
+        margin-top: 2.75rem;
+        margin-bottom: 1.1rem;
+        padding-bottom: 0.6rem;
+        border-bottom: 2px solid var(--color-brand);
     }
     .prose-acw h3 {
-        font-size: 1.3rem;
-        margin-top: 1.8rem;
-        margin-bottom: 0.6rem;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--color-ink-950);
+        margin-top: 2rem;
+        margin-bottom: 0.65rem;
+    }
+    .prose-acw h4 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--color-ink-950);
+        margin-top: 1.6rem;
+        margin-bottom: 0.5rem;
     }
     .prose-acw p {
-        margin-bottom: 1.15rem;
+        margin-bottom: 1.25rem;
+    }
+    .prose-acw ul,
+    .prose-acw ol {
+        margin: 1.25rem 0;
+        padding-left: 1.5rem;
     }
     .prose-acw ul {
-        margin: 1.15rem 0;
-        padding-left: 1.25rem;
         list-style: none;
+        padding-left: 1.25rem;
     }
     .prose-acw ul li {
         position: relative;
@@ -230,6 +247,19 @@
         height: 0.5rem;
         background: var(--color-brand);
         border-radius: 2px;
+    }
+    .prose-acw ol {
+        list-style: decimal;
+        font-weight: 600;
+    }
+    .prose-acw ol li {
+        margin-bottom: 0.5rem;
+        padding-left: 0.25rem;
+        font-weight: 400;
+    }
+    .prose-acw ol li::marker {
+        color: var(--color-ink-950);
+        font-weight: 700;
     }
     .prose-acw a {
         color: var(--color-ink-900);
@@ -249,8 +279,13 @@
     .prose-acw blockquote {
         border-left: 3px solid var(--color-brand);
         padding-left: 1.25rem;
+        font-size: 1.1rem;
         font-style: italic;
         color: var(--color-ink-600);
-        margin: 1.5rem 0;
+        margin: 1.75rem 0;
+    }
+    .prose-acw hr {
+        margin: 2.25rem 0;
+        border-color: color-mix(in oklab, var(--color-ink-900) 12%, transparent);
     }
 }
