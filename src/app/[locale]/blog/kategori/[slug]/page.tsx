@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { routing, type Locale } from '@/i18n/routing'
 import {
+    categoryPageCopy,
     getCategoriesWithCounts,
     getPostsByCategoryPage,
     getRecentPosts,
@@ -13,11 +14,6 @@ import { breadcrumbSchema } from '@/lib/schema'
 import { JsonLd } from '@/components/seo/json-ld'
 import { PageHero } from '@/components/layout/page-hero'
 import { CategoryIndex } from '@/components/blog/category-index'
-
-const copy = {
-    tr: { empty: 'Bu kategoride henüz yazı yok.', pagination: 'Sayfalandırma' },
-    en: { empty: 'No posts in this category yet.', pagination: 'Pagination' },
-}
 
 export async function generateStaticParams() {
     return (await getCategoriesWithCounts()).map((c) => ({
@@ -51,7 +47,7 @@ export default async function CategoryPage({
     const cat = (await getCategoriesWithCounts()).find((c) => c.slug === slug)
     if (!cat) notFound()
     setRequestLocale(locale)
-    const t = copy[locale] ?? copy.tr
+    const t = categoryPageCopy[locale] ?? categoryPageCopy.tr
 
     const [{ posts, totalPages, totalDocs }, categories, recentPosts, tags] = await Promise.all([
         getPostsByCategoryPage(slug, 1),
@@ -70,7 +66,6 @@ export default async function CategoryPage({
                 ])}
             />
             <PageHero
-                kicker="Blog"
                 title={cat.name}
                 description={
                     locale === 'tr'

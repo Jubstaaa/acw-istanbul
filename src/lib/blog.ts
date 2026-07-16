@@ -300,3 +300,8 @@ export async function searchPosts(query: string, limit = 3): Promise<PostSearchR
         .slice(0, limit)
         .map((s) => ({ title: s.d.title, slug: s.d.slug, text: s.d.body.slice(0, 1800) }))
 }
+
+export const categoryPageCopy = {
+    tr: { empty: 'Bu kategoride henüz yazı yok.', pagination: 'Sayfalandırma' },
+    en: { empty: 'No posts in this category yet.', pagination: 'Pagination' },
+}

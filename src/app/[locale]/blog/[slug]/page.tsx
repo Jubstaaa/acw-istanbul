@@ -92,7 +92,7 @@ export default async function PostPage({
                     { name: post.title, path: `/blog/${slug}` },
                 ])}
             />
-            <PageHero kicker={post.categoryNames[0] ?? 'Blog'} title={post.title}>
+            <PageHero title={post.title}>
                 <div className="text-ink-300 mt-6 flex flex-wrap items-center gap-3 text-sm">
                     {post.categoryNames[0] && (
                         <span className="bg-brand text-ink-900 rounded-full px-3 py-1 text-xs font-bold tracking-wide uppercase">

@@ -5,7 +5,7 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { localizedAlternates } from '@/lib/seo'
 import { services } from '@/lib/site-config'
-import { content, pick, whatWeDoLeadLines } from '@/lib/content'
+import { content, pick, whatWeDoIntroParagraphs, whatWeDoLeadLines } from '@/lib/content'
 import { PageHero } from '@/components/layout/page-hero'
 import { ServiceIcon } from '@/components/ui/service-icon'
 import { CTA } from '@/components/sections/cta'
@@ -31,7 +31,7 @@ export default async function WhatWeDoPage({ params }: { params: Promise<{ local
     const locale = raw as Locale
     setRequestLocale(locale)
 
-    const [subtitle, ...paragraphs] = pick(content.home.whatWeDoIntro, locale).split('\n\n')
+    const [subtitle, ...paragraphs] = whatWeDoIntroParagraphs(locale)
     const title = locale === 'en' ? 'What We Do' : 'Hizmetlerimiz'
     const heading = locale === 'en' ? 'What We Do' : 'Neler Yapıyoruz'
     const areasHeading = locale === 'en' ? 'Our Service Areas' : 'Hizmet Alanlarımız'

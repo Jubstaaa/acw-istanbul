@@ -1,13 +1,13 @@
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
-import { content, pick, whatWeDoLeadLines } from '@/lib/content'
+import { whatWeDoIntroParagraphs, whatWeDoLeadLines } from '@/lib/content'
 import { findNav, mainNav, services } from '@/lib/site-config'
 import { Reveal } from '@/components/ui/reveal'
 import { LeadParagraphs } from '@/components/ui/lead-paragraphs'
 
 export function ServicesGrid({ locale }: { locale: Locale }) {
     const title = findNav(mainNav, '/neler-yapiyoruz').label[locale]
-    const [subtitle, ...paragraphs] = pick(content.home.whatWeDoIntro, locale).split('\n\n')
+    const [subtitle, ...paragraphs] = whatWeDoIntroParagraphs(locale)
 
     return (
         <section

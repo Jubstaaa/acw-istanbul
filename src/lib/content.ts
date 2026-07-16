@@ -57,6 +57,10 @@ export const content = data as unknown as {
 // subtitle line is split off.
 export const whatWeDoLeadLines: number[][] = [[], [], [0, 1], [0], [0], [], [], [0, 3]]
 
+export function whatWeDoIntroParagraphs(locale: Locale): string[] {
+    return pick(content.home.whatWeDoIntro, locale).split('\n\n')
+}
+
 export function getServiceContent(slug: string) {
     return content.services.find((s) => s.slug === slug)
 }

@@ -39,7 +39,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
     return (
         <>
             <JsonLd data={blogListSchema(locale, posts)} />
-            <PageHero kicker="Blog" title={t('title')} description={t('subtitle')} />
+            <PageHero title={t('title')} description={t('subtitle')} />
             <section className="container-x py-16 md:py-20">
                 <BlogIndex
                     posts={posts}

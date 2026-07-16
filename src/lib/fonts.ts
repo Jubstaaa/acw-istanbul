@@ -6,5 +6,3 @@ export const fontSans = Raleway({
     variable: '--font-sans',
     display: 'swap',
 })
-
-export const fontDisplay = fontSans
