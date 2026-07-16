@@ -45,6 +45,10 @@ next-env.d.ts
 *.jpeg
 *.local
 
+# payload (sqlite db + uploads live outside git)
+/payload-data
+/media
+
 # velite generated
 .velite/
 public/velite/
