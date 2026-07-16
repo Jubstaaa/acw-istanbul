@@ -9,7 +9,7 @@ import { siteConfig } from '@/lib/site-config'
 import { localizedAlternates } from '@/lib/seo'
 import { siteGraph } from '@/lib/schema'
 import { JsonLd } from '@/components/seo/json-ld'
-import { GoogleTagManager, GoogleAnalytics } from '@next/third-parties/google'
+import { Analytics } from '@/components/seo/analytics'
 import { SiteHeader } from '@/components/layout/site-header'
 import { SiteFooter } from '@/components/layout/site-footer'
 import { FloatingActions } from '@/components/layout/floating-actions'
@@ -71,9 +71,6 @@ export default async function LocaleLayout({
     if (!hasLocale(routing.locales, locale)) notFound()
     setRequestLocale(locale as Locale)
 
-    const gtmId = process.env.NEXT_PUBLIC_GTM_ID
-    const gaId = process.env.NEXT_PUBLIC_GA_ID
-
     return (
         <html
             lang={locale}
@@ -90,8 +87,7 @@ export default async function LocaleLayout({
                     <ChatWidget locale={locale as Locale} />
                     <CookieConsent locale={locale as Locale} />
                 </NextIntlClientProvider>
-                {gtmId && <GoogleTagManager gtmId={gtmId} />}
-                {gaId && <GoogleAnalytics gaId={gaId} />}
+                <Analytics />
             </body>
         </html>
     )
