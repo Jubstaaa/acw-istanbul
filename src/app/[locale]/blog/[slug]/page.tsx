@@ -15,8 +15,8 @@ import { PostBody } from '@/components/blog/post-body'
 import { PostCard } from '@/components/blog/post-card'
 import { CTA } from '@/components/sections/cta'
 
-export function generateStaticParams() {
-    return getPostSlugs().map((slug) => ({ locale: routing.defaultLocale, slug }))
+export async function generateStaticParams() {
+    return (await getPostSlugs()).map((slug) => ({ locale: routing.defaultLocale, slug }))
 }
 
 export async function generateMetadata({
@@ -25,7 +25,7 @@ export async function generateMetadata({
     params: Promise<{ locale: string; slug: string }>
 }): Promise<Metadata> {
     const { slug } = await params
-    const post = getPost(slug)
+    const post = await getPost(slug)
     if (!post) return {}
     const description = metaDescription(post.description)
     return {
@@ -53,11 +53,11 @@ export default async function PostPage({
 }) {
     const { locale: raw, slug } = await params
     const locale = raw as Locale
-    const post = getPost(slug)
+    const post = await getPost(slug)
     if (!post) notFound()
     setRequestLocale(locale)
     const t = await getTranslations('common')
-    const related = getRelatedPosts(slug)
+    const related = await getRelatedPosts(slug)
 
     return (
         <>

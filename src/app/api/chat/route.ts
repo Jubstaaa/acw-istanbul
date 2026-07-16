@@ -48,11 +48,11 @@ export async function POST(req: Request) {
     }
 
     // Retrieve blog posts relevant to the question and inject their full text.
-    const relevant = searchPosts(question, 3)
+    const relevant = await searchPosts(question, 3)
 
     const result = streamText({
         model: await resolveChatModel(),
-        system: buildChatSystemPrompt(relevant),
+        system: await buildChatSystemPrompt(relevant),
         messages: await convertToModelMessages(messages),
         maxOutputTokens: 1500,
         // Gemini 2.5 "thinking" tokens were eating the whole budget and truncating

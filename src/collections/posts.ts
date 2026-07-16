@@ -1,6 +1,40 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, CollectionConfig } from 'payload'
+import { revalidatePath, revalidateTag } from 'next/cache'
+import { POSTS_TAG } from '@/lib/blog-cache'
+
+// On-demand ISR: pages are fully static and only regenerate when content changes.
+function revalidateBlog(slug?: string) {
+    if (process.env.DISABLE_REVALIDATE) return
+    // Static pages — reliable, on-demand.
+    try {
+        revalidatePath('/blog')
+        revalidatePath('/blog/rss.xml')
+        revalidatePath('/sitemap.xml')
+        revalidatePath('/blog/kategori/[slug]', 'page')
+        if (slug) revalidatePath(`/blog/${slug}`)
+    } catch {
+        // Called outside a Next request scope (e.g. the migration script) — ignore.
+    }
+    // Chatbot data cache (has a 1h TTL fallback if this no-ops).
+    try {
+        revalidateTag(POSTS_TAG, 'max')
+    } catch {
+        // ignore
+    }
+}
+
+const afterChange: CollectionAfterChangeHook = ({ doc }) => {
+    revalidateBlog(doc?.slug as string | undefined)
+    return doc
+}
+
+const afterDelete: CollectionAfterDeleteHook = ({ doc }) => {
+    revalidateBlog(doc?.slug as string | undefined)
+    return doc
+}
 
 export const Posts: CollectionConfig = {
+    hooks: { afterChange: [afterChange], afterDelete: [afterDelete] },
     slug: 'posts',
     admin: {
         useAsTitle: 'title',
@@ -22,10 +56,5 @@ export const Posts: CollectionConfig = {
         { name: 'categories', type: 'relationship', relationTo: 'categories', hasMany: true },
         { name: 'tags', type: 'text', hasMany: true },
         { name: 'content', type: 'richText' },
-        {
-            name: 'wpId',
-            type: 'number',
-            admin: { position: 'sidebar', readOnly: true, description: 'Eski WordPress ID' },
-        },
     ],
 }

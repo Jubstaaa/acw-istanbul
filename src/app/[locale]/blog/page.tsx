@@ -29,8 +29,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
     const locale = raw as Locale
     setRequestLocale(locale)
     const t = await getTranslations('blog')
-    const posts = getAllPosts()
-    const categories = getCategoriesWithCounts()
+    const [posts, categories] = await Promise.all([getAllPosts(), getCategoriesWithCounts()])
 
     return (
         <>

@@ -19,14 +19,19 @@ function abs(locale: 'tr' | 'en', path: string) {
     return `${siteConfig.domain}${localizedPath(locale, path)}`
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
-    const postDates = new Map(getAllPosts().map((p) => [p.slug, p.modified || p.date]))
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+    const [allPosts, cats, slugs] = await Promise.all([
+        getAllPosts(),
+        getCategoriesWithCounts(),
+        getPostSlugs(),
+    ])
+    const postDates = new Map(allPosts.map((p) => [p.slug, p.modified || p.date]))
 
     const paths = [
         ...staticPaths,
         ...services.map((s) => s.slug),
-        ...getCategoriesWithCounts().map((c) => `blog/kategori/${c.slug}`),
-        ...getPostSlugs().map((slug) => `blog/${slug}`),
+        ...cats.map((c) => `blog/kategori/${c.slug}`),
+        ...slugs.map((slug) => `blog/${slug}`),
     ]
 
     return paths.map((path) => {

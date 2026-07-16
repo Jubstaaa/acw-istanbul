@@ -13,7 +13,7 @@ interface TeamMember {
 let cache: string | null = null
 
 // Assembles ALL public site information into one knowledge string for the chatbot.
-export function getKnowledgeBase(): string {
+export async function getKnowledgeBase(): Promise<string> {
     if (cache) return cache
 
     const team = (teamData as TeamMember[]).map((m) => `- ${m.name} — ${m.role.tr} (${m.code})`).join('\n')
@@ -32,7 +32,7 @@ export function getKnowledgeBase(): string {
 
     const refs = references.map((r) => r.name).join(', ')
 
-    const posts = getAllPosts()
+    const posts = (await getAllPosts())
         .map((p) => `- "${p.title}" [${p.categoryNames.join(', ')}] URL: /blog/${p.slug}`)
         .join('\n')
 
@@ -79,7 +79,7 @@ ${posts}
     return cache
 }
 
-export function buildChatSystemPrompt(relevantPosts: PostSearchResult[] = []): string {
+export async function buildChatSystemPrompt(relevantPosts: PostSearchResult[] = []): Promise<string> {
     const blogContext = relevantPosts.length
         ? `\n\n## SORUYLA İLGİLİ BLOG YAZILARI (tam içerik — cevaplarken bunları kullan ve URL'sini ver)\n${relevantPosts
               .map((p) => `### ${p.title} (URL: /blog/${p.slug})\n${p.text}`)
@@ -106,5 +106,5 @@ BİÇİM:
 - Fiyat sorulursa net rakam verme; "projeye göre değişir" de ve teklif için [iletişim sayfasına](/iletisim) yönlendir.
 
 BİLGİ BANKASI:
-${getKnowledgeBase()}${blogContext}`
+${await getKnowledgeBase()}${blogContext}`
 }

@@ -10,7 +10,7 @@ function escape(s: string) {
 }
 
 export async function GET() {
-    const posts = getAllPosts()
+    const posts = await getAllPosts()
     const items = posts
         .map((p) => {
             const url = `${siteConfig.domain}/blog/${p.slug}`

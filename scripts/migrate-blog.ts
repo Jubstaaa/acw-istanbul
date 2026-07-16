@@ -5,6 +5,9 @@ import { convertMarkdownToLexical, editorConfigFactory } from '@payloadcms/richt
 import { parse as parseYaml } from 'yaml'
 import config from '../src/payload.config'
 
+// Bulk import — skip per-doc revalidation (no Next request scope here anyway).
+process.env.DISABLE_REVALIDATE = '1'
+
 interface Frontmatter {
     title: string
     slug: string
@@ -108,7 +111,6 @@ async function run() {
                 categories: categoryIds,
                 tags: data.tags || [],
                 content,
-                wpId: data.wpId,
                 _status: 'published',
             },
         })

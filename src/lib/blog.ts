@@ -1,8 +1,32 @@
-import { posts as allPosts, type Post as VelitePost } from '#velite'
-import categoriesData from '@/content/categories.json'
+import { unstable_cache } from 'next/cache'
+import { getPayload } from 'payload'
+import config from '@payload-config'
+import { convertLexicalToPlaintext } from '@payloadcms/richtext-lexical/plaintext'
+import type { DefaultTypedEditorState } from '@payloadcms/richtext-lexical'
+import { POSTS_TAG } from './blog-cache'
 
-export type Post = VelitePost
-export type PostMeta = Omit<VelitePost, 'content' | 'metadata'>
+// Payload doc shapes we rely on (generated types are skipped — see AGENTS notes).
+interface MediaDoc {
+    url?: string | null
+}
+interface CategoryDoc {
+    slug: string
+    name: string
+    description?: string | null
+}
+interface PostDoc {
+    slug: string
+    title: string
+    publishedAt?: string | null
+    createdAt: string
+    updatedAt: string
+    excerpt?: string | null
+    description?: string | null
+    tags?: string[] | null
+    cover?: MediaDoc | string | null
+    categories?: (CategoryDoc | string)[] | null
+    content: DefaultTypedEditorState
+}
 
 export interface Category {
     slug: string
@@ -11,34 +35,105 @@ export interface Category {
     description: string
 }
 
-export const categories = categoriesData as Category[]
+export interface PostMeta {
+    title: string
+    slug: string
+    date: string
+    modified?: string
+    excerpt: string
+    description: string
+    categories: string[]
+    categoryNames: string[]
+    tags: string[]
+    cover: string | null
+    readingMinutes: number
+}
 
-const sorted = [...allPosts].sort((a, b) => +new Date(b.date) - +new Date(a.date))
+export interface Post extends PostMeta {
+    content: DefaultTypedEditorState
+}
 
-export function getAllPosts(): PostMeta[] {
-    return sorted.map(({ content, metadata, ...meta }) => {
-        void content
-        void metadata
-        return meta
+let cached: Awaited<ReturnType<typeof getPayload>> | null = null
+async function db() {
+    return (cached ??= await getPayload({ config }))
+}
+
+function plaintext(content: DefaultTypedEditorState): string {
+    try {
+        return convertLexicalToPlaintext({ data: content })
+    } catch {
+        return ''
+    }
+}
+
+function toMeta(doc: PostDoc): PostMeta {
+    const cats = Array.isArray(doc.categories) ? doc.categories : []
+    const words = plaintext(doc.content).trim().split(/\s+/).filter(Boolean).length
+    return {
+        title: doc.title,
+        slug: doc.slug,
+        date: doc.publishedAt ?? doc.createdAt,
+        modified: doc.updatedAt,
+        excerpt: doc.excerpt ?? '',
+        description: doc.description ?? '',
+        categories: cats.map((c) => (typeof c === 'object' ? c.slug : c)),
+        categoryNames: cats
+            .map((c) => (typeof c === 'object' ? c.name : ''))
+            .filter((n): n is string => Boolean(n)),
+        tags: doc.tags ?? [],
+        cover: doc.cover && typeof doc.cover === 'object' ? (doc.cover.url ?? null) : null,
+        readingMinutes: Math.max(1, Math.round(words / 200)),
+    }
+}
+
+async function allDocs(depth: number): Promise<PostDoc[]> {
+    const payload = await db()
+    const res = await payload.find({
+        collection: 'posts',
+        where: { _status: { equals: 'published' } },
+        depth,
+        limit: 1000,
+        pagination: false,
+        sort: '-publishedAt',
     })
+    return res.docs as unknown as PostDoc[]
 }
 
-export function getPostSlugs(): string[] {
-    return sorted.map((p) => p.slug)
+// Cached once and reused across requests; invalidated via revalidateTag(POSTS_TAG).
+const loadAllMeta = unstable_cache(async () => (await allDocs(1)).map(toMeta), ['blog-all-meta'], {
+    tags: [POSTS_TAG],
+    revalidate: 3600,
+})
+
+export async function getAllPosts(): Promise<PostMeta[]> {
+    return loadAllMeta()
 }
 
-export function getPost(slug: string): Post | undefined {
-    return sorted.find((p) => p.slug === slug)
+export async function getPostSlugs(): Promise<string[]> {
+    return (await loadAllMeta()).map((p) => p.slug)
 }
 
-export function getPostsByCategory(categorySlug: string): PostMeta[] {
-    return getAllPosts().filter((p) => p.categories.includes(categorySlug))
+export async function getPost(slug: string): Promise<Post | undefined> {
+    const payload = await db()
+    const res = await payload.find({
+        collection: 'posts',
+        where: { slug: { equals: slug }, _status: { equals: 'published' } },
+        depth: 1,
+        limit: 1,
+    })
+    const doc = res.docs[0] as unknown as PostDoc | undefined
+    if (!doc) return undefined
+    return { ...toMeta(doc), content: doc.content }
 }
 
-export function getRelatedPosts(slug: string, limit = 3): PostMeta[] {
-    const current = getPost(slug)
+export async function getPostsByCategory(categorySlug: string): Promise<PostMeta[]> {
+    return (await getAllPosts()).filter((p) => p.categories.includes(categorySlug))
+}
+
+export async function getRelatedPosts(slug: string, limit = 3): Promise<PostMeta[]> {
+    const [current, all] = await Promise.all([getPost(slug), getAllPosts()])
     if (!current) return []
-    return getAllPosts()
+    return all
         .filter((p) => p.slug !== slug)
         .map((p) => ({
             post: p,
@@ -49,18 +144,20 @@ export function getRelatedPosts(slug: string, limit = 3): PostMeta[] {
         .map((s) => s.post)
 }
 
-export function getCategoriesWithCounts(): Category[] {
-    return categories.filter((c) => c.count > 0)
-}
-
-function stripHtml(html: string): string {
-    return html
-        .replace(/<[^>]+>/g, ' ')
-        .replace(/&nbsp;/g, ' ')
-        .replace(/&amp;/g, '&')
-        .replace(/&#8217;|&#8216;/g, "'")
-        .replace(/\s+/g, ' ')
-        .trim()
+export async function getCategoriesWithCounts(): Promise<Category[]> {
+    const payload = await db()
+    const [cats, posts] = await Promise.all([
+        payload.find({ collection: 'categories', limit: 1000, pagination: false }),
+        getAllPosts(),
+    ])
+    return (cats.docs as unknown as CategoryDoc[])
+        .map((c) => ({
+            slug: c.slug,
+            name: c.name,
+            description: c.description ?? '',
+            count: posts.filter((p) => p.categories.includes(c.slug)).length,
+        }))
+        .filter((c) => c.count > 0)
 }
 
 export interface PostSearchResult {
@@ -69,8 +166,22 @@ export interface PostSearchResult {
     text: string
 }
 
+// Plaintext bodies precomputed once and cached; invalidated via revalidateTag(POSTS_TAG).
+const loadSearchDocs = unstable_cache(
+    async () =>
+        (await allDocs(1)).map((d) => ({
+            slug: d.slug,
+            title: d.title,
+            tags: (d.tags ?? []).join(' '),
+            excerpt: d.excerpt ?? '',
+            body: plaintext(d.content),
+        })),
+    ['blog-search-docs'],
+    { tags: [POSTS_TAG], revalidate: 3600 },
+)
+
 // Lightweight keyword retrieval over all posts (title/tags/excerpt/body) for the chatbot.
-export function searchPosts(query: string, limit = 3): PostSearchResult[] {
+export async function searchPosts(query: string, limit = 3): Promise<PostSearchResult[]> {
     const terms = query
         .toLocaleLowerCase('tr')
         .replace(/[^\p{L}\p{N}\s]/gu, ' ')
@@ -78,29 +189,25 @@ export function searchPosts(query: string, limit = 3): PostSearchResult[] {
         .filter((w) => w.length > 2)
     if (!terms.length) return []
 
-    const scored = sorted.map((p) => {
-        const title = p.title.toLocaleLowerCase('tr')
-        const tags = p.tags.join(' ').toLocaleLowerCase('tr')
-        const excerpt = p.excerpt.toLocaleLowerCase('tr')
-        const body = stripHtml(p.content).toLocaleLowerCase('tr')
+    const docs = await loadSearchDocs()
+    const scored = docs.map((d) => {
+        const title = d.title.toLocaleLowerCase('tr')
+        const tags = d.tags.toLocaleLowerCase('tr')
+        const excerpt = d.excerpt.toLocaleLowerCase('tr')
+        const body = d.body.toLocaleLowerCase('tr')
         let score = 0
         for (const term of terms) {
             if (title.includes(term)) score += 5
             if (tags.includes(term)) score += 3
             if (excerpt.includes(term)) score += 2
-            const m = body.split(term).length - 1
-            score += Math.min(m, 5)
+            score += Math.min(body.split(term).length - 1, 5)
         }
-        return { p, score }
+        return { d, score }
     })
 
     return scored
         .filter((s) => s.score > 0)
         .sort((a, b) => b.score - a.score)
         .slice(0, limit)
-        .map((s) => ({
-            title: s.p.title,
-            slug: s.p.slug,
-            text: stripHtml(s.p.content).slice(0, 1800),
-        }))
+        .map((s) => ({ title: s.d.title, slug: s.d.slug, text: s.d.body.slice(0, 1800) }))
 }

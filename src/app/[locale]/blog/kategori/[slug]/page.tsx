@@ -10,8 +10,11 @@ import { PageHero } from '@/components/layout/page-hero'
 import { PostCard } from '@/components/blog/post-card'
 import { Reveal } from '@/components/ui/reveal'
 
-export function generateStaticParams() {
-    return getCategoriesWithCounts().map((c) => ({ locale: routing.defaultLocale, slug: c.slug }))
+export async function generateStaticParams() {
+    return (await getCategoriesWithCounts()).map((c) => ({
+        locale: routing.defaultLocale,
+        slug: c.slug,
+    }))
 }
 
 export async function generateMetadata({
@@ -20,7 +23,7 @@ export async function generateMetadata({
     params: Promise<{ locale: string; slug: string }>
 }): Promise<Metadata> {
     const { slug } = await params
-    const cat = getCategoriesWithCounts().find((c) => c.slug === slug)
+    const cat = (await getCategoriesWithCounts()).find((c) => c.slug === slug)
     if (!cat) return {}
     return {
         title: `${cat.name} Yazıları`,
@@ -36,10 +39,10 @@ export default async function CategoryPage({
 }) {
     const { locale: raw, slug } = await params
     const locale = raw as Locale
-    const cat = getCategoriesWithCounts().find((c) => c.slug === slug)
+    const cat = (await getCategoriesWithCounts()).find((c) => c.slug === slug)
     if (!cat) notFound()
     setRequestLocale(locale)
-    const posts = getPostsByCategory(slug)
+    const posts = await getPostsByCategory(slug)
 
     return (
         <>
