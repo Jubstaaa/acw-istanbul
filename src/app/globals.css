@@ -1,10 +1,14 @@
 @import 'tailwindcss';
 
 @theme {
-    /* Brand */
-    --color-brand: #ffe800;
+    /* Brand (legacy ACW yellow) */
+    --color-brand: #ffff00;
+    --color-brand-gold: #fdd400;
     --color-brand-600: #f5d800;
     --color-brand-foreground: #101417;
+
+    /* Muted (legacy dark-body gray) */
+    --color-muted: #868f98;
 
     /* Ink (brand dark) */
     --color-ink-50: #f4f5f6;
@@ -16,7 +20,7 @@
     --color-ink-700: #2a3035;
     --color-ink-800: #191e22;
     --color-ink-900: #101417;
-    --color-ink-950: #0a0d0f;
+    --color-ink-950: #000;
 
     /* Paper (warm light) */
     --color-paper: #fafaf7;
@@ -85,6 +89,28 @@
 }
 
 @layer utilities {
+    .bg-dots {
+        background-image: url('/assets/images/dots.png');
+    }
+
+    .divider-line {
+        background: url('/assets/images/hr-yellow.png') left bottom no-repeat;
+    }
+
+    .panel {
+        position: relative;
+        min-height: 100vh;
+        background-size: cover;
+        background-position: left;
+        background-repeat: no-repeat;
+    }
+
+    .panel-content {
+        position: absolute;
+        left: clamp(1rem, 8vw, 150px);
+        bottom: clamp(1rem, 8vh, 100px);
+    }
+
     .text-hero {
         font-size: var(--text-hero);
         line-height: var(--text-hero--line-height);
