@@ -44,7 +44,9 @@ export function SiteFooter({ locale }: { locale: Locale }) {
     ]
 
     return (
-        <footer className="bg-ink-900 text-white">
+        // Legacy `#iletisim` — the old site's single shared footer/contact
+        // block, present on every page (see home.html's `<footer id="iletisim">`).
+        <footer id="iletisim" className="bg-ink-900 text-white">
             <div className="container-x py-16">
                 <div className="flex items-center gap-3">
                     <Logo onDark />
