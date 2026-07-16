@@ -20,7 +20,7 @@ export function TeamGrid({ locale }: { locale: Locale }) {
     const codeLabel = locale === 'en' ? 'Codename' : 'Kod Adı'
 
     return (
-        <section id="personel" className="bg-ink-900 py-16 text-white md:py-20">
+        <section id="ekip" className="bg-ink-900 py-16 text-white md:py-20">
             <div className="container-x">
                 <h2 className="divider-line w-full pb-3 text-[24px] font-bold text-brand uppercase md:text-[32px]">
                     {title}

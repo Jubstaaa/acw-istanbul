@@ -81,7 +81,7 @@ export function FaqAccordion({ items, locale, variant = 'light' }: FaqAccordionP
                                     <p
                                         className={cn(
                                             'pb-6 text-sm leading-relaxed',
-                                            dark ? 'pr-0 text-white/80 md:text-base' : 'text-ink-600 pr-14'
+                                            dark ? 'pr-0 text-white md:text-base' : 'text-ink-600 pr-14'
                                         )}
                                     >
                                         {item.a}

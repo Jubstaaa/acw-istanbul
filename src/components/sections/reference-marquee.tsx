@@ -36,7 +36,7 @@ export function ReferenceMarquee({ locale }: { locale: Locale }) {
                                     target="_blank"
                                     rel="noopener noreferrer nofollow"
                                     title={logo.name}
-                                    className="group block rounded-[5px] bg-white p-3 transition-all duration-300 hover:rounded-[18px] hover:ring-2 hover:ring-[#da251c]"
+                                    className="group block rounded-[18px] border border-transparent bg-white p-3 transition-colors duration-300 hover:border-[#da251c]"
                                 >
                                     <div className="relative h-16 w-full md:h-20">
                                         <Image
