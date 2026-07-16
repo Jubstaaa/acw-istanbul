@@ -112,6 +112,9 @@ async function run() {
                 tags: data.tags || [],
                 content,
                 _status: 'published',
+                // Preserve original WordPress dates so sitemap lastmod is real.
+                createdAt: data.date,
+                updatedAt: data.modified || data.date,
             },
         })
         created++
