@@ -27,8 +27,8 @@
     --color-paper-200: #f0f0ea;
 
     /* Fonts */
-    --font-display: var(--font-display), 'Arial Narrow', sans-serif;
     --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    --font-display: var(--font-sans);
 
     /* Type scale */
     --text-hero: clamp(2.75rem, 7vw, 6.5rem);

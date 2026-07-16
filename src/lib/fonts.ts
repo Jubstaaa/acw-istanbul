@@ -1,4 +1,4 @@
-import { Raleway, Saira_Condensed } from 'next/font/google'
+import { Raleway } from 'next/font/google'
 
 export const fontSans = Raleway({
     subsets: ['latin', 'latin-ext'],
@@ -7,9 +7,4 @@ export const fontSans = Raleway({
     display: 'swap',
 })
 
-export const fontDisplay = Saira_Condensed({
-    subsets: ['latin', 'latin-ext'],
-    weight: ['300', '400', '700'],
-    variable: '--font-display',
-    display: 'swap',
-})
+export const fontDisplay = fontSans
