@@ -14,7 +14,12 @@ import { Posts } from './collections/posts'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
+const serverURL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+
 export default buildConfig({
+    serverURL,
+    cors: [serverURL],
+    csrf: [serverURL],
     admin: { user: Users.slug, theme: 'all' },
     i18n: {
         supportedLanguages: { tr, en },

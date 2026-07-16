@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
-import { Resend } from 'resend'
+import { getPayload } from 'payload'
+import config from '@payload-config'
 import { siteConfig } from '@/lib/site-config'
 import { rateLimit, tooMany } from '@/lib/rate-limit'
 
@@ -43,17 +44,12 @@ export async function POST(request: Request) {
         <b>Pozisyon:</b> ${escapeHtml(position)}</p>
     `
 
-    const apiKey = process.env.RESEND_API_KEY
-    if (!apiKey) {
-        console.info('[careers] (no RESEND_API_KEY) application:', { name, email, position, cv: attachment?.filename })
-        return NextResponse.json({ ok: true, delivered: false })
-    }
+    const to = process.env.FORM_TO_EMAIL || siteConfig.contact.email
 
     try {
-        const resend = new Resend(apiKey)
-        await resend.emails.send({
-            from: `ACW İstanbul <${siteConfig.contact.email}>`,
-            to: siteConfig.contact.email,
+        const payload = await getPayload({ config })
+        await payload.sendEmail({
+            to,
             replyTo: email,
             subject: `ACW İSTANBUL web sitesi - Başvuru Formu: ${name} (${position})`,
             html,

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
-import { Resend } from 'resend'
+import { getPayload } from 'payload'
+import config from '@payload-config'
 import { contactSchema } from '@/lib/contact-schema'
 import { siteConfig } from '@/lib/site-config'
 import { rateLimit, tooMany } from '@/lib/rate-limit'
@@ -26,9 +27,7 @@ export async function POST(request: Request) {
         return NextResponse.json({ ok: true })
     }
 
-    const apiKey = process.env.RESEND_API_KEY
-    const to = siteConfig.contact.email
-    const from = `ACW İstanbul <${siteConfig.contact.email}>`
+    const to = process.env.FORM_TO_EMAIL || siteConfig.contact.email
 
     const html = `
         <h2>Yeni İletişim Talebi</h2>
@@ -42,20 +41,9 @@ export async function POST(request: Request) {
         <p style="white-space:pre-line;margin-top:12px">${escapeHtml(data.message)}</p>
     `
 
-    if (!apiKey) {
-        // No mail provider configured yet — accept and log so the form still works in dev.
-        console.info('[contact] (no RESEND_API_KEY) submission:', {
-            name: data.name,
-            email: data.email,
-            service: data.service,
-        })
-        return NextResponse.json({ ok: true, delivered: false })
-    }
-
     try {
-        const resend = new Resend(apiKey)
-        await resend.emails.send({
-            from,
+        const payload = await getPayload({ config })
+        await payload.sendEmail({
             to,
             replyTo: data.email,
             subject: `Yeni talep: ${data.name} — ${data.service}`,
