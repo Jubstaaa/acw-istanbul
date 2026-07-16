@@ -24,6 +24,8 @@
     "@payloadcms/next": "^3.86.0",
     "@payloadcms/richtext-lexical": "^3.86.0",
     "@payloadcms/ui": "^3.86.0",
+    "@react-email/components": "^1.0.12",
+    "@react-email/render": "^2.1.0",
     "ai": "^7.0.19",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

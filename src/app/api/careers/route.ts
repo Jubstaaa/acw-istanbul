@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server'
 import { getPayload } from 'payload'
 import config from '@payload-config'
+import { render } from '@react-email/render'
+import { CareerEmail } from '@/emails/career-email'
 import { siteConfig } from '@/lib/site-config'
 import { rateLimit, tooMany } from '@/lib/rate-limit'
 
@@ -36,15 +38,10 @@ export async function POST(request: Request) {
         attachment = { filename: cv.name, content: buffer.toString('base64') }
     }
 
-    const html = `
-        <h2>Yeni İş Başvurusu</h2>
-        <p><b>Ad Soyad:</b> ${escapeHtml(name)}<br>
-        <b>E-posta:</b> ${escapeHtml(email)}<br>
-        <b>Telefon:</b> ${escapeHtml(phone)}<br>
-        <b>Pozisyon:</b> ${escapeHtml(position)}</p>
-    `
-
     const to = process.env.FORM_TO_EMAIL || siteConfig.contact.email
+    const html = await render(
+        CareerEmail({ name, email, phone, position, hasCv: Boolean(attachment) })
+    )
 
     try {
         const payload = await getPayload({ config })
@@ -60,8 +57,4 @@ export async function POST(request: Request) {
         console.error('[careers] send failed', error)
         return NextResponse.json({ ok: false, error: 'send_failed' }, { status: 502 })
     }
-}
-
-function escapeHtml(s: string) {
-    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 }

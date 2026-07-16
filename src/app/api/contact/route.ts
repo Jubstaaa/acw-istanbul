@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server'
 import { getPayload } from 'payload'
 import config from '@payload-config'
+import { render } from '@react-email/render'
 import { contactSchema } from '@/lib/contact-schema'
+import { ContactEmail } from '@/emails/contact-email'
 import { siteConfig } from '@/lib/site-config'
 import { rateLimit, tooMany } from '@/lib/rate-limit'
 
@@ -28,18 +30,16 @@ export async function POST(request: Request) {
     }
 
     const to = process.env.FORM_TO_EMAIL || siteConfig.contact.email
-
-    const html = `
-        <h2>Yeni İletişim Talebi</h2>
-        <table style="border-collapse:collapse">
-            <tr><td style="padding:4px 12px;font-weight:bold">Ad Soyad</td><td style="padding:4px 12px">${escapeHtml(data.name)}</td></tr>
-            <tr><td style="padding:4px 12px;font-weight:bold">E-posta</td><td style="padding:4px 12px">${escapeHtml(data.email)}</td></tr>
-            <tr><td style="padding:4px 12px;font-weight:bold">Telefon</td><td style="padding:4px 12px">${escapeHtml(data.phone)}</td></tr>
-            <tr><td style="padding:4px 12px;font-weight:bold">Hizmet</td><td style="padding:4px 12px">${escapeHtml(data.service)}</td></tr>
-            <tr><td style="padding:4px 12px;font-weight:bold">Bütçe</td><td style="padding:4px 12px">${escapeHtml(data.budget)}</td></tr>
-        </table>
-        <p style="white-space:pre-line;margin-top:12px">${escapeHtml(data.message)}</p>
-    `
+    const html = await render(
+        ContactEmail({
+            name: data.name,
+            email: data.email,
+            phone: data.phone,
+            service: data.service,
+            budget: data.budget,
+            message: data.message,
+        })
+    )
 
     try {
         const payload = await getPayload({ config })
@@ -54,12 +54,4 @@ export async function POST(request: Request) {
         console.error('[contact] send failed', error)
         return NextResponse.json({ ok: false, error: 'send_failed' }, { status: 502 })
     }
-}
-
-function escapeHtml(s: string) {
-    return s
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
 }
