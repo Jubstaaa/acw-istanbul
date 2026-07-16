@@ -5,7 +5,7 @@ import { redirect } from '@/i18n/navigation'
 import { routing, type Locale } from '@/i18n/routing'
 import { blogAlternates } from '@/lib/seo'
 import { blogListSchema } from '@/lib/schema'
-import { getPostsPage, getCategoriesWithCounts } from '@/lib/blog'
+import { getPostsPage, getCategoriesWithCounts, getRecentPosts, getTagCloud } from '@/lib/blog'
 import { JsonLd } from '@/components/seo/json-ld'
 import { PageHero } from '@/components/layout/page-hero'
 import { BlogIndex } from '@/components/blog/blog-index'
@@ -46,9 +46,11 @@ export default async function BlogPagePaginated({
 
     setRequestLocale(locale)
     const t = await getTranslations('blog')
-    const [{ posts, totalPages }, categories] = await Promise.all([
+    const [{ posts, totalPages }, categories, recentPosts, tags] = await Promise.all([
         getPostsPage(page),
         getCategoriesWithCounts(),
+        getRecentPosts(),
+        getTagCloud(),
     ])
     if (page > totalPages) notFound()
 
@@ -60,6 +62,8 @@ export default async function BlogPagePaginated({
                 <BlogIndex
                     posts={posts}
                     categories={categories}
+                    recentPosts={recentPosts}
+                    tags={tags}
                     locale={locale}
                     page={page}
                     totalPages={totalPages}

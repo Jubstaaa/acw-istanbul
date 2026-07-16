@@ -40,10 +40,6 @@ export function PostCard({ post, locale }: { post: PostMeta; locale: Locale }) {
 
             <div className="text-ink-400 mt-4 flex items-center gap-3 text-xs font-medium">
                 <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
-                <span className="bg-ink-400 size-1 rounded-full" />
-                <span>
-                    {post.readingMinutes} {locale === 'tr' ? 'dk' : 'min'}
-                </span>
             </div>
         </Link>
     )

@@ -26,10 +26,7 @@
     },
     "blog": {
         "title": "Blog",
-        "subtitle": "The official publication of ACW İstanbul Advertising Agency.",
-        "allCategories": "All",
-        "empty": "No posts in this category yet.",
-        "minRead": "min read"
+        "subtitle": "The official publication of ACW İstanbul Advertising Agency."
     },
     "contact": {
         "title": "Contact",

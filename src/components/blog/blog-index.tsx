@@ -1,20 +1,24 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
-import type { Category, PostMeta } from '@/lib/blog'
+import type { Category, PostMeta, TagCount } from '@/lib/blog'
 import { cn } from '@/lib/utils'
 import { PostCard } from './post-card'
+import { BlogSidebar } from './blog-sidebar'
 import { Reveal } from '@/components/ui/reveal'
 
 export function BlogIndex({
     posts,
     categories,
+    recentPosts,
+    tags,
     locale,
     page,
     totalPages,
 }: {
     posts: PostMeta[]
     categories: Category[]
+    recentPosts: PostMeta[]
+    tags: TagCount[]
     locale: Locale
     page: number
     totalPages: number
@@ -25,32 +29,36 @@ export function BlogIndex({
     }[locale]
 
     return (
-        <div>
-            <div className="mb-12 flex flex-wrap gap-2">
-                <Pill active={page === 1} href="/blog">
-                    {t.all}
-                </Pill>
-                {categories.map((c) => (
-                    <Pill key={c.slug} href={`/blog/kategori/${c.slug}`}>
-                        {c.name}
-                        <span className="ml-1.5 text-xs opacity-60">{c.count}</span>
+        <div className="grid grid-cols-1 gap-x-12 gap-y-16 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+            <div>
+                <div className="mb-12 flex flex-wrap gap-2">
+                    <Pill active={page === 1} href="/blog">
+                        {t.all}
                     </Pill>
-                ))}
-            </div>
-
-            {posts.length === 0 ? (
-                <p className="text-ink-400 py-16 text-center">{t.empty}</p>
-            ) : (
-                <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
-                    {posts.map((post, i) => (
-                        <Reveal key={post.slug} delay={(i % 3) * 0.05} y={16}>
-                            <PostCard post={post} locale={locale} />
-                        </Reveal>
+                    {categories.map((c) => (
+                        <Pill key={c.slug} href={`/blog/kategori/${c.slug}`}>
+                            {c.name}
+                            <span className="ml-1.5 text-xs opacity-60">{c.count}</span>
+                        </Pill>
                     ))}
                 </div>
-            )}
 
-            <Pagination page={page} totalPages={totalPages} label={t.pagination} />
+                {posts.length === 0 ? (
+                    <p className="text-ink-400 py-16 text-center">{t.empty}</p>
+                ) : (
+                    <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
+                        {posts.map((post, i) => (
+                            <Reveal key={post.slug} delay={(i % 3) * 0.05} y={16}>
+                                <PostCard post={post} locale={locale} />
+                            </Reveal>
+                        ))}
+                    </div>
+                )}
+
+                <Pagination page={page} totalPages={totalPages} label={t.pagination} />
+            </div>
+
+            <BlogSidebar categories={categories} recentPosts={recentPosts} tags={tags} locale={locale} />
         </div>
     )
 }
@@ -81,32 +89,26 @@ function Pill({
 
 type PageToken = number | 'dots'
 
-function paginationRange(current: number, total: number): PageToken[] {
-    const siblingCount = 1
-    const totalSlots = siblingCount * 2 + 5
-
-    if (total <= totalSlots) {
-        return Array.from({ length: total }, (_, i) => i + 1)
-    }
-
+// Matches the old WP theme's paginate_links() window (verified against the live
+// site's own markup on pages 1, 2, 8 and the last page 23 of 23): a wide run of
+// current ± 7 pages, always anchored by page 1 and the last page, with a single
+// `…` filling any gap. No prev/next arrow links — the old theme has none.
+function paginationRange(current: number, total: number, siblingCount = 7): PageToken[] {
     const left = Math.max(current - siblingCount, 1)
     const right = Math.min(current + siblingCount, total)
-    const showLeftDots = left > 2
-    const showRightDots = right < total - 1
+    const tokens: PageToken[] = []
 
-    if (!showLeftDots && showRightDots) {
-        const leftRange = Array.from({ length: 3 + siblingCount * 2 }, (_, i) => i + 1)
-        return [...leftRange, 'dots', total]
+    if (left > 1) {
+        tokens.push(1)
+        if (left > 2) tokens.push('dots')
+    }
+    for (let p = left; p <= right; p++) tokens.push(p)
+    if (right < total) {
+        if (right < total - 1) tokens.push('dots')
+        tokens.push(total)
     }
 
-    if (showLeftDots && !showRightDots) {
-        const count = 3 + siblingCount * 2
-        const rightRange = Array.from({ length: count }, (_, i) => total - count + i + 1)
-        return [1, 'dots', ...rightRange]
-    }
-
-    const middleRange = Array.from({ length: right - left + 1 }, (_, i) => left + i)
-    return [1, 'dots', ...middleRange, 'dots', total]
+    return tokens
 }
 
 function pageHref(page: number) {
@@ -119,10 +121,6 @@ function Pagination({ page, totalPages, label }: { page: number; totalPages: num
 
     return (
         <nav aria-label={label} className="mt-16 flex flex-wrap items-center justify-center gap-2">
-            <PageArrow href={page > 1 ? pageHref(page - 1) : null}>
-                <ChevronLeft className="size-4" />
-            </PageArrow>
-
             {tokens.map((token, i) =>
                 token === 'dots' ? (
                     <span key={`dots-${i}`} className="text-ink-400 px-1.5 text-sm select-none">
@@ -144,28 +142,6 @@ function Pagination({ page, totalPages, label }: { page: number; totalPages: num
                     </Link>
                 )
             )}
-
-            <PageArrow href={page < totalPages ? pageHref(page + 1) : null}>
-                <ChevronRight className="size-4" />
-            </PageArrow>
         </nav>
-    )
-}
-
-function PageArrow({ href, children }: { href: string | null; children: React.ReactNode }) {
-    if (!href) {
-        return (
-            <span className="text-ink-300 flex size-10 items-center justify-center rounded-full">
-                {children}
-            </span>
-        )
-    }
-    return (
-        <Link
-            href={href}
-            className="text-ink-600 hover:bg-ink-900/5 flex size-10 items-center justify-center rounded-full transition-colors"
-        >
-            {children}
-        </Link>
     )
 }

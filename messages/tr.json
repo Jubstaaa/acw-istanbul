@@ -26,10 +26,7 @@
     },
     "blog": {
         "title": "Blog",
-        "subtitle": "Bu Blog, ACW İSTANBUL REKLAM AJANSI Resmi Yayın Organıdır.",
-        "allCategories": "Tümü",
-        "empty": "Bu kategoride henüz yazı yok.",
-        "minRead": "dk okuma"
+        "subtitle": "Bu Blog, ACW İSTANBUL REKLAM AJANSI Resmi Yayın Organıdır."
     },
     "contact": {
         "title": "İletişim",

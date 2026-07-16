@@ -186,6 +186,33 @@ export async function getRelatedPosts(slug: string, limit = 3): Promise<PostMeta
         .map((s) => s.post)
 }
 
+// Sidebar "SON YAZILARIMIZ" widget — reuses the already-cached all-posts list.
+export async function getRecentPosts(limit = 5): Promise<PostMeta[]> {
+    return (await getAllPosts()).slice(0, limit)
+}
+
+export interface TagCount {
+    tag: string
+    count: number
+}
+
+// Sidebar "ETİKET BULUTU" widget — aggregated from real post tags (no fabricated data).
+// Keeps the most-used tags, then sorts alphabetically for display (matches WP's
+// default tag-cloud behaviour: selection by frequency, display by name).
+export async function getTagCloud(limit = 40): Promise<TagCount[]> {
+    const posts = await getAllPosts()
+    const counts = new Map<string, number>()
+    for (const post of posts) {
+        for (const tag of post.tags) {
+            counts.set(tag, (counts.get(tag) ?? 0) + 1)
+        }
+    }
+    return Array.from(counts, ([tag, count]) => ({ tag, count }))
+        .sort((a, b) => b.count - a.count)
+        .slice(0, limit)
+        .sort((a, b) => a.tag.localeCompare(b.tag, 'tr'))
+}
+
 export async function getCategoriesWithCounts(): Promise<Category[]> {
     const payload = await db()
     const [cats, posts] = await Promise.all([
