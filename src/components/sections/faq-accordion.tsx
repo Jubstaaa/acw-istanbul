@@ -21,12 +21,84 @@ const SUBTITLE = {
 interface FaqAccordionProps {
     items: FaqItem[]
     locale?: Locale
-    variant?: 'light' | 'panel'
+    variant?: 'light' | 'panel' | 'standalone'
+}
+
+const INTRO = {
+    tr: 'ACW İstanbul olarak, markanızın dijital yolculuğunda merak ettiğiniz tüm detayları ve iş süreçlerimize dair en çok sorulan soruları sizler için bir araya getirdik. Projelerinize değer katacak çözümlerimiz hakkında daha fazla bilgi edinin.',
+    en: 'As ACW İstanbul, we brought together the details you’re curious about on your brand’s digital journey and the questions we’re asked most about how we work. Learn more about the solutions that add value to your projects.',
 }
 
 export function FaqAccordion({ items, locale, variant = 'light' }: FaqAccordionProps) {
     const [open, setOpen] = useState<number | null>(0)
     const dark = variant === 'panel'
+
+    if (variant === 'standalone') {
+        return (
+            <section className="panel bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-black py-16 text-white md:py-24">
+                <div className="bg-ink-950/85 pointer-events-none absolute inset-0" />
+                <div className="container-x relative mx-auto max-w-3xl">
+                    <Reveal className="border-brand mb-10 border-l-4 pl-5 md:mb-14 md:border-l-8 md:pl-8">
+                        <h2 className="text-brand font-display text-2xl font-extrabold tracking-tight uppercase md:text-5xl">
+                            S.S.S.
+                        </h2>
+                        <p className="mt-3 text-white/70 md:text-lg">{INTRO[locale ?? 'tr']}</p>
+                    </Reveal>
+
+                    <div className="flex flex-col gap-4">
+                        {items.map((item, i) => {
+                            const isOpen = open === i
+                            return (
+                                <Reveal key={i} delay={(i % 6) * 0.04} y={12}>
+                                    <div
+                                        className={cn(
+                                            'rounded-[20px] border bg-white/[0.03] backdrop-blur-xl transition-colors duration-300',
+                                            isOpen
+                                                ? 'border-brand bg-white/[0.07] shadow-2xl'
+                                                : 'border-white/10 hover:border-brand/40 hover:bg-white/5'
+                                        )}
+                                    >
+                                        <button
+                                            onClick={() => setOpen(isOpen ? null : i)}
+                                            aria-expanded={isOpen}
+                                            className="flex w-full items-center justify-between gap-5 px-6 py-6 text-left md:px-8"
+                                        >
+                                            <span
+                                                className={cn(
+                                                    'text-base font-bold transition-colors md:text-lg',
+                                                    isOpen ? 'text-brand' : 'text-white'
+                                                )}
+                                            >
+                                                {item.q}
+                                            </span>
+                                            <span className="text-brand shrink-0">
+                                                {isOpen ? <Minus className="size-5" /> : <Plus className="size-5" />}
+                                            </span>
+                                        </button>
+                                        <AnimatePresence initial={false}>
+                                            {isOpen && (
+                                                <motion.div
+                                                    initial={{ height: 0, opacity: 0 }}
+                                                    animate={{ height: 'auto', opacity: 1 }}
+                                                    exit={{ height: 0, opacity: 0 }}
+                                                    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                                                    className="overflow-hidden"
+                                                >
+                                                    <p className="px-6 pb-6 text-[15px] leading-relaxed text-white/80 md:px-8 md:text-base">
+                                                        {item.a}
+                                                    </p>
+                                                </motion.div>
+                                            )}
+                                        </AnimatePresence>
+                                    </div>
+                                </Reveal>
+                            )
+                        })}
+                    </div>
+                </div>
+            </section>
+        )
+    }
 
     const list = (
         <div className={cn('divide-y', dark ? 'divide-white/10' : 'divide-ink-900/10 border-ink-900/10 border-y')}>

@@ -15,16 +15,23 @@ interface TeamMember {
 
 const team = teamData as TeamMember[]
 
-export function TeamGrid({ locale }: { locale: Locale }) {
-    const title = findNav(mainNav, '/ekip').label[locale]
+interface TeamGridProps {
+    locale: Locale
+    title?: string
+    subtitle?: string
+}
+
+export function TeamGrid({ locale, title, subtitle }: TeamGridProps) {
+    const heading = title ?? findNav(mainNav, '/ekip').label[locale]
     const codeLabel = locale === 'en' ? 'Codename' : 'Kod Adı'
 
     return (
         <section id="ekip" className="bg-ink-900 py-16 text-white md:py-20">
             <div className="container-x">
                 <h2 className="divider-line w-full pb-3 text-[24px] font-bold text-brand uppercase md:text-[32px]">
-                    {title}
+                    {heading}
                 </h2>
+                {subtitle && <p className="mt-4 max-w-xl text-[13px] leading-6 text-muted md:text-base">{subtitle}</p>}
                 <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-y-12">
                     {team.map((m, i) => (
                         <Reveal key={`${m.name}-${i}`} delay={(i % 4) * 0.05} y={16}>

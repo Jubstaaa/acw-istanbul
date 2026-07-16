@@ -3,7 +3,7 @@ import { setRequestLocale } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
 import { localizedAlternates } from '@/lib/seo'
 import { breadcrumbSchema, faqPageSchema } from '@/lib/schema'
-import { cleanFaqQuestion, content, pick } from '@/lib/content'
+import { content, pick } from '@/lib/content'
 import { JsonLd } from '@/components/seo/json-ld'
 import { PageHero } from '@/components/layout/page-hero'
 import { FaqAccordion } from '@/components/sections/faq-accordion'
@@ -31,7 +31,7 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
     setRequestLocale(locale)
 
     const items = content.faq
-        .map((f) => ({ q: cleanFaqQuestion(pick(f.q, locale)), a: pick(f.a, locale) }))
+        .map((f) => ({ q: pick(f.q, locale), a: pick(f.a, locale) }))
         .filter((f) => f.q && f.a)
 
     const title = locale === 'tr' ? 'Sıkça Sorulan Sorular' : 'Frequently Asked Questions'
@@ -45,12 +45,8 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
                     { name: title, path: '/sikca-sorulan-sorular' },
                 ])}
             />
-            <PageHero kicker="S.S.S." title={title} />
-            <section className="container-x py-20 md:py-28">
-                <div className="mx-auto max-w-3xl">
-                    <FaqAccordion items={items} />
-                </div>
-            </section>
+            <PageHero title={title} />
+            <FaqAccordion items={items} locale={locale} variant="standalone" />
             <CTA locale={locale} />
         </>
     )
