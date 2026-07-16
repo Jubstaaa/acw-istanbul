@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { setRequestLocale } from 'next-intl/server'
+import Image from 'next/image'
+import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Check } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { routing, type Locale } from '@/i18n/routing'
@@ -11,6 +12,7 @@ import { breadcrumbSchema, serviceSchema } from '@/lib/schema'
 import { JsonLd } from '@/components/seo/json-ld'
 import { PageHero } from '@/components/layout/page-hero'
 import { ServiceIcon } from '@/components/ui/service-icon'
+import { Button } from '@/components/ui/button'
 import { CTA } from '@/components/sections/cta'
 import { Reveal } from '@/components/ui/reveal'
 
@@ -70,6 +72,7 @@ export default async function ServicePage({
     const meta = serviceBySlug(service)
     if (!meta) notFound()
     setRequestLocale(locale)
+    const tn = await getTranslations('nav')
 
     const c = getServiceContent(service)
     const title = pick(c?.title, locale) || meta.title[locale]
@@ -78,7 +81,6 @@ export default async function ServicePage({
     const introParagraphs = intro.split('\n\n').filter(Boolean)
     const sections = (c?.sections ?? []).filter((s) => s.body?.[locale])
     const features = c?.features?.[locale] ?? []
-    const others = services.filter((s) => s.slug !== service)
 
     return (
         <>
@@ -101,6 +103,25 @@ export default async function ServicePage({
             <section className="panel bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-black py-16 text-white md:py-24">
                 <div className="bg-ink-950/80 pointer-events-none absolute inset-0" />
                 <div className="container-x relative">
+                    <Reveal className="mb-10 flex justify-center md:mb-14">
+                        <Link href="/" className="flex items-center gap-3">
+                            <Image
+                                src="/assets/images/logo-transparent.png"
+                                alt="ACW İstanbul"
+                                width={160}
+                                height={48}
+                                className="h-9 w-auto md:h-12"
+                            />
+                            <Image
+                                src="/assets/images/logo-seperaator.png"
+                                alt=""
+                                width={40}
+                                height={48}
+                                className="h-9 w-auto md:h-12"
+                            />
+                        </Link>
+                    </Reveal>
+
                     <Reveal className="mb-8 flex items-center gap-4 md:mb-10">
                         <span className="bg-brand h-10 w-1.5 shrink-0 rounded-full md:h-14" />
                         <h2 className="text-brand font-display text-2xl font-extrabold uppercase md:text-4xl">
@@ -112,6 +133,10 @@ export default async function ServicePage({
                         delay={0.08}
                         className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-2xl backdrop-blur-xl md:rounded-[30px] md:p-12"
                     >
+                        <div className="border-brand mb-6 flex size-14 items-center justify-center rounded-full border-2 bg-white/5 md:size-16">
+                            <ServiceIcon name={meta.icon} className="text-brand size-6 md:size-7" />
+                        </div>
+
                         {subtitle && (
                             <h3 className="mb-6 text-xl leading-snug font-extrabold text-white md:text-2xl">
                                 {subtitle}
@@ -156,25 +181,12 @@ export default async function ServicePage({
                                 ))}
                             </div>
                         )}
-                    </Reveal>
 
-                    <Reveal delay={0.1} className="mt-12 md:mt-16">
-                        <h3 className="mb-6 text-center text-sm font-bold tracking-[0.2em] text-white/70 uppercase">
-                            {locale === 'tr' ? 'Diğer Hizmetler' : 'Other Services'}
-                        </h3>
-                        <ul className="flex flex-wrap justify-center gap-3">
-                            {others.map((s) => (
-                                <li key={s.slug}>
-                                    <Link
-                                        href={`/${s.slug}`}
-                                        className="hover:bg-brand group flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-5 py-2.5 text-sm text-white/80 transition-all hover:-translate-y-0.5 hover:border-transparent hover:text-ink-900"
-                                    >
-                                        <ServiceIcon name={s.icon} className="size-4" />
-                                        {s.title[locale]}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
+                        <div className="mt-10 flex justify-center md:mt-12">
+                            <Link href="/iletisim">
+                                <Button size="lg">{tn('getQuote')}</Button>
+                            </Link>
+                        </div>
                     </Reveal>
                 </div>
             </section>
