@@ -5,11 +5,12 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { localizedAlternates } from '@/lib/seo'
 import { services } from '@/lib/site-config'
-import { content, pick } from '@/lib/content'
+import { content, pick, whatWeDoLeadLines } from '@/lib/content'
 import { PageHero } from '@/components/layout/page-hero'
 import { ServiceIcon } from '@/components/ui/service-icon'
 import { CTA } from '@/components/sections/cta'
 import { Reveal } from '@/components/ui/reveal'
+import { LeadParagraphs } from '@/components/ui/lead-paragraphs'
 
 export async function generateMetadata({
     params,
@@ -76,11 +77,12 @@ export default async function WhatWeDoPage({ params }: { params: Promise<{ local
                             <p className="mb-5 text-xl font-semibold text-white md:text-2xl">{subtitle}</p>
                         )}
 
-                        <div className="space-y-4 text-[15px] leading-[1.9] text-white/85 md:text-[17px]">
-                            {paragraphs.map((p, i) => (
-                                <p key={i}>{p}</p>
-                            ))}
-                        </div>
+                        <LeadParagraphs
+                            paragraphs={paragraphs}
+                            leadLine={(_lines, i) => whatWeDoLeadLines[i] ?? []}
+                            leadClassName="text-brand block font-bold"
+                            className="space-y-4 text-[15px] leading-[1.9] text-white/85 md:text-[17px]"
+                        />
                     </Reveal>
 
                     <Reveal delay={0.12} className="mt-14 md:mt-20">

@@ -10,9 +10,9 @@ export function Philosophy({ locale }: { locale: Locale }) {
     return (
         <section
             id="bizkimiz"
-            className="panel bg-[url('/assets/images/bg-bizkimiz.jpg')] bg-black text-white"
+            className="panel bg-[url('/assets/images/bg-bizkimiz.jpg')] bg-black text-white md:flex md:items-end"
         >
-            <Reveal className="panel-content !static px-4 py-12 md:!absolute md:right-auto md:w-[1000px] md:px-0 md:py-0 w-auto right-4 max-w-[calc(100vw-2rem)]">
+            <Reveal className="w-auto max-w-[calc(100vw-2rem)] px-4 py-12 md:w-[min(1000px,calc(100vw-7rem))] md:max-w-none md:px-0 md:py-0 md:mb-[clamp(1rem,8vh,100px)] md:ml-[clamp(1rem,8vw,150px)]">
                 <h2 className="divider-line w-full pb-3 text-[24px] font-bold text-brand uppercase md:pl-[100px] md:text-[32px]">
                     {title}
                 </h2>

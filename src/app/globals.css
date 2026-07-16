@@ -105,12 +105,6 @@
         background-repeat: no-repeat;
     }
 
-    .panel-content {
-        position: absolute;
-        left: clamp(1rem, 8vw, 150px);
-        bottom: clamp(1rem, 8vh, 100px);
-    }
-
     .text-hero {
         font-size: var(--text-hero);
         line-height: var(--text-hero--line-height);

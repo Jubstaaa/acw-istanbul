@@ -135,6 +135,16 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                         </p>
                     </div>
                 </div>
+
+                <div className="mt-12 overflow-hidden rounded-2xl">
+                    <iframe
+                        src={siteConfig.contact.mapEmbedUrl}
+                        title="ACW İstanbul Reklam Ajansı Konum Haritası"
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        className="h-[300px] w-full border-0 md:h-[450px]"
+                    />
+                </div>
             </div>
         </footer>
     )

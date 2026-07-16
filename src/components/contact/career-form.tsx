@@ -81,8 +81,8 @@ export function CareerForm({ locale }: { locale: Locale }) {
                         {t.select[locale]}
                     </option>
                     {hrPositions.map((p) => (
-                        <option key={p} value={p}>
-                            {p}
+                        <option key={p.value} value={p.value}>
+                            {p.label[locale]}
                         </option>
                     ))}
                 </select>

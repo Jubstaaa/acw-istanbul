@@ -41,6 +41,14 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                     leadClassName="text-brand block font-bold"
                 />
 
+                <div className="from-brand to-brand-gold text-ink-900 mt-8 inline-flex flex-col items-center gap-0.5 rounded-full bg-gradient-to-r px-6 py-3 text-center text-sm font-extrabold uppercase md:px-9 md:text-base">
+                    {pick(content.about.badge, locale)
+                        .split('\n')
+                        .map((line, i) => (
+                            <span key={i}>{line}</span>
+                        ))}
+                </div>
+
                 <div className="mt-10 flex flex-wrap gap-4">
                     <Link href="/referanslar">
                         <Button size="lg">{locale === 'en' ? 'SEE OUR WORK' : 'İŞLERİMİZİ GÖRÜN'}</Button>

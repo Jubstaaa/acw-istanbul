@@ -40,7 +40,7 @@ export function FaqAccordion({ items, locale, variant = 'light' }: FaqAccordionP
                 <div className="container-x relative mx-auto max-w-3xl">
                     <Reveal className="border-brand mb-10 border-l-4 pl-5 md:mb-14 md:border-l-8 md:pl-8">
                         <h2 className="text-brand font-display text-2xl font-extrabold tracking-tight uppercase md:text-5xl">
-                            S.S.S.
+                            {findNav(moreNav, '/sikca-sorulan-sorular').label[locale ?? 'tr']}
                         </h2>
                         <p className="mt-3 text-white/70 md:text-lg">{INTRO[locale ?? 'tr']}</p>
                     </Reveal>
