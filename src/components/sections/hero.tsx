@@ -5,26 +5,20 @@ import Image from 'next/image'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
-import { heroQuotes, heroTitle, mainNav } from '@/lib/site-config'
+import { findNav, heroQuotes, heroTitle, homeLink, mainNav } from '@/lib/site-config'
 import type { NavItem } from '@/lib/site-config'
 
 const POSTER = '/media/video/istanbul-reklam-ajanslari.webp'
-
-const homeLink: NavItem = { href: '/', label: { tr: 'Anasayfa', en: 'Home' } }
-
-function findNav(href: string): NavItem {
-    return mainNav.find((item) => item.href === href)!
-}
 
 // Exact order from the legacy bottom `nav.welcome` list (ANASAYFA → EKİP →
 // BİZ KİMİZ → NELER YAPIYORUZ → REFERANSLAR → İLETİŞİM).
 const welcomeLinks: NavItem[] = [
     homeLink,
-    findNav('/ekip'),
-    findNav('/hakkimizda'),
-    findNav('/neler-yapiyoruz'),
-    findNav('/referanslar'),
-    findNav('/iletisim'),
+    findNav(mainNav, '/ekip'),
+    findNav(mainNav, '/hakkimizda'),
+    findNav(mainNav, '/neler-yapiyoruz'),
+    findNav(mainNav, '/referanslar'),
+    findNav(mainNav, '/iletisim'),
 ]
 
 export function Hero({ locale }: { locale: Locale }) {
@@ -81,7 +75,7 @@ export function Hero({ locale }: { locale: Locale }) {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                    className="mx-auto inline-block border-b-0 pb-2 text-[18px] leading-[30px] tracking-[2px] uppercase md:border-b md:border-white md:text-base md:leading-normal"
+                    className="mx-auto inline-block border-b-0 text-[18px] leading-[30px] tracking-[2px] uppercase min-[600px]:border-b min-[600px]:border-white min-[600px]:text-base min-[600px]:leading-normal"
                 >
                     {brand}
                     <span>♥</span>
@@ -97,10 +91,10 @@ export function Hero({ locale }: { locale: Locale }) {
                             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -14 }}
                             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                         >
-                            <p className="text-2xl leading-tight text-white md:text-[64px] md:leading-[64px]">
+                            <p className="text-2xl leading-tight text-white min-[600px]:text-[64px] min-[600px]:leading-[64px]">
                                 {quote.text[locale]}
                             </p>
-                            <span className="text-brand-gold mt-2 block text-[18px] md:text-[32px]">
+                            <span className="text-brand-gold mt-2 block text-[18px] min-[600px]:text-[32px]">
                                 {`"${quote.author[locale]}"`}
                             </span>
                         </motion.div>
@@ -108,7 +102,7 @@ export function Hero({ locale }: { locale: Locale }) {
                 </div>
             </div>
 
-            <nav aria-label="ACW İstanbul" className="absolute inset-x-0 bottom-[25px] z-10 hidden md:block">
+            <nav aria-label="ACW İstanbul" className="absolute inset-x-0 bottom-[25px] z-10 max-[599px]:hidden">
                 <ul className="mx-auto flex w-fit items-center gap-x-5">
                     {welcomeLinks.map((item) => (
                         <li key={item.href}>

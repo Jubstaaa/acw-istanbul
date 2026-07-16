@@ -4,33 +4,29 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Link, usePathname } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
-import { mainNav, moreNav, presentationPdf, services } from '@/lib/site-config'
+import { findNav, homeLink, mainNav, moreNav, presentationPdf, services } from '@/lib/site-config'
 import type { NavItem } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 import { MusicToggle } from './music-toggle'
 
 const menuLabel = { tr: 'Menü', en: 'Menu' }
 const closeLabel = { tr: 'Menüyü kapat', en: 'Close menu' }
-const homeLink: NavItem = { href: '/', label: { tr: 'Anasayfa', en: 'Home' } }
 const btHizmetleri = services.find((s) => s.slug === 'bt-hizmetleri')!
-
-function findNav(href: string): NavItem {
-    return [...mainNav, ...moreNav].find((item) => item.href === href)!
-}
+const allNav = [...mainNav, ...moreNav]
 
 // Exact order from the legacy #menu list (see AGENTS.md task-2 brief).
 const slideLinks: (NavItem & { external?: boolean; bold?: boolean })[] = [
     homeLink,
-    findNav('/ekip'),
-    findNav('/hakkimizda'),
-    findNav('/neler-yapiyoruz'),
-    findNav('/referanslar'),
-    findNav('/iletisim'),
+    findNav(allNav, '/ekip'),
+    findNav(allNav, '/hakkimizda'),
+    findNav(allNav, '/neler-yapiyoruz'),
+    findNav(allNav, '/referanslar'),
+    findNav(allNav, '/iletisim'),
     { ...presentationPdf, external: true, bold: true },
-    findNav('/insan-kaynaklari'),
+    findNav(allNav, '/insan-kaynaklari'),
     { href: `/${btHizmetleri.slug}`, label: btHizmetleri.title },
-    findNav('/sikca-sorulan-sorular'),
-    findNav('/blog'),
+    findNav(allNav, '/sikca-sorulan-sorular'),
+    findNav(allNav, '/blog'),
 ]
 
 export function SiteHeader({ locale }: { locale: Locale }) {

@@ -136,6 +136,15 @@ export interface NavItem {
     label: L
 }
 
+// Shared "home" entry, prepended to nav lists that reproduce the legacy
+// menu/welcome-nav order (not part of `mainNav`/`moreNav` since those map
+// 1:1 to the header's visible links).
+export const homeLink: NavItem = { href: '/', label: { tr: 'Anasayfa', en: 'Home' } }
+
+export function findNav(items: NavItem[], href: string): NavItem {
+    return items.find((item) => item.href === href)!
+}
+
 // Primary navigation shown in the desktop header.
 export const mainNav: NavItem[] = [
     { href: '/hakkimizda', label: { tr: 'Biz Kimiz', en: 'About' } },
