@@ -8,6 +8,7 @@ import { PageHero } from '@/components/layout/page-hero'
 import { SubpagePanel } from '@/components/layout/subpage-panel'
 import { CTA } from '@/components/sections/cta'
 import { Reveal } from '@/components/ui/reveal'
+import { LeadParagraphs } from '@/components/ui/lead-paragraphs'
 
 export async function generateMetadata({
     params,
@@ -78,19 +79,12 @@ export default async function ReferencesPage({ params }: { params: Promise<{ loc
                     </div>
                 }
             >
-                <div className="space-y-5 text-[15px] leading-[1.9] whitespace-pre-line text-white/85 md:text-[17px]">
-                    {INTRO[locale].map((p, i) => {
-                        const lines = p.split('\n')
-                        const [lead, ...rest] = lines
-                        return (
-                            <p key={i}>
-                                <strong className="text-brand font-bold">{lead}</strong>
-                                {rest.length > 0 && <br />}
-                                {rest.join('\n')}
-                            </p>
-                        )
-                    })}
-                </div>
+                <LeadParagraphs
+                    paragraphs={INTRO[locale]}
+                    className="space-y-5 text-[15px] leading-[1.9] text-white/85 md:text-[17px]"
+                    leadClassName="text-brand block font-bold"
+                    leadLine={(_lines, i) => (i === 2 ? 1 : 0)}
+                />
             </SubpagePanel>
 
             <CTA locale={locale} />

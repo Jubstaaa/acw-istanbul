@@ -7,6 +7,7 @@ import { content, pick, pickList } from '@/lib/content'
 import { PageHero } from '@/components/layout/page-hero'
 import { SubpagePanel } from '@/components/layout/subpage-panel'
 import { Button } from '@/components/ui/button'
+import { LeadParagraphs } from '@/components/ui/lead-paragraphs'
 import { CTA } from '@/components/sections/cta'
 
 export async function generateMetadata({
@@ -34,25 +35,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <PageHero title={locale === 'en' ? 'About Us' : 'Hakkımızda'} />
 
             <SubpagePanel heading={pick(content.about.title, locale)}>
-                <div className="space-y-5 text-[15px] leading-[1.9] text-white/85 md:text-[17px]">
-                    {paragraphs.map((p, i) => {
-                        const lines = p.split('\n')
-                        if (lines.length > 1) {
-                            const [lead, ...rest] = lines
-                            return (
-                                <p key={i}>
-                                    <strong className="text-brand block font-bold">{lead}</strong>
-                                    {rest.map((line, j) => (
-                                        <span key={j} className="block">
-                                            {line}
-                                        </span>
-                                    ))}
-                                </p>
-                            )
-                        }
-                        return <p key={i}>{p}</p>
-                    })}
-                </div>
+                <LeadParagraphs
+                    paragraphs={paragraphs}
+                    className="space-y-5 text-[15px] leading-[1.9] text-white/85 md:text-[17px]"
+                    leadClassName="text-brand block font-bold"
+                />
 
                 <div className="mt-10 flex flex-wrap gap-4">
                     <Link href="/referanslar">

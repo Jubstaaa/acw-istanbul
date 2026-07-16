@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Image from 'next/image'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Check } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
@@ -11,6 +10,7 @@ import { localizedAlternates, localizedPath } from '@/lib/seo'
 import { breadcrumbSchema, serviceSchema } from '@/lib/schema'
 import { JsonLd } from '@/components/seo/json-ld'
 import { PageHero } from '@/components/layout/page-hero'
+import { SubpagePanel } from '@/components/layout/subpage-panel'
 import { ServiceIcon } from '@/components/ui/service-icon'
 import { Button } from '@/components/ui/button'
 import { CTA } from '@/components/sections/cta'
@@ -100,96 +100,71 @@ export default async function ServicePage({
             />
             <PageHero title={meta.title[locale]} />
 
-            <section className="panel bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-black py-16 text-white md:py-24">
-                <div className="bg-ink-950/80 pointer-events-none absolute inset-0" />
-                <div className="container-x relative">
-                    <Reveal className="mb-10 flex justify-center md:mb-14">
-                        <Link href="/" className="flex items-center gap-3">
-                            <Image
-                                src="/assets/images/logo-transparent.png"
-                                alt="ACW İstanbul"
-                                width={160}
-                                height={48}
-                                className="h-9 w-auto md:h-12"
-                            />
-                            <Image
-                                src="/assets/images/logo-seperaator.png"
-                                alt=""
-                                width={40}
-                                height={48}
-                                className="h-9 w-auto md:h-12"
-                            />
-                        </Link>
-                    </Reveal>
-
+            <SubpagePanel
+                beforeCard={
                     <Reveal className="mb-8 flex items-center gap-4 md:mb-10">
                         <span className="bg-brand h-10 w-1.5 shrink-0 rounded-full md:h-14" />
                         <h2 className="text-brand font-display text-2xl font-extrabold uppercase md:text-4xl">
                             {title}
                         </h2>
                     </Reveal>
+                }
+            >
+                <div className="border-brand mb-6 flex size-14 items-center justify-center rounded-full border-2 bg-white/5 md:size-16">
+                    <ServiceIcon name={meta.icon} className="text-brand size-6 md:size-7" />
+                </div>
 
-                    <Reveal
-                        delay={0.08}
-                        className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-2xl backdrop-blur-xl md:rounded-[30px] md:p-12"
-                    >
-                        <div className="border-brand mb-6 flex size-14 items-center justify-center rounded-full border-2 bg-white/5 md:size-16">
-                            <ServiceIcon name={meta.icon} className="text-brand size-6 md:size-7" />
-                        </div>
+                {subtitle && (
+                    <h3 className="mb-6 text-xl leading-snug font-extrabold text-white md:text-2xl">
+                        {subtitle}
+                    </h3>
+                )}
 
-                        {subtitle && (
-                            <h3 className="mb-6 text-xl leading-snug font-extrabold text-white md:text-2xl">
-                                {subtitle}
-                            </h3>
-                        )}
+                <div className="space-y-5 text-[15px] leading-[1.9] text-white/85 md:text-[17px]">
+                    {introParagraphs.map((p, i) => (
+                        <p key={i}>{p}</p>
+                    ))}
+                </div>
 
-                        <div className="space-y-5 text-[15px] leading-[1.9] text-white/85 md:text-[17px]">
-                            {introParagraphs.map((p, i) => (
-                                <p key={i}>{p}</p>
-                            ))}
-                        </div>
-
-                        {sections.map((sec, i) => {
-                            const heading = pick(sec.heading, locale)
-                            const body = cleanSectionBody(pick(sec.body, locale), heading)
-                            const paragraphs = body.split('\n\n').filter(Boolean)
-                            return (
-                                <div key={i} className="mt-10">
-                                    {heading && (
-                                        <h3 className="text-brand border-brand/20 mb-5 border-b pb-2.5 text-lg font-bold md:text-xl">
-                                            {heading}
-                                        </h3>
-                                    )}
-                                    <div className="space-y-4 text-[15px] leading-[1.9] text-white/85 md:text-[17px]">
-                                        {paragraphs.map((p, j) => (
-                                            <p key={j} className="whitespace-pre-line">
-                                                {p}
-                                            </p>
-                                        ))}
-                                    </div>
-                                </div>
-                            )
-                        })}
-
-                        {features.length > 0 && (
-                            <div className="border-brand/60 bg-brand/5 mt-10 space-y-3 rounded-xl border-l-4 p-5 md:p-6">
-                                {features.map((f, i) => (
-                                    <p key={i} className="flex gap-3 text-[15px] leading-[1.8] text-white/90">
-                                        <Check className="text-brand mt-1 size-4 shrink-0" />
-                                        <span>{f}</span>
+                {sections.map((sec, i) => {
+                    const heading = pick(sec.heading, locale)
+                    const body = cleanSectionBody(pick(sec.body, locale), heading)
+                    const paragraphs = body.split('\n\n').filter(Boolean)
+                    return (
+                        <div key={i} className="mt-10">
+                            {heading && (
+                                <h3 className="text-brand border-brand/20 mb-5 border-b pb-2.5 text-lg font-bold md:text-xl">
+                                    {heading}
+                                </h3>
+                            )}
+                            <div className="space-y-4 text-[15px] leading-[1.9] text-white/85 md:text-[17px]">
+                                {paragraphs.map((p, j) => (
+                                    <p key={j} className="whitespace-pre-line">
+                                        {p}
                                     </p>
                                 ))}
                             </div>
-                        )}
-
-                        <div className="mt-10 flex justify-center md:mt-12">
-                            <Link href="/iletisim">
-                                <Button size="lg">{tn('getQuote')}</Button>
-                            </Link>
                         </div>
-                    </Reveal>
+                    )
+                })}
+
+                {features.length > 0 && (
+                    <div className="border-brand/60 bg-brand/5 mt-10 space-y-3 rounded-xl border-l-4 p-5 md:p-6">
+                        {features.map((f, i) => (
+                            <p key={i} className="flex gap-3 text-[15px] leading-[1.8] text-white/90">
+                                <Check className="text-brand mt-1 size-4 shrink-0" />
+                                <span>{f}</span>
+                            </p>
+                        ))}
+                    </div>
+                )}
+
+                <div className="mt-10 flex justify-center md:mt-12">
+                    <Link href="/iletisim">
+                        <Button size="lg">{tn('getQuote')}</Button>
+                    </Link>
                 </div>
-            </section>
+            </SubpagePanel>
 
             <CTA locale={locale} />
         </>
