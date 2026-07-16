@@ -33,6 +33,11 @@
     },
     "contact": {
         "title": "İletişim",
+        "heroTitle": "Teklif Alın",
+        "heroSubtitle": "Projenizi birlikte hayata geçirelim.",
+        "formTitle": "Hızlı Teklif Formu",
+        "formSubtitle": "Uzman ekibimiz projenizi inceleyip kısa sürede size geri dönüş yapacaktır.",
+        "socialTitle": "Sosyal Medyada Biz",
         "formName": "Ad Soyad",
         "formEmail": "E-posta",
         "formPhone": "Telefon",

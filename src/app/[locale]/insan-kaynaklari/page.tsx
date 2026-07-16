@@ -37,8 +37,9 @@ export default async function CareersPage({ params }: { params: Promise<{ locale
                 title={locale === 'en' ? 'Careers' : 'İnsan Kaynakları'}
                 description={intro[locale]}
             />
-            <section className="container-x py-20 md:py-28">
-                <div className="mx-auto max-w-2xl">
+            <section className="panel relative bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-black py-16 md:py-24">
+                <div className="bg-ink-950/80 pointer-events-none absolute inset-0" />
+                <div className="container-x relative mx-auto max-w-2xl">
                     <CareerForm locale={locale} />
                 </div>
             </section>

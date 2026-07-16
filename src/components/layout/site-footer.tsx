@@ -16,7 +16,10 @@ import type { Locale } from '@/i18n/routing'
 import { moreNav, presentationPdf, siteConfig } from '@/lib/site-config'
 import { Logo } from './logo'
 
-const socialIcons = [
+// Exported so other legacy contact/social blocks (e.g. the `/iletisim` page's
+// own "Sosyal Medyada Biz" panel) can reuse the same icon set without
+// duplicating the platform → icon mapping.
+export const socialIcons = [
     { key: 'instagram', href: siteConfig.socials.instagram, icon: faInstagram },
     { key: 'linkedin', href: siteConfig.socials.linkedin, icon: faLinkedinIn },
     { key: 'behance', href: siteConfig.socials.behance, icon: faBehance },

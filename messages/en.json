@@ -33,6 +33,11 @@
     },
     "contact": {
         "title": "Contact",
+        "heroTitle": "Get a Quote",
+        "heroSubtitle": "Let's bring your project to life together.",
+        "formTitle": "Quick Quote Form",
+        "formSubtitle": "Our expert team will review your project and get back to you shortly.",
+        "socialTitle": "Follow Us on Social Media",
         "formName": "Full Name",
         "formEmail": "Email",
         "formPhone": "Phone",
