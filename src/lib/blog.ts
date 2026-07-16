@@ -116,6 +116,41 @@ export async function getAllPosts(): Promise<PostMeta[]> {
     return loadAllMeta()
 }
 
+// Matches the old WordPress theme's posts-per-page (10 per `/blog/` and `/blog/page/N/`).
+export const POSTS_PER_PAGE = 10
+
+export interface PostsPage {
+    posts: PostMeta[]
+    page: number
+    totalPages: number
+    totalDocs: number
+}
+
+async function loadPostsPage(page: number): Promise<PostsPage> {
+    const payload = await db()
+    const res = await payload.find({
+        collection: 'posts',
+        where: { _status: { equals: 'published' } },
+        depth: 1,
+        limit: POSTS_PER_PAGE,
+        page,
+        sort: '-publishedAt',
+    })
+    return {
+        posts: (res.docs as unknown as PostDoc[]).map(toMeta),
+        page: res.page ?? page,
+        totalPages: res.totalPages,
+        totalDocs: res.totalDocs,
+    }
+}
+
+// Cached per page; invalidated via revalidateTag(POSTS_TAG).
+const cachedPostsPage = unstable_cache(loadPostsPage, ['blog-posts-page'], { tags: [POSTS_TAG] })
+
+export async function getPostsPage(page: number): Promise<PostsPage> {
+    return cachedPostsPage(page)
+}
+
 export async function getPostSlugs(): Promise<string[]> {
     return (await loadAllMeta()).map((p) => p.slug)
 }
