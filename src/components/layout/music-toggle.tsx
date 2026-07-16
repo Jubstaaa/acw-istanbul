@@ -24,7 +24,7 @@ function getAudio() {
     return sharedAudio
 }
 
-export function MusicToggle({ locale, light = true }: { locale: Locale; light?: boolean }) {
+export function MusicToggle({ locale }: { locale: Locale }) {
     const audioRef = useRef<HTMLAudioElement | null>(null)
     const [playing, setPlaying] = useState(() => {
         const audio = getAudio()
@@ -105,11 +105,7 @@ export function MusicToggle({ locale, light = true }: { locale: Locale; light?: 
             {[0, 1, 2, 3].map((n) => (
                 <span
                     key={n}
-                    className={cn(
-                        'w-[2px]',
-                        light ? 'bg-white' : 'bg-ink-900',
-                        playing ? 'animate-eq' : 'h-[3px]'
-                    )}
+                    className={cn('w-[2px] bg-white', playing ? 'animate-eq' : 'h-[3px]')}
                     style={playing ? { animationDelay: `${n * 0.15}s` } : undefined}
                 />
             ))}

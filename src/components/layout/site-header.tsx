@@ -53,9 +53,10 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         return () => window.removeEventListener('keydown', onKeyDown)
     }, [open])
 
-    // Legacy dilclassul: white by default, switches to dark ink once the gold
-    // panel slides in underneath it (matches the old site's checkbox-driven
-    // color swap).
+    // Legacy dilclassul: the TR/EN text is white by default and switches to
+    // dark ink once the gold panel slides in underneath it (matches the old
+    // site's checkbox-driven color swap). The equalizer bars are always
+    // white — the old site never recolors them, only the language links.
     const controlText = open ? 'text-ink-900' : 'text-white'
 
     return (
@@ -67,7 +68,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 )}
             >
                 <li>
-                    <MusicToggle locale={locale} light={!open} />
+                    <MusicToggle locale={locale} />
                 </li>
                 <li className="flex items-center text-sm font-bold uppercase">
                     <Link
@@ -137,7 +138,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                     <motion.nav
                         id="acw-slide-menu"
                         aria-label={menuLabel[locale]}
-                        className="fixed inset-y-0 right-0 z-[80] flex w-[260px] flex-col gap-1 overflow-y-auto bg-[#ddbe02] px-10 pt-[120px] pb-10"
+                        className="fixed inset-y-0 right-0 z-[80] flex w-[260px] flex-col gap-1 overflow-y-auto bg-[#ddbe02] px-[50px] pt-[120px] pb-[50px]"
                         initial={{ x: '100%' }}
                         animate={{ x: 0 }}
                         exit={{ x: '100%' }}
