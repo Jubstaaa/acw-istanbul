@@ -172,6 +172,26 @@ export async function getPostsByCategory(categorySlug: string): Promise<PostMeta
     return (await getAllPosts()).filter((p) => p.categories.includes(categorySlug))
 }
 
+export interface CategoryPostsPage {
+    posts: PostMeta[]
+    page: number
+    totalPages: number
+    totalDocs: number
+}
+
+// Paged variant of getPostsByCategory, mirroring getPostsPage's shape so the
+// category archive can paginate by path segment the same way the blog list does.
+export async function getPostsByCategoryPage(
+    categorySlug: string,
+    page: number
+): Promise<CategoryPostsPage> {
+    const all = await getPostsByCategory(categorySlug)
+    const totalDocs = all.length
+    const totalPages = Math.max(1, Math.ceil(totalDocs / POSTS_PER_PAGE))
+    const posts = all.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE)
+    return { posts, page, totalPages, totalDocs }
+}
+
 export async function getRelatedPosts(slug: string, limit = 3): Promise<PostMeta[]> {
     const [current, all] = await Promise.all([getPost(slug), getAllPosts()])
     if (!current) return []
