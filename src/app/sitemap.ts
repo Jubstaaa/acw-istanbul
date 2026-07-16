@@ -34,16 +34,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
             ? path.slice('blog/'.length)
             : null
         const isPost = slug !== null && postDates.has(slug)
+        // Blog is Turkish-only: no `en` alternate (those URLs redirect to TR).
+        const isBlog = path === 'blog' || path.startsWith('blog/')
         return {
             url: abs('tr', path),
             lastModified: isPost ? postDates.get(slug!) : new Date(),
             changeFrequency: isPost ? 'monthly' : 'weekly',
             priority: path === '' ? 1 : isPost ? 0.6 : 0.8,
             alternates: {
-                languages: {
-                    tr: abs('tr', path),
-                    en: abs('en', path),
-                },
+                languages: isBlog
+                    ? { tr: abs('tr', path) }
+                    : { tr: abs('tr', path), en: abs('en', path) },
             },
         }
     })

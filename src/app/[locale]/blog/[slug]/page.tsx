@@ -6,7 +6,7 @@ import { ArrowLeft } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { routing, type Locale } from '@/i18n/routing'
 import { getPost, getPostSlugs, getRelatedPosts } from '@/lib/blog'
-import { localizedAlternates, localizedPath, metaDescription } from '@/lib/seo'
+import { blogAlternates, localizedPath, metaDescription } from '@/lib/seo'
 import { blogPostingSchema, breadcrumbSchema } from '@/lib/schema'
 import { formatDate } from '@/lib/utils'
 import { JsonLd } from '@/components/seo/json-ld'
@@ -16,7 +16,7 @@ import { PostCard } from '@/components/blog/post-card'
 import { CTA } from '@/components/sections/cta'
 
 export function generateStaticParams() {
-    return routing.locales.flatMap((locale) => getPostSlugs().map((slug) => ({ locale, slug })))
+    return getPostSlugs().map((slug) => ({ locale: routing.defaultLocale, slug }))
 }
 
 export async function generateMetadata({
@@ -24,22 +24,21 @@ export async function generateMetadata({
 }: {
     params: Promise<{ locale: string; slug: string }>
 }): Promise<Metadata> {
-    const { locale, slug } = await params
-    const l = locale as Locale
+    const { slug } = await params
     const post = getPost(slug)
     if (!post) return {}
     const description = metaDescription(post.description)
     return {
         title: post.title,
         description,
-        alternates: localizedAlternates(l, `/blog/${slug}`),
+        alternates: blogAlternates(`/blog/${slug}`),
         openGraph: {
             type: 'article',
             title: post.title,
             description,
             siteName: 'ACW İstanbul',
-            url: localizedPath(l, `/blog/${slug}`),
-            locale: l === 'en' ? 'en_US' : 'tr_TR',
+            url: localizedPath('tr', `/blog/${slug}`),
+            locale: 'tr_TR',
             publishedTime: post.date,
             modifiedTime: post.modified,
             images: post.cover ? [post.cover] : undefined,

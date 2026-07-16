@@ -1,25 +1,24 @@
 import type { Metadata } from 'next'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
-import type { Locale } from '@/i18n/routing'
-import { localizedAlternates } from '@/lib/seo'
+import { routing, type Locale } from '@/i18n/routing'
+import { blogAlternates } from '@/lib/seo'
 import { blogListSchema } from '@/lib/schema'
 import { getAllPosts, getCategoriesWithCounts } from '@/lib/blog'
 import { JsonLd } from '@/components/seo/json-ld'
 import { PageHero } from '@/components/layout/page-hero'
 import { BlogIndex } from '@/components/blog/blog-index'
 
-export async function generateMetadata({
-    params,
-}: {
-    params: Promise<{ locale: string }>
-}): Promise<Metadata> {
-    const { locale } = await params
-    const t = await getTranslations({ locale, namespace: 'blog' })
+export function generateStaticParams() {
+    return [{ locale: routing.defaultLocale }]
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations({ locale: routing.defaultLocale, namespace: 'blog' })
     return {
         title: t('title'),
         description: t('subtitle'),
         alternates: {
-            ...localizedAlternates(locale as Locale, '/blog'),
+            ...blogAlternates('/blog'),
             types: { 'application/rss+xml': '/blog/rss.xml' },
         },
     }

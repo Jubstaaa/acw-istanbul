@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { routing, type Locale } from '@/i18n/routing'
 import { getCategoriesWithCounts, getPostsByCategory } from '@/lib/blog'
-import { localizedAlternates } from '@/lib/seo'
+import { blogAlternates } from '@/lib/seo'
 import { breadcrumbSchema } from '@/lib/schema'
 import { JsonLd } from '@/components/seo/json-ld'
 import { PageHero } from '@/components/layout/page-hero'
@@ -11,9 +11,7 @@ import { PostCard } from '@/components/blog/post-card'
 import { Reveal } from '@/components/ui/reveal'
 
 export function generateStaticParams() {
-    return routing.locales.flatMap((locale) =>
-        getCategoriesWithCounts().map((c) => ({ locale, slug: c.slug }))
-    )
+    return getCategoriesWithCounts().map((c) => ({ locale: routing.defaultLocale, slug: c.slug }))
 }
 
 export async function generateMetadata({
@@ -21,13 +19,13 @@ export async function generateMetadata({
 }: {
     params: Promise<{ locale: string; slug: string }>
 }): Promise<Metadata> {
-    const { locale, slug } = await params
+    const { slug } = await params
     const cat = getCategoriesWithCounts().find((c) => c.slug === slug)
     if (!cat) return {}
     return {
         title: `${cat.name} Yazıları`,
         description: cat.description || `${cat.name} kategorisindeki blog yazıları.`,
-        alternates: localizedAlternates(locale as Locale, `/blog/kategori/${slug}`),
+        alternates: blogAlternates(`/blog/kategori/${slug}`),
     }
 }
 

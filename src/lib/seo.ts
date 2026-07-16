@@ -36,3 +36,15 @@ export function localizedAlternates(locale: Locale, path = '/'): Metadata['alter
         },
     }
 }
+
+// Turkish-only content (blog): canonical + hreflang point to TR exclusively.
+// No `en` alternate — advertising a non-existent English version misleads crawlers.
+export function blogAlternates(path: string): Metadata['alternates'] {
+    return {
+        canonical: localizedPath('tr', path),
+        languages: {
+            tr: localizedPath('tr', path),
+            'x-default': localizedPath('tr', path),
+        },
+    }
+}

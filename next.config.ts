@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
     async redirects() {
         return [
             { source: '/index.php', destination: '/', permanent: true },
+            // Blog is Turkish-only; funnel any EN blog URL to the single canonical TR page.
+            { source: '/en/blog', destination: '/blog', permanent: true },
+            { source: '/en/blog/:path*', destination: '/blog/:path*', permanent: true },
             {
                 source: '/en/web-design-e-commerce',
                 destination: '/en/web-tasarim-ve-e-ticaret-yazilim',
