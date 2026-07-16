@@ -12,7 +12,7 @@ import {
 } from '@fortawesome/free-brands-svg-icons'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
-import { mainNav, moreNav, presentationPdf, services, siteConfig } from '@/lib/site-config'
+import { moreNav, presentationPdf, siteConfig } from '@/lib/site-config'
 import { Logo } from './logo'
 
 const socialIcons = [
@@ -29,115 +29,98 @@ export function SiteFooter({ locale }: { locale: Locale }) {
     const t = useTranslations('footer')
     const tn = useTranslations('nav')
 
+    const careers = moreNav.find((item) => item.href === '/insan-kaynaklari')!
+    const faq = moreNav.find((item) => item.href === '/sikca-sorulan-sorular')!
+
+    // Order matches the legacy footer link row exactly (Sunum Kataloğu → Hemen
+    // Teklif Al → İnsan Kaynakları → S.S.S. → Gizlilik Politikası).
+    const legalLinks = [
+        { href: presentationPdf.href, label: presentationPdf.label[locale], external: true },
+        { href: '/iletisim', label: tn('getQuote') },
+        { href: careers.href, label: careers.label[locale] },
+        { href: faq.href, label: faq.label[locale] },
+        { href: '/gizlilik-politikasi', label: t('privacy') },
+    ]
+
     return (
-        <footer className="bg-ink-950 text-ink-200 mt-auto">
-            <div className="container-x grid gap-12 py-16 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-                <div className="max-w-xs">
+        <footer className="bg-ink-900 text-white">
+            <div className="container-x py-16">
+                <div className="flex items-center gap-3">
                     <Logo onDark />
-                    <p className="text-ink-400 mt-5 text-sm leading-relaxed">{t('followUs')}</p>
-                    <div className="mt-6 flex flex-wrap gap-3">
-                        {socialIcons.map(({ key, href, icon }) => (
-                            <a
-                                key={key}
-                                href={href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={key}
-                                className="text-ink-200 hover:border-brand hover:bg-brand hover:text-ink-900 grid size-10 place-items-center rounded-full border border-white/10 transition-colors shrink-0"
-                            >
-                                <FontAwesomeIcon icon={icon} className="size-4!" />
-                            </a>
-                        ))}
-                    </div>
+                    <span className="bg-brand h-9 w-3 shrink-0 -skew-x-12" aria-hidden="true" />
                 </div>
 
-                <div>
-                    <h3 className="text-sm font-semibold tracking-widest text-white uppercase">
-                        {t('explore')}
-                    </h3>
-                    <ul className="mt-5 space-y-3 text-sm">
-                        {[...mainNav, ...moreNav].map((item) => (
-                            <li key={item.href}>
-                                <Link
-                                    href={item.href}
-                                    className="text-ink-400 hover:text-brand transition-colors"
-                                >
-                                    {item.label[locale]}
-                                </Link>
-                            </li>
-                        ))}
-                        <li>
-                            <a
-                                href={presentationPdf.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-ink-400 hover:text-brand transition-colors"
-                            >
-                                {presentationPdf.label[locale]}
-                            </a>
-                        </li>
-                    </ul>
-                </div>
+                <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:divide-x lg:divide-white/10">
+                    <div className="lg:pr-10">
+                        <h3 className="text-ink-200 text-lg">&quot;{t('callUs')}&quot;</h3>
 
-                <div>
-                    <h3 className="text-sm font-semibold tracking-widest text-white uppercase">
-                        {t('servicesTitle')}
-                    </h3>
-                    <ul className="mt-5 space-y-3 text-sm">
-                        {services.map((s) => (
-                            <li key={s.slug}>
-                                <Link
-                                    href={`/${s.slug}`}
-                                    className="text-ink-400 hover:text-brand transition-colors"
-                                >
-                                    {s.title[locale]}
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
+                        <div className="text-brand mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-lg font-bold">
+                            <Phone className="size-4 shrink-0" />
+                            {siteConfig.contact.phones.map((p, i) => (
+                                <span key={p} className="flex items-center gap-x-3">
+                                    {i > 0 && <span className="text-ink-400 font-normal">|</span>}
+                                    <a href={`tel:${p.replace(/\s/g, '')}`} className="hover:underline">
+                                        {p}
+                                    </a>
+                                </span>
+                            ))}
+                        </div>
 
-                <div>
-                    <h3 className="text-sm font-semibold tracking-widest text-white uppercase">
-                        {tn('contact')}
-                    </h3>
-                    <ul className="text-ink-400 mt-5 space-y-4 text-sm">
-                        <li className="flex gap-3">
+                        <div className="text-ink-300 mt-4 flex gap-3 text-sm">
                             <MapPin className="text-brand mt-0.5 size-4 shrink-0" />
                             <span>{siteConfig.contact.address}</span>
-                        </li>
-                        {siteConfig.contact.phones.map((p) => (
-                            <li key={p} className="flex gap-3">
-                                <Phone className="text-brand mt-0.5 size-4 shrink-0" />
-                                <a
-                                    href={`tel:${p.replace(/\s/g, '')}`}
-                                    className="hover:text-brand"
-                                >
-                                    {p}
-                                </a>
-                            </li>
-                        ))}
-                        <li className="flex gap-3">
+                        </div>
+
+                        <div className="text-ink-300 mt-4 flex gap-3 text-sm">
                             <Mail className="text-brand mt-0.5 size-4 shrink-0" />
-                            <a
-                                href={`mailto:${siteConfig.contact.email}`}
-                                className="hover:text-brand"
-                            >
+                            <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-brand">
                                 {siteConfig.contact.email}
                             </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
+                        </div>
 
-            <div className="border-t border-white/10">
-                <div className="container-x text-ink-400 flex flex-col items-center justify-between gap-3 py-6 text-xs sm:flex-row">
-                    <p>
-                        © {new Date().getFullYear()} {siteConfig.legalName}. {t('rights')}
-                    </p>
-                    <Link href="/gizlilik-politikasi" className="hover:text-brand">
-                        {t('privacy')}
-                    </Link>
+                        <nav className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-bold tracking-wide uppercase">
+                            {legalLinks.map((item, i) => (
+                                <span key={item.href} className="flex items-center gap-x-3">
+                                    {i > 0 && <span className="text-ink-600" aria-hidden="true">|</span>}
+                                    {item.external ? (
+                                        <a
+                                            href={item.href}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="hover:text-brand"
+                                        >
+                                            {item.label}
+                                        </a>
+                                    ) : (
+                                        <Link href={item.href} className="hover:text-brand">
+                                            {item.label}
+                                        </Link>
+                                    )}
+                                </span>
+                            ))}
+                        </nav>
+                    </div>
+
+                    <div className="lg:pl-10">
+                        <h3 className="text-brand text-lg font-bold italic">&quot;{t('followUs')}&quot;</h3>
+                        <div className="mt-5 flex flex-wrap gap-2.5">
+                            {socialIcons.map(({ key, href, icon }) => (
+                                <a
+                                    key={key}
+                                    href={href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={key}
+                                    className="hover:border-brand hover:bg-brand hover:text-ink-900 grid size-9 place-items-center rounded-md border border-white/20 text-white transition-colors"
+                                >
+                                    <FontAwesomeIcon icon={icon} className="size-4!" />
+                                </a>
+                            ))}
+                        </div>
+                        <p className="text-muted mt-6 text-xs">
+                            Copyright © {new Date().getFullYear()} {siteConfig.legalName}. {t('rights')}
+                        </p>
+                    </div>
                 </div>
             </div>
         </footer>

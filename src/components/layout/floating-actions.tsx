@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUp } from 'lucide-react'
+import Image from 'next/image'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import { siteConfig } from '@/lib/site-config'
@@ -13,14 +13,14 @@ export function FloatingActions() {
     const [showTop, setShowTop] = useState(false)
 
     useEffect(() => {
-        const onScroll = () => setShowTop(window.scrollY > 600)
+        const onScroll = () => setShowTop(window.scrollY > 300)
         onScroll()
         window.addEventListener('scroll', onScroll, { passive: true })
         return () => window.removeEventListener('scroll', onScroll)
     }, [])
 
     return (
-        <div className="fixed bottom-5 left-5 z-40 flex flex-col items-center gap-3">
+        <>
             <AnimatePresence>
                 {showTop && (
                     <motion.button
@@ -29,9 +29,18 @@ export function FloatingActions() {
                         exit={{ opacity: 0, scale: 0.6 }}
                         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                         aria-label="Yukarı çık"
-                        className="bg-ink-900 hover:bg-ink-800 grid size-11 place-items-center rounded-full text-white shadow-lg transition-colors"
+                        // Stacked directly above the 60px WhatsApp button (bottom-20 = 80px + its
+                        // own height + a small gap) — the legacy site never scraped an exact value
+                        // for #topcontrol's own offset, only its inner img (max-width:60px).
+                        className="fixed right-5 bottom-[150px] z-[1111] grid place-items-center"
                     >
-                        <ArrowUp className="size-5" />
+                        <Image
+                            src="/assets/images/arrow3.png"
+                            alt=""
+                            width={40}
+                            height={53}
+                            className="h-auto w-10 drop-shadow-[0_2px_5px_rgba(0,0,0,0.3)]"
+                        />
                     </motion.button>
                 )}
             </AnimatePresence>
@@ -41,10 +50,14 @@ export function FloatingActions() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105"
+                className="animate-breathe fixed right-5 bottom-20 z-[1111] grid size-[60px] place-items-center rounded-full bg-[#25d366] shadow-[0_2px_5px_rgba(0,0,0,0.3)]"
             >
-                <FontAwesomeIcon icon={faWhatsapp} className="size-6!" aria-hidden="true" />
+                <FontAwesomeIcon
+                    icon={faWhatsapp}
+                    className="animate-beat size-6! text-white"
+                    aria-hidden="true"
+                />
             </a>
-        </div>
+        </>
     )
 }
