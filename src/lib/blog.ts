@@ -102,7 +102,6 @@ async function allDocs(depth: number): Promise<PostDoc[]> {
 // Cached once and reused across requests; invalidated via revalidateTag(POSTS_TAG).
 const loadAllMeta = unstable_cache(async () => (await allDocs(1)).map(toMeta), ['blog-all-meta'], {
     tags: [POSTS_TAG],
-    revalidate: 3600,
 })
 
 export async function getAllPosts(): Promise<PostMeta[]> {
@@ -177,7 +176,7 @@ const loadSearchDocs = unstable_cache(
             body: plaintext(d.content),
         })),
     ['blog-search-docs'],
-    { tags: [POSTS_TAG], revalidate: 3600 },
+    { tags: [POSTS_TAG] },
 )
 
 // Lightweight keyword retrieval over all posts (title/tags/excerpt/body) for the chatbot.
