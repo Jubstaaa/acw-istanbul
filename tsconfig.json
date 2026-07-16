@@ -20,7 +20,6 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "#velite": ["./.velite"],
       "@payload-config": ["./src/payload.config.ts"]
     }
   },
@@ -30,8 +29,7 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts",
-    ".velite/**/*"
+    "**/*.mts"
   ],
   "exclude": ["node_modules"]
 }
