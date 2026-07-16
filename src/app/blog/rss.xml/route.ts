@@ -2,6 +2,9 @@ import { Feed } from 'feed'
 import { getAllPosts } from '@/lib/blog'
 import { siteConfig } from '@/lib/site-config'
 
+// Static + on-demand: regenerated only when the Posts hook revalidates this path.
+export const dynamic = 'force-static'
+
 export async function GET() {
     const posts = await getAllPosts()
     const now = new Date()

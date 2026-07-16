@@ -40,7 +40,9 @@ export const Posts: CollectionConfig = {
         useAsTitle: 'title',
         defaultColumns: ['title', 'slug', 'publishedAt', '_status'],
     },
-    access: { read: () => true },
+    // Public REST/GraphQL locked to authenticated users; the site reads via the
+    // Local API (overrideAccess) so rendering is unaffected.
+    access: { read: ({ req }) => Boolean(req.user) },
     versions: { drafts: true },
     fields: [
         { name: 'title', type: 'text', required: true },
