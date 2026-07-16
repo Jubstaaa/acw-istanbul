@@ -66,6 +66,14 @@ function plaintext(content: DefaultTypedEditorState): string {
     }
 }
 
+// Payload builds media URLs from serverURL (absolute). Strip the origin so
+// next/image treats them as same-origin paths — no remotePatterns/host config.
+function mediaPath(cover: MediaDoc | string | null | undefined): string | null {
+    const url = cover && typeof cover === 'object' ? cover.url : null
+    if (!url) return null
+    return url.replace(/^https?:\/\/[^/]+/, '')
+}
+
 function toMeta(doc: PostDoc): PostMeta {
     const cats = Array.isArray(doc.categories) ? doc.categories : []
     const words = plaintext(doc.content).trim().split(/\s+/).filter(Boolean).length
@@ -81,7 +89,7 @@ function toMeta(doc: PostDoc): PostMeta {
             .map((c) => (typeof c === 'object' ? c.name : ''))
             .filter((n): n is string => Boolean(n)),
         tags: doc.tags ?? [],
-        cover: doc.cover && typeof doc.cover === 'object' ? (doc.cover.url ?? null) : null,
+        cover: mediaPath(doc.cover),
         readingMinutes: Math.max(1, Math.round(words / 200)),
     }
 }
