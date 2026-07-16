@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl'
+import Image from 'next/image'
 import { MapPin, Phone, Mail } from 'lucide-react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
@@ -47,18 +48,25 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <div className="container-x py-16">
                 <div className="flex items-center gap-3">
                     <Logo onDark />
-                    <span className="bg-brand h-9 w-3 shrink-0 -skew-x-12" aria-hidden="true" />
+                    <Image
+                        src="/assets/images/logo-seperaator.png"
+                        alt=""
+                        aria-hidden="true"
+                        width={58}
+                        height={80}
+                        className="h-20 w-auto shrink-0"
+                    />
                 </div>
 
-                <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:divide-x lg:divide-white/10">
+                <div className="mt-10 grid gap-10 lg:grid-cols-[2fr_1fr] lg:divide-x lg:divide-white/10">
                     <div className="lg:pr-10">
-                        <h3 className="text-ink-200 text-lg">&quot;{t('callUs')}&quot;</h3>
+                        <h3 className="text-ink-200 text-2xl">&quot;{t('callUs')}&quot;</h3>
 
-                        <div className="text-brand mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-lg font-bold">
+                        <div className="text-brand mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-xl font-extrabold">
                             <Phone className="size-4 shrink-0" />
                             {siteConfig.contact.phones.map((p, i) => (
                                 <span key={p} className="flex items-center gap-x-3">
-                                    {i > 0 && <span className="text-ink-400 font-normal">|</span>}
+                                    {i > 0 && <span className="font-normal text-[#555]">|</span>}
                                     <a href={`tel:${p.replace(/\s/g, '')}`} className="hover:underline">
                                         {p}
                                     </a>
@@ -73,7 +81,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
 
                         <div className="text-ink-300 mt-4 flex gap-3 text-sm">
                             <Mail className="text-brand mt-0.5 size-4 shrink-0" />
-                            <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-brand">
+                            <a href={`mailto:${siteConfig.contact.email}`} className="text-brand hover:underline">
                                 {siteConfig.contact.email}
                             </a>
                         </div>
