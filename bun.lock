@@ -13,6 +13,7 @@
         "@hookform/resolvers": "^5.4.0",
         "@next/third-parties": "^16.2.10",
         "@payloadcms/db-sqlite": "^3.86.0",
+        "@payloadcms/email-resend": "^3.86.0",
         "@payloadcms/next": "^3.86.0",
         "@payloadcms/richtext-lexical": "^3.86.0",
         "@payloadcms/ui": "^3.86.0",
@@ -472,6 +473,8 @@
     "@payloadcms/db-sqlite": ["@payloadcms/db-sqlite@3.86.0", "", { "dependencies": { "@libsql/client": "0.14.0", "@payloadcms/drizzle": "3.86.0", "console-table-printer": "2.12.1", "drizzle-kit": "0.31.7", "drizzle-orm": "0.45.2", "prompts": "2.4.2", "to-snake-case": "1.0.0", "uuid": "13.0.2" }, "peerDependencies": { "payload": "3.86.0" } }, "sha512-eNrqAKd1+FPOnG9plMtJbf0jTWphUrryrGEFPU2TmvA7PcfGtQRSBXCX30YYbSoztORl9vtx8dr03IPch5NT0w=="],
 
     "@payloadcms/drizzle": ["@payloadcms/drizzle@3.86.0", "", { "dependencies": { "console-table-printer": "2.12.1", "dequal": "2.0.3", "drizzle-orm": "0.45.2", "prompts": "2.4.2", "to-snake-case": "1.0.0", "uuid": "13.0.2" }, "peerDependencies": { "payload": "3.86.0" } }, "sha512-30qtjVUd281YZTIW4zYh75w+QyniZ78oXJSGLglZBo4davNEFMjqaN68WIF+s4g3EFSNirlmkD5amzZWphW+KQ=="],
+
+    "@payloadcms/email-resend": ["@payloadcms/email-resend@3.86.0", "", { "peerDependencies": { "payload": "3.86.0" } }, "sha512-hasyTbxeiHStVAAm+2pVvuT9xT/GI51UBphZm2+tMmlJXbQa8LyYPbpR+F0nx5Uam/nsXlFSuh21JQgX7ETfQw=="],
 
     "@payloadcms/graphql": ["@payloadcms/graphql@3.86.0", "", { "dependencies": { "graphql-scalars": "1.22.2", "pluralize": "8.0.0", "ts-essentials": "10.0.3", "tsx": "4.22.4" }, "peerDependencies": { "graphql": "^16.8.1", "payload": "3.86.0" }, "bin": { "payload-graphql": "bin.js" } }, "sha512-bgzAfV9fjgRbrafkNSiZpoTqgbgUaDl4mmjnvMRGK6toLK44KgjUBzh0ox4+EaunHQAWIakVXAW8xyIIcrqsyA=="],
 
