@@ -24,7 +24,7 @@ function getAudio() {
     return sharedAudio
 }
 
-export function MusicToggle({ locale, dark = false }: { locale: Locale; dark?: boolean }) {
+export function MusicToggle({ locale, light = true }: { locale: Locale; light?: boolean }) {
     const audioRef = useRef<HTMLAudioElement | null>(null)
     const [playing, setPlaying] = useState(() => {
         const audio = getAudio()
@@ -100,18 +100,15 @@ export function MusicToggle({ locale, dark = false }: { locale: Locale; dark?: b
             aria-label={label}
             aria-pressed={playing}
             title={label}
-            className={cn(
-                'flex h-9 items-end gap-[3px] rounded-full px-3 py-2 transition-colors',
-                dark ? 'hover:bg-white/10' : 'hover:bg-ink-900/5'
-            )}
+            className="flex h-[30px] w-[26px] items-end justify-between"
         >
             {[0, 1, 2, 3].map((n) => (
                 <span
                     key={n}
                     className={cn(
-                        'w-[3px] rounded-full',
-                        dark ? 'bg-white' : 'bg-ink-900',
-                        playing ? 'animate-eq' : 'h-1.5'
+                        'w-[2px]',
+                        light ? 'bg-white' : 'bg-ink-900',
+                        playing ? 'animate-eq' : 'h-[3px]'
                     )}
                     style={playing ? { animationDelay: `${n * 0.15}s` } : undefined}
                 />

@@ -2,29 +2,40 @@
 
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronDown, Menu, X } from 'lucide-react'
 import { Link, usePathname } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { mainNav, moreNav, presentationPdf, services } from '@/lib/site-config'
+import type { NavItem } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
-import { Logo } from './logo'
 import { MusicToggle } from './music-toggle'
-import { Button } from '@/components/ui/button'
 
-const quoteLabel = { tr: 'Hemen Teklif Al', en: 'Get a Quote' }
-const servicesLabel = { tr: 'Hizmetler', en: 'Services' }
+const menuLabel = { tr: 'Menü', en: 'Menu' }
+const closeLabel = { tr: 'Menüyü kapat', en: 'Close menu' }
+const homeLink: NavItem = { href: '/', label: { tr: 'Anasayfa', en: 'Home' } }
+const btHizmetleri = services.find((s) => s.slug === 'bt-hizmetleri')!
+
+function findNav(href: string): NavItem {
+    return [...mainNav, ...moreNav].find((item) => item.href === href)!
+}
+
+// Exact order from the legacy #menu list (see AGENTS.md task-2 brief).
+const slideLinks: (NavItem & { external?: boolean; bold?: boolean })[] = [
+    homeLink,
+    findNav('/ekip'),
+    findNav('/hakkimizda'),
+    findNav('/neler-yapiyoruz'),
+    findNav('/referanslar'),
+    findNav('/iletisim'),
+    { ...presentationPdf, external: true, bold: true },
+    findNav('/insan-kaynaklari'),
+    { href: `/${btHizmetleri.slug}`, label: btHizmetleri.title },
+    findNav('/sikca-sorulan-sorular'),
+    findNav('/blog'),
+]
 
 export function SiteHeader({ locale }: { locale: Locale }) {
-    const [scrolled, setScrolled] = useState(false)
     const [open, setOpen] = useState(false)
     const pathname = usePathname()
-
-    useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 12)
-        onScroll()
-        window.addEventListener('scroll', onScroll, { passive: true })
-        return () => window.removeEventListener('scroll', onScroll)
-    }, [])
 
     useEffect(() => {
         document.body.style.overflow = open ? 'hidden' : ''
@@ -33,202 +44,132 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         }
     }, [open])
 
-    const dark = !scrolled
-    const navItem = dark
-        ? 'text-white/90 hover:bg-white/10'
-        : 'text-ink-900 hover:bg-ink-900/5'
+    useEffect(() => {
+        if (!open) return
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setOpen(false)
+        }
+        window.addEventListener('keydown', onKeyDown)
+        return () => window.removeEventListener('keydown', onKeyDown)
+    }, [open])
+
+    // Legacy dilclassul: white by default, switches to dark ink once the gold
+    // panel slides in underneath it (matches the old site's checkbox-driven
+    // color swap).
+    const controlText = open ? 'text-ink-900' : 'text-white'
 
     return (
-        <header
-            className={cn(
-                'sticky top-0 z-50 transition-all duration-300',
-                scrolled
-                    ? 'border-ink-900/10 bg-paper/85 border-b backdrop-blur-lg'
-                    : 'border-b border-transparent bg-transparent'
-            )}
-        >
-            <div className="container-x flex h-18 items-center justify-between py-3">
-                <Link href="/" aria-label="ACW İstanbul" className="shrink-0">
-                    <Logo onDark={dark} />
-                </Link>
-
-                <nav className="hidden items-center gap-1 lg:flex">
-                    <div className="group relative">
-                        <button
-                            className={cn(
-                                'flex items-center gap-1 rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors',
-                                navItem
-                            )}
-                        >
-                            {servicesLabel[locale]}
-                            <ChevronDown className="size-4 transition-transform group-hover:rotate-180" />
-                        </button>
-                        <div className="invisible absolute top-full left-1/2 w-[min(90vw,42rem)] -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
-                            <div className="border-ink-900/10 shadow-ink-900/5 grid grid-cols-2 gap-1 rounded-2xl border bg-white p-3 shadow-xl">
-                                {services.map((s) => (
-                                    <Link
-                                        key={s.slug}
-                                        href={`/${s.slug}`}
-                                        className="hover:bg-paper-200 rounded-xl px-4 py-2.5 text-sm font-semibold text-ink-900 transition-colors"
-                                    >
-                                        {s.title[locale]}
-                                    </Link>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-
-                    {mainNav.map((item) => (
-                        <Link
-                            key={item.href}
-                            href={item.href}
-                            className={cn(
-                                'rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors',
-                                navItem
-                            )}
-                        >
-                            {item.label[locale]}
-                        </Link>
-                    ))}
-                </nav>
-
-                <div className="flex items-center gap-2">
-                    <MusicToggle locale={locale} dark={dark} />
-                    <div
-                        className={cn(
-                            'hidden items-center rounded-full border p-0.5 text-xs font-semibold sm:flex',
-                            dark ? 'border-white/25' : 'border-ink-900/15'
-                        )}
+        <header>
+            <ul
+                className={cn(
+                    'fixed top-2.5 right-2.5 z-[100] flex items-center gap-5',
+                    controlText
+                )}
+            >
+                <li>
+                    <MusicToggle locale={locale} light={!open} />
+                </li>
+                <li className="flex items-center text-sm font-bold uppercase">
+                    <Link
+                        href={pathname}
+                        locale="tr"
+                        replace
+                        aria-current={locale === 'tr' ? 'true' : undefined}
+                        className={cn(locale === 'tr' ? 'font-bold' : 'font-normal opacity-80')}
                     >
-                        {(['tr', 'en'] as const).map((l) => (
-                            <Link
-                                key={l}
-                                href={pathname}
-                                locale={l}
-                                replace
-                                aria-current={locale === l ? 'true' : undefined}
-                                className={cn(
-                                    'rounded-full px-2.5 py-1 uppercase transition-colors',
-                                    locale === l
-                                        ? dark
-                                            ? 'bg-white text-ink-900'
-                                            : 'bg-ink-900 text-white'
-                                        : dark
-                                          ? 'text-white/70 hover:text-white'
-                                          : 'text-ink-600 hover:text-ink-900'
-                                )}
-                            >
-                                {l}
-                            </Link>
-                        ))}
-                    </div>
-
-                    <Link href="/iletisim" className="hidden sm:block">
-                        <Button size="sm">{quoteLabel[locale]}</Button>
+                        TR
                     </Link>
-
-                    <button
-                        onClick={() => setOpen(true)}
-                        className={cn('rounded-full p-2 lg:hidden', dark ? 'text-white' : 'text-ink-900')}
-                        aria-label="Menu"
+                    <span className="px-1 font-normal">/</span>
+                    <Link
+                        href={pathname}
+                        locale="en"
+                        replace
+                        aria-current={locale === 'en' ? 'true' : undefined}
+                        className={cn(locale === 'en' ? 'font-bold' : 'font-normal opacity-80')}
                     >
-                        <Menu className="size-6" />
-                    </button>
-                </div>
-            </div>
+                        EN
+                    </Link>
+                </li>
+            </ul>
+
+            <button
+                onClick={() => setOpen((v) => !v)}
+                aria-expanded={open}
+                aria-controls="acw-slide-menu"
+                aria-label={open ? closeLabel[locale] : menuLabel[locale]}
+                className="fixed top-[50px] right-2.5 z-[90] flex h-8 w-[33px] flex-col justify-center gap-[5px]"
+            >
+                <span
+                    className={cn(
+                        'h-1 w-full origin-top-left rounded-sm transition-all duration-500',
+                        open ? 'translate-x-px translate-y-[3px] rotate-45 bg-ink-900' : 'bg-[#cdcdcd]'
+                    )}
+                />
+                <span
+                    className={cn(
+                        'h-1 w-full rounded-sm transition-all duration-300',
+                        open ? 'scale-x-0 opacity-0' : 'bg-[#cdcdcd] opacity-100'
+                    )}
+                />
+                <span
+                    className={cn(
+                        'h-1 w-full origin-top-left rounded-sm transition-all duration-500',
+                        open ? 'translate-x-px translate-y-[-1px] -rotate-45 bg-ink-900' : 'bg-[#cdcdcd]'
+                    )}
+                />
+            </button>
 
             <AnimatePresence>
                 {open && (
-                    <motion.div
-                        className="fixed inset-0 z-50 lg:hidden"
+                    <motion.button
+                        aria-label={closeLabel[locale]}
+                        onClick={() => setOpen(false)}
+                        className="fixed inset-0 z-[70] cursor-default"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                    >
-                        <div
-                            className="bg-ink-950/40 absolute inset-0"
-                            onClick={() => setOpen(false)}
-                        />
-                        <motion.div
-                            className="bg-paper absolute top-0 right-0 flex h-full w-[min(88vw,22rem)] flex-col p-6"
-                            initial={{ x: '100%' }}
-                            animate={{ x: 0 }}
-                            exit={{ x: '100%' }}
-                            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                        >
-                            <div className="flex items-center justify-between">
-                                <Logo />
-                                <button
-                                    onClick={() => setOpen(false)}
-                                    aria-label="Close"
-                                    className="p-2"
-                                >
-                                    <X className="size-6" />
-                                </button>
-                            </div>
+                    />
+                )}
+            </AnimatePresence>
 
-                            <nav
-                                className="mt-6 flex flex-col gap-1 overflow-y-auto"
-                                onClick={() => setOpen(false)}
-                            >
-                                {[...mainNav, ...moreNav].map((item) => (
-                                    <Link
-                                        key={item.href}
-                                        href={item.href}
-                                        className="text-ink-900 hover:bg-ink-900/5 rounded-xl px-3 py-3 text-lg font-medium"
-                                    >
-                                        {item.label[locale]}
-                                    </Link>
-                                ))}
+            <AnimatePresence>
+                {open && (
+                    <motion.nav
+                        id="acw-slide-menu"
+                        aria-label={menuLabel[locale]}
+                        className="fixed inset-y-0 right-0 z-[80] flex w-[260px] flex-col gap-1 overflow-y-auto bg-[#ddbe02] px-10 pt-[120px] pb-10"
+                        initial={{ x: '100%' }}
+                        animate={{ x: 0 }}
+                        exit={{ x: '100%' }}
+                        transition={{ duration: 0.5, ease: [0.77, 0.2, 0.05, 1] }}
+                    >
+                        {slideLinks.map((item) =>
+                            item.external ? (
                                 <a
-                                    href={presentationPdf.href}
+                                    key={item.href}
+                                    href={item.href}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-ink-900 hover:bg-ink-900/5 rounded-xl px-3 py-3 text-lg font-medium"
+                                    onClick={() => setOpen(false)}
+                                    className={cn(
+                                        'py-1.5 text-base text-[#101417]/75 uppercase hover:text-[#101417] hover:underline',
+                                        item.bold && 'font-bold'
+                                    )}
                                 >
-                                    {presentationPdf.label[locale]}
+                                    {item.label[locale]}
                                 </a>
-                                <div className="text-ink-400 mt-3 px-3 text-xs font-semibold tracking-widest uppercase">
-                                    {servicesLabel[locale]}
-                                </div>
-                                {services.map((s) => (
-                                    <Link
-                                        key={s.slug}
-                                        href={`/${s.slug}`}
-                                        className="text-ink-600 hover:bg-ink-900/5 rounded-xl px-3 py-2.5 text-[0.95rem]"
-                                    >
-                                        {s.title[locale]}
-                                    </Link>
-                                ))}
-                            </nav>
-
-                            <div className="mt-auto flex items-center justify-between pt-6">
-                                <div className="border-ink-900/15 flex items-center rounded-full border p-0.5 text-sm font-semibold">
-                                    {(['tr', 'en'] as const).map((l) => (
-                                        <Link
-                                            key={l}
-                                            href={pathname}
-                                            locale={l}
-                                            replace
-                                            onClick={() => setOpen(false)}
-                                            aria-current={locale === l ? 'true' : undefined}
-                                            className={cn(
-                                                'rounded-full px-3 py-1 uppercase',
-                                                locale === l
-                                                    ? 'bg-ink-900 text-white'
-                                                    : 'text-ink-600'
-                                            )}
-                                        >
-                                            {l}
-                                        </Link>
-                                    ))}
-                                </div>
-                                <Link href="/iletisim">
-                                    <Button size="sm">{quoteLabel[locale]}</Button>
+                            ) : (
+                                <Link
+                                    key={item.href}
+                                    href={item.href}
+                                    onClick={() => setOpen(false)}
+                                    className="py-1.5 text-base text-[#101417]/75 uppercase hover:text-[#101417] hover:underline"
+                                >
+                                    {item.label[locale]}
                                 </Link>
-                            </div>
-                        </motion.div>
-                    </motion.div>
+                            )
+                        )}
+                    </motion.nav>
                 )}
             </AnimatePresence>
         </header>

@@ -9,7 +9,7 @@ interface LogoProps {
 export function Logo({ className, onDark = false }: LogoProps) {
     return (
         <Image
-            src={onDark ? '/media/images/logo-transparent.png' : '/media/images/logo.png'}
+            src={onDark ? '/assets/images/logo-transparent.png' : '/assets/images/logo.png'}
             alt="ACW İstanbul Reklam Ajansı"
             width={168}
             height={56}
