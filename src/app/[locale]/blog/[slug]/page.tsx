@@ -96,17 +96,8 @@ export default async function PostPage({
                 title={post.title}
                 titleClassName="text-2xl leading-[28.8px] font-bold tracking-normal normal-case md:text-2xl"
             >
-                <div className="text-ink-300 mt-6 flex flex-wrap items-center gap-3 text-sm">
-                    {post.categoryNames[0] && (
-                        <span className="bg-brand text-ink-900 rounded-full px-3 py-1 text-xs font-bold tracking-wide uppercase">
-                            {post.categoryNames[0]}
-                        </span>
-                    )}
+                <div className="text-ink-300 mt-6 text-sm">
                     <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
-                    <span className="bg-ink-400 size-1 rounded-full" />
-                    <span>
-                        {post.readingMinutes} {locale === 'tr' ? 'dk okuma' : 'min read'}
-                    </span>
                 </div>
             </PageHero>
 
@@ -140,13 +131,13 @@ export default async function PostPage({
                             <div className="border-ink-900/10 mt-12 flex flex-col gap-4 border-t pt-8">
                                 {post.categoryNames.length > 0 && (
                                     <div className="flex flex-wrap items-center gap-2">
-                                        <span className="text-ink-400 text-xs font-bold tracking-wider uppercase">
+                                        <span className="bg-ink-900 rounded-sm px-3 py-1 text-[11px] font-semibold text-white uppercase">
                                             {t('categories')}
                                         </span>
                                         {post.categoryNames.map((name) => (
                                             <span
                                                 key={name}
-                                                className="bg-ink-900 rounded-full px-3 py-1 text-xs font-semibold text-white"
+                                                className="border-ink-900/10 bg-ink-900/5 text-ink-600 rounded-sm border px-2 py-0.5 text-[13px]"
                                             >
                                                 {name}
                                             </span>
@@ -155,13 +146,13 @@ export default async function PostPage({
                                 )}
                                 {post.tags.length > 0 && (
                                     <div className="flex flex-wrap items-center gap-2">
-                                        <span className="text-ink-400 text-xs font-bold tracking-wider uppercase">
+                                        <span className="bg-ink-900 rounded-sm px-3 py-1 text-[11px] font-semibold text-white uppercase">
                                             {t('tags')}
                                         </span>
                                         {post.tags.map((tag) => (
                                             <span
                                                 key={tag}
-                                                className="bg-paper-200 text-ink-600 rounded-full px-3 py-1 text-xs font-medium"
+                                                className="border-ink-900/10 bg-ink-900/5 text-ink-600 rounded-sm border px-2 py-0.5 text-[13px]"
                                             >
                                                 {tag}
                                             </span>

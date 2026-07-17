@@ -58,7 +58,13 @@ export function CategoryIndex({
                 />
             </div>
 
-            <BlogSidebar categories={categories} recentPosts={recentPosts} tags={tags} locale={locale} />
+            <BlogSidebar
+                categories={categories}
+                recentPosts={recentPosts}
+                tags={tags}
+                locale={locale}
+                activeSlug={slug}
+            />
         </div>
     )
 }

@@ -46,7 +46,6 @@ export interface PostMeta {
     categoryNames: string[]
     tags: string[]
     cover: string | null
-    readingMinutes: number
 }
 
 export interface Post extends PostMeta {
@@ -76,7 +75,6 @@ function mediaPath(cover: MediaDoc | string | null | undefined): string | null {
 
 function toMeta(doc: PostDoc): PostMeta {
     const cats = Array.isArray(doc.categories) ? doc.categories : []
-    const words = plaintext(doc.content).trim().split(/\s+/).filter(Boolean).length
     return {
         title: doc.title,
         slug: doc.slug,
@@ -90,7 +88,6 @@ function toMeta(doc: PostDoc): PostMeta {
             .filter((n): n is string => Boolean(n)),
         tags: doc.tags ?? [],
         cover: mediaPath(doc.cover),
-        readingMinutes: Math.max(1, Math.round(words / 200)),
     }
 }
 
@@ -247,6 +244,25 @@ export async function getCategoriesWithCounts(): Promise<Category[]> {
             count: posts.filter((p) => p.categories.includes(c.slug)).length,
         }))
         .filter((c) => c.count > 0)
+}
+
+// Blog list hero — old theme's `#category-random-carousel` picked one random post
+// per category on every request. We render statically, so instead we pick the
+// newest covered post per category (real content, deterministic across builds).
+export async function getFeaturedByCategory(): Promise<PostMeta[]> {
+    const [categories, posts] = await Promise.all([getCategoriesWithCounts(), getAllPosts()])
+    const used = new Set<string>()
+    const featured: PostMeta[] = []
+    for (const category of categories) {
+        const post = posts.find(
+            (p) => p.cover && p.categories.includes(category.slug) && !used.has(p.slug)
+        )
+        if (post) {
+            used.add(post.slug)
+            featured.push(post)
+        }
+    }
+    return featured
 }
 
 export interface PostSearchResult {

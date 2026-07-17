@@ -1,22 +1,25 @@
-import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import type { Category, PostMeta, TagCount } from '@/lib/blog'
-import { formatDate } from '@/lib/utils'
+import { cn } from '@/lib/utils'
 
 // Right-hand `#secondary` sidebar from the old WP blog list — three widgets,
 // re-expressed in Tailwind (no WP CSS): categories with counts, the 5 latest
-// posts, and a frequency-sized tag cloud built from real post tags.
+// posts (plain title links, no thumbnails/dates — the old `widget_recent_entries`
+// has neither), and a tag cloud built from real post tags at a uniform size (the
+// old theme's per-frequency inline sizes are overridden to a flat 11px in its CSS).
 export function BlogSidebar({
     categories,
     recentPosts,
     tags,
     locale,
+    activeSlug,
 }: {
     categories: Category[]
     recentPosts: PostMeta[]
     tags: TagCount[]
     locale: Locale
+    activeSlug?: string
 }) {
     const t = {
         tr: { categories: 'Blog Kategoriler', recent: 'Son Yazılarımız', tags: 'Etiket Bulutu' },
@@ -31,10 +34,17 @@ export function BlogSidebar({
                         <li key={c.slug}>
                             <Link
                                 href={`/blog/kategori/${c.slug}`}
-                                className="text-ink-600 hover:text-ink-900 flex items-center justify-between gap-3 py-2.5 text-sm font-medium transition-colors"
+                                className="text-ink-600 hover:text-ink-900 flex items-center justify-between gap-3 py-2.5 text-[13px] font-bold transition-colors"
                             >
                                 <span>{c.name}</span>
-                                <span className="text-ink-400 text-xs font-semibold">{c.count}</span>
+                                <span
+                                    className={cn(
+                                        'rounded-full px-2 py-0.5 text-[10px] font-bold text-black',
+                                        c.slug === activeSlug ? 'bg-brand' : 'bg-ink-900/10'
+                                    )}
+                                >
+                                    {c.count}
+                                </span>
                             </Link>
                         </li>
                     ))}
@@ -44,31 +54,12 @@ export function BlogSidebar({
             <Widget title={t.recent}>
                 <ul className="divide-ink-900/10 divide-y">
                     {recentPosts.map((post) => (
-                        <li key={post.slug} className="py-3 first:pt-0 last:pb-0">
-                            <Link href={`/blog/${post.slug}`} className="group flex items-center gap-3">
-                                <div className="bg-ink-900 relative size-14 shrink-0 overflow-hidden rounded-lg">
-                                    {post.cover ? (
-                                        <Image
-                                            src={post.cover}
-                                            alt=""
-                                            fill
-                                            sizes="56px"
-                                            className="object-cover transition-transform duration-500 group-hover:scale-105"
-                                        />
-                                    ) : (
-                                        <div className="font-display text-brand grid h-full place-items-center text-[10px] font-bold">
-                                            ACW
-                                        </div>
-                                    )}
-                                </div>
-                                <div className="min-w-0">
-                                    <p className="text-ink-700 group-hover:text-ink-900 line-clamp-2 text-sm leading-snug font-semibold transition-colors">
-                                        {post.title}
-                                    </p>
-                                    <time dateTime={post.date} className="text-ink-400 mt-1 block text-xs">
-                                        {formatDate(post.date, locale)}
-                                    </time>
-                                </div>
+                        <li key={post.slug} className="py-2.5 first:pt-0 last:pb-0">
+                            <Link
+                                href={`/blog/${post.slug}`}
+                                className="text-ink-800 hover:text-ink-600 block text-xs leading-normal transition-colors"
+                            >
+                                {post.title}
                             </Link>
                         </li>
                     ))}
@@ -80,11 +71,10 @@ export function BlogSidebar({
                     {/* No tag-archive route exists yet, so these are display-only chips
                         (not links) rather than pointing somewhere fake. */}
                     <div className="flex flex-wrap gap-2">
-                        {tags.map(({ tag, count }) => (
+                        {tags.map(({ tag }) => (
                             <span
                                 key={tag}
-                                className="bg-paper-200 text-ink-600 rounded-full px-3 py-1 font-medium"
-                                style={{ fontSize: tagFontSize(count, tags) }}
+                                className="border-ink-900/10 bg-ink-900/5 text-ink-900 rounded-sm border px-2 py-0.5 text-[11px]"
                             >
                                 {tag}
                             </span>
@@ -94,14 +84,6 @@ export function BlogSidebar({
             )}
         </aside>
     )
-}
-
-function tagFontSize(count: number, tags: TagCount[]): string {
-    const min = Math.min(...tags.map((t) => t.count))
-    const max = Math.max(...tags.map((t) => t.count))
-    if (max === min) return '0.8125rem'
-    const ratio = (count - min) / (max - min)
-    return `${0.75 + ratio * 0.5}rem`
 }
 
 function Widget({ title, children }: { title: string; children: React.ReactNode }) {
