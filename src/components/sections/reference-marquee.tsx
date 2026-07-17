@@ -34,7 +34,7 @@ export function ReferenceMarquee({ locale }: { locale: Locale }) {
                         {title}
                     </h2>
                     <div className="mt-4 max-w-3xl space-y-3 text-[13px] leading-6 text-white/80 md:text-base md:leading-7">
-                        {INTRO[locale].map((para, idx) => (
+                        {(INTRO[locale] ?? INTRO.tr).map((para, idx) => (
                             <p key={idx}>{para}</p>
                         ))}
                     </div>
