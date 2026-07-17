@@ -2,17 +2,174 @@
 // injects the listen target via process.env.PORT (a named pipe on Windows).
 // Next's request handler also serves /_next/static and public/ assets, so a
 // single handler covers the whole app (pages, Payload /admin, API routes).
+//
+// /__deploy?token=... — CI deploy hook (no SSH on this host). GitHub Actions
+// uploads deploy.zip + .deploytoken via FTP, then hits this endpoint. It
+// extracts the zip into a staging dir, swaps .next, copies the rest over the
+// app root, and finally touches web.config so iisnode recycles the process
+// with the new build. The HTTP server starts even if the current .next is
+// broken, so a failed build can always be recovered by the next deploy.
 const { createServer } = require('http')
-const next = require('next')
+const { spawnSync } = require('child_process')
+const { timingSafeEqual } = require('crypto')
+const fs = require('fs')
+const path = require('path')
 
-const app = next({ dev: false })
-const handle = app.getRequestHandler()
+const root = __dirname
 
-app.prepare()
-    .then(() => {
-        createServer((req, res) => handle(req, res)).listen(process.env.PORT || 3000)
-    })
-    .catch((err) => {
-        console.error('Failed to start Next.js server:', err)
-        process.exit(1)
-    })
+function tokenOk(url) {
+    let expected = ''
+    try {
+        expected = fs.readFileSync(path.join(root, '.deploytoken'), 'utf8').trim()
+    } catch {
+        return false
+    }
+    const a = Buffer.from(url.searchParams.get('token') || '')
+    const b = Buffer.from(expected)
+    return expected.length > 0 && a.length === b.length && timingSafeEqual(a, b)
+}
+
+function extract(zip, dest) {
+    // Windows Server ships bsdtar (handles zip); PowerShell as fallback.
+    const tar = spawnSync('tar', ['-xf', zip, '-C', dest], { encoding: 'utf8' })
+    if (tar.status === 0) return
+    const ps = spawnSync(
+        'powershell',
+        [
+            '-NoProfile',
+            '-Command',
+            `Expand-Archive -LiteralPath '${zip}' -DestinationPath '${dest}' -Force`,
+        ],
+        { encoding: 'utf8' }
+    )
+    if (ps.status !== 0) {
+        throw new Error(
+            `extract failed. tar: ${tar.stderr || tar.error} | powershell: ${ps.stderr || ps.error}`
+        )
+    }
+}
+
+// Old builds can't always be deleted while iisnode holds file locks, so
+// deletions are best-effort and retried on every deploy.
+function removeStaleBuilds(log) {
+    for (const name of fs.readdirSync(root)) {
+        if (
+            name.startsWith('.next-old') ||
+            name.startsWith('.next-del') ||
+            name === '.deploy-staging'
+        ) {
+            try {
+                fs.rmSync(path.join(root, name), { recursive: true, force: true })
+                log.push(`removed ${name}`)
+            } catch (err) {
+                log.push(`kept ${name} (${err.message})`)
+            }
+        }
+    }
+}
+
+// iisnode recycles the process when a watched file (web.config or any root
+// *.js like server.js) changes. Copying these DURING the deploy would recycle
+// mid-work and drop the response, so they are deferred until after the success
+// response has flushed, then written atomically (temp + rename).
+const WATCHED = ['server.js', 'web.config']
+
+function deploy(res) {
+    const log = []
+    const zip = path.join(root, 'deploy.zip')
+    if (!fs.existsSync(zip)) {
+        res.statusCode = 404
+        res.end('no deploy.zip')
+        return
+    }
+    removeStaleBuilds(log)
+
+    const staging = path.join(root, '.deploy-staging')
+    fs.rmSync(staging, { recursive: true, force: true })
+    fs.mkdirSync(staging, { recursive: true })
+    extract(zip, staging)
+    log.push('extracted deploy.zip')
+
+    const liveNext = path.join(root, '.next')
+    if (fs.existsSync(liveNext)) {
+        fs.renameSync(liveNext, path.join(root, `.next-del-${Date.now()}`))
+    }
+    fs.renameSync(path.join(staging, '.next'), liveNext)
+    log.push('.next swapped')
+
+    for (const name of fs.readdirSync(staging)) {
+        if (WATCHED.includes(name)) continue
+        fs.cpSync(path.join(staging, name), path.join(root, name), {
+            recursive: true,
+            force: true,
+        })
+    }
+    fs.rmSync(zip, { force: true })
+    log.push('runtime files copied')
+
+    res.end(log.join('\n') + '\ndeployed ok, recycling')
+
+    // Deferred: watched files last, so iisnode recycles exactly once into the
+    // new build+server AFTER the CI success response above has been sent.
+    setTimeout(() => {
+        try {
+            for (const name of WATCHED) {
+                const from = path.join(staging, name)
+                if (!fs.existsSync(from)) continue
+                const dest = path.join(root, name)
+                const tmp = dest + '.deploytmp'
+                fs.copyFileSync(from, tmp)
+                fs.renameSync(tmp, dest)
+            }
+            const cfg = path.join(root, 'web.config')
+            const now = new Date()
+            fs.utimesSync(cfg, now, now)
+            fs.rmSync(staging, { recursive: true, force: true })
+        } catch (err) {
+            console.error('post-deploy recycle step failed:', err)
+        }
+    }, 750)
+}
+
+let handleNext = null
+let nextError = null
+
+createServer((req, res) => {
+    const url = new URL(req.url, 'http://localhost')
+    if (url.pathname === '/__deploy') {
+        if (!tokenOk(url)) {
+            res.statusCode = 403
+            res.end('forbidden')
+            return
+        }
+        try {
+            deploy(res)
+        } catch (err) {
+            res.statusCode = 500
+            res.end(`deploy failed: ${err.message}`)
+        }
+        return
+    }
+    if (!handleNext) {
+        res.statusCode = 503
+        res.end(nextError ? `app failed to start: ${nextError.message}` : 'app starting')
+        return
+    }
+    handleNext(req, res)
+}).listen(process.env.PORT || 3000)
+
+try {
+    const next = require('next')
+    const app = next({ dev: false })
+    app.prepare()
+        .then(() => {
+            handleNext = app.getRequestHandler()
+        })
+        .catch((err) => {
+            nextError = err
+            console.error('Failed to start Next.js server:', err)
+        })
+} catch (err) {
+    nextError = err
+    console.error('Failed to load Next.js:', err)
+}

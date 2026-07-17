@@ -53,3 +53,6 @@ next-env.d.ts
 .velite/
 public/velite/
 .tmp-shots/
+
+# local deploy secrets (FTP creds, server root)
+.deploy.local
