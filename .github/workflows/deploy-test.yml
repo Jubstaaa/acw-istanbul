@@ -26,6 +26,14 @@ jobs:
       - name: Install deps
         run: npm install --include=dev
 
+      # Blog SSG (generateStaticParams) build sırasında SQLite DB'ye ihtiyaç duyuyor;
+      # DB gitignored, sunucudan çekiyoruz. Media build'de gerekmiyor (runtime).
+      - name: Fetch Payload SQLite DB from server
+        run: |
+          mkdir -p payload-data
+          curl -sS -u "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" "ftp://${{ secrets.FTP_SERVER }}/httpdocs/payload-data/acw.db" -o payload-data/acw.db
+          ls -la payload-data
+
       - name: Build (webpack — turbopack prerender'da patlıyor)
         run: npx next build --webpack
         env:
