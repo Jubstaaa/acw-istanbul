@@ -56,7 +56,11 @@ function removeStaleBuilds(log) {
         if (
             name.startsWith('.next-old') ||
             name.startsWith('.next-del') ||
-            name === '.deploy-staging'
+            name === '.deploy-staging' ||
+            // iisnode stdout/stderr logs are served as static files by web.config
+            // (info leak) — the app-pool identity owns them, so drop them here.
+            name === 'iisnode' ||
+            name === 'iisnode-logs'
         ) {
             try {
                 fs.rmSync(path.join(root, name), { recursive: true, force: true })
@@ -157,6 +161,12 @@ createServer((req, res) => {
     }
     handleNext(req, res)
 }).listen(process.env.PORT || 3000)
+
+// Best-effort cleanup on every boot: old builds and web-served iisnode logs
+// that the FTP user can't delete (owned by the app-pool identity that runs us).
+try {
+    removeStaleBuilds([])
+} catch {}
 
 try {
     const next = require('next')
