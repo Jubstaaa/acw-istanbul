@@ -4,10 +4,13 @@ name: Deploy to test (Plesk/FTP)
 # node_modules SUNUCUDA kalır (win32 native: sharp/@libsql). Sadece kaynak + .next gider.
 # Bağımlılık değişirse (package.json) sunucuda bir kez `npm install` gerekir.
 
+# NOT: FTP dosya-dosya sync bu app için uygun değil — Next .next'i binlerce minik
+# .segments klasörü üretiyor, FTP her birini tek tek yaratınca 50dk+ sürüyor.
+# Bu yüzden otomatik push tetiği KAPALI; deploy şimdilik manuel (build→zip→FTP→
+# Plesk File Manager extract→restart) veya zip+sunucu-tarafı unzip ile yapılmalı.
+# Otomatik CI için SSH ya da bir server-side unzip (ör. PHP) gerekiyor.
 on:
   workflow_dispatch:
-  push:
-    branches: [feat/eski-tasarim]
 
 concurrency:
   group: deploy-test
