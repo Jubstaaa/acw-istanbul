@@ -62,7 +62,7 @@ export default async function ReferencesPage({ params }: { params: Promise<{ loc
                                     target="_blank"
                                     rel="noopener noreferrer nofollow"
                                     title={logo.name}
-                                    className="group border-brand/0 hover:border-brand flex h-28 items-center justify-center rounded-2xl border-2 bg-white p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl md:h-[150px]"
+                                    className="group flex h-28 items-center justify-center rounded-2xl border-2 border-transparent bg-white p-6 transition-all duration-300 hover:-translate-y-2 hover:border-[#da251c] hover:shadow-xl md:h-[150px]"
                                 >
                                     <div className="relative h-16 w-full md:h-20">
                                         <Image

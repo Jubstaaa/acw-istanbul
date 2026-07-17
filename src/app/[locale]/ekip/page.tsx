@@ -43,6 +43,7 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
                 locale={locale}
                 title={locale === 'en' ? 'Our Team' : 'Ekibimiz'}
                 subtitle={SUBTITLE[locale]}
+                variant="cards"
             />
             <CTA locale={locale} />
         </>
