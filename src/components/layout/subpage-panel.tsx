@@ -49,7 +49,7 @@ export function SubpagePanel({ children, heading, headingClassName, beforeCard, 
 
                 <Reveal
                     delay={0.08}
-                    className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-2xl backdrop-blur-xl md:rounded-[30px] md:p-12"
+                    className="rounded-2xl border border-white/10 bg-ink-900/80 p-6 shadow-[0_40px_100px_rgba(0,0,0,0.5)] backdrop-blur-xl md:rounded-[35px] md:p-[60px]"
                 >
                     {heading && (
                         <div className="mb-8 flex items-center gap-4 md:mb-10">
