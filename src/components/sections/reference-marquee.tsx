@@ -25,9 +25,10 @@ export function ReferenceMarquee({ locale }: { locale: Locale }) {
     return (
         <section
             id="referanslar"
-            className="bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-black bg-cover bg-left bg-no-repeat py-16 text-white md:py-24"
+            className="relative bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-black bg-cover bg-left bg-no-repeat py-16 text-white md:py-24"
         >
-            <div className="container-x">
+            <div className="pointer-events-none absolute inset-0 bg-ink-950/80" />
+            <div className="container-x relative z-10">
                 <Reveal>
                     <h2 className="divider-line w-full pb-3 text-[24px] leading-[30px] text-brand uppercase md:text-[32px]">
                         {title}
