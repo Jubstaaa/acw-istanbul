@@ -1,12 +1,10 @@
-@import 'tailwindcss';
-
-/* Without a .git dir on the server, Tailwind auto-scans .next build output
-   (which has HTML-escaped class strings) -> broken url(&#x27;...) rules.
-   Exclude build/output dirs explicitly so this never happens. */
-@source not "../../.next";
-@source not "../../out";
-@source not "../../build";
-@source not "../../media";
+/* source(none) disables Tailwind's automatic source detection entirely.
+   Without a .git dir on the server, auto-detection scans stale build output
+   (.next-old etc.) whose HTML-escaped class strings (bg-[url(&#x27;...&#x27;)])
+   produce broken url() rules -> webpack "Cannot find module './&'".
+   Whitelist src only; never blacklist server junk dirs one by one. */
+@import 'tailwindcss' source(none);
+@source "../../src";
 
 @theme {
     /* Brand (legacy ACW yellow) */
