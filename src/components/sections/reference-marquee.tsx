@@ -19,7 +19,7 @@ export function ReferenceMarquee({ locale }: { locale: Locale }) {
         >
             <div className="container-x">
                 <Reveal>
-                    <h2 className="divider-line w-full pb-3 text-[24px] font-bold text-brand uppercase md:text-[32px]">
+                    <h2 className="divider-line w-full pb-3 text-[24px] leading-[30px] text-brand uppercase md:text-[32px]">
                         {title}
                     </h2>
                     <p className="mt-4 max-w-xl text-[13px] leading-6 text-muted md:text-base">

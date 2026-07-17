@@ -25,11 +25,11 @@ export function PostCard({ post, locale }: { post: PostMeta; locale: Locale }) {
 
                 <div className="absolute inset-x-0 bottom-0 p-5">
                     {post.categoryNames[0] && (
-                        <span className="text-brand text-[11px] font-bold tracking-wider uppercase">
+                        <span className="text-brand text-[11px] leading-[1.6] uppercase">
                             {post.categoryNames[0]}
                         </span>
                     )}
-                    <h3 className="mt-1.5 line-clamp-2 text-base leading-snug font-bold text-white">
+                    <h3 className="mt-1.5 line-clamp-2 text-[20.8px] leading-[16px] font-medium text-white">
                         {post.title}
                     </h3>
                     <span className="border-brand mt-3 inline-flex items-center gap-1 border-b-2 pb-0.5 text-xs font-semibold text-white transition-transform group-hover:translate-x-0.5">
@@ -38,7 +38,7 @@ export function PostCard({ post, locale }: { post: PostMeta; locale: Locale }) {
                 </div>
             </div>
 
-            <div className="text-ink-400 mt-4 flex items-center gap-3 text-xs font-medium">
+            <div className="text-ink-400 mt-4 flex items-center gap-3 text-[10px] leading-[1.6]">
                 <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
             </div>
         </Link>

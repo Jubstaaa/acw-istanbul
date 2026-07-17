@@ -109,7 +109,7 @@ function Widget({ title, children }: { title: string; children: React.ReactNode 
         <section className="border-ink-900/10 rounded-2xl border p-6">
             <h2 className="mb-4 flex items-center gap-3">
                 <span className="bg-brand h-5 w-1.5 shrink-0 rounded-full" />
-                <span className="text-ink-900 text-xs font-bold tracking-wider uppercase">{title}</span>
+                <span className="text-ink-900 text-[14.4px] leading-[1.4] font-bold tracking-[1px] uppercase">{title}</span>
             </h2>
             {children}
         </section>

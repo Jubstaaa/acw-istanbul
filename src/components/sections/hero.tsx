@@ -127,7 +127,7 @@ export function Hero({ locale }: { locale: Locale }) {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                    className="mx-auto inline-block border-b-0 text-[18px] leading-[30px] tracking-[2px] uppercase min-[600px]:border-b min-[600px]:border-white min-[600px]:text-base min-[600px]:leading-normal"
+                    className="mx-auto inline-block border-b-0 text-[18px] leading-[30px] tracking-[2px] uppercase min-[600px]:border-b min-[600px]:border-white min-[600px]:text-base min-[600px]:leading-[42px]"
                 >
                     {brand}
                     <span>♥</span>
@@ -146,7 +146,7 @@ export function Hero({ locale }: { locale: Locale }) {
                             <p className="text-2xl leading-tight text-white min-[600px]:text-[64px] min-[600px]:leading-[64px]">
                                 {quote.text[locale]}
                             </p>
-                            <span className="text-brand-gold mt-2 block text-[18px] min-[600px]:text-[32px]">
+                            <span className="text-brand-gold mt-2 block text-[18px] min-[600px]:text-[32px] min-[600px]:leading-[64px]">
                                 {`"${quote.author[locale]}"`}
                             </span>
                         </motion.div>
@@ -160,7 +160,7 @@ export function Hero({ locale }: { locale: Locale }) {
                         <li key={item.href}>
                             <Link
                                 href={item.href}
-                                className="text-xs text-white/90 uppercase hover:text-white hover:underline"
+                                className="text-base leading-[25.6px] text-white/90 uppercase hover:text-white hover:underline"
                             >
                                 {item.label[locale]}
                             </Link>

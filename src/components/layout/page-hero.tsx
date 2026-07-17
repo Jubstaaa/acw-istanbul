@@ -9,6 +9,7 @@ interface PageHeroProps {
     description?: string
     children?: ReactNode
     className?: string
+    titleClassName?: string
 }
 
 const breadcrumbCopy = {
@@ -16,7 +17,7 @@ const breadcrumbCopy = {
     en: { home: 'Home', current: 'Details' },
 }
 
-export async function PageHero({ title, description, children, className }: PageHeroProps) {
+export async function PageHero({ title, description, children, className, titleClassName }: PageHeroProps) {
     const locale = (await getLocale()) as keyof typeof breadcrumbCopy
     const t = breadcrumbCopy[locale] ?? breadcrumbCopy.tr
 
@@ -33,7 +34,12 @@ export async function PageHero({ title, description, children, className }: Page
             <div className="bg-ink-950/75 pointer-events-none absolute inset-0" />
 
             <div className="container-x relative pt-36 pb-8 md:pb-10">
-                <h1 className="font-display text-2xl font-extrabold tracking-tight uppercase md:text-4xl">
+                <h1
+                    className={cn(
+                        'font-display text-2xl font-black tracking-tight uppercase md:text-[41.6px] md:leading-[49.92px]',
+                        titleClassName
+                    )}
+                >
                     {title}
                 </h1>
                 <nav aria-label="breadcrumb" className="mt-3 flex items-center gap-2 text-sm md:mt-4">

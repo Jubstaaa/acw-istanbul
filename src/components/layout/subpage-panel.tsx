@@ -2,10 +2,12 @@ import type { ReactNode } from 'react'
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import { Reveal } from '@/components/ui/reveal'
+import { cn } from '@/lib/utils'
 
 interface SubpagePanelProps {
     children: ReactNode
     heading?: ReactNode
+    headingClassName?: string
     beforeCard?: ReactNode
     after?: ReactNode
 }
@@ -19,7 +21,7 @@ interface SubpagePanelProps {
 // the logo and the glass card instead — the [service] pages' own yellow-bar
 // title sits there, outside the card. `after` renders below the card but
 // still inside the panel (e.g. referanslar's logo grid).
-export function SubpagePanel({ children, heading, beforeCard, after }: SubpagePanelProps) {
+export function SubpagePanel({ children, heading, headingClassName, beforeCard, after }: SubpagePanelProps) {
     return (
         <section className="panel bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-black py-16 text-white md:py-24">
             <div className="bg-ink-950/80 pointer-events-none absolute inset-0" />
@@ -52,7 +54,12 @@ export function SubpagePanel({ children, heading, beforeCard, after }: SubpagePa
                     {heading && (
                         <div className="mb-8 flex items-center gap-4 md:mb-10">
                             <span className="bg-brand h-10 w-1.5 shrink-0 rounded-full md:h-14" />
-                            <h2 className="text-brand font-display text-2xl font-extrabold uppercase md:text-4xl">
+                            <h2
+                                className={cn(
+                                    'text-brand font-display text-2xl font-black uppercase md:text-[40px] md:leading-[48px]',
+                                    headingClassName
+                                )}
+                            >
                                 {heading}
                             </h2>
                         </div>

@@ -41,7 +41,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
 
                 <div className="container-x relative grid gap-8 lg:grid-cols-[1fr_1.5fr] lg:items-start">
                     <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl md:rounded-[30px] md:p-10">
-                        <h2 className="font-display text-2xl font-extrabold uppercase md:text-4xl">
+                        <h2 className="font-display text-2xl font-black uppercase md:text-[40px] md:leading-[48px]">
                             {t('heroTitle')}
                         </h2>
                         <p className="mt-3 text-white/70">{t('heroSubtitle')}</p>

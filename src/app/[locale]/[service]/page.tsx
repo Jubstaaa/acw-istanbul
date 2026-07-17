@@ -104,7 +104,7 @@ export default async function ServicePage({
                 beforeCard={
                     <Reveal className="mb-8 flex items-center gap-4 md:mb-10">
                         <span className="bg-brand h-10 w-1.5 shrink-0 rounded-full md:h-14" />
-                        <h2 className="text-brand font-display text-2xl font-extrabold uppercase md:text-4xl">
+                        <h2 className="text-brand font-display text-2xl font-black uppercase md:text-[40px] md:leading-[48px]">
                             {title}
                         </h2>
                     </Reveal>
@@ -115,12 +115,12 @@ export default async function ServicePage({
                 </div>
 
                 {subtitle && (
-                    <h3 className="mb-6 text-xl leading-snug font-extrabold text-white md:text-2xl">
+                    <h3 className="mb-6 text-xl leading-snug font-extrabold text-white md:text-[28.8px] md:leading-[37.44px]">
                         {subtitle}
                     </h3>
                 )}
 
-                <div className="space-y-5 text-[15px] leading-[1.9] text-white/85 md:text-[17px]">
+                <div className="space-y-5 text-[15px] leading-[1.6] text-white/85 md:text-[17px]">
                     {introParagraphs.map((p, i) => (
                         <p key={i}>{p}</p>
                     ))}
@@ -137,7 +137,7 @@ export default async function ServicePage({
                                     {heading}
                                 </h3>
                             )}
-                            <div className="space-y-4 text-[15px] leading-[1.9] text-white/85 md:text-[17px]">
+                            <div className="space-y-4 text-[15px] leading-[1.6] text-white/85 md:text-[17px]">
                                 {paragraphs.map((p, j) => (
                                     <p key={j} className="whitespace-pre-line">
                                         {p}
@@ -151,7 +151,7 @@ export default async function ServicePage({
                 {features.length > 0 && (
                     <div className="border-brand/60 bg-brand/5 mt-10 space-y-3 rounded-xl border-l-4 p-5 md:p-6">
                         {features.map((f, i) => (
-                            <p key={i} className="flex gap-3 text-[15px] leading-[1.8] text-white/90">
+                            <p key={i} className="flex gap-3 text-[16px] leading-[1.6] text-white/90">
                                 <Check className="text-brand mt-1 size-4 shrink-0" />
                                 <span>{f}</span>
                             </p>

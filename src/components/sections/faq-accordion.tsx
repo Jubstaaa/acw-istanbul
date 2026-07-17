@@ -112,7 +112,7 @@ export function FaqAccordion({ items, locale, variant = 'light' }: FaqAccordionP
                             className={cn(
                                 'group flex w-full items-center justify-between gap-6 py-5 text-left transition-colors',
                                 dark
-                                    ? cn('text-[15px] font-medium md:text-lg', isOpen ? 'text-brand' : 'text-muted hover:text-brand')
+                                    ? cn('text-[15px] font-normal md:text-[20px]', isOpen ? 'text-brand' : 'text-muted hover:text-brand')
                                     : 'py-6'
                             )}
                         >
@@ -179,10 +179,10 @@ export function FaqAccordion({ items, locale, variant = 'light' }: FaqAccordionP
             <div className="container-x">
                 <div className="mx-auto max-w-3xl">
                     <Reveal>
-                        <h2 className="divider-line w-full pb-3 text-[24px] font-bold text-brand uppercase md:text-[32px]">
+                        <h2 className="divider-line w-full pb-3 text-[24px] leading-[30px] text-brand uppercase md:text-[32px]">
                             {title}
                         </h2>
-                        <p className="mt-4 text-[15px] text-white md:text-lg">{SUBTITLE[locale ?? 'tr']}</p>
+                        <p className="mt-4 text-[15px] leading-[24px] text-white md:text-[23px]">{SUBTITLE[locale ?? 'tr']}</p>
                     </Reveal>
 
                     <div className="mt-8">{list}</div>

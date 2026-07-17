@@ -65,7 +65,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
 
                 <div className="mt-10 grid gap-10 lg:grid-cols-[2fr_1fr] lg:divide-x lg:divide-white/10">
                     <div className="lg:pr-10">
-                        <h3 className="text-ink-200 text-2xl">&quot;{t('callUs')}&quot;</h3>
+                        <h3 className="text-ink-200 text-2xl font-bold">&quot;{t('callUs')}&quot;</h3>
 
                         <div className="text-brand mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-xl font-extrabold">
                             <Phone className="size-4 shrink-0" />

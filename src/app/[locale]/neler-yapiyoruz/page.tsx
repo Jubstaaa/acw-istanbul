@@ -68,7 +68,7 @@ export default async function WhatWeDoPage({ params }: { params: Promise<{ local
                     >
                         <div className="mb-6 flex items-center gap-4">
                             <span className="bg-brand h-10 w-1.5 shrink-0 rounded-full md:h-14" />
-                            <h2 className="text-brand font-display text-2xl font-extrabold uppercase md:text-4xl">
+                            <h2 className="text-brand font-display text-2xl font-black uppercase md:text-[40px] md:leading-[48px]">
                                 {heading}
                             </h2>
                         </div>
@@ -81,7 +81,7 @@ export default async function WhatWeDoPage({ params }: { params: Promise<{ local
                             paragraphs={paragraphs}
                             leadLine={(_lines, i) => whatWeDoLeadLines[i] ?? []}
                             leadClassName="text-brand block font-bold"
-                            className="space-y-4 text-[15px] leading-[1.9] text-white/85 md:text-[17px]"
+                            className="space-y-4 text-[15px] leading-[1.6] text-white/85 md:text-[17px]"
                         />
                     </Reveal>
 

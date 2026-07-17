@@ -77,8 +77,8 @@
     h3,
     h4 {
         font-family: var(--font-display);
-        font-weight: 700;
-        letter-spacing: -0.02em;
+        font-weight: 400;
+        letter-spacing: normal;
         text-wrap: balance;
     }
 
@@ -175,13 +175,14 @@
 
     .prose-acw {
         width: 100%;
-        font-size: 1.0625rem;
-        line-height: 1.8;
+        font-size: 0.9375rem;
+        line-height: 1.6;
         color: var(--color-ink-700);
     }
     .prose-acw h2 {
-        font-size: 1.5rem;
-        font-weight: 800;
+        font-size: 1.3rem;
+        font-weight: 500;
+        line-height: 1.4;
         color: var(--color-ink-950);
         margin-top: 2.75rem;
         margin-bottom: 1.1rem;

@@ -81,7 +81,7 @@ export default async function ReferencesPage({ params }: { params: Promise<{ loc
             >
                 <LeadParagraphs
                     paragraphs={INTRO[locale]}
-                    className="space-y-5 text-[15px] leading-[1.9] text-white/85 md:text-[17px]"
+                    className="space-y-5 text-[15px] leading-[1.6] text-white/85 md:text-[17px]"
                     leadClassName="text-brand block font-bold"
                     leadLine={(_lines, i) => (i === 2 ? 1 : 0)}
                 />

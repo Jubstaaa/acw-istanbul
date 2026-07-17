@@ -28,7 +28,7 @@ export function TeamGrid({ locale, title, subtitle }: TeamGridProps) {
     return (
         <section id="ekip" className="bg-ink-900 py-16 text-white md:py-20">
             <div className="container-x">
-                <h2 className="divider-line w-full pb-3 text-[24px] font-bold text-brand uppercase md:text-[32px]">
+                <h2 className="divider-line w-full pb-3 text-[24px] leading-[30px] text-brand uppercase md:text-[32px]">
                     {heading}
                 </h2>
                 {subtitle && <p className="mt-4 max-w-xl text-[13px] leading-6 text-muted md:text-base">{subtitle}</p>}
@@ -51,8 +51,8 @@ export function TeamGrid({ locale, title, subtitle }: TeamGridProps) {
                                         </div>
                                     )}
                                 </div>
-                                <h3 className="mt-4 text-[13px]">
-                                    <strong className="block font-bold text-brand">{pick(m.role, locale)}</strong>
+                                <h3 className="mt-4 text-base">
+                                    <strong className="block font-normal text-brand">{pick(m.role, locale)}</strong>
                                     <span className="block text-white">{m.name}</span>
                                 </h3>
                                 <p className="mt-2 text-[13px] leading-relaxed text-white/80">

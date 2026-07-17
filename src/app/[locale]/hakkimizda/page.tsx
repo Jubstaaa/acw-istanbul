@@ -34,10 +34,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <>
             <PageHero title={locale === 'en' ? 'About Us' : 'Hakkımızda'} />
 
-            <SubpagePanel heading={pick(content.about.title, locale)}>
+            <SubpagePanel
+                heading={pick(content.about.title, locale)}
+                headingClassName="md:text-[50px] md:leading-[45px]"
+            >
                 <LeadParagraphs
                     paragraphs={paragraphs}
-                    className="space-y-5 text-[15px] leading-[1.9] text-white/85 md:text-[17px]"
+                    className="space-y-5 text-[15px] leading-[1.6] font-light text-white/85 md:text-[17px]"
                     leadClassName="text-brand block font-bold"
                 />
 

@@ -65,7 +65,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
         <>
             <PageHero title={title} />
             <SubpagePanel heading={title}>
-                <div className="space-y-5 text-[15px] leading-[1.8] whitespace-pre-line text-white/85 md:text-base">
+                <div className="space-y-5 text-[15px] leading-[1.6] whitespace-pre-line text-white/85 md:text-base">
                     {blocks.map((block, i) => {
                         if (block.type === 'heading') {
                             return (
