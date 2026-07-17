@@ -1,5 +1,10 @@
 @import 'tailwindcss';
 
+/* Only scan real source. Without a .git dir on the server, Tailwind's auto
+   content-detection would otherwise scan .next build output (which contains
+   HTML-escaped class strings) and emit broken url(&#x27;...) rules. */
+@source "../**/*.{ts,tsx}";
+
 @theme {
     /* Brand (legacy ACW yellow) */
     --color-brand: #ffff00;
