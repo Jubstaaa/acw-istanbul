@@ -39,6 +39,9 @@ export default buildConfig({
                 user: process.env.SMTP_USER,
                 pass: process.env.SMTP_PASS,
             },
+            // Self-hosted Plesk mail has no valid public cert; accept it so
+            // STARTTLS doesn't fail on hostname/self-signed mismatch.
+            tls: { rejectUnauthorized: false },
         },
     }),
     collections: [Posts, Categories, Media, Users],
