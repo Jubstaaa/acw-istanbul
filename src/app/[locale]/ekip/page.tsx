@@ -25,6 +25,11 @@ export async function generateMetadata({
     }
 }
 
+const SUBTITLE = {
+    tr: 'Yaratıcı beyinler, stratejik düşünürler.',
+    en: 'Creative minds, strategic thinkers.',
+}
+
 export default async function TeamPage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale: raw } = await params
     const locale = raw as Locale
@@ -33,10 +38,12 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
     return (
         <>
             <JsonLd data={teamSchema(locale, teamData)} />
-            <PageHero title={locale === 'en' ? 'Team' : 'Ekip'} />
-            <section className="container-x py-20 md:py-28">
-                <TeamGrid locale={locale} />
-            </section>
+            <PageHero title={locale === 'en' ? 'Our Creative Team' : 'Yaratıcı Ekibimiz'} />
+            <TeamGrid
+                locale={locale}
+                title={locale === 'en' ? 'Our Team' : 'Ekibimiz'}
+                subtitle={SUBTITLE[locale]}
+            />
             <CTA locale={locale} />
         </>
     )

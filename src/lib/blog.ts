@@ -46,7 +46,6 @@ export interface PostMeta {
     categoryNames: string[]
     tags: string[]
     cover: string | null
-    readingMinutes: number
 }
 
 export interface Post extends PostMeta {
@@ -76,7 +75,6 @@ function mediaPath(cover: MediaDoc | string | null | undefined): string | null {
 
 function toMeta(doc: PostDoc): PostMeta {
     const cats = Array.isArray(doc.categories) ? doc.categories : []
-    const words = plaintext(doc.content).trim().split(/\s+/).filter(Boolean).length
     return {
         title: doc.title,
         slug: doc.slug,
@@ -90,7 +88,6 @@ function toMeta(doc: PostDoc): PostMeta {
             .filter((n): n is string => Boolean(n)),
         tags: doc.tags ?? [],
         cover: mediaPath(doc.cover),
-        readingMinutes: Math.max(1, Math.round(words / 200)),
     }
 }
 
@@ -116,6 +113,41 @@ export async function getAllPosts(): Promise<PostMeta[]> {
     return loadAllMeta()
 }
 
+// Matches the old WordPress theme's posts-per-page (10 per `/blog/` and `/blog/page/N/`).
+export const POSTS_PER_PAGE = 10
+
+export interface PostsPage {
+    posts: PostMeta[]
+    page: number
+    totalPages: number
+    totalDocs: number
+}
+
+async function loadPostsPage(page: number): Promise<PostsPage> {
+    const payload = await db()
+    const res = await payload.find({
+        collection: 'posts',
+        where: { _status: { equals: 'published' } },
+        depth: 1,
+        limit: POSTS_PER_PAGE,
+        page,
+        sort: '-publishedAt',
+    })
+    return {
+        posts: (res.docs as unknown as PostDoc[]).map(toMeta),
+        page: res.page ?? page,
+        totalPages: res.totalPages,
+        totalDocs: res.totalDocs,
+    }
+}
+
+// Cached per page; invalidated via revalidateTag(POSTS_TAG).
+const cachedPostsPage = unstable_cache(loadPostsPage, ['blog-posts-page'], { tags: [POSTS_TAG] })
+
+export async function getPostsPage(page: number): Promise<PostsPage> {
+    return cachedPostsPage(page)
+}
+
 export async function getPostSlugs(): Promise<string[]> {
     return (await loadAllMeta()).map((p) => p.slug)
 }
@@ -137,6 +169,26 @@ export async function getPostsByCategory(categorySlug: string): Promise<PostMeta
     return (await getAllPosts()).filter((p) => p.categories.includes(categorySlug))
 }
 
+export interface CategoryPostsPage {
+    posts: PostMeta[]
+    page: number
+    totalPages: number
+    totalDocs: number
+}
+
+// Paged variant of getPostsByCategory, mirroring getPostsPage's shape so the
+// category archive can paginate by path segment the same way the blog list does.
+export async function getPostsByCategoryPage(
+    categorySlug: string,
+    page: number
+): Promise<CategoryPostsPage> {
+    const all = await getPostsByCategory(categorySlug)
+    const totalDocs = all.length
+    const totalPages = Math.max(1, Math.ceil(totalDocs / POSTS_PER_PAGE))
+    const posts = all.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE)
+    return { posts, page, totalPages, totalDocs }
+}
+
 export async function getRelatedPosts(slug: string, limit = 3): Promise<PostMeta[]> {
     const [current, all] = await Promise.all([getPost(slug), getAllPosts()])
     if (!current) return []
@@ -149,6 +201,33 @@ export async function getRelatedPosts(slug: string, limit = 3): Promise<PostMeta
         .sort((a, b) => b.score - a.score || +new Date(b.post.date) - +new Date(a.post.date))
         .slice(0, limit)
         .map((s) => s.post)
+}
+
+// Sidebar "SON YAZILARIMIZ" widget — reuses the already-cached all-posts list.
+export async function getRecentPosts(limit = 5): Promise<PostMeta[]> {
+    return (await getAllPosts()).slice(0, limit)
+}
+
+export interface TagCount {
+    tag: string
+    count: number
+}
+
+// Sidebar "ETİKET BULUTU" widget — aggregated from real post tags (no fabricated data).
+// Keeps the most-used tags, then sorts alphabetically for display (matches WP's
+// default tag-cloud behaviour: selection by frequency, display by name).
+export async function getTagCloud(limit = 40): Promise<TagCount[]> {
+    const posts = await getAllPosts()
+    const counts = new Map<string, number>()
+    for (const post of posts) {
+        for (const tag of post.tags) {
+            counts.set(tag, (counts.get(tag) ?? 0) + 1)
+        }
+    }
+    return Array.from(counts, ([tag, count]) => ({ tag, count }))
+        .sort((a, b) => b.count - a.count)
+        .slice(0, limit)
+        .sort((a, b) => a.tag.localeCompare(b.tag, 'tr'))
 }
 
 export async function getCategoriesWithCounts(): Promise<Category[]> {
@@ -165,6 +244,25 @@ export async function getCategoriesWithCounts(): Promise<Category[]> {
             count: posts.filter((p) => p.categories.includes(c.slug)).length,
         }))
         .filter((c) => c.count > 0)
+}
+
+// Blog list hero — old theme's `#category-random-carousel` picked one random post
+// per category on every request. We render statically, so instead we pick the
+// newest covered post per category (real content, deterministic across builds).
+export async function getFeaturedByCategory(): Promise<PostMeta[]> {
+    const [categories, posts] = await Promise.all([getCategoriesWithCounts(), getAllPosts()])
+    const used = new Set<string>()
+    const featured: PostMeta[] = []
+    for (const category of categories) {
+        const post = posts.find(
+            (p) => p.cover && p.categories.includes(category.slug) && !used.has(p.slug)
+        )
+        if (post) {
+            used.add(post.slug)
+            featured.push(post)
+        }
+    }
+    return featured
 }
 
 export interface PostSearchResult {
@@ -217,4 +315,9 @@ export async function searchPosts(query: string, limit = 3): Promise<PostSearchR
         .sort((a, b) => b.score - a.score)
         .slice(0, limit)
         .map((s) => ({ title: s.d.title, slug: s.d.slug, text: s.d.body.slice(0, 1800) }))
+}
+
+export const categoryPageCopy = {
+    tr: { empty: 'Bu kategoride henüz yazı yok.', pagination: 'Sayfalandırma' },
+    en: { empty: 'No posts in this category yet.', pagination: 'Pagination' },
 }

@@ -10,7 +10,7 @@ import { makeCareerSchema, type CareerInput } from '@/lib/career-schema'
 import { cn } from '@/lib/utils'
 
 const inputClass =
-    'w-full rounded-xl border border-ink-900/15 bg-white px-4 py-3 text-[0.95rem] text-ink-900 outline-none transition-colors placeholder:text-ink-400 focus:border-ink-900'
+    'w-full rounded-lg border border-ink-900/15 bg-white px-4 py-3.5 text-[0.95rem] text-ink-900 outline-none transition-colors placeholder:text-ink-400 focus:border-brand focus:ring-4 focus:ring-brand/10'
 
 const t = {
     name: { tr: 'Adınız Soyadınız', en: 'Full Name' },
@@ -54,8 +54,8 @@ export function CareerForm({ locale }: { locale: Locale }) {
 
     if (isSubmitSuccessful && !errors.root) {
         return (
-            <div className="border-brand/40 bg-brand/10 flex flex-col items-center justify-center rounded-2xl border p-10 text-center">
-                <CheckCircle2 className="text-ink-900 size-12" />
+            <div className="border-brand/40 flex flex-col items-center justify-center rounded-2xl border bg-white p-10 text-center shadow-xl shadow-ink-900/10 md:rounded-[28px]">
+                <CheckCircle2 className="text-brand-gold size-12" />
                 <p className="text-ink-900 mt-4 text-lg font-semibold">{t.success[locale]}</p>
             </div>
         )
@@ -64,7 +64,7 @@ export function CareerForm({ locale }: { locale: Locale }) {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="border-ink-900/10 bg-paper grid gap-4 rounded-2xl border p-6 sm:grid-cols-2 md:p-8"
+            className="grid gap-5 rounded-2xl bg-white p-6 shadow-xl shadow-ink-900/10 sm:grid-cols-2 md:rounded-[28px] md:p-10"
         >
             <Field label={t.name[locale]} error={errors.ad}>
                 <input className={inputClass} {...register('ad')} />
@@ -81,15 +81,15 @@ export function CareerForm({ locale }: { locale: Locale }) {
                         {t.select[locale]}
                     </option>
                     {hrPositions.map((p) => (
-                        <option key={p} value={p}>
-                            {p}
+                        <option key={p.value} value={p.value}>
+                            {p.label[locale]}
                         </option>
                     ))}
                 </select>
             </Field>
 
             <Field label={t.cv[locale]} error={errors.cv} className="sm:col-span-2">
-                <label className="border-ink-900/15 flex cursor-pointer items-center gap-3 rounded-xl border bg-white p-2 pr-4">
+                <label className="border-ink-900/15 flex cursor-pointer items-center gap-3 rounded-lg border bg-white p-2 pr-4">
                     <span className="bg-ink-900 hover:bg-ink-800 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition-colors">
                         <Upload className="size-4" />
                         {t.choose[locale]}
@@ -114,7 +114,7 @@ export function CareerForm({ locale }: { locale: Locale }) {
                 <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="bg-ink-900 hover:bg-ink-800 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full font-semibold text-white transition-colors disabled:opacity-60"
+                    className="bg-ink-900 hover:bg-ink-800 inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold tracking-wide uppercase text-white transition-colors disabled:opacity-60"
                 >
                     {isSubmitting ? t.sending[locale] : t.submit[locale]}
                     {!isSubmitting && <Send className="size-4" />}

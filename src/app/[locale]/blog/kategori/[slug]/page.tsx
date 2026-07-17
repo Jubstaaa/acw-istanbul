@@ -2,13 +2,18 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { routing, type Locale } from '@/i18n/routing'
-import { getCategoriesWithCounts, getPostsByCategory } from '@/lib/blog'
+import {
+    categoryPageCopy,
+    getCategoriesWithCounts,
+    getPostsByCategoryPage,
+    getRecentPosts,
+    getTagCloud,
+} from '@/lib/blog'
 import { blogAlternates } from '@/lib/seo'
 import { breadcrumbSchema } from '@/lib/schema'
 import { JsonLd } from '@/components/seo/json-ld'
 import { PageHero } from '@/components/layout/page-hero'
-import { PostCard } from '@/components/blog/post-card'
-import { Reveal } from '@/components/ui/reveal'
+import { CategoryIndex } from '@/components/blog/category-index'
 
 export async function generateStaticParams() {
     return (await getCategoriesWithCounts()).map((c) => ({
@@ -42,7 +47,14 @@ export default async function CategoryPage({
     const cat = (await getCategoriesWithCounts()).find((c) => c.slug === slug)
     if (!cat) notFound()
     setRequestLocale(locale)
-    const posts = await getPostsByCategory(slug)
+    const t = categoryPageCopy[locale] ?? categoryPageCopy.tr
+
+    const [{ posts, totalPages, totalDocs }, categories, recentPosts, tags] = await Promise.all([
+        getPostsByCategoryPage(slug, 1),
+        getCategoriesWithCounts(),
+        getRecentPosts(),
+        getTagCloud(),
+    ])
 
     return (
         <>
@@ -54,22 +66,26 @@ export default async function CategoryPage({
                 ])}
             />
             <PageHero
-                kicker="Blog"
                 title={cat.name}
                 description={
                     locale === 'tr'
-                        ? `${cat.name} kategorisinde ${posts.length} yazı.`
-                        : `${posts.length} posts in ${cat.name}.`
+                        ? `${cat.name} kategorisinde ${totalDocs} yazı.`
+                        : `${totalDocs} posts in ${cat.name}.`
                 }
             />
             <section className="container-x py-16 md:py-20">
-                <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-                    {posts.map((post, i) => (
-                        <Reveal key={post.slug} delay={(i % 3) * 0.05} y={16}>
-                            <PostCard post={post} locale={locale} />
-                        </Reveal>
-                    ))}
-                </div>
+                <CategoryIndex
+                    slug={slug}
+                    posts={posts}
+                    categories={categories}
+                    recentPosts={recentPosts}
+                    tags={tags}
+                    locale={locale}
+                    page={1}
+                    totalPages={totalPages}
+                    emptyLabel={t.empty}
+                    paginationLabel={t.pagination}
+                />
             </section>
         </>
     )

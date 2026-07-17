@@ -15,8 +15,9 @@
         "readMore": "Read More",
         "allPosts": "All Posts",
         "backToBlog": "Back to Blog",
-        "relatedPosts": "Related Posts",
+        "relatedPosts": "More Articles",
         "categories": "Categories",
+        "tags": "Tags",
         "phone": "Phone",
         "email": "Email",
         "address": "Address"
@@ -26,13 +27,15 @@
     },
     "blog": {
         "title": "Blog",
-        "subtitle": "The official publication of ACW İstanbul Advertising Agency.",
-        "allCategories": "All",
-        "empty": "No posts in this category yet.",
-        "minRead": "min read"
+        "subtitle": "The official publication of ACW İstanbul Advertising Agency."
     },
     "contact": {
         "title": "Contact",
+        "heroTitle": "Get a Quote",
+        "heroSubtitle": "Let's bring your project to life together.",
+        "formTitle": "Quick Quote Form",
+        "formSubtitle": "Our expert team will review your project and get back to you shortly.",
+        "socialTitle": "Follow Us on Social Media",
         "formName": "Full Name",
         "formEmail": "Email",
         "formPhone": "Phone",
@@ -40,15 +43,17 @@
         "formBudget": "Monthly Ad Budget",
         "formMessage": "Briefly describe your project",
         "formSelect": "Select...",
-        "submit": "Send",
+        "preferenceTitle": "Contact Preference",
+        "preferencePhone": "I want to be called",
+        "preferenceEmail": "I want to be emailed",
+        "submit": "Send Now",
         "sending": "Sending...",
         "success": "Your message has been received. We’ll get back to you shortly.",
         "error": "Something went wrong. Please try again.",
         "privacyNote": "Your information is kept confidential and never shared with third parties."
     },
     "footer": {
-        "explore": "Menu",
-        "servicesTitle": "Services",
+        "callUs": "Call Us",
         "rights": "All Rights Reserved.",
         "privacy": "Privacy Policy",
         "followUs": "Follow us on social media"

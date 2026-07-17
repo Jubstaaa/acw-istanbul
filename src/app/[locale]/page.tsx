@@ -1,32 +1,21 @@
 import { setRequestLocale } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
-import { cleanFaqQuestion, content, pick, pickList } from '@/lib/content'
+import { cleanFaqQuestion, content, pick } from '@/lib/content'
 import { videoSchema } from '@/lib/schema'
 import { JsonLd } from '@/components/seo/json-ld'
 import { Hero } from '@/components/sections/hero'
-import { ReferenceMarquee } from '@/components/sections/reference-marquee'
-import { ServicesGrid } from '@/components/sections/services-grid'
-import { Philosophy } from '@/components/sections/philosophy'
 import { TeamGrid } from '@/components/sections/team-grid'
+import { Philosophy } from '@/components/sections/philosophy'
+import { ServicesGrid } from '@/components/sections/services-grid'
+import { ReferenceMarquee } from '@/components/sections/reference-marquee'
 import { FaqAccordion } from '@/components/sections/faq-accordion'
-import { CTA } from '@/components/sections/cta'
-import { SectionHeading } from '@/components/ui/section-heading'
 import { Reveal } from '@/components/ui/reveal'
-
-const H = {
-    about: { tr: 'Biz Kimiz', en: 'About Us' },
-    whatWeDo: { tr: 'Neler Yapıyoruz', en: 'What We Do' },
-    team: { tr: 'Ekip', en: 'Team' },
-    references: { tr: 'Referanslar', en: 'References' },
-    faq: { tr: 'Sıkça Sorulan Sorular', en: 'FAQ' },
-}
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale: raw } = await params
     const locale = raw as Locale
     setRequestLocale(locale)
 
-    const aboutParas = pickList(content.about.paragraphs, locale)
     const faqItems = content.faq
         .map((f) => ({ q: cleanFaqQuestion(pick(f.q, locale)), a: pick(f.a, locale) }))
         .filter((f) => f.q && f.a)
@@ -48,53 +37,39 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     uploadDate: '2023-01-01T00:00:00+03:00',
                 })}
             />
-            {/* Original order: hero → team → philosophy → about → what we do → references → faq → contact */}
+
+            {/* Original order (home.html): #top -> #personel (ekip) -> Felsefemiz quote ->
+                #bizkimiz -> #neler-yapiyoruz -> #referanslar -> #sss -> #iletisim.
+                #iletisim is the shared SiteFooter (see layout.tsx) — the old site's
+                footer/contact block is a single element reused on every page, so the
+                homepage doesn't render a second, duplicate contact panel above it. */}
             <Hero locale={locale} />
 
-            <section className="container-x py-20 md:py-24">
-                <SectionHeading title={H.team[locale]} align="center" className="mb-14" />
-                <TeamGrid locale={locale} />
+            <TeamGrid locale={locale} />
+
+            <section className="bg-paper-200/60 py-16 text-center md:py-24">
+                <div className="container-x">
+                    <Reveal className="mx-auto max-w-2xl">
+                        <h2 className="text-ink-600 text-sm font-bold tracking-[0.2em] uppercase">
+                            {locale === 'en' ? 'Philosophy' : 'Felsefemiz'}
+                        </h2>
+                        <blockquote className="text-ink-900 mt-6 text-2xl leading-snug font-semibold italic md:text-3xl">
+                            &ldquo;{pick(content.home.philosophyQuote, locale)}&rdquo;
+                        </blockquote>
+                        <p className="text-ink-500 mt-5 text-xs font-semibold tracking-wide uppercase">
+                            {content.home.philosophyAuthor}
+                        </p>
+                    </Reveal>
+                </div>
             </section>
 
             <Philosophy locale={locale} />
 
-            <section className="container-x py-20 md:py-24">
-                <SectionHeading title={H.about[locale]} className="mb-10" />
-                <div className="prose-acw max-w-3xl whitespace-pre-line">
-                    {aboutParas.map((p, i) => (
-                        <Reveal key={i} y={14}>
-                            <p>{p}</p>
-                        </Reveal>
-                    ))}
-                </div>
-            </section>
+            <ServicesGrid locale={locale} />
 
-            <section className="border-y border-ink-900/10 bg-paper-200/40 py-20 md:py-24">
-                <div className="container-x">
-                    <SectionHeading
-                        title={H.whatWeDo[locale]}
-                        description={pick(content.home.whatWeDoIntro, locale)}
-                        className="mb-14"
-                    />
-                    <ServicesGrid locale={locale} />
-                </div>
-            </section>
+            <ReferenceMarquee locale={locale} />
 
-            <section className="py-20 md:py-24">
-                <div className="container-x">
-                    <SectionHeading title={H.references[locale]} align="center" className="mb-14" />
-                </div>
-                <ReferenceMarquee />
-            </section>
-
-            <section className="container-x py-20 md:py-24">
-                <div className="mx-auto max-w-3xl">
-                    <SectionHeading title={H.faq[locale]} align="center" className="mb-12" />
-                    <FaqAccordion items={faqItems} />
-                </div>
-            </section>
-
-            <CTA locale={locale} />
+            <FaqAccordion locale={locale} items={faqItems} variant="panel" />
         </>
     )
 }

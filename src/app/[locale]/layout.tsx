@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { setRequestLocale } from 'next-intl/server'
 import { routing, type Locale } from '@/i18n/routing'
-import { fontDisplay, fontSans } from '@/lib/fonts'
+import { fontSans } from '@/lib/fonts'
 import { siteConfig } from '@/lib/site-config'
 import { localizedAlternates } from '@/lib/seo'
 import { siteGraph } from '@/lib/schema'
@@ -75,7 +75,7 @@ export default async function LocaleLayout({
         <html
             lang={locale}
             data-scroll-behavior="smooth"
-            className={`${fontDisplay.variable} ${fontSans.variable}`}
+            className={fontSans.variable}
         >
             <body
                 className="bg-paper text-ink-900 flex min-h-dvh flex-col"

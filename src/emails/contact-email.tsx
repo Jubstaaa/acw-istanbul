@@ -7,7 +7,13 @@ export interface ContactEmailProps {
     phone?: string
     service?: string
     budget?: string
+    preference?: 'phone' | 'email'
     message: string
+}
+
+const preferenceLabel: Record<'phone' | 'email', string> = {
+    phone: 'Telefon ile aranmak istiyor',
+    email: 'E-Posta ile ulaşılmak istiyor',
 }
 
 export function ContactEmail(props: ContactEmailProps) {
@@ -21,6 +27,7 @@ export function ContactEmail(props: ContactEmailProps) {
             <Field label="Telefon" value={props.phone} />
             <Field label="Hizmet" value={props.service} />
             <Field label="Bütçe" value={props.budget} />
+            <Field label="Tercih" value={props.preference && preferenceLabel[props.preference]} />
             <Hr style={{ borderColor: '#eee', margin: '18px 0' }} />
             <Text style={{ margin: 0, fontSize: '14px', color: '#101417', lineHeight: 1.6, whiteSpace: 'pre-line' }}>
                 {props.message}

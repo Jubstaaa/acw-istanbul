@@ -34,15 +34,19 @@ export function CookieConsent({ locale }: { locale: Locale }) {
     }
 
     return (
-        <div className="fixed inset-x-0 bottom-0 z-[60] p-4">
-            <div className="border-ink-800 bg-ink-950/95 mx-auto flex max-w-4xl flex-col items-center gap-4 rounded-2xl border p-5 text-sm text-ink-200 shadow-2xl backdrop-blur sm:flex-row md:p-6">
+        <div className="fixed inset-x-0 bottom-0 z-[1000] bg-white px-4 py-4 text-sm text-black shadow-[0_-2px_10px_rgba(0,0,0,0.15)] sm:px-8">
+            <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 sm:flex-row">
                 <p className="flex-1 leading-relaxed">
                     {t.message[locale]}{' '}
-                    <Link href="/gizlilik-politikasi" className="text-brand font-semibold underline">
+                    <Link href="/gizlilik-politikasi" className="underline hover:no-underline">
                         {t.more[locale]}
                     </Link>
                 </p>
-                <Button onClick={accept} size="sm" className="shrink-0">
+                <Button
+                    onClick={accept}
+                    size="sm"
+                    className="shrink-0 rounded-md bg-[#2b6000] text-white hover:bg-[#234f00] focus-visible:outline-[#2b6000]"
+                >
                     {t.accept[locale]}
                 </Button>
             </div>

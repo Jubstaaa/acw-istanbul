@@ -1,10 +1,14 @@
 @import 'tailwindcss';
 
 @theme {
-    /* Brand */
-    --color-brand: #ffe800;
+    /* Brand (legacy ACW yellow) */
+    --color-brand: #ffff00;
+    --color-brand-gold: #fdd400;
     --color-brand-600: #f5d800;
     --color-brand-foreground: #101417;
+
+    /* Muted (legacy dark-body gray) */
+    --color-muted: #868f98;
 
     /* Ink (brand dark) */
     --color-ink-50: #f4f5f6;
@@ -16,15 +20,15 @@
     --color-ink-700: #2a3035;
     --color-ink-800: #191e22;
     --color-ink-900: #101417;
-    --color-ink-950: #0a0d0f;
+    --color-ink-950: #000;
 
     /* Paper (warm light) */
     --color-paper: #fafaf7;
     --color-paper-200: #f0f0ea;
 
     /* Fonts */
-    --font-display: var(--font-display), 'Arial Narrow', sans-serif;
     --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    --font-display: var(--font-sans);
 
     /* Type scale */
     --text-hero: clamp(2.75rem, 7vw, 6.5rem);
@@ -73,8 +77,8 @@
     h3,
     h4 {
         font-family: var(--font-display);
-        font-weight: 700;
-        letter-spacing: -0.02em;
+        font-weight: 400;
+        letter-spacing: normal;
         text-wrap: balance;
     }
 
@@ -85,6 +89,22 @@
 }
 
 @layer utilities {
+    .bg-dots {
+        background-image: url('/assets/images/dots.png');
+    }
+
+    .divider-line {
+        background: url('/assets/images/hr-yellow.png') left bottom no-repeat;
+    }
+
+    .panel {
+        position: relative;
+        min-height: 100vh;
+        background-size: cover;
+        background-position: left;
+        background-repeat: no-repeat;
+    }
+
     .text-hero {
         font-size: var(--text-hero);
         line-height: var(--text-hero--line-height);
@@ -108,10 +128,6 @@
         }
     }
 
-    .animate-marquee {
-        animation: marquee 45s linear infinite;
-    }
-
     .animate-eq {
         height: 0.75rem;
         animation: eq 0.9s ease-in-out infinite;
@@ -127,38 +143,77 @@
         }
     }
 
-    @keyframes marquee {
-        from {
-            transform: translateX(0);
+    .animate-breathe {
+        animation: breathe 2s ease-in-out infinite;
+    }
+
+    .animate-beat {
+        animation: beat 2s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+        0% {
+            box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
         }
-        to {
-            transform: translateX(-50%);
+        70% {
+            box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+        }
+        100% {
+            box-shadow: 0 0 0 0 transparent;
+        }
+    }
+
+    @keyframes beat {
+        0%,
+        100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.2);
         }
     }
 
     .prose-acw {
         width: 100%;
-        font-size: 1.075rem;
-        line-height: 1.75;
-        color: var(--color-ink-800);
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        color: var(--color-ink-700);
     }
     .prose-acw h2 {
-        font-size: 1.6rem;
-        margin-top: 2.4rem;
-        margin-bottom: 0.9rem;
+        font-size: 1.3rem;
+        font-weight: 500;
+        line-height: 1.4;
+        color: var(--color-ink-950);
+        margin-top: 2.75rem;
+        margin-bottom: 1.1rem;
+        padding-bottom: 0.6rem;
+        border-bottom: 2px solid var(--color-brand);
     }
     .prose-acw h3 {
-        font-size: 1.3rem;
-        margin-top: 1.8rem;
-        margin-bottom: 0.6rem;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--color-ink-950);
+        margin-top: 2rem;
+        margin-bottom: 0.65rem;
+    }
+    .prose-acw h4 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--color-ink-950);
+        margin-top: 1.6rem;
+        margin-bottom: 0.5rem;
     }
     .prose-acw p {
-        margin-bottom: 1.15rem;
+        margin-bottom: 1.25rem;
+    }
+    .prose-acw ul,
+    .prose-acw ol {
+        margin: 1.25rem 0;
+        padding-left: 1.5rem;
     }
     .prose-acw ul {
-        margin: 1.15rem 0;
-        padding-left: 1.25rem;
         list-style: none;
+        padding-left: 1.25rem;
     }
     .prose-acw ul li {
         position: relative;
@@ -174,6 +229,19 @@
         height: 0.5rem;
         background: var(--color-brand);
         border-radius: 2px;
+    }
+    .prose-acw ol {
+        list-style: decimal;
+        font-weight: 600;
+    }
+    .prose-acw ol li {
+        margin-bottom: 0.5rem;
+        padding-left: 0.25rem;
+        font-weight: 400;
+    }
+    .prose-acw ol li::marker {
+        color: var(--color-ink-950);
+        font-weight: 700;
     }
     .prose-acw a {
         color: var(--color-ink-900);
@@ -193,8 +261,13 @@
     .prose-acw blockquote {
         border-left: 3px solid var(--color-brand);
         padding-left: 1.25rem;
+        font-size: 1.1rem;
         font-style: italic;
         color: var(--color-ink-600);
-        margin: 1.5rem 0;
+        margin: 1.75rem 0;
+    }
+    .prose-acw hr {
+        margin: 2.25rem 0;
+        border-color: color-mix(in oklab, var(--color-ink-900) 12%, transparent);
     }
 }

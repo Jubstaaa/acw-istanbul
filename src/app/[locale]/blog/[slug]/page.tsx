@@ -5,7 +5,14 @@ import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { ArrowLeft } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { routing, type Locale } from '@/i18n/routing'
-import { getPost, getPostSlugs, getRelatedPosts } from '@/lib/blog'
+import {
+    getPost,
+    getPostSlugs,
+    getRelatedPosts,
+    getCategoriesWithCounts,
+    getRecentPosts,
+    getTagCloud,
+} from '@/lib/blog'
 import { blogAlternates, localizedPath, metaDescription } from '@/lib/seo'
 import { blogPostingSchema, breadcrumbSchema } from '@/lib/schema'
 import { formatDate } from '@/lib/utils'
@@ -13,6 +20,7 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { PageHero } from '@/components/layout/page-hero'
 import { PostBody } from '@/components/blog/post-body'
 import { PostCard } from '@/components/blog/post-card'
+import { BlogSidebar } from '@/components/blog/blog-sidebar'
 import { CTA } from '@/components/sections/cta'
 
 export async function generateStaticParams() {
@@ -57,7 +65,12 @@ export default async function PostPage({
     if (!post) notFound()
     setRequestLocale(locale)
     const t = await getTranslations('common')
-    const related = await getRelatedPosts(slug)
+    const [related, categories, recentPosts, tags] = await Promise.all([
+        getRelatedPosts(slug),
+        getCategoriesWithCounts(),
+        getRecentPosts(),
+        getTagCloud(),
+    ])
 
     return (
         <>
@@ -79,62 +92,91 @@ export default async function PostPage({
                     { name: post.title, path: `/blog/${slug}` },
                 ])}
             />
-            <PageHero kicker={post.categoryNames[0] ?? 'Blog'} title={post.title}>
-                <div className="text-ink-300 mt-6 flex items-center gap-3 text-sm">
+            <PageHero
+                title={post.title}
+                titleClassName="text-2xl leading-[28.8px] font-bold tracking-normal normal-case md:text-2xl"
+            >
+                <div className="text-ink-300 mt-6 text-sm">
                     <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
-                    <span className="bg-ink-400 size-1 rounded-full" />
-                    <span>
-                        {post.readingMinutes} {locale === 'tr' ? 'dk okuma' : 'min read'}
-                    </span>
                 </div>
             </PageHero>
 
-            <article className="container-x mx-auto max-w-3xl py-16 md:py-20">
-                <Link
-                    href="/blog"
-                    className="text-ink-600 hover:text-ink-900 mb-10 inline-flex items-center gap-2 text-sm font-semibold"
-                >
-                    <ArrowLeft className="size-4" />
-                    {t('backToBlog')}
-                </Link>
+            <section className="container-x py-16 md:py-20">
+                <div className="grid grid-cols-1 gap-x-12 gap-y-16 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+                    <article>
+                        <Link
+                            href="/blog"
+                            className="text-ink-600 hover:text-ink-900 mb-10 inline-flex items-center gap-2 text-sm font-semibold"
+                        >
+                            <ArrowLeft className="size-4" />
+                            {t('backToBlog')}
+                        </Link>
 
-                {post.cover && (
-                    <div className="bg-ink-100 relative mb-12 aspect-[16/9] overflow-hidden rounded-2xl">
-                        <Image
-                            src={post.cover}
-                            alt={post.title}
-                            fill
-                            priority
-                            sizes="(max-width: 1024px) 100vw, 1024px"
-                            className="object-cover"
-                        />
-                    </div>
-                )}
+                        {post.cover && (
+                            <div className="bg-ink-100 relative mb-12 aspect-[16/9] overflow-hidden rounded-2xl">
+                                <Image
+                                    src={post.cover}
+                                    alt={post.title}
+                                    fill
+                                    priority
+                                    sizes="(max-width: 1024px) 100vw, 912px"
+                                    className="object-cover"
+                                />
+                            </div>
+                        )}
 
-                <PostBody content={post.content} />
+                        <PostBody content={post.content} />
 
-                {post.tags.length > 0 && (
-                    <div className="border-ink-900/10 mt-12 flex flex-wrap gap-2 border-t pt-8">
-                        {post.tags.map((tag) => (
-                            <span
-                                key={tag}
-                                className="bg-paper-200 text-ink-600 rounded-full px-3 py-1 text-xs font-medium"
-                            >
-                                {tag}
-                            </span>
-                        ))}
-                    </div>
-                )}
-            </article>
+                        {(post.categoryNames.length > 0 || post.tags.length > 0) && (
+                            <div className="border-ink-900/10 mt-12 flex flex-col gap-4 border-t pt-8">
+                                {post.categoryNames.length > 0 && (
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <span className="bg-ink-900 rounded-sm px-3 py-1 text-[11px] font-semibold text-white uppercase">
+                                            {t('categories')}
+                                        </span>
+                                        {post.categoryNames.map((name) => (
+                                            <span
+                                                key={name}
+                                                className="border-ink-900/10 bg-ink-900/5 text-ink-600 rounded-sm border px-2 py-0.5 text-[13px]"
+                                            >
+                                                {name}
+                                            </span>
+                                        ))}
+                                    </div>
+                                )}
+                                {post.tags.length > 0 && (
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <span className="bg-ink-900 rounded-sm px-3 py-1 text-[11px] font-semibold text-white uppercase">
+                                            {t('tags')}
+                                        </span>
+                                        {post.tags.map((tag) => (
+                                            <span
+                                                key={tag}
+                                                className="border-ink-900/10 bg-ink-900/5 text-ink-600 rounded-sm border px-2 py-0.5 text-[13px]"
+                                            >
+                                                {tag}
+                                            </span>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        )}
+                    </article>
+
+                    <BlogSidebar categories={categories} recentPosts={recentPosts} tags={tags} locale={locale} />
+                </div>
+            </section>
 
             {related.length > 0 && (
                 <section className="container-x pb-8">
                     <h2 className="font-display text-ink-900 mb-10 text-2xl font-bold">
                         {t('relatedPosts')}
                     </h2>
-                    <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
                         {related.map((p) => (
-                            <PostCard key={p.slug} post={p} locale={locale} />
+                            <div key={p.slug} className="w-[78vw] shrink-0 snap-start sm:w-auto">
+                                <PostCard post={p} locale={locale} />
+                            </div>
                         ))}
                     </div>
                 </section>

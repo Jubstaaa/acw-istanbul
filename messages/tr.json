@@ -15,8 +15,9 @@
         "readMore": "Devamını Oku",
         "allPosts": "Tüm Yazılar",
         "backToBlog": "Bloga Dön",
-        "relatedPosts": "İlgili Yazılar",
+        "relatedPosts": "Diğer Makalelerimize Göz Atın!",
         "categories": "Kategoriler",
+        "tags": "Etiketler",
         "phone": "Telefon",
         "email": "E-Posta",
         "address": "Adres"
@@ -26,13 +27,15 @@
     },
     "blog": {
         "title": "Blog",
-        "subtitle": "Bu Blog, ACW İSTANBUL REKLAM AJANSI Resmi Yayın Organıdır.",
-        "allCategories": "Tümü",
-        "empty": "Bu kategoride henüz yazı yok.",
-        "minRead": "dk okuma"
+        "subtitle": "Bu Blog, ACW İSTANBUL REKLAM AJANSI Resmi Yayın Organıdır."
     },
     "contact": {
         "title": "İletişim",
+        "heroTitle": "Teklif Alın",
+        "heroSubtitle": "Projenizi birlikte hayata geçirelim.",
+        "formTitle": "Hızlı Teklif Formu",
+        "formSubtitle": "Uzman ekibimiz projenizi inceleyip kısa sürede size geri dönüş yapacaktır.",
+        "socialTitle": "Sosyal Medyada Biz",
         "formName": "Ad Soyad",
         "formEmail": "E-posta",
         "formPhone": "Telefon",
@@ -40,15 +43,17 @@
         "formBudget": "Aylık Reklam Bütçeniz",
         "formMessage": "Projenizi kısaca anlatın",
         "formSelect": "Seçiniz...",
-        "submit": "Gönder",
+        "preferenceTitle": "İletişim Tercihiniz",
+        "preferencePhone": "Telefon ile aranmak istiyorum",
+        "preferenceEmail": "E-Posta ile ulaşılmak istiyorum",
+        "submit": "Hemen Gönder",
         "sending": "Gönderiliyor...",
         "success": "Mesajınız alındı. En kısa sürede size döneceğiz.",
         "error": "Bir hata oluştu. Lütfen tekrar deneyin.",
         "privacyNote": "Bilgileriniz gizli tutulur ve üçüncü kişilerle paylaşılmaz."
     },
     "footer": {
-        "explore": "Menü",
-        "servicesTitle": "Hizmetler",
+        "callUs": "Bizi Arayınız",
         "rights": "Tüm Hakları Saklıdır.",
         "privacy": "Gizlilik Politikası",
         "followUs": "Sosyal medyada bizi takip ediniz"

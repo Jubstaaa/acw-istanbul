@@ -3,7 +3,13 @@ import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { routing, type Locale } from '@/i18n/routing'
 import { blogAlternates } from '@/lib/seo'
 import { blogListSchema } from '@/lib/schema'
-import { getAllPosts, getCategoriesWithCounts } from '@/lib/blog'
+import {
+    getPostsPage,
+    getCategoriesWithCounts,
+    getRecentPosts,
+    getTagCloud,
+    getFeaturedByCategory,
+} from '@/lib/blog'
 import { JsonLd } from '@/components/seo/json-ld'
 import { PageHero } from '@/components/layout/page-hero'
 import { BlogIndex } from '@/components/blog/blog-index'
@@ -29,14 +35,29 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
     const locale = raw as Locale
     setRequestLocale(locale)
     const t = await getTranslations('blog')
-    const [posts, categories] = await Promise.all([getAllPosts(), getCategoriesWithCounts()])
+    const [{ posts, totalPages }, categories, recentPosts, tags, featured] = await Promise.all([
+        getPostsPage(1),
+        getCategoriesWithCounts(),
+        getRecentPosts(),
+        getTagCloud(),
+        getFeaturedByCategory(),
+    ])
 
     return (
         <>
             <JsonLd data={blogListSchema(locale, posts)} />
-            <PageHero kicker="Blog" title={t('title')} description={t('subtitle')} />
+            <PageHero title={t('title')} description={t('subtitle')} />
             <section className="container-x py-16 md:py-20">
-                <BlogIndex posts={posts} categories={categories} locale={locale} />
+                <BlogIndex
+                    posts={posts}
+                    featured={featured}
+                    categories={categories}
+                    recentPosts={recentPosts}
+                    tags={tags}
+                    locale={locale}
+                    page={1}
+                    totalPages={totalPages}
+                />
             </section>
         </>
     )

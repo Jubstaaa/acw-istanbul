@@ -13,7 +13,7 @@ export function CTA({ locale }: { locale: Locale }) {
             <div className="relative overflow-hidden rounded-2xl bg-brand px-8 py-14 md:px-16 md:py-16">
                 <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
                     <div>
-                        <h2 className="display-title font-display text-ink-900">“{callUs}”</h2>
+                        <h2 className="display-title font-display font-bold text-ink-900">“{callUs}”</h2>
                         <div className="mt-5 flex flex-wrap gap-x-8 gap-y-2">
                             {siteConfig.contact.phones.map((p) => (
                                 <a

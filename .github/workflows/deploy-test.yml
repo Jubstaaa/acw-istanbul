@@ -1,0 +1,82 @@
+name: Deploy to test (Plesk/FTP)
+
+# SSH/Docker yok — GitHub runner'da build alıp FTP ile senkron eder.
+# node_modules SUNUCUDA kalır (win32 native: sharp/@libsql). Sadece kaynak + .next gider.
+# Bağımlılık değişirse (package.json) sunucuda bir kez `npm install` gerekir.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/eski-tasarim]
+
+concurrency:
+  group: deploy-test
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install deps
+        run: npm install --include=dev
+
+      - name: Build (webpack — turbopack prerender'da patlıyor)
+        run: npx next build --webpack
+        env:
+          NEXT_PUBLIC_SITE_URL: https://test.acwistanbul.com
+          DATABASE_URI: file:./payload-data/acw.db
+          PAYLOAD_SECRET: ${{ secrets.PAYLOAD_SECRET }}
+
+      # iisnode her deploy'da restart etsin diye web.config'e commit SHA yaz (watchedFiles).
+      - name: Bump web.config to trigger iisnode restart
+        run: |
+          cat > web.config <<XML
+          <?xml version="1.0" encoding="utf-8"?>
+          <configuration>
+            <system.webServer>
+              <handlers>
+                <add name="iisnode" path="server.js" verb="*" modules="iisnode" />
+              </handlers>
+              <rewrite>
+                <rules>
+                  <rule name="StaticContent" stopProcessing="true">
+                    <match url="^(.*)$" />
+                    <conditions><add input="{REQUEST_FILENAME}" matchType="IsFile" /></conditions>
+                    <action type="None" />
+                  </rule>
+                  <rule name="DynamicContent">
+                    <match url="^(.*)$" />
+                    <action type="Rewrite" url="server.js" />
+                  </rule>
+                </rules>
+              </rewrite>
+              <iisnode nodeProcessCountPerApplication="1" watchedFiles="web.config;*.js" loggingEnabled="true" />
+              <!-- deploy: ${{ github.sha }} -->
+            </system.webServer>
+          </configuration>
+          XML
+
+      - name: FTP deploy (.next + kaynak; data/media/node_modules HARİÇ)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          server-dir: /httpdocs/
+          exclude: |
+            **/node_modules/**
+            **/.git/**
+            **/.github/**
+            **/payload-data/**
+            **/media/**
+            **/.next/cache/**
+            **/.env
+            **/.env.local
+            **/.superpowers/**

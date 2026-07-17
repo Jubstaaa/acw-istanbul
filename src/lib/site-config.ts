@@ -23,6 +23,8 @@ export const siteConfig = {
         email: 'acw@acwistanbul.com',
         mapLat: 41.061484,
         mapLng: 28.992203,
+        mapEmbedUrl:
+            'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3008.343450359669!2d28.992203815415717!3d41.061484679295404!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab703636e8f05%3A0x74257e22a962aadf!2sACW%20%C4%B0stanbul%20Reklam%20Ajans%C4%B1!5e0!3m2!1str!2str!4v1566991523484!5m2!1str!2str',
     },
     socials: {
         instagram: 'https://www.instagram.com/acwistanbull/',
@@ -136,6 +138,15 @@ export interface NavItem {
     label: L
 }
 
+// Shared "home" entry, prepended to nav lists that reproduce the legacy
+// menu/welcome-nav order (not part of `mainNav`/`moreNav` since those map
+// 1:1 to the header's visible links).
+export const homeLink: NavItem = { href: '/', label: { tr: 'Anasayfa', en: 'Home' } }
+
+export function findNav(items: NavItem[], href: string): NavItem {
+    return items.find((item) => item.href === href)!
+}
+
 // Primary navigation shown in the desktop header.
 export const mainNav: NavItem[] = [
     { href: '/hakkimizda', label: { tr: 'Biz Kimiz', en: 'About' } },
@@ -155,12 +166,18 @@ export const moreNav: NavItem[] = [
 // External / static PDF link (not a localized route) from the original menu.
 export const presentationPdf = { href: '/acw-sunum.pdf', label: { tr: 'Sunum Kataloğu', en: 'Presentation' } }
 
-// Position options for the Human Resources (İnsan Kaynakları) application form.
-export const hrPositions = [
-    'Web Yazılım',
-    'Grafiker',
-    '3D Artist',
-    'Sosyal Medya Yönetimi',
-    'Metin Yazarı',
-    'Kreatif Direktör',
+// Position options for the Human Resources (İnsan Kaynakları) application
+// form. `value` is submitted as-is (kept in Turkish so the internal team's
+// notification email stays consistent regardless of which locale the
+// applicant used); `label` is what the select shows per locale.
+export const hrPositions: { value: string; label: L }[] = [
+    { value: 'Web Yazılım', label: { tr: 'Web Yazılım', en: 'Web Developer' } },
+    { value: 'Grafiker', label: { tr: 'Grafiker', en: 'Graphic Designer' } },
+    { value: '3D Artist', label: { tr: '3D Artist', en: '3D Artist' } },
+    {
+        value: 'Sosyal Medya Yönetimi',
+        label: { tr: 'Sosyal Medya Yönetimi', en: 'Social Media Management' },
+    },
+    { value: 'Metin Yazarı', label: { tr: 'Metin Yazarı', en: 'Copywriter' } },
+    { value: 'Kreatif Direktör', label: { tr: 'Kreatif Direktör', en: 'Creative Director' } },
 ]
