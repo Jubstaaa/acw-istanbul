@@ -15,6 +15,9 @@ import { SiteFooter } from '@/components/layout/site-footer'
 import { FloatingActions } from '@/components/layout/floating-actions'
 import { CookieConsent } from '@/components/layout/cookie-consent'
 import { ChatWidget } from '@/components/chatbot/chat-widget'
+// Site-only styles. Imported here (not the root layout) so Tailwind's preflight
+// reset doesn't leak into the Payload admin under (payload)/ and clobber its UI.
+import '../globals.css'
 
 export function generateStaticParams() {
     return routing.locales.map((locale) => ({ locale }))
