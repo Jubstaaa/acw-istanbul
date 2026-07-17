@@ -3,18 +3,6 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import {
-    faBehance,
-    faFacebookF,
-    faInstagram,
-    faLinkedinIn,
-    faPinterestP,
-    faVimeoV,
-    faXTwitter,
-    faYoutube,
-} from '@fortawesome/free-brands-svg-icons'
-import { MapPin } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import {
@@ -56,19 +44,23 @@ const bottomMiddleLinks: (NavItem & { external?: boolean; bold?: boolean })[] = 
     findNav(mainNav, '/blog'),
 ]
 
-// Left column social icons, legacy markup's exact order. Vimeo's old href
-// pointed at an internal admin URL (not a public profile), so it stays
-// local instead of polluting `siteConfig.socials` (used for the
-// Organization JSON-LD `sameAs`).
+// Left column social icons, legacy markup's exact order. These reuse the
+// legacy `assets/images/*.png` icon files verbatim — each PNG has its
+// bordered square frame baked into the image itself (confirmed by
+// measuring the old live site: `.social img` computed border is `0px
+// none`, so the visible box around every icon is part of the artwork, not
+// CSS). Vimeo's old href pointed at an internal admin URL (not a public
+// profile), so it stays local instead of polluting `siteConfig.socials`
+// (used for the Organization JSON-LD `sameAs`).
 const bottomSocialLinks = [
-    { key: 'facebook', href: siteConfig.socials.facebook, icon: faFacebookF },
-    { key: 'twitter', href: siteConfig.socials.twitter, icon: faXTwitter },
-    { key: 'instagram', href: siteConfig.socials.instagram, icon: faInstagram },
-    { key: 'linkedin', href: siteConfig.socials.linkedin, icon: faLinkedinIn },
-    { key: 'youtube', href: siteConfig.socials.youtube, icon: faYoutube },
-    { key: 'pinterest', href: siteConfig.socials.pinterest, icon: faPinterestP },
-    { key: 'behance', href: siteConfig.socials.behance, icon: faBehance },
-    { key: 'vimeo', href: 'https://vimeo.com/manage/videos', icon: faVimeoV },
+    { key: 'facebook', href: siteConfig.socials.facebook, src: '/assets/images/facebook.png' },
+    { key: 'twitter', href: siteConfig.socials.twitter, src: '/assets/images/twitter.png' },
+    { key: 'instagram', href: siteConfig.socials.instagram, src: '/assets/images/instagram.png' },
+    { key: 'linkedin', href: siteConfig.socials.linkedin, src: '/assets/images/linkedin.png' },
+    { key: 'youtube', href: siteConfig.socials.youtube, src: '/assets/images/youtube.png' },
+    { key: 'pinterest', href: siteConfig.socials.pinterest, src: '/assets/images/pinterest.png' },
+    { key: 'behance', href: siteConfig.socials.behance, src: '/assets/images/Be.png' },
+    { key: 'vimeo', href: 'https://vimeo.com/manage/videos', src: '/assets/images/Vkontakte.png' },
 ] as const
 
 const mapUrl = 'https://goo.gl/maps/htU6Lfu99LdfJNAD7'
@@ -170,17 +162,17 @@ export function Hero({ locale }: { locale: Locale }) {
                 <hr className="mt-2.5 border-white/60" />
 
                 <div className="container-x mt-3 grid grid-cols-4 items-center gap-4">
-                    <ul className="col-span-1 flex items-center gap-3">
-                        {bottomSocialLinks.map(({ key, href, icon }) => (
+                    <ul className="col-span-1 flex items-center gap-5">
+                        {bottomSocialLinks.map(({ key, href, src }) => (
                             <li key={key}>
-                                <a
-                                    href={href}
-                                    target="_blank"
-                                    rel="noopener noreferrer nofollow"
-                                    aria-label={key}
-                                    className="hover:text-brand-gold block text-white/90 transition-transform hover:scale-110"
-                                >
-                                    <FontAwesomeIcon icon={icon} className="size-5" />
+                                <a href={href} target="_blank" rel="noopener noreferrer nofollow" aria-label={key} className="block">
+                                    <Image
+                                        src={src}
+                                        alt=""
+                                        width={20}
+                                        height={20}
+                                        className="transition-transform hover:scale-110 hover:outline hover:outline-offset-1 hover:outline-[#fff200]"
+                                    />
                                 </a>
                             </li>
                         ))}
@@ -195,7 +187,7 @@ export function Hero({ locale }: { locale: Locale }) {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className={cn(
-                                            'text-xs text-white/90 uppercase hover:text-white hover:underline',
+                                            'text-base text-white/90 uppercase hover:text-white hover:underline',
                                             item.bold && 'font-bold'
                                         )}
                                     >
@@ -206,7 +198,7 @@ export function Hero({ locale }: { locale: Locale }) {
                                 <li key={item.href}>
                                     <Link
                                         href={item.href}
-                                        className="text-xs text-white/90 uppercase hover:text-white hover:underline"
+                                        className="text-base text-white/90 uppercase hover:text-white hover:underline"
                                     >
                                         {item.label[locale]}
                                     </Link>
@@ -217,14 +209,14 @@ export function Hero({ locale }: { locale: Locale }) {
 
                     <ul className="col-span-1 flex justify-end">
                         <li>
-                            <a
-                                href={mapUrl}
-                                target="_blank"
-                                rel="noopener noreferrer nofollow"
-                                aria-label="Location"
-                                className="hover:text-brand-gold block text-white/90 transition-transform hover:scale-110"
-                            >
-                                <MapPin className="size-5" />
+                            <a href={mapUrl} target="_blank" rel="noopener noreferrer nofollow" aria-label="Location" className="block">
+                                <Image
+                                    src="/assets/images/location.png"
+                                    alt=""
+                                    width={20}
+                                    height={20}
+                                    className="transition-transform hover:scale-110 hover:outline hover:outline-offset-1 hover:outline-[#fff200]"
+                                />
                             </a>
                         </li>
                     </ul>
