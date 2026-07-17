@@ -1,16 +1,13 @@
-name: Deploy to test (Plesk/FTP)
+name: Deploy to test (Plesk/FTP zip)
 
-# SSH/Docker yok — GitHub runner'da build alıp FTP ile senkron eder.
-# node_modules SUNUCUDA kalır (win32 native: sharp/@libsql). Sadece kaynak + .next gider.
-# Bağımlılık değişirse (package.json) sunucuda bir kez `npm install` gerekir.
+# SSH yok. Runner'da build → TEK zip → FTP (3-4 dosya) → sunucuda PHP unzip → restart.
+# Dosya-dosya sync YAPMIYORUZ (Next .next binlerce minik klasör üretiyor, 50dk+ sürüyor).
+# node_modules SUNUCUDA kalır (win32 native). Dep değişirse sunucuda bir kez npm install.
 
-# NOT: FTP dosya-dosya sync bu app için uygun değil — Next .next'i binlerce minik
-# .segments klasörü üretiyor, FTP her birini tek tek yaratınca 50dk+ sürüyor.
-# Bu yüzden otomatik push tetiği KAPALI; deploy şimdilik manuel (build→zip→FTP→
-# Plesk File Manager extract→restart) veya zip+sunucu-tarafı unzip ile yapılmalı.
-# Otomatik CI için SSH ya da bir server-side unzip (ör. PHP) gerekiyor.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 
 concurrency:
   group: deploy-test
@@ -21,7 +18,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -29,78 +25,64 @@ jobs:
       - name: Install deps
         run: npm install --include=dev
 
-      # Blog SSG (generateStaticParams) build sırasında SQLite DB'ye ihtiyaç duyuyor;
-      # DB gitignored, sunucudan çekiyoruz. Media build'de gerekmiyor (runtime).
-      - name: Fetch Payload SQLite DB from server
+      - name: Fetch Payload SQLite DB (blog SSG build sırasında lazım)
         run: |
           mkdir -p payload-data
           curl -sS -u "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" "ftp://${{ secrets.FTP_SERVER }}/httpdocs/payload-data/acw.db" -o payload-data/acw.db
-          ls -la payload-data
 
-      - name: Build (webpack — turbopack prerender'da patlıyor)
+      - name: Build (webpack)
         run: npx next build --webpack
         env:
           NEXT_PUBLIC_SITE_URL: https://test.acwistanbul.com
           DATABASE_URI: file:./payload-data/acw.db
           PAYLOAD_SECRET: ${{ secrets.PAYLOAD_SECRET }}
 
-      # iisnode her deploy'da restart etsin diye web.config'e commit SHA yaz (watchedFiles).
-      - name: Bump web.config to trigger iisnode restart
+      - name: Generate web.config (iisnode + WebDAV removed for POST/PUT/DELETE)
         run: |
-          cat > web.config <<XML
+          cat > web.config <<'XML'
           <?xml version="1.0" encoding="utf-8"?>
           <configuration>
             <system.webServer>
-              <modules runAllManagedModulesForAllRequests="false">
-                <remove name="WebDAVModule" />
-              </modules>
+              <modules runAllManagedModulesForAllRequests="false"><remove name="WebDAVModule" /></modules>
               <handlers>
                 <remove name="WebDAV" />
                 <add name="iisnode" path="server.js" verb="*" modules="iisnode" />
               </handlers>
-              <security>
-                <requestFiltering>
-                  <verbs>
-                    <add verb="PUT" allowed="true" />
-                    <add verb="DELETE" allowed="true" />
-                    <add verb="PATCH" allowed="true" />
-                  </verbs>
-                </requestFiltering>
-              </security>
-              <rewrite>
-                <rules>
-                  <rule name="StaticContent" stopProcessing="true">
-                    <match url="^(.*)$" />
-                    <conditions><add input="{REQUEST_FILENAME}" matchType="IsFile" /></conditions>
-                    <action type="None" />
-                  </rule>
-                  <rule name="DynamicContent">
-                    <match url="^(.*)$" />
-                    <action type="Rewrite" url="server.js" />
-                  </rule>
-                </rules>
-              </rewrite>
+              <security><requestFiltering><verbs>
+                <add verb="PUT" allowed="true" /><add verb="DELETE" allowed="true" /><add verb="PATCH" allowed="true" />
+              </verbs></requestFiltering></security>
+              <rewrite><rules>
+                <rule name="StaticContent" stopProcessing="true"><match url="^(.*)$" /><conditions><add input="{REQUEST_FILENAME}" matchType="IsFile" /></conditions><action type="None" /></rule>
+                <rule name="DynamicContent"><match url="^(.*)$" /><action type="Rewrite" url="server.js" /></rule>
+              </rules></rewrite>
               <iisnode nodeProcessCountPerApplication="1" watchedFiles="web.config;*.js" loggingEnabled="true" />
-              <!-- deploy: ${{ github.sha }} -->
             </system.webServer>
           </configuration>
           XML
 
-      - name: FTP deploy (.next + kaynak; data/media/node_modules HARİÇ)
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
-          server-dir: /httpdocs/
-          exclude: |
-            **/node_modules/**
-            **/.git/**
-            **/.github/**
-            **/payload-data/**
-            **/media/**
-            **/.next/cache/**
-            **/.env
-            **/.env.local
-            **/.superpowers/**
+      - name: Zip build + source (data/media/node_modules HARİÇ)
+        run: |
+          zip -qr deploy.zip \
+            .next server.js web.config next.config.ts package.json postcss.config.mjs tsconfig.json \
+            src public messages \
+            -x '.next/cache/*'
+          ls -lh deploy.zip
+
+      - name: Write deploy token
+        run: printf '%s' "${{ secrets.DEPLOY_TOKEN }}" > .deploytoken
+
+      - name: Upload zip + unzip helper + token via FTP
+        run: |
+          F="${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}"; H="${{ secrets.FTP_SERVER }}"
+          curl -sS -T deploy.zip      -u "$F" "ftp://$H/httpdocs/deploy.zip"
+          curl -sS -T deploy-unzip.php -u "$F" "ftp://$H/httpdocs/deploy-unzip.php"
+          curl -sS -T .deploytoken    -u "$F" "ftp://$H/httpdocs/.deploytoken"
+
+      - name: Trigger server-side unzip + restart
+        run: |
+          echo "== unzip =="
+          curl -fsSk "https://test.acwistanbul.com/deploy-unzip.php?token=${{ secrets.DEPLOY_TOKEN }}"
+          echo ""
+          echo "== health =="
+          sleep 8
+          curl -sSk -o /dev/null -w "home HTTP %{http_code}\n" https://test.acwistanbul.com/
