@@ -7,7 +7,6 @@ import { localizedAlternates } from '@/lib/seo'
 import { services } from '@/lib/site-config'
 import { content, pick, whatWeDoIntroParagraphs, whatWeDoLeadLines } from '@/lib/content'
 import { PageHero } from '@/components/layout/page-hero'
-import { ServiceIcon } from '@/components/ui/service-icon'
 import { CTA } from '@/components/sections/cta'
 import { Reveal } from '@/components/ui/reveal'
 import { LeadParagraphs } from '@/components/ui/lead-paragraphs'
@@ -66,7 +65,7 @@ export default async function WhatWeDoPage({ params }: { params: Promise<{ local
 
                     <Reveal
                         delay={0.08}
-                        className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-2xl backdrop-blur-xl md:rounded-[30px] md:p-12"
+                        className="bg-ink-900/80 rounded-2xl border border-white/10 p-6 shadow-[0_40px_100px_rgba(0,0,0,0.5)] backdrop-blur-xl md:rounded-[35px] md:p-[60px]"
                     >
                         <div className="mb-6 flex items-center gap-4">
                             <span className="bg-brand h-10 w-1.5 shrink-0 rounded-full md:h-14" />
@@ -122,20 +121,14 @@ export default async function WhatWeDoPage({ params }: { params: Promise<{ local
                         <h3 className="text-brand mb-8 text-center text-sm font-bold tracking-[0.25em] uppercase md:mb-10 md:text-base">
                             {areasHeading}
                         </h3>
-                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-5 lg:grid-cols-5">
+                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-5 lg:grid-cols-4">
                             {services.map((s, i) => (
                                 <Reveal key={s.slug} delay={0.03 * i}>
                                     <Link
                                         href={`/${s.slug}`}
-                                        className="hover:bg-brand group flex min-h-[100px] flex-col items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-5 text-center backdrop-blur transition-all duration-300 hover:-translate-y-2 hover:border-transparent hover:text-ink-900 hover:shadow-[0_20px_40px_rgba(254,236,0,0.2)]"
+                                        className="hover:bg-brand hover:text-ink-900 group flex min-h-[110px] items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-6 text-center text-sm leading-tight font-semibold uppercase backdrop-blur transition-all duration-300 hover:-translate-y-2 hover:border-transparent hover:shadow-[0_20px_40px_rgba(254,236,0,0.2)]"
                                     >
-                                        <ServiceIcon
-                                            name={s.icon}
-                                            className="text-brand size-6 transition-colors group-hover:text-ink-900"
-                                        />
-                                        <span className="text-sm leading-tight font-semibold">
-                                            {s.title[locale]}
-                                        </span>
+                                        {s.title[locale]}
                                     </Link>
                                 </Reveal>
                             ))}
