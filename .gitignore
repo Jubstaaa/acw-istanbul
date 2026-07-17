@@ -56,3 +56,8 @@ public/velite/
 
 # local deploy secrets (FTP creds, server root)
 .deploy.local
+
+# deploy artifacts
+deploy.zip
+.deploytoken
+server.env
