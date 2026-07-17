@@ -34,7 +34,9 @@ export default async function WhatWeDoPage({ params }: { params: Promise<{ local
     const [subtitle, ...paragraphs] = whatWeDoIntroParagraphs(locale)
     const title = locale === 'en' ? 'What We Do' : 'Hizmetlerimiz'
     const heading = locale === 'en' ? 'What We Do' : 'Neler Yapıyoruz'
-    const areasHeading = locale === 'en' ? 'Our Service Areas' : 'Hizmet Alanlarımız'
+    const areasHeading = locale === 'en' ? 'Our Expertise' : 'Hizmet Alanlarımız'
+    const strengthenHeading =
+        locale === 'en' ? 'Strengthen Your Brand with ACW Istanbul' : 'ACW İstanbul ile Markanızı Güçlendirin'
 
     return (
         <>
@@ -78,11 +80,42 @@ export default async function WhatWeDoPage({ params }: { params: Promise<{ local
                         )}
 
                         <LeadParagraphs
-                            paragraphs={paragraphs}
+                            paragraphs={paragraphs.slice(0, 3)}
                             leadLine={(_lines, i) => whatWeDoLeadLines[i] ?? []}
                             leadClassName="text-brand block font-bold"
-                            className="space-y-4 text-[15px] leading-[1.6] text-white/85 md:text-[17px]"
+                            className="space-y-4 text-[15px] leading-[1.6] font-light text-white/85 md:text-[17px]"
                         />
+
+                        <h3 className="text-brand mt-8 mb-4 text-xl font-extrabold md:text-2xl">
+                            {strengthenHeading}
+                        </h3>
+
+                        <div className="border-brand/40 bg-brand/[0.07] mt-2 rounded-2xl border-l-4 p-5 md:p-6">
+                            <LeadParagraphs
+                                paragraphs={paragraphs.slice(3, 4)}
+                                leadLine={(_lines, i) => whatWeDoLeadLines[i + 3] ?? []}
+                                leadClassName="text-brand block font-bold"
+                                className="space-y-4 text-[15px] leading-[1.6] font-light text-white/85 md:text-[17px]"
+                            />
+                        </div>
+
+                        <div className="mt-6 text-white/70">
+                            <LeadParagraphs
+                                paragraphs={paragraphs.slice(4, 7)}
+                                leadLine={(_lines, i) => whatWeDoLeadLines[i + 4] ?? []}
+                                leadClassName="text-brand block font-bold"
+                                className="space-y-4 text-[15px] leading-[1.6] font-light md:text-[17px]"
+                            />
+                        </div>
+
+                        <div className="mt-8">
+                            <LeadParagraphs
+                                paragraphs={paragraphs.slice(7, 8)}
+                                leadLine={(_lines, i) => whatWeDoLeadLines[i + 7] ?? []}
+                                leadClassName="text-brand block font-bold"
+                                className="space-y-4 text-lg leading-[1.6] font-light text-white/85 md:text-xl"
+                            />
+                        </div>
                     </Reveal>
 
                     <Reveal delay={0.12} className="mt-14 md:mt-20">

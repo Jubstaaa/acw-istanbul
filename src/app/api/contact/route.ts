@@ -37,6 +37,7 @@ export async function POST(request: Request) {
             phone: data.phone,
             service: data.service,
             budget: data.budget,
+            preference: data.preference,
             message: data.message,
         })
     )

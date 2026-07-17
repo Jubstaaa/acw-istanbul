@@ -107,6 +107,20 @@ export function ContactForm({ locale }: { locale: Locale }) {
                 </Field>
 
                 <div className="sm:col-span-2">
+                    <span className="text-ink-800 mb-2 block text-sm font-medium">{t('preferenceTitle')}</span>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                        <label className="border-ink-900/15 flex cursor-pointer items-center gap-2.5 rounded-lg border p-3 text-sm text-ink-900 has-checked:border-brand">
+                            <input type="radio" value="phone" className="accent-brand" {...register('preference')} />
+                            {t('preferencePhone')}
+                        </label>
+                        <label className="border-ink-900/15 flex cursor-pointer items-center gap-2.5 rounded-lg border p-3 text-sm text-ink-900 has-checked:border-brand">
+                            <input type="radio" value="email" className="accent-brand" {...register('preference')} />
+                            {t('preferenceEmail')}
+                        </label>
+                    </div>
+                </div>
+
+                <div className="sm:col-span-2">
                     <button
                         type="submit"
                         disabled={isSubmitting}

@@ -54,7 +54,7 @@ export default async function ReferencesPage({ params }: { params: Promise<{ loc
             <SubpagePanel
                 heading={locale === 'en' ? 'Our References' : 'Referanslarımız'}
                 after={
-                    <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 md:mt-14 md:grid-cols-4 md:gap-5">
+                    <div className="mt-10 grid grid-cols-2 gap-4 md:mt-14 md:grid-cols-4 md:gap-5">
                         {logos.map((logo, i) => (
                             <Reveal key={logo.src} delay={(i % 8) * 0.02} y={12}>
                                 <a
@@ -81,7 +81,7 @@ export default async function ReferencesPage({ params }: { params: Promise<{ loc
             >
                 <LeadParagraphs
                     paragraphs={INTRO[locale]}
-                    className="space-y-5 text-[15px] leading-[1.6] text-white/85 md:text-[17px]"
+                    className="space-y-5 text-[15px] leading-[1.6] font-light text-white/85 md:text-[17px]"
                     leadClassName="text-brand block font-bold"
                     leadLine={(_lines, i) => (i === 2 ? 1 : 0)}
                 />

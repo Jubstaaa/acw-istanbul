@@ -30,7 +30,9 @@ const INTRO = {
 }
 
 export function FaqAccordion({ items, locale, variant = 'light' }: FaqAccordionProps) {
-    const [open, setOpen] = useState<number | null>(0)
+    // Legacy markup renders every accordion item collapsed (aria-expanded="false")
+    // on both the homepage #sss section and the standalone FAQ page.
+    const [open, setOpen] = useState<number | null>(null)
     const dark = variant === 'panel'
 
     if (variant === 'standalone') {
