@@ -45,18 +45,25 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 homepage doesn't render a second, duplicate contact panel above it. */}
             <Hero locale={locale} />
 
-            <TeamGrid locale={locale} />
+            <TeamGrid
+                locale={locale}
+                subtitle={
+                    locale === 'en'
+                        ? "In the industry, ACW's accomplished team members have become whole through their skills and ideas."
+                        : "Sektörde ACW'nin başarılı çalışanları, becerileri ve fikirleriyle bütün olmuşlardır."
+                }
+            />
 
-            <section className="bg-paper-200/60 py-16 text-center md:py-24">
+            <section className="bg-ink-950 bg-dots py-16 text-center text-white md:py-24">
                 <div className="container-x">
-                    <Reveal className="mx-auto max-w-2xl">
-                        <h2 className="text-ink-600 text-sm font-bold tracking-[0.2em] uppercase">
+                    <Reveal className="mx-auto max-w-3xl">
+                        <h2 className="divider-line mx-auto table pb-3 text-[24px] leading-[30px] text-brand uppercase md:text-[32px]">
                             {locale === 'en' ? 'Philosophy' : 'Felsefemiz'}
                         </h2>
-                        <blockquote className="text-ink-900 mt-6 text-2xl leading-snug font-semibold italic md:text-3xl">
-                            &ldquo;{pick(content.home.philosophyQuote, locale)}&rdquo;
-                        </blockquote>
-                        <p className="text-ink-500 mt-5 text-xs font-semibold tracking-wide uppercase">
+                        <p className="mt-8 text-2xl leading-snug md:text-[32px] md:leading-[48px]">
+                            {pick(content.home.philosophyQuote, locale)}
+                        </p>
+                        <p className="text-brand-gold mt-6 text-[13px] font-semibold tracking-wide uppercase">
                             {content.home.philosophyAuthor}
                         </p>
                     </Reveal>

@@ -36,7 +36,7 @@ export function TeamGrid({ locale, title, subtitle }: TeamGridProps) {
                     {team.map((m, i) => (
                         <Reveal key={`${m.name}-${i}`} delay={(i % 4) * 0.05} y={16}>
                             <li>
-                                <div className="relative mx-auto aspect-[190/240] w-3/4 overflow-hidden rounded-[15px] bg-white/5">
+                                <div className="relative aspect-square w-full overflow-hidden bg-white/5">
                                     {m.photo ? (
                                         <Image
                                             src={m.photo}

@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import Image from 'next/image'
 import { getLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
@@ -22,21 +21,30 @@ export async function PageHero({ title, description, children, className, titleC
     const t = breadcrumbCopy[locale] ?? breadcrumbCopy.tr
 
     return (
-        <section className={cn('bg-ink-950 relative -mt-18 overflow-hidden text-white', className)}>
-            <Image
-                src="/media/video/istanbul-reklam-ajanslari.webp"
-                alt=""
-                fill
-                priority
-                sizes="100vw"
-                className="pointer-events-none object-cover"
-            />
-            <div className="bg-ink-950/75 pointer-events-none absolute inset-0" />
+        <section
+            className={cn(
+                'bg-ink-900 relative -mt-18 flex min-h-[250px] flex-col justify-center overflow-hidden text-white',
+                className
+            )}
+        >
+            <video
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+                poster="/media/video/istanbul-reklam-ajanslari.webp"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="none"
+            >
+                <source src="/media/video/istanbul.mp4" type="video/mp4" />
+            </video>
+            {/* 45° diagonal darkening, matching the old .page-hero overlay */}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#101417]/90 via-[#101417]/70 to-[#1a1e22]/60" />
 
-            <div className="container-x relative pt-36 pb-8 md:pb-10">
+            <div className="container-x relative pt-36 pb-12 md:pb-16">
                 <h1
                     className={cn(
-                        'font-display text-2xl font-black tracking-tight uppercase md:text-[41.6px] md:leading-[49.92px]',
+                        'text-brand font-display text-2xl font-black tracking-tight uppercase md:text-[41.6px] md:leading-[49.92px]',
                         titleClassName
                     )}
                 >
