@@ -3,10 +3,33 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+    faBehance,
+    faFacebookF,
+    faInstagram,
+    faLinkedinIn,
+    faPinterestP,
+    faVimeoV,
+    faXTwitter,
+    faYoutube,
+} from '@fortawesome/free-brands-svg-icons'
+import { MapPin } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
-import { findNav, heroQuotes, heroTitle, homeLink, mainNav } from '@/lib/site-config'
+import {
+    findNav,
+    heroQuotes,
+    heroTitle,
+    homeLink,
+    mainNav,
+    moreNav,
+    presentationPdf,
+    services,
+    siteConfig,
+} from '@/lib/site-config'
 import type { NavItem } from '@/lib/site-config'
+import { cn } from '@/lib/utils'
 
 const POSTER = '/media/video/istanbul-reklam-ajanslari.webp'
 
@@ -20,6 +43,35 @@ const welcomeLinks: NavItem[] = [
     findNav(mainNav, '/referanslar'),
     findNav(mainNav, '/iletisim'),
 ]
+
+const btHizmetleri = services.find((s) => s.slug === 'bt-hizmetleri')!
+
+// Middle column of the legacy bottom `nav.welcome` grid (SUNUM KATALOĞU →
+// İNSAN KAYNAKLARI → BT HİZMETLERİ → S.S.S. → BLOG).
+const bottomMiddleLinks: (NavItem & { external?: boolean; bold?: boolean })[] = [
+    { ...presentationPdf, external: true, bold: true },
+    findNav(moreNav, '/insan-kaynaklari'),
+    { href: `/${btHizmetleri.slug}`, label: btHizmetleri.title },
+    findNav(moreNav, '/sikca-sorulan-sorular'),
+    findNav(mainNav, '/blog'),
+]
+
+// Left column social icons, legacy markup's exact order. Vimeo's old href
+// pointed at an internal admin URL (not a public profile), so it stays
+// local instead of polluting `siteConfig.socials` (used for the
+// Organization JSON-LD `sameAs`).
+const bottomSocialLinks = [
+    { key: 'facebook', href: siteConfig.socials.facebook, icon: faFacebookF },
+    { key: 'twitter', href: siteConfig.socials.twitter, icon: faXTwitter },
+    { key: 'instagram', href: siteConfig.socials.instagram, icon: faInstagram },
+    { key: 'linkedin', href: siteConfig.socials.linkedin, icon: faLinkedinIn },
+    { key: 'youtube', href: siteConfig.socials.youtube, icon: faYoutube },
+    { key: 'pinterest', href: siteConfig.socials.pinterest, icon: faPinterestP },
+    { key: 'behance', href: siteConfig.socials.behance, icon: faBehance },
+    { key: 'vimeo', href: 'https://vimeo.com/manage/videos', icon: faVimeoV },
+] as const
+
+const mapUrl = 'https://goo.gl/maps/htU6Lfu99LdfJNAD7'
 
 export function Hero({ locale }: { locale: Locale }) {
     const [i, setI] = useState(0)
@@ -44,7 +96,7 @@ export function Hero({ locale }: { locale: Locale }) {
     return (
         <section
             id="top"
-            className="bg-ink-950 relative -mt-18 flex min-h-dvh flex-col overflow-hidden text-white"
+            className="bg-ink-950 relative -mt-18 flex min-h-screen flex-col overflow-hidden text-white"
         >
             <Image
                 src={POSTER}
@@ -116,6 +168,67 @@ export function Hero({ locale }: { locale: Locale }) {
                     ))}
                 </ul>
                 <hr className="mt-2.5 border-white/60" />
+
+                <div className="container-x mt-3 grid grid-cols-4 items-center gap-4">
+                    <ul className="col-span-1 flex items-center gap-3">
+                        {bottomSocialLinks.map(({ key, href, icon }) => (
+                            <li key={key}>
+                                <a
+                                    href={href}
+                                    target="_blank"
+                                    rel="noopener noreferrer nofollow"
+                                    aria-label={key}
+                                    className="hover:text-brand-gold block text-white/90 transition-transform hover:scale-110"
+                                >
+                                    <FontAwesomeIcon icon={icon} className="size-5" />
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+
+                    <ul className="col-span-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+                        {bottomMiddleLinks.map((item) =>
+                            item.external ? (
+                                <li key={item.href}>
+                                    <a
+                                        href={item.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={cn(
+                                            'text-xs text-white/90 uppercase hover:text-white hover:underline',
+                                            item.bold && 'font-bold'
+                                        )}
+                                    >
+                                        {item.label[locale]}
+                                    </a>
+                                </li>
+                            ) : (
+                                <li key={item.href}>
+                                    <Link
+                                        href={item.href}
+                                        className="text-xs text-white/90 uppercase hover:text-white hover:underline"
+                                    >
+                                        {item.label[locale]}
+                                    </Link>
+                                </li>
+                            )
+                        )}
+                    </ul>
+
+                    <ul className="col-span-1 flex justify-end">
+                        <li>
+                            <a
+                                href={mapUrl}
+                                target="_blank"
+                                rel="noopener noreferrer nofollow"
+                                aria-label="Location"
+                                className="hover:text-brand-gold block text-white/90 transition-transform hover:scale-110"
+                            >
+                                <MapPin className="size-5" />
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </nav>
         </section>
     )
