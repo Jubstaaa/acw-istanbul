@@ -1,5 +1,15 @@
 [
     {
+        "name": "Kasar Dual",
+        "src": "/media/references/kasar-dual.png",
+        "href": "https://kasar-dual.com/"
+    },
+    {
+        "name": "Carrefour",
+        "src": "/media/references/19_carrefour.png",
+        "href": "https://www.carrefoursa.com/"
+    },
+    {
         "name": "Titiz",
         "src": "/media/references/1_titiz.png",
         "href": "https://intro.titizplastik.com/"
@@ -10,24 +20,134 @@
         "href": "https://www.movenpickistanbul.com/"
     },
     {
-        "name": "The Stayso Hotel",
-        "src": "/media/references/3_stayso.png",
-        "href": "https://www.staysohotels.com/"
-    },
-    {
         "name": "Ulusoy Travel",
         "src": "/media/references/4_ulusoy_travel.jpg",
         "href": "https://www.ulusoytravel.com/"
     },
     {
-        "name": "The Bank Hotel",
-        "src": "/media/references/5_the_bank.png",
-        "href": "https://www.thebankhotelistanbul.com/"
+        "name": "EMS Yapı",
+        "src": "/media/references/13_emsyapi.png",
+        "href": "https://www.ems-yapi.com/"
+    },
+    {
+        "name": "HSA Enerji",
+        "src": "/media/references/17_hsa_enerji.png",
+        "href": "https://www.hsaenerji.com/"
+    },
+    {
+        "name": "Kale Konveyör",
+        "src": "/media/references/30_kale_conveyor.png",
+        "href": "https://www.kaleconveyor.com/"
+    },
+    {
+        "name": "Empark",
+        "src": "/media/references/40_empark.png",
+        "href": "http://www.emparktr.com/"
+    },
+    {
+        "name": "Develi",
+        "src": "/media/references/22_develi.png",
+        "href": "https://www.develi1912.com/"
+    },
+    {
+        "name": "Sunny",
+        "src": "/media/references/Sunny.png",
+        "href": "https://www.sunny.com.tr/"
+    },
+    {
+        "name": "Desa",
+        "src": "/media/references/20_desa.png",
+        "href": "https://www.desa.com.tr/"
+    },
+    {
+        "name": "Artı",
+        "src": "/media/references/53_arti.png",
+        "href": "https://www.arti.net.tr/"
+    },
+    {
+        "name": "Gürkan Şef",
+        "src": "/media/references/23_gurkan_sef.png",
+        "href": "https://www.gurkansefsteakhouse.com/"
+    },
+    {
+        "name": "Atawich",
+        "src": "/media/references/24_atawich.png",
+        "href": "https://atawich.com.tr/"
+    },
+    {
+        "name": "Prodor Plus",
+        "src": "/media/references/12_prodorplus1.png",
+        "href": "https://www.prodorplus.fr/"
+    },
+    {
+        "name": "Forma Makina",
+        "src": "/media/references/11_forma_makina.png",
+        "href": "https://formamakina.com/"
+    },
+    {
+        "name": "Rota Concept",
+        "src": "/media/references/Untitled-1.png",
+        "href": "https://www.rotaconcept.com.tr/"
+    },
+    {
+        "name": "Liven Concept",
+        "src": "/media/references/liven.png",
+        "href": "https://www.livenconcept.com/"
+    },
+    {
+        "name": "Apresan",
+        "src": "/media/references/16_apresan.png",
+        "href": "https://apresan.com/"
+    },
+    {
+        "name": "Day Şirketler Grubu",
+        "src": "/media/references/daysirketler.png",
+        "href": "https://daysirketlergrubu.com.tr/"
+    },
+    {
+        "name": "Grup Ağaç",
+        "src": "/media/references/grup-agac.png",
+        "href": "https://www.grupagac.com.tr/"
+    },
+    {
+        "name": "Day Denizcilik",
+        "src": "/media/references/logo-day-denizcilik.png",
+        "href": "https://daydenizcilik.com.tr/"
+    },
+    {
+        "name": "Seday Yapı",
+        "src": "/media/references/seday_yapi.png",
+        "href": "https://sedayyapi.com.tr/"
+    },
+    {
+        "name": "Thermostell",
+        "src": "/media/references/thermostell-logo.png",
+        "href": "https://thermostell.com/"
+    },
+    {
+        "name": "Bienly",
+        "src": "/media/references/bienly_logo.png",
+        "href": "https://bienly.com/"
+    },
+    {
+        "name": "DayBlue Bahçecik",
+        "src": "/media/references/dayblue.png",
+        "href": "https://dayblue.com.tr/"
     },
     {
         "name": "İTS Servis",
         "src": "/media/references/6_its.png",
         "href": "https://itsservis.com.tr/"
+    },
+    {
+        "name": "The Stayso Hotel",
+        "src": "/media/references/3_stayso.png",
+        "href": "https://www.staysohotels.com/"
+    },
+    {
+        "name": "The Bank Hotel",
+        "src": "/media/references/5_the_bank.png",
+        "href": "https://www.thebankhotelistanbul.com/"
     },
     {
         "name": "Alkaş Yapı",
@@ -50,21 +170,6 @@
         "href": "https://meydansuites.com/proje-kadikoy"
     },
     {
-        "name": "Forma Makina",
-        "src": "/media/references/11_forma_makina.png",
-        "href": "https://formamakina.com/"
-    },
-    {
-        "name": "Prodor Plus",
-        "src": "/media/references/12_prodorplus1.png",
-        "href": "https://www.prodorplus.fr/"
-    },
-    {
-        "name": "EMS Yapı",
-        "src": "/media/references/13_emsyapi.png",
-        "href": "https://www.ems-yapi.com/"
-    },
-    {
         "name": "Brand İstanbul Park",
         "src": "/media/references/14_brand_istanbul_park.png",
         "href": "https://www.brandistanbulpark.com/"
@@ -75,14 +180,9 @@
         "href": "https://www.brandvadi.com/"
     },
     {
-        "name": "Apresan",
-        "src": "/media/references/16_apresan.png",
-        "href": "https://apresan.com/"
-    },
-    {
-        "name": "HSA Enerji",
-        "src": "/media/references/17_hsa_enerji.png",
-        "href": "https://www.hsaenerji.com/"
+        "name": "Brand Atakent",
+        "src": "/media/references/BRAND-ATAKENT.png",
+        "href": "https://brandatakent.com/"
     },
     {
         "name": "Escarelle",
@@ -90,39 +190,14 @@
         "href": ""
     },
     {
-        "name": "Carrefour",
-        "src": "/media/references/19_carrefour.png",
-        "href": "https://www.carrefoursa.com/"
-    },
-    {
-        "name": "Desa",
-        "src": "/media/references/20_desa.png",
-        "href": "https://www.desa.com.tr/"
-    },
-    {
         "name": "Galia Seafood",
         "src": "/media/references/21_galia.png",
         "href": "https://galiaseafood.com/"
     },
     {
-        "name": "Develi",
-        "src": "/media/references/22_develi.png",
-        "href": "https://www.develi1912.com/"
-    },
-    {
-        "name": "Gürkan Şef",
-        "src": "/media/references/23_gurkan_sef.png",
-        "href": "https://www.gurkansefsteakhouse.com/"
-    },
-    {
-        "name": "Atawich",
-        "src": "/media/references/24_atawich.png",
-        "href": "https://atawich.com.tr/"
-    },
-    {
-        "name": "CVS",
-        "src": "/media/references/25_cvs.png",
-        "href": "https://www.cvs.gen.tr/"
+        "name": "M.P",
+        "src": "/media/references/mp.png",
+        "href": "https://www.mp.com.tr/en"
     },
     {
         "name": "Datacore",
@@ -140,14 +215,9 @@
         "href": "https://www.gastroinoxgroup.com/"
     },
     {
-        "name": "MDSJ Proses",
-        "src": "/media/references/29_mdsj_proses.png",
-        "href": "https://www.mdsj.com.tr/"
-    },
-    {
-        "name": "Kale Konveyör",
-        "src": "/media/references/30_kale_conveyor.png",
-        "href": "https://www.kaleconveyor.com/"
+        "name": "CVS",
+        "src": "/media/references/25_cvs.png",
+        "href": "https://www.cvs.gen.tr/"
     },
     {
         "name": "Faruk Sağın",
@@ -193,11 +263,6 @@
         "name": "Diapro",
         "src": "/media/references/39_dia_pro.png",
         "href": "https://diapro.com.tr/"
-    },
-    {
-        "name": "Empark",
-        "src": "/media/references/40_empark.png",
-        "href": "http://www.emparktr.com/"
     },
     {
         "name": "Pandapark",
@@ -260,11 +325,6 @@
         "href": "https://www.better-petfood.com/"
     },
     {
-        "name": "Artı",
-        "src": "/media/references/53_arti.png",
-        "href": "https://www.arti.net.tr/"
-    },
-    {
         "name": "ALK Mimarlık",
         "src": "/media/references/54_alk_mimarlik.png",
         "href": ""
@@ -285,69 +345,9 @@
         "href": ""
     },
     {
-        "name": "Kasar Dual",
-        "src": "/media/references/kasar-dual.png",
-        "href": "https://kasar-dual.com/"
-    },
-    {
-        "name": "Sunny",
-        "src": "/media/references/Sunny.png",
-        "href": "https://www.sunny.com.tr/"
-    },
-    {
-        "name": "Rota Concept",
-        "src": "/media/references/Untitled-1.png",
-        "href": "https://www.rotaconcept.com.tr/"
-    },
-    {
-        "name": "Liven Concept",
-        "src": "/media/references/liven.png",
-        "href": "https://www.livenconcept.com/"
-    },
-    {
-        "name": "Day Şirketler Grubu",
-        "src": "/media/references/daysirketler.png",
-        "href": "https://daysirketlergrubu.com.tr/"
-    },
-    {
-        "name": "Grup Ağaç",
-        "src": "/media/references/grup-agac.png",
-        "href": "https://www.grupagac.com.tr/"
-    },
-    {
-        "name": "Day Denizcilik",
-        "src": "/media/references/logo-day-denizcilik.png",
-        "href": "https://daydenizcilik.com.tr/"
-    },
-    {
-        "name": "Seday Yapı",
-        "src": "/media/references/seday_yapi.png",
-        "href": "https://sedayyapi.com.tr/"
-    },
-    {
-        "name": "Thermostell",
-        "src": "/media/references/thermostell-logo.png",
-        "href": "https://thermostell.com/"
-    },
-    {
-        "name": "Bienly",
-        "src": "/media/references/bienly_logo.png",
-        "href": "https://bienly.com/"
-    },
-    {
-        "name": "DayBlue Bahçecik",
-        "src": "/media/references/dayblue.png",
-        "href": "https://dayblue.com.tr/"
-    },
-    {
-        "name": "Brand Atakent",
-        "src": "/media/references/BRAND-ATAKENT.png",
-        "href": "https://brandatakent.com/"
-    },
-    {
-        "name": "M.P",
-        "src": "/media/references/mp.png",
-        "href": "https://www.mp.com.tr/en"
+        "name": "MDSJ Proses",
+        "src": "/media/references/29_mdsj_proses.png",
+        "href": "https://www.mdsj.com.tr/"
     },
     {
         "name": "Arsan",
