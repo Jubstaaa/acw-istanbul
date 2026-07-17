@@ -88,7 +88,7 @@ export function Hero({ locale }: { locale: Locale }) {
     return (
         <section
             id="top"
-            className="bg-ink-950 relative -mt-18 flex min-h-screen flex-col overflow-hidden text-white"
+            className="bg-ink-950 relative flex min-h-screen flex-col overflow-hidden text-white"
         >
             <Image
                 src={POSTER}
