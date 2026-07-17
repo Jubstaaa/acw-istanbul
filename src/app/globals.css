@@ -1,9 +1,12 @@
 @import 'tailwindcss';
 
-/* Only scan real source. Without a .git dir on the server, Tailwind's auto
-   content-detection would otherwise scan .next build output (which contains
-   HTML-escaped class strings) and emit broken url(&#x27;...) rules. */
-@source "../**/*.{ts,tsx}";
+/* Without a .git dir on the server, Tailwind auto-scans .next build output
+   (which has HTML-escaped class strings) -> broken url(&#x27;...) rules.
+   Exclude build/output dirs explicitly so this never happens. */
+@source not "../../.next";
+@source not "../../out";
+@source not "../../build";
+@source not "../../media";
 
 @theme {
     /* Brand (legacy ACW yellow) */
