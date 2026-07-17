@@ -32,7 +32,7 @@ export function TeamGrid({ locale, title, subtitle }: TeamGridProps) {
                     {heading}
                 </h2>
                 {subtitle && <p className="mt-4 max-w-xl text-[13px] leading-6 text-muted md:text-base">{subtitle}</p>}
-                <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-y-12">
+                <ul className="mt-10 grid grid-cols-1 gap-y-10 sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-4 lg:gap-y-12">
                     {team.map((m, i) => (
                         <Reveal key={`${m.name}-${i}`} delay={(i % 4) * 0.05} y={16}>
                             <li>
