@@ -7,6 +7,7 @@ import type { Locale } from '@/i18n/routing'
 import { findNav, homeLink, mainNav, moreNav, presentationPdf, services } from '@/lib/site-config'
 import type { NavItem } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
+import { InnerHeader } from './inner-header'
 import { MusicToggle } from './music-toggle'
 
 const menuLabel = { tr: 'Menü', en: 'Menu' }
@@ -32,22 +33,28 @@ const slideLinks: (NavItem & { external?: boolean; bold?: boolean })[] = [
 export function SiteHeader({ locale }: { locale: Locale }) {
     const [open, setOpen] = useState(false)
     const pathname = usePathname()
+    const isHome = pathname === '/'
 
     useEffect(() => {
+        if (!isHome) return
         document.body.style.overflow = open ? 'hidden' : ''
         return () => {
             document.body.style.overflow = ''
         }
-    }, [open])
+    }, [open, isHome])
 
     useEffect(() => {
-        if (!open) return
+        if (!isHome || !open) return
         const onKeyDown = (e: KeyboardEvent) => {
             if (e.key === 'Escape') setOpen(false)
         }
         window.addEventListener('keydown', onKeyDown)
         return () => window.removeEventListener('keydown', onKeyDown)
-    }, [open])
+    }, [open, isHome])
+
+    if (!isHome) {
+        return <InnerHeader locale={locale} />
+    }
 
     // Legacy dilclassul: the TR/EN text is white by default and switches to
     // dark ink once the gold panel slides in underneath it (matches the old

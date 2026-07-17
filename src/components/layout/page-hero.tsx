@@ -32,7 +32,7 @@ export async function PageHero({ title, description, children, className }: Page
             />
             <div className="bg-ink-950/75 pointer-events-none absolute inset-0" />
 
-            <div className="container-x relative pt-28 pb-8 md:pt-36 md:pb-10">
+            <div className="container-x relative pt-36 pb-8 md:pb-10">
                 <h1 className="font-display text-2xl font-extrabold tracking-tight uppercase md:text-4xl">
                     {title}
                 </h1>
