@@ -5,6 +5,7 @@ import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { ArrowLeft } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { routing, type Locale } from '@/i18n/routing'
+import { ArrowRight } from 'lucide-react'
 import {
     getPost,
     getPostSlugs,
@@ -12,12 +13,12 @@ import {
     getCategoriesWithCounts,
     getRecentPosts,
     getTagCloud,
+    getAllPosts,
 } from '@/lib/blog'
 import { blogAlternates, localizedPath, metaDescription } from '@/lib/seo'
 import { blogPostingSchema, breadcrumbSchema } from '@/lib/schema'
 import { formatDate } from '@/lib/utils'
 import { JsonLd } from '@/components/seo/json-ld'
-import { PageHero } from '@/components/layout/page-hero'
 import { PostBody } from '@/components/blog/post-body'
 import { PostCard } from '@/components/blog/post-card'
 import { BlogSidebar } from '@/components/blog/blog-sidebar'
@@ -65,12 +66,18 @@ export default async function PostPage({
     if (!post) notFound()
     setRequestLocale(locale)
     const t = await getTranslations('common')
-    const [related, categories, recentPosts, tags] = await Promise.all([
+    const [related, categories, recentPosts, tags, allPosts] = await Promise.all([
         getRelatedPosts(slug),
         getCategoriesWithCounts(),
         getRecentPosts(),
         getTagCloud(),
+        getAllPosts(),
     ])
+
+    // Adjacent posts (list is sorted newest-first): "previous" = older, "next" = newer.
+    const idx = allPosts.findIndex((p) => p.slug === slug)
+    const prevPost = idx >= 0 && idx < allPosts.length - 1 ? allPosts[idx + 1] : null
+    const nextPost = idx > 0 ? allPosts[idx - 1] : null
 
     return (
         <>
@@ -92,28 +99,19 @@ export default async function PostPage({
                     { name: post.title, path: `/blog/${slug}` },
                 ])}
             />
-            <PageHero
-                title={post.title}
-                titleClassName="text-2xl leading-[28.8px] font-bold tracking-normal normal-case md:text-2xl"
-            >
-                <div className="text-ink-300 mt-6 text-sm">
-                    <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
-                </div>
-            </PageHero>
-
-            <section className="container-x py-16 md:py-20">
+            <section className="container-x pt-28 pb-16 md:pt-32 md:pb-20">
                 <div className="grid grid-cols-1 gap-x-12 gap-y-16 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
                     <article>
                         <Link
                             href="/blog"
-                            className="text-ink-600 hover:text-ink-900 mb-10 inline-flex items-center gap-2 text-sm font-semibold"
+                            className="text-ink-600 hover:text-ink-900 mb-8 inline-flex items-center gap-2 text-sm font-semibold"
                         >
                             <ArrowLeft className="size-4" />
                             {t('backToBlog')}
                         </Link>
 
                         {post.cover && (
-                            <div className="bg-ink-100 relative mb-12 aspect-[16/9] overflow-hidden rounded-2xl">
+                            <div className="bg-ink-100 relative mb-8 aspect-[2/1] overflow-hidden rounded-xl">
                                 <Image
                                     src={post.cover}
                                     alt={post.title}
@@ -124,6 +122,13 @@ export default async function PostPage({
                                 />
                             </div>
                         )}
+
+                        <h1 className="font-display text-ink-900 text-2xl leading-tight font-bold md:text-3xl">
+                            {post.title}
+                        </h1>
+                        <div className="text-ink-500 mt-3 mb-8 text-sm">
+                            <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
+                        </div>
 
                         <PostBody content={post.content} />
 
@@ -160,6 +165,58 @@ export default async function PostPage({
                                     </div>
                                 )}
                             </div>
+                        )}
+                        <div className="border-ink-900/10 mt-10 flex items-center gap-4 border-t pt-8">
+                            <div className="bg-ink-900 text-brand grid size-14 shrink-0 place-items-center rounded-full text-lg font-bold">
+                                ACW
+                            </div>
+                            <div>
+                                <div className="text-ink-900 font-semibold">ACW İstanbul</div>
+                                <div className="text-ink-500 text-sm">
+                                    {locale === 'en' ? 'Content Team' : 'İçerik Ekibi'}
+                                </div>
+                            </div>
+                        </div>
+
+                        {(prevPost || nextPost) && (
+                            <nav className="border-ink-900/10 mt-8 flex flex-col gap-6 border-t pt-8 sm:flex-row sm:justify-between">
+                                {prevPost ? (
+                                    <Link
+                                        href={`/blog/${prevPost.slug}`}
+                                        className="group flex items-center gap-2 text-sm sm:max-w-[48%]"
+                                    >
+                                        <ArrowLeft className="size-4 shrink-0" />
+                                        <span>
+                                            <span className="text-ink-500 block text-xs uppercase">
+                                                {locale === 'en' ? 'Previous' : 'Önceki makale'}
+                                            </span>
+                                            <span className="text-ink-900 group-hover:text-brand line-clamp-2 font-semibold">
+                                                {prevPost.title}
+                                            </span>
+                                        </span>
+                                    </Link>
+                                ) : (
+                                    <span />
+                                )}
+                                {nextPost ? (
+                                    <Link
+                                        href={`/blog/${nextPost.slug}`}
+                                        className="group flex items-center gap-2 text-right text-sm sm:ml-auto sm:max-w-[48%]"
+                                    >
+                                        <span>
+                                            <span className="text-ink-500 block text-xs uppercase">
+                                                {locale === 'en' ? 'Next' : 'Sonraki makale'}
+                                            </span>
+                                            <span className="text-ink-900 group-hover:text-brand line-clamp-2 font-semibold">
+                                                {nextPost.title}
+                                            </span>
+                                        </span>
+                                        <ArrowRight className="size-4 shrink-0" />
+                                    </Link>
+                                ) : (
+                                    <span />
+                                )}
+                            </nav>
                         )}
                     </article>
 

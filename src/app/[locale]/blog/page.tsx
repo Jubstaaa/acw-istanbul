@@ -10,8 +10,8 @@ import {
     getTagCloud,
     getFeaturedByCategory,
 } from '@/lib/blog'
+import { Link } from '@/i18n/navigation'
 import { JsonLd } from '@/components/seo/json-ld'
-import { PageHero } from '@/components/layout/page-hero'
 import { BlogIndex } from '@/components/blog/blog-index'
 
 export function generateStaticParams() {
@@ -34,7 +34,6 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
     const { locale: raw } = await params
     const locale = raw as Locale
     setRequestLocale(locale)
-    const t = await getTranslations('blog')
     const [{ posts, totalPages }, categories, recentPosts, tags, featured] = await Promise.all([
         getPostsPage(1),
         getCategoriesWithCounts(),
@@ -46,8 +45,21 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
     return (
         <>
             <JsonLd data={blogListSchema(locale, posts)} />
-            <PageHero title={t('title')} description={t('subtitle')} />
-            <section className="container-x py-16 md:py-20">
+            <section className="container-x pt-28 pb-6 md:pt-32">
+                <nav aria-label="breadcrumb" className="text-ink-500 flex items-center gap-2 text-sm">
+                    <Link href="/" className="hover:text-ink-900 transition-colors">
+                        {locale === 'en' ? 'Home' : 'Ana Sayfa'}
+                    </Link>
+                    <span className="text-ink-300">/</span>
+                    <span className="text-ink-900 font-semibold">Blog</span>
+                </nav>
+                <h1 className="font-display text-ink-900 mt-4 max-w-3xl text-xl leading-snug font-bold uppercase md:text-2xl">
+                    {locale === 'en'
+                        ? 'This blog is the official publication of ACW İSTANBUL ADVERTISING AGENCY.'
+                        : 'Bu Blog, ACW İSTANBUL REKLAM AJANSI Resmi Yayın Organıdır.'}
+                </h1>
+            </section>
+            <section className="container-x pb-16 md:pb-20">
                 <BlogIndex
                     posts={posts}
                     featured={featured}
