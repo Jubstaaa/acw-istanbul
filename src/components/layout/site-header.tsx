@@ -33,8 +33,20 @@ const slideLinks: (NavItem & { external?: boolean; modal?: string; bold?: boolea
 
 export function SiteHeader({ locale }: { locale: Locale }) {
     const [open, setOpen] = useState(false)
+    const [scrolled, setScrolled] = useState(false)
     const pathname = usePathname()
     const isHome = pathname === '/'
+
+    // Legacy behaviour: on the homepage the hamburger (#menuToggle) starts hidden
+    // and only appears past 300px of scroll — `$(window).scroll(...300<=scrollTop
+    // ? show : hide)`. The hero has no hamburger; it reveals as you scroll down.
+    useEffect(() => {
+        if (!isHome) return
+        const onScroll = () => setScrolled(window.scrollY >= 300)
+        onScroll()
+        window.addEventListener('scroll', onScroll, { passive: true })
+        return () => window.removeEventListener('scroll', onScroll)
+    }, [isHome])
 
     useEffect(() => {
         if (!isHome) return
@@ -102,7 +114,10 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 aria-expanded={open}
                 aria-controls="acw-slide-menu"
                 aria-label={open ? closeLabel[locale] : menuLabel[locale]}
-                className="fixed top-[50px] right-2.5 z-[90] flex h-8 w-[33px] flex-col justify-center gap-[5px]"
+                className={cn(
+                    'fixed top-[50px] right-2.5 z-[90] flex h-8 w-[33px] flex-col justify-center gap-[5px] transition-opacity duration-300',
+                    scrolled || open ? 'opacity-100' : 'pointer-events-none opacity-0'
+                )}
             >
                 <span
                     className={cn(

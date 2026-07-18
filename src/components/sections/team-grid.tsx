@@ -62,10 +62,9 @@ export function TeamGrid({ locale, title, subtitle, variant = 'grid' }: TeamGrid
                 {subtitle && (
                     <p
                         className={cn(
-                            'mt-4',
                             cards
-                                ? 'text-center text-lg font-light text-white md:text-[20px]'
-                                : 'mx-auto max-w-[550px] text-center text-[13px] leading-6 text-white md:text-base'
+                                ? 'mt-4 text-center text-lg font-light text-white md:text-[20px]'
+                                : 'mt-[25px] mx-auto max-w-[550px] text-center text-[13px] leading-6 text-white md:text-base'
                         )}
                     >
                         {subtitle}

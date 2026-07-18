@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import {
@@ -68,7 +68,6 @@ const mapUrl = 'https://goo.gl/maps/htU6Lfu99LdfJNAD7'
 export function Hero({ locale }: { locale: Locale }) {
     const [i, setI] = useState(0)
     const [showVideo, setShowVideo] = useState(false)
-    const reduceMotion = useReducedMotion()
 
     useEffect(() => {
         const id = setInterval(() => setI((v) => (v + 1) % heroQuotes.length), 3800)
@@ -114,7 +113,10 @@ export function Hero({ locale }: { locale: Locale }) {
             <div className="bg-dots pointer-events-none absolute inset-0" />
             <div className="from-ink-950/70 via-ink-950/30 to-ink-950/80 pointer-events-none absolute inset-0 bg-gradient-to-b" />
 
-            <div className="container-x relative z-10 flex flex-1 flex-col items-center justify-center px-4 py-24 text-center">
+            {/* Legacy hero text sits in `.uk-vertical-align{height:85%}` — centered
+                within the TOP 85% of the viewport (≈42.5% line), not dead center, so
+                the slogan reads higher up with the welcome-nav filling the last 15%. */}
+            <div className="container-x relative z-10 flex h-[85vh] flex-col items-center justify-center px-4 text-center">
                 <motion.h1
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -126,14 +128,14 @@ export function Hero({ locale }: { locale: Locale }) {
                     {rest}
                 </motion.h1>
 
-                <div className="mt-10 flex min-h-[9rem] max-w-4xl flex-col items-center justify-center md:mt-16 md:min-h-[13rem]">
+                <div className="mt-8 flex min-h-[7rem] max-w-4xl flex-col items-center justify-center md:mt-10 md:min-h-[11rem]">
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={i}
-                            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -14 }}
-                            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.6, ease: 'easeInOut' }}
                         >
                             <p className="text-2xl leading-tight text-white min-[600px]:text-[64px] min-[600px]:leading-[64px]">
                                 {quote.text[locale]}
