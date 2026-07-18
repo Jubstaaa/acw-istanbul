@@ -10,10 +10,9 @@ import {
     getCategoriesWithCounts,
     getRecentPosts,
     getTagCloud,
-    getFeaturedByCategory,
+    getAllPosts,
 } from '@/lib/blog'
 import { JsonLd } from '@/components/seo/json-ld'
-import { PageHero } from '@/components/layout/page-hero'
 import { BlogIndex } from '@/components/blog/blog-index'
 
 export async function generateStaticParams() {
@@ -51,30 +50,30 @@ export default async function BlogPagePaginated({
     if (page === 1) redirect({ href: '/blog', locale })
 
     setRequestLocale(locale)
-    const t = await getTranslations('blog')
-    const [{ posts, totalPages }, categories, recentPosts, tags, featured] = await Promise.all([
+    const [{ posts, totalPages }, categories, recentPosts, tags, allPosts] = await Promise.all([
         getPostsPage(page),
         getCategoriesWithCounts(),
         getRecentPosts(),
         getTagCloud(),
-        getFeaturedByCategory(),
+        getAllPosts(),
     ])
     if (page > totalPages) notFound()
 
     return (
         <>
             <JsonLd data={blogListSchema(locale, posts)} />
-            <PageHero title={t('title')} description={t('subtitle')} />
-            <section className="container-x py-16 md:py-20">
+            <section className="mx-auto max-w-[1140px] px-4 pt-10 pb-14">
                 <BlogIndex
                     posts={posts}
-                    featured={featured}
+                    featured={[]}
                     categories={categories}
                     recentPosts={recentPosts}
                     tags={tags}
                     locale={locale}
                     page={page}
                     totalPages={totalPages}
+                    totalPosts={allPosts.length}
+                    showBanner={false}
                 />
             </section>
         </>

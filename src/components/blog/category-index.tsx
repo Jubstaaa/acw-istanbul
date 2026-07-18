@@ -21,6 +21,7 @@ export function CategoryIndex({
     locale,
     page,
     totalPages,
+    totalPosts,
     emptyLabel,
     paginationLabel,
 }: {
@@ -32,16 +33,17 @@ export function CategoryIndex({
     locale: Locale
     page: number
     totalPages: number
+    totalPosts?: number
     emptyLabel: string
     paginationLabel: string
 }) {
     return (
-        <div className="grid grid-cols-1 gap-x-12 gap-y-16 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-12 lg:grid-cols-[minmax(0,1fr)_285px] lg:items-start">
             <div>
                 {posts.length === 0 ? (
-                    <p className="text-ink-400 py-16 text-center">{emptyLabel}</p>
+                    <p className="py-16 text-center text-[#666]">{emptyLabel}</p>
                 ) : (
-                    <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
                         {posts.map((post, i) => (
                             <Reveal key={post.slug} delay={(i % 3) * 0.05} y={16}>
                                 <PostCard post={post} locale={locale} />
@@ -63,6 +65,7 @@ export function CategoryIndex({
                 recentPosts={recentPosts}
                 tags={tags}
                 locale={locale}
+                totalPosts={totalPosts}
                 activeSlug={slug}
             />
         </div>

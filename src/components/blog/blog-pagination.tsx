@@ -43,10 +43,11 @@ export function BlogPagination({
     const tokens = paginationRange(page, totalPages)
 
     return (
-        <nav aria-label={label} className="mt-16 flex flex-wrap items-center justify-center gap-2">
+        // Legacy .ft-paginate — left-aligned round buttons, yellow current page.
+        <nav aria-label={label} className="mt-10 flex flex-wrap items-center justify-start gap-2.5">
             {tokens.map((token, i) =>
                 token === 'dots' ? (
-                    <span key={`dots-${i}`} className="text-ink-400 px-1.5 text-sm select-none">
+                    <span key={`dots-${i}`} className="px-1.5 text-sm text-[#494949] select-none">
                         …
                     </span>
                 ) : (
@@ -55,10 +56,10 @@ export function BlogPagination({
                         href={hrefFor(token)}
                         aria-current={token === page ? 'page' : undefined}
                         className={cn(
-                            'flex size-10 items-center justify-center rounded-full text-sm font-semibold transition-colors',
+                            'flex size-10 items-center justify-center rounded-full border text-sm transition-colors',
                             token === page
-                                ? 'bg-ink-900 text-white'
-                                : 'text-ink-600 hover:bg-ink-900/5'
+                                ? 'border-[#ffee00] bg-[#ffee00] text-[#23282d]'
+                                : 'border-[#e9e9e93b] bg-[#e9e9e991] text-[#494949] hover:bg-[#ffee00] hover:text-[#23282d]'
                         )}
                     >
                         {token}

@@ -25,7 +25,7 @@ export function FeaturedCarousel({ posts, locale }: { posts: PostMeta[]; locale:
     const post = posts[i]
 
     return (
-        <div className="relative mb-12 h-[480px] overflow-hidden rounded-2xl">
+        <div className="relative mb-5 h-[480px] overflow-hidden">
             <AnimatePresence mode="wait">
                 <motion.div
                     key={post.slug}
@@ -68,7 +68,8 @@ export function FeaturedCarousel({ posts, locale }: { posts: PostMeta[]; locale:
             </AnimatePresence>
 
             {posts.length > 1 && (
-                <div className="absolute right-6 bottom-6 z-10 flex gap-1.5">
+                // Legacy owl dots — stacked vertically, centered on the right edge.
+                <div className="absolute right-10 top-[25%] z-10 flex flex-col gap-2.5">
                     {posts.map((p, idx) => (
                         <button
                             key={p.slug}
@@ -77,8 +78,8 @@ export function FeaturedCarousel({ posts, locale }: { posts: PostMeta[]; locale:
                             aria-current={idx === i}
                             onClick={() => setI(idx)}
                             className={cn(
-                                'size-2 rounded-full transition-colors',
-                                idx === i ? 'bg-brand' : 'bg-white/50 hover:bg-white/80'
+                                'size-2.5 rounded-full transition-colors',
+                                idx === i ? 'bg-[#ffee00]' : 'bg-white/70 hover:bg-white'
                             )}
                         />
                     ))}

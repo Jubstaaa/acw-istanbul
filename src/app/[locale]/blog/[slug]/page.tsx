@@ -2,10 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
-import { ArrowLeft } from 'lucide-react'
-import { Link } from '@/i18n/navigation'
 import { routing, type Locale } from '@/i18n/routing'
-import { ArrowRight } from 'lucide-react'
 import {
     getPost,
     getPostSlugs,
@@ -18,10 +15,12 @@ import {
 import { blogAlternates, localizedPath, metaDescription } from '@/lib/seo'
 import { blogPostingSchema, breadcrumbSchema } from '@/lib/schema'
 import { formatDate } from '@/lib/utils'
+import { siteConfig } from '@/lib/site-config'
 import { JsonLd } from '@/components/seo/json-ld'
 import { PostBody } from '@/components/blog/post-body'
-import { PostCard } from '@/components/blog/post-card'
 import { BlogSidebar } from '@/components/blog/blog-sidebar'
+import { RelatedCarousel } from '@/components/blog/related-carousel'
+import { PostShare } from '@/components/blog/post-share'
 
 export async function generateStaticParams() {
     return (await getPostSlugs()).map((slug) => ({ locale: routing.defaultLocale, slug }))
@@ -66,17 +65,14 @@ export default async function PostPage({
     setRequestLocale(locale)
     const t = await getTranslations('common')
     const [related, categories, recentPosts, tags, allPosts] = await Promise.all([
-        getRelatedPosts(slug),
+        getRelatedPosts(slug, 12),
         getCategoriesWithCounts(),
         getRecentPosts(),
         getTagCloud(),
         getAllPosts(),
     ])
 
-    // Adjacent posts (list is sorted newest-first): "previous" = older, "next" = newer.
-    const idx = allPosts.findIndex((p) => p.slug === slug)
-    const prevPost = idx >= 0 && idx < allPosts.length - 1 ? allPosts[idx + 1] : null
-    const nextPost = idx > 0 ? allPosts[idx - 1] : null
+    const shareUrl = `${siteConfig.domain}${localizedPath(locale, `/blog/${slug}`)}`
 
     return (
         <>
@@ -98,50 +94,50 @@ export default async function PostPage({
                     { name: post.title, path: `/blog/${slug}` },
                 ])}
             />
-            <section className="container-x pt-28 pb-16 md:pt-32 md:pb-20">
-                <div className="grid grid-cols-1 gap-x-12 gap-y-16 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+            <section className="mx-auto max-w-[1140px] px-4 pt-8 pb-14">
+                <div className="grid grid-cols-1 gap-x-8 gap-y-12 lg:grid-cols-[minmax(0,1fr)_285px] lg:items-start">
                     <article>
-                        <Link
-                            href="/blog"
-                            className="text-ink-600 hover:text-ink-900 mb-8 inline-flex items-center gap-2 text-sm font-semibold"
-                        >
-                            <ArrowLeft className="size-4" />
-                            {t('backToBlog')}
-                        </Link>
-
                         {post.cover && (
-                            <div className="bg-ink-100 relative mb-8 aspect-[2/1] overflow-hidden rounded-xl">
+                            <div className="relative mt-6 aspect-[2/1] overflow-hidden bg-[#e9e9e9]">
                                 <Image
                                     src={post.cover}
                                     alt={post.title}
                                     fill
                                     priority
-                                    sizes="(max-width: 1024px) 100vw, 912px"
+                                    sizes="(max-width: 1024px) 100vw, 820px"
                                     className="object-cover"
                                 />
                             </div>
                         )}
 
-                        <h1 className="font-display text-ink-900 text-2xl leading-tight font-bold md:text-3xl">
-                            {post.title}
-                        </h1>
-                        <div className="text-ink-500 mt-3 mb-8 text-sm">
-                            <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
+                        <div className="mt-5 flex items-center gap-3">
+                            <span className="rounded-[15px] bg-[#ffee00] px-2.5 py-1.5 text-xs font-bold text-[#1a1818] uppercase">
+                                {locale === 'en' ? 'Review' : 'İnceleme'}
+                            </span>
+                            <time dateTime={post.date} className="text-xs text-[#666]">
+                                {formatDate(post.date, locale)}
+                            </time>
                         </div>
 
-                        <PostBody content={post.content} />
+                        <h1 className="font-display mt-4 text-2xl leading-tight font-bold text-[#231f20]">
+                            {post.title}
+                        </h1>
+
+                        <div className="mt-6">
+                            <PostBody content={post.content} />
+                        </div>
 
                         {(post.categoryNames.length > 0 || post.tags.length > 0) && (
-                            <div className="border-ink-900/10 mt-12 flex flex-col gap-4 border-t pt-8">
+                            <div className="mt-10 flex flex-col gap-4">
                                 {post.categoryNames.length > 0 && (
                                     <div className="flex flex-wrap items-center gap-2">
-                                        <span className="bg-ink-900 rounded-sm px-3 py-1 text-[11px] font-semibold text-white uppercase">
+                                        <span className="bg-[#1d2327] px-3 py-1 text-[11px] font-semibold text-white uppercase">
                                             {t('categories')}
                                         </span>
                                         {post.categoryNames.map((name) => (
                                             <span
                                                 key={name}
-                                                className="border-ink-900/10 bg-ink-900/5 text-ink-600 rounded-sm border px-2 py-0.5 text-[13px]"
+                                                className="border border-[#e9e9e9] px-2 leading-6 text-[13px] text-[#494949]"
                                             >
                                                 {name}
                                             </span>
@@ -150,13 +146,13 @@ export default async function PostPage({
                                 )}
                                 {post.tags.length > 0 && (
                                     <div className="flex flex-wrap items-center gap-2">
-                                        <span className="bg-ink-900 rounded-sm px-3 py-1 text-[11px] font-semibold text-white uppercase">
+                                        <span className="bg-[#1d2327] px-3 py-1 text-[11px] font-semibold text-white uppercase">
                                             {t('tags')}
                                         </span>
                                         {post.tags.map((tag) => (
                                             <span
                                                 key={tag}
-                                                className="border-ink-900/10 bg-ink-900/5 text-ink-600 rounded-sm border px-2 py-0.5 text-[13px]"
+                                                className="border border-[#e9e9e9] px-2 leading-6 text-[13px] text-[#494949]"
                                             >
                                                 {tag}
                                             </span>
@@ -165,79 +161,44 @@ export default async function PostPage({
                                 )}
                             </div>
                         )}
-                        <div className="border-ink-900/10 mt-10 flex items-center gap-4 border-t pt-8">
-                            <div className="bg-ink-900 text-brand grid size-14 shrink-0 place-items-center rounded-full text-lg font-bold">
-                                ACW
-                            </div>
-                            <div>
-                                <div className="text-ink-900 font-semibold">ACW İstanbul</div>
-                                <div className="text-ink-500 text-sm">
-                                    {locale === 'en' ? 'Content Team' : 'İçerik Ekibi'}
+
+                        <hr className="mt-8 border-0 border-t-2 border-[#ffee00]" />
+
+                        <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+                            <div className="flex items-center gap-4">
+                                <Image
+                                    src="/assets/images/blog-author.jpg"
+                                    alt="ACW İstanbul"
+                                    width={50}
+                                    height={50}
+                                    className="size-[50px] rounded-full object-cover"
+                                />
+                                <div>
+                                    <div className="text-[13px] font-bold text-[#231f20] uppercase">ACWİSTANBUL</div>
+                                    <div className="text-xs text-[#666]">Copywriter</div>
                                 </div>
                             </div>
+                            <PostShare url={shareUrl} locale={locale} />
                         </div>
-
-                        {(prevPost || nextPost) && (
-                            <nav className="border-ink-900/10 mt-8 flex flex-col gap-6 border-t pt-8 sm:flex-row sm:justify-between">
-                                {prevPost ? (
-                                    <Link
-                                        href={`/blog/${prevPost.slug}`}
-                                        className="group flex items-center gap-2 text-sm sm:max-w-[48%]"
-                                    >
-                                        <ArrowLeft className="size-4 shrink-0" />
-                                        <span>
-                                            <span className="text-ink-500 block text-xs uppercase">
-                                                {locale === 'en' ? 'Previous' : 'Önceki makale'}
-                                            </span>
-                                            <span className="text-ink-900 group-hover:text-brand line-clamp-2 font-semibold">
-                                                {prevPost.title}
-                                            </span>
-                                        </span>
-                                    </Link>
-                                ) : (
-                                    <span />
-                                )}
-                                {nextPost ? (
-                                    <Link
-                                        href={`/blog/${nextPost.slug}`}
-                                        className="group flex items-center gap-2 text-right text-sm sm:ml-auto sm:max-w-[48%]"
-                                    >
-                                        <span>
-                                            <span className="text-ink-500 block text-xs uppercase">
-                                                {locale === 'en' ? 'Next' : 'Sonraki makale'}
-                                            </span>
-                                            <span className="text-ink-900 group-hover:text-brand line-clamp-2 font-semibold">
-                                                {nextPost.title}
-                                            </span>
-                                        </span>
-                                        <ArrowRight className="size-4 shrink-0" />
-                                    </Link>
-                                ) : (
-                                    <span />
-                                )}
-                            </nav>
-                        )}
                     </article>
 
-                    <BlogSidebar categories={categories} recentPosts={recentPosts} tags={tags} locale={locale} />
+                    <BlogSidebar
+                        categories={categories}
+                        recentPosts={recentPosts}
+                        tags={tags}
+                        locale={locale}
+                        totalPosts={allPosts.length}
+                    />
                 </div>
+
+                {related.length > 0 && (
+                    <RelatedCarousel
+                        posts={related}
+                        locale={locale}
+                        title={locale === 'en' ? 'Check Out Our Other Articles!' : 'Diğer Makalelerimize Göz Atın!'}
+                    />
+                )}
             </section>
-
-            {related.length > 0 && (
-                <section className="container-x pb-8">
-                    <h2 className="font-display text-ink-900 mb-10 text-2xl font-bold">
-                        {t('relatedPosts')}
-                    </h2>
-                    <div className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
-                        {related.map((p) => (
-                            <div key={p.slug} className="w-[78vw] shrink-0 snap-start sm:w-auto">
-                                <PostCard post={p} locale={locale} />
-                            </div>
-                        ))}
-                    </div>
-                </section>
-            )}
-
         </>
     )
 }

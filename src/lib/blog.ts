@@ -244,6 +244,19 @@ export async function getCategoriesWithCounts(): Promise<Category[]> {
             count: posts.filter((p) => p.categories.includes(c.slug)).length,
         }))
         .filter((c) => c.count > 0)
+        .sort((a, b) => a.name.localeCompare(b.name, 'tr'))
+}
+
+// Case-insensitive TR title/description filter over all posts, for the blog
+// topbar's search form (`/blog?s=...`).
+export async function searchPostsList(query: string): Promise<PostMeta[]> {
+    const q = query.trim().toLocaleLowerCase('tr')
+    if (!q) return []
+    return (await getAllPosts()).filter(
+        (p) =>
+            p.title.toLocaleLowerCase('tr').includes(q) ||
+            (p.description ?? '').toLocaleLowerCase('tr').includes(q)
+    )
 }
 
 // Blog list hero — old theme's `#category-random-carousel` picked one random post

@@ -4,6 +4,7 @@ import { setRequestLocale } from 'next-intl/server'
 import { routing, type Locale } from '@/i18n/routing'
 import {
     categoryPageCopy,
+    getAllPosts,
     getCategoriesWithCounts,
     getPostsByCategoryPage,
     getRecentPosts,
@@ -12,7 +13,6 @@ import {
 import { blogAlternates } from '@/lib/seo'
 import { breadcrumbSchema } from '@/lib/schema'
 import { JsonLd } from '@/components/seo/json-ld'
-import { PageHero } from '@/components/layout/page-hero'
 import { CategoryIndex } from '@/components/blog/category-index'
 
 export async function generateStaticParams() {
@@ -49,11 +49,12 @@ export default async function CategoryPage({
     setRequestLocale(locale)
     const t = categoryPageCopy[locale] ?? categoryPageCopy.tr
 
-    const [{ posts, totalPages, totalDocs }, categories, recentPosts, tags] = await Promise.all([
+    const [{ posts, totalPages }, categories, recentPosts, tags, allPosts] = await Promise.all([
         getPostsByCategoryPage(slug, 1),
         getCategoriesWithCounts(),
         getRecentPosts(),
         getTagCloud(),
+        getAllPosts(),
     ])
 
     return (
@@ -65,15 +66,10 @@ export default async function CategoryPage({
                     { name: cat.name, path: `/blog/kategori/${slug}` },
                 ])}
             />
-            <PageHero
-                title={cat.name}
-                description={
-                    locale === 'tr'
-                        ? `${cat.name} kategorisinde ${totalDocs} yazı.`
-                        : `${totalDocs} posts in ${cat.name}.`
-                }
-            />
-            <section className="container-x py-16 md:py-20">
+            <section className="mx-auto max-w-[1140px] px-4 pt-8 pb-14 text-center">
+                <p className="text-sm font-bold text-[#333]">{cat.name}</p>
+            </section>
+            <section className="mx-auto max-w-[1140px] px-4 pb-14">
                 <CategoryIndex
                     slug={slug}
                     posts={posts}
@@ -83,6 +79,7 @@ export default async function CategoryPage({
                     locale={locale}
                     page={1}
                     totalPages={totalPages}
+                    totalPosts={allPosts.length}
                     emptyLabel={t.empty}
                     paginationLabel={t.pagination}
                 />
