@@ -85,12 +85,12 @@ export const services: ServiceMeta[] = [
     {
         slug: 'web-tasarim-ve-e-ticaret-yazilim',
         icon: 'Code2',
-        title: { tr: 'Web Sitesi Yazılım', en: 'Web Development' },
+        title: { tr: 'Web Sitesi Yazılım', en: 'Web Design and E-Commerce Solutions' },
     },
     {
         slug: 'grafik-tasarim',
         icon: 'PenTool',
-        title: { tr: 'Grafik Tasarım', en: 'Graphic Design' },
+        title: { tr: 'Grafik Tasarım', en: 'Brand Identity and Design' },
     },
     {
         slug: 'sosyal-medya-yonetimi',
@@ -100,22 +100,22 @@ export const services: ServiceMeta[] = [
     {
         slug: 'icerik-yonetimi-ve-seo-calismalari',
         icon: 'Search',
-        title: { tr: 'İçerik Yönetimi ve SEO Çalışmaları', en: 'Content Management & SEO' },
+        title: { tr: 'İçerik Yönetimi ve SEO Çalışmaları', en: 'Content Strategy and SEO' },
     },
     {
         slug: 'tanitim-ve-reklam-filmi',
         icon: 'Clapperboard',
-        title: { tr: 'Tanıtım ve Reklam Filmi', en: 'Promotional Film' },
+        title: { tr: 'Tanıtım ve Reklam Filmi', en: 'Promotional and Commercial Film' },
     },
     {
         slug: 'reklam-fotografciligi',
         icon: 'Camera',
-        title: { tr: 'Reklam Fotoğrafçılığı', en: 'Advertising Photography' },
+        title: { tr: 'Reklam Fotoğrafçılığı', en: 'Commercial Photography' },
     },
     {
         slug: 'pr-ve-organizasyon',
         icon: 'Megaphone',
-        title: { tr: 'PR ve Organizasyon', en: 'PR & Organization' },
+        title: { tr: 'PR ve Organizasyon', en: 'Public Relations and Events' },
     },
     {
         slug: 'bt-hizmetleri',
@@ -125,7 +125,7 @@ export const services: ServiceMeta[] = [
     {
         slug: 'yapay-zeka',
         icon: 'Sparkles',
-        title: { tr: 'Yapay Zeka', en: 'Artificial Intelligence' },
+        title: { tr: 'Yapay Zeka', en: 'AI-Powered Solutions' },
     },
 ]
 
@@ -149,7 +149,7 @@ export function findNav(items: NavItem[], href: string): NavItem {
 
 // Primary navigation shown in the desktop header.
 export const mainNav: NavItem[] = [
-    { href: '/hakkimizda', label: { tr: 'Biz Kimiz', en: 'About' } },
+    { href: '/hakkimizda', label: { tr: 'Biz Kimiz', en: 'Who Are We' } },
     { href: '/neler-yapiyoruz', label: { tr: 'Neler Yapıyoruz', en: 'What We Do' } },
     { href: '/referanslar', label: { tr: 'Referanslar', en: 'References' } },
     { href: '/ekip', label: { tr: 'Ekip', en: 'Team' } },

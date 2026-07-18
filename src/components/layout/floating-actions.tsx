@@ -6,12 +6,13 @@ import Image from 'next/image'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import { SendHorizontal } from 'lucide-react'
-import { Link } from '@/i18n/navigation'
+import { useLocale } from 'next-intl'
 import { siteConfig } from '@/lib/site-config'
 
 const waNumber = siteConfig.contact.phones[1].replace(/[^0-9]/g, '')
 
 export function FloatingActions() {
+    const locale = useLocale()
     const [showTop, setShowTop] = useState(false)
 
     useEffect(() => {
@@ -48,19 +49,26 @@ export function FloatingActions() {
             </AnimatePresence>
 
             {/* Legacy #acw-btn-teklif — fixed yellow pill, bottom-left on every
-                page (left:20px bottom:80px, 110x50, #feec00). The old site
-                opened a quote modal; the quote form lives on /iletisim now. */}
-            <Link
-                href="/iletisim"
+                page, opens the site-wide quote popup (#teklif-al). */}
+            <a
+                href="#teklif-al"
                 className="fixed bottom-20 left-5 z-[1111] flex h-[50px] w-[110px] items-center justify-center gap-1.5 rounded-[100px] bg-[#feec00] text-[13px] leading-4 font-bold text-[#101417] shadow-[0_4px_14px_rgba(0,0,0,0.3)] transition-transform hover:scale-105"
             >
                 <SendHorizontal className="size-4 shrink-0" aria-hidden="true" />
                 <span>
-                    Hemen
-                    <br />
-                    Teklif Al
+                    {locale === 'en' ? (
+                        <>
+                            Get a<br />Quote
+                        </>
+                    ) : (
+                        <>
+                            Hemen
+                            <br />
+                            Teklif Al
+                        </>
+                    )}
                 </span>
-            </Link>
+            </a>
 
             <a
                 href={`https://wa.me/${waNumber}`}

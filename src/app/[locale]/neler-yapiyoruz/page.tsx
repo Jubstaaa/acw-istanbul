@@ -74,23 +74,23 @@ const COPY = {
             '"I need a team that thinks, creates and takes ownership for my brand"... Then we\'re here.',
             "**Acwistanbul — plenty of ideas, coffee's ready, let's get to work.**",
         ],
-        areasHeading: 'OUR SERVICE AREAS',
+        areasHeading: 'OUR EXPERTISE',
     },
 }
 
 // Legacy .hizmet-grid cards — old order (no BT Hizmetleri), two-line labels.
 const AREA_CARDS: { slug: string; label: { tr: string; en: string } }[] = [
-    { slug: 'grafik-tasarim', label: { tr: 'Grafik\nTasarım', en: 'Graphic\nDesign' } },
+    { slug: 'grafik-tasarim', label: { tr: 'Grafik\nTasarım', en: 'Brand Identity\nand Design' } },
     { slug: 'sosyal-medya-yonetimi', label: { tr: 'Sosyal Medya\nYönetimi', en: 'Social Media\nManagement' } },
-    { slug: 'web-tasarim-ve-e-ticaret-yazilim', label: { tr: 'Web Sitesi\nYazılım', en: 'Web\nDevelopment' } },
-    { slug: 'tanitim-ve-reklam-filmi', label: { tr: 'Tanıtım ve\nReklam Filmi', en: 'Promotional\nFilm' } },
+    { slug: 'web-tasarim-ve-e-ticaret-yazilim', label: { tr: 'Web Sitesi\nYazılım', en: 'Web Design and\nE-Commerce Solutions' } },
+    { slug: 'tanitim-ve-reklam-filmi', label: { tr: 'Tanıtım ve\nReklam Filmi', en: 'Promotional and\nCommercial Film' } },
     {
         slug: 'icerik-yonetimi-ve-seo-calismalari',
-        label: { tr: 'İçerik Yönetimi ve\nSEO Çalışmaları', en: 'Content Management\n& SEO' },
+        label: { tr: 'İçerik Yönetimi ve\nSEO Çalışmaları', en: 'Content Strategy\nand SEO' },
     },
-    { slug: 'yapay-zeka', label: { tr: 'Yapay\nZeka', en: 'Artificial\nIntelligence' } },
-    { slug: 'reklam-fotografciligi', label: { tr: 'Reklam\nFotoğrafçılığı', en: 'Advertising\nPhotography' } },
-    { slug: 'pr-ve-organizasyon', label: { tr: 'PR ve\nOrganizasyon', en: 'PR &\nOrganization' } },
+    { slug: 'yapay-zeka', label: { tr: 'Yapay\nZeka', en: 'AI-Powered\nSolutions' } },
+    { slug: 'reklam-fotografciligi', label: { tr: 'Reklam\nFotoğrafçılığı', en: 'Commercial\nPhotography' } },
+    { slug: 'pr-ve-organizasyon', label: { tr: 'PR ve\nOrganizasyon', en: 'Public Relations\nand Events' } },
 ]
 
 export default async function WhatWeDoPage({ params }: { params: Promise<{ locale: string }> }) {

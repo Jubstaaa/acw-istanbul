@@ -52,7 +52,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
     // İnsan Kaynakları opens the site-wide popup (#insan-kaynaklari), not a page.
     const legalLinks = [
         { href: presentationPdf.href, label: presentationPdf.label[locale], external: true },
-        { href: '/iletisim', label: tn('getQuote') },
+        { href: '#teklif-al', label: tn('getQuote'), hash: true },
         { href: '#insan-kaynaklari', label: careers.label[locale], hash: true },
         { href: '/sikca-sorulan-sorular', label: locale === 'en' ? 'FAQ' : 'S.S.S' },
         { href: '/gizlilik-politikasi', label: t('privacy') },
@@ -134,7 +134,10 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 </div>
 
                 <div className="mt-10 flex flex-wrap items-center justify-between gap-4 pb-2 text-base">
-                    <p>Copyright © {new Date().getFullYear()} ACW İstanbul Reklam Ajansı Tüm Hakları Saklıdır.</p>
+                    <p>
+                        Copyright © {new Date().getFullYear()} ACW İstanbul Reklam Ajansı{' '}
+                        {locale === 'en' ? 'All Rights Reserved.' : 'Tüm Hakları Saklıdır.'}
+                    </p>
                     <Link href="/gizlilik-politikasi" className="text-brand hover:underline">
                         {t('privacy')}
                     </Link>

@@ -32,7 +32,21 @@ export function CareerModal({ locale }: { locale: Locale }) {
         const sync = () => setOpen(window.location.hash === HASH)
         sync()
         window.addEventListener('hashchange', sync)
-        return () => window.removeEventListener('hashchange', sync)
+        // Bulletproof trigger: catch clicks on any #insan-kaynaklari anchor
+        // (hashchange alone can miss re-clicks when the hash is already set).
+        const onClick = (e: MouseEvent) => {
+            const a = (e.target as HTMLElement)?.closest?.('a[href$="#insan-kaynaklari"]')
+            if (a) {
+                e.preventDefault()
+                if (window.location.hash !== HASH) history.pushState(null, '', HASH)
+                setOpen(true)
+            }
+        }
+        document.addEventListener('click', onClick)
+        return () => {
+            window.removeEventListener('hashchange', sync)
+            document.removeEventListener('click', onClick)
+        }
     }, [])
 
     useEffect(() => {

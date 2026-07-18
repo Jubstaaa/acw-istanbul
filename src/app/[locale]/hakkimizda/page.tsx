@@ -62,12 +62,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                     >
                         {locale === 'en' ? 'See Our Work' : 'İşlerimizi Görün'}
                     </Link>
-                    <Link
-                        href="/insan-kaynaklari"
+                    <a
+                        href="#insan-kaynaklari"
                         className="hover:text-ink-900 inline-block rounded-[15px] border-2 border-white px-[45px] py-[18px] text-base font-bold text-white uppercase transition-colors hover:bg-white"
                     >
                         {locale === 'en' ? 'Join Us' : 'Bize Katılın'}
-                    </Link>
+                    </a>
                 </div>
             </SubpagePanel>
 

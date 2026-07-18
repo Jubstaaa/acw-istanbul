@@ -23,9 +23,9 @@ const allServicesLink = { tr: 'Tüm Hizmetlerimiz', en: 'All Services' }
 
 // Legacy inner navbar wording differs from the homepage welcome-nav:
 // "EKİBİMİZ" and "REFERANSLARIMIZ" (live inner navbar markup).
-const ekipNav: NavItem = { href: '/ekip', label: { tr: 'Ekibimiz', en: 'Our Team' } }
+const ekipNav: NavItem = { href: '/ekip', label: { tr: 'Ekibimiz', en: 'Team' } }
 const nelerYapiyoruzNav = findNav(mainNav, '/neler-yapiyoruz')
-const referanslarNav: NavItem = { href: '/referanslar', label: { tr: 'Referanslarımız', en: 'Our References' } }
+const referanslarNav: NavItem = { href: '/referanslar', label: { tr: 'Referanslarımız', en: 'References' } }
 const iletisimNav = findNav(mainNav, '/iletisim')
 const blogNav = findNav(mainNav, '/blog')
 // İnsan Kaynakları is a site-wide popup (#insan-kaynaklari), not a route.
