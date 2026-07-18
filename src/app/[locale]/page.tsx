@@ -1,6 +1,8 @@
 import { setRequestLocale } from 'next-intl/server'
+import { faQuoteLeft, faQuoteRight } from '@fortawesome/free-solid-svg-icons'
 import type { Locale } from '@/i18n/routing'
 import { content, pick } from '@/lib/content'
+import { FaIcon } from '@/components/ui/fa-icon'
 import { videoSchema } from '@/lib/schema'
 import { JsonLd } from '@/components/seo/json-ld'
 import { Hero } from '@/components/sections/hero'
@@ -44,6 +46,23 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 #iletisim is the shared SiteFooter (see layout.tsx) — the old site's
                 footer/contact block is a single element reused on every page, so the
                 homepage doesn't render a second, duplicate contact panel above it. */}
+            {/* Legacy fixed İstanbul video behind the whole homepage — the
+                transparent dots bands (Felsefemiz + spacers) reveal it as a
+                parallax background, matching the old site. Opaque dark panels
+                cover it. */}
+            <video
+                className="pointer-events-none fixed inset-0 -z-10 h-full w-full object-cover"
+                poster="/media/video/istanbul-reklam-ajanslari.webp"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="none"
+                aria-hidden="true"
+            >
+                <source src="/media/video/istanbul.mp4" type="video/mp4" />
+            </video>
+
             <Hero locale={locale} />
 
             <TeamGrid
@@ -77,15 +96,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                         )}
                     </p>
                     <blockquote className="my-[15px] text-2xl leading-[36px] md:text-[32px] md:leading-[48px]">
-                        <span aria-hidden="true" className="relative -top-[15px] mr-2 inline-block">
-                            ❝
-                        </span>
+                        <FaIcon icon={faQuoteLeft} className="relative -top-[15px] mr-2 text-[0.7em]" />
                         {locale === 'en'
                             ? 'No sir, we can’t make your logo a bit bigger!'
                             : 'Hayır efendim, logonuzu bir tık büyütemeyiz!'}
-                        <span aria-hidden="true" className="relative -bottom-[20px] ml-2 inline-block">
-                            ❞
-                        </span>
+                        <FaIcon icon={faQuoteRight} className="relative -bottom-[20px] ml-2 text-[0.7em]" />
+
                         <span className="block text-base">ACW - CREATİVE DİRECTOR - CÜNEYT ŞEKERCİ</span>
                     </blockquote>
                 </div>
