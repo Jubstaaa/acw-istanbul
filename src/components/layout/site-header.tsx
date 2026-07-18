@@ -16,7 +16,8 @@ const btHizmetleri = services.find((s) => s.slug === 'bt-hizmetleri')!
 const allNav = [...mainNav, ...moreNav]
 
 // Exact order from the legacy #menu list (see AGENTS.md task-2 brief).
-const slideLinks: (NavItem & { external?: boolean; bold?: boolean })[] = [
+// İnsan Kaynakları opens the site-wide popup (#insan-kaynaklari), not a page.
+const slideLinks: (NavItem & { external?: boolean; hash?: boolean; bold?: boolean })[] = [
     homeLink,
     findNav(allNav, '/ekip'),
     findNav(allNav, '/hakkimizda'),
@@ -24,7 +25,7 @@ const slideLinks: (NavItem & { external?: boolean; bold?: boolean })[] = [
     findNav(allNav, '/referanslar'),
     findNav(allNav, '/iletisim'),
     { ...presentationPdf, external: true, bold: true },
-    findNav(allNav, '/insan-kaynaklari'),
+    { ...findNav(allNav, '/insan-kaynaklari'), href: '#insan-kaynaklari', hash: true },
     { href: `/${btHizmetleri.slug}`, label: btHizmetleri.title },
     findNav(allNav, '/sikca-sorulan-sorular'),
     findNav(allNav, '/blog'),
@@ -148,12 +149,12 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                         transition={{ duration: 0.5, ease: [0.77, 0.2, 0.05, 1] }}
                     >
                         {slideLinks.map((item) =>
-                            item.external ? (
+                            item.external || item.hash ? (
                                 <a
                                     key={item.href}
                                     href={item.href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
+                                    target={item.external ? '_blank' : undefined}
+                                    rel={item.external ? 'noopener noreferrer' : undefined}
                                     onClick={() => setOpen(false)}
                                     className={cn(
                                         'py-1.5 text-base text-[#101417]/75 uppercase hover:text-[#101417] hover:underline',

@@ -14,6 +14,7 @@ import { SiteHeader } from '@/components/layout/site-header'
 import { SiteFooter } from '@/components/layout/site-footer'
 import { FloatingActions } from '@/components/layout/floating-actions'
 import { RouteVisible } from '@/components/layout/route-visible'
+import { CareerModal } from '@/components/contact/career-modal'
 import { CookieConsent } from '@/components/layout/cookie-consent'
 import { ChatWidget } from '@/components/chatbot/chat-widget'
 // Site-only styles. Imported here (not the root layout) so Tailwind's preflight
@@ -98,6 +99,7 @@ export default async function LocaleLayout({
                         <FloatingActions />
                     </RouteVisible>
                     <ChatWidget locale={locale as Locale} />
+                    <CareerModal locale={locale as Locale} />
                     <CookieConsent locale={locale as Locale} />
                 </NextIntlClientProvider>
                 <Analytics />

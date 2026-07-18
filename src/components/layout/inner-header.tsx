@@ -28,7 +28,8 @@ const nelerYapiyoruzNav = findNav(mainNav, '/neler-yapiyoruz')
 const referanslarNav: NavItem = { href: '/referanslar', label: { tr: 'Referanslarımız', en: 'Our References' } }
 const iletisimNav = findNav(mainNav, '/iletisim')
 const blogNav = findNav(mainNav, '/blog')
-const insanKaynaklariNav = findNav(moreNav, '/insan-kaynaklari')
+// İnsan Kaynakları is a site-wide popup (#insan-kaynaklari), not a route.
+const insanKaynaklariNav = { ...findNav(moreNav, '/insan-kaynaklari'), href: '#insan-kaynaklari', hash: true }
 const sssNav = findNav(moreNav, '/sikca-sorulan-sorular')
 const btHizmetleriNav: NavItem = { href: '/bt-hizmetleri', label: serviceBySlug('bt-hizmetleri')!.title }
 
@@ -49,7 +50,7 @@ const whatWeDoItems: NavItem[] = whatWeDoSlugs.map((slug) => ({
     label: serviceBySlug(slug)!.title,
 }))
 
-const bizKimizItems: (NavItem & { external?: boolean })[] = [
+const bizKimizItems: (NavItem & { external?: boolean; hash?: boolean })[] = [
     { href: '/hakkimizda', label: hakkimizdaItem },
     { ...presentationPdf, external: true },
     insanKaynaklariNav,
@@ -59,7 +60,7 @@ const bizKimizItems: (NavItem & { external?: boolean })[] = [
 
 // Flat, exact order of the legacy offcanvas mobile menu.
 const mobileTopLinks: NavItem[] = [homeLink, { href: '/hakkimizda', label: bizKimizToggle }, ekipNav]
-const mobileBottomLinks: (NavItem & { external?: boolean })[] = [
+const mobileBottomLinks: (NavItem & { external?: boolean; hash?: boolean })[] = [
     referanslarNav,
     { ...presentationPdf, external: true },
     insanKaynaklariNav,
@@ -149,12 +150,12 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                             </button>
                             <div className="invisible absolute top-full left-1/2 z-10 min-w-[230px] -translate-x-1/2 translate-y-2 rounded-b-lg border border-[#9b950a] border-t-[3px] bg-[#1a1e22] py-3 opacity-0 shadow-2xl transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                                 {bizKimizItems.map((item) =>
-                                    item.external ? (
+                                    item.external || item.hash ? (
                                         <a
                                             key={item.href}
                                             href={item.href}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
+                                            target={item.external ? '_blank' : undefined}
+                                            rel={item.external ? 'noopener noreferrer' : undefined}
                                             className={dropdownItemClass}
                                         >
                                             {item.label[locale]}
@@ -398,12 +399,12 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                             </li>
 
                             {mobileBottomLinks.map((item) =>
-                                item.external ? (
+                                item.external || item.hash ? (
                                     <li key={item.href}>
                                         <a
                                             href={item.href}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
+                                            target={item.external ? '_blank' : undefined}
+                                            rel={item.external ? 'noopener noreferrer' : undefined}
                                             onClick={() => setMobileOpen(false)}
                                             className="block py-2 text-sm font-bold text-white uppercase"
                                         >

@@ -7,8 +7,9 @@
 @source "../../src";
 
 @theme {
-    /* Brand (legacy ACW yellow) */
-    --color-brand: #ffff00;
+    /* Brand (legacy ACW yellow) — the corporate/inner-page brand hex
+       (#feec00), used across the whole site to match the old design. */
+    --color-brand: #feec00;
     --color-brand-gold: #fdd400;
     --color-brand-600: #f5d800;
     --color-brand-foreground: #101417;
