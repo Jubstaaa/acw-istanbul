@@ -30,7 +30,7 @@ const referanslarNav: NavItem = { href: '/referanslar', label: { tr: 'Referansla
 const iletisimNav = findNav(mainNav, '/iletisim')
 const blogNav = findNav(mainNav, '/blog')
 // İnsan Kaynakları is a site-wide popup (#insan-kaynaklari), not a route.
-const insanKaynaklariNav = { ...findNav(moreNav, '/insan-kaynaklari'), href: '#insan-kaynaklari', hash: true }
+const insanKaynaklariNav = { ...findNav(moreNav, '/insan-kaynaklari'), modal: 'insan-kaynaklari' }
 const sssNav = findNav(moreNav, '/sikca-sorulan-sorular')
 const btHizmetleriNav: NavItem = { href: '/bt-hizmetleri', label: serviceBySlug('bt-hizmetleri')!.title }
 
@@ -51,7 +51,7 @@ const whatWeDoItems: NavItem[] = whatWeDoSlugs.map((slug) => ({
     label: serviceBySlug(slug)!.title,
 }))
 
-const bizKimizItems: (NavItem & { external?: boolean; hash?: boolean })[] = [
+const bizKimizItems: (NavItem & { external?: boolean; modal?: string })[] = [
     { href: '/hakkimizda', label: hakkimizdaItem },
     { ...presentationPdf, external: true },
     insanKaynaklariNav,
@@ -61,7 +61,7 @@ const bizKimizItems: (NavItem & { external?: boolean; hash?: boolean })[] = [
 
 // Flat, exact order of the legacy offcanvas mobile menu.
 const mobileTopLinks: NavItem[] = [homeLink, { href: '/hakkimizda', label: bizKimizToggle }, ekipNav]
-const mobileBottomLinks: (NavItem & { external?: boolean; hash?: boolean })[] = [
+const mobileBottomLinks: (NavItem & { external?: boolean; modal?: string })[] = [
     referanslarNav,
     { ...presentationPdf, external: true },
     insanKaynaklariNav,
@@ -151,12 +151,21 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                             </button>
                             <div className="invisible absolute top-full left-1/2 z-10 min-w-[230px] -translate-x-1/2 translate-y-2 rounded-b-lg border border-[#9b950a] border-t-[3px] bg-[#1a1e22] py-3 opacity-0 shadow-2xl transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                                 {bizKimizItems.map((item) =>
-                                    item.external || item.hash ? (
+                                    item.modal ? (
+                                        <button
+                                            key={item.href}
+                                            type="button"
+                                            data-modal={item.modal}
+                                            className={cn(dropdownItemClass, 'w-full text-left')}
+                                        >
+                                            {item.label[locale]}
+                                        </button>
+                                    ) : item.external ? (
                                         <a
                                             key={item.href}
                                             href={item.href}
-                                            target={item.external ? '_blank' : undefined}
-                                            rel={item.external ? 'noopener noreferrer' : undefined}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
                                             className={dropdownItemClass}
                                         >
                                             {item.label[locale]}
@@ -401,12 +410,23 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                             </li>
 
                             {mobileBottomLinks.map((item) =>
-                                item.external || item.hash ? (
+                                item.modal ? (
+                                    <li key={item.href}>
+                                        <button
+                                            type="button"
+                                            data-modal={item.modal}
+                                            onClick={() => setMobileOpen(false)}
+                                            className="block w-full py-2 text-left text-sm font-bold text-white uppercase"
+                                        >
+                                            {item.label[locale]}
+                                        </button>
+                                    </li>
+                                ) : item.external ? (
                                     <li key={item.href}>
                                         <a
                                             href={item.href}
-                                            target={item.external ? '_blank' : undefined}
-                                            rel={item.external ? 'noopener noreferrer' : undefined}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
                                             onClick={() => setMobileOpen(false)}
                                             className="block py-2 text-sm font-bold text-white uppercase"
                                         >

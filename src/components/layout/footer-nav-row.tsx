@@ -4,7 +4,7 @@ import { usePathname } from '@/i18n/navigation'
 import { Link } from '@/i18n/navigation'
 
 interface FooterNavRowProps {
-    links: { href: string; label: string; external?: boolean; hash?: boolean }[]
+    links: { href: string; label: string; external?: boolean; modal?: string }[]
 }
 
 // Legacy footers differ: inner pages render the link row (SUNUM KATALOĞU |
@@ -26,10 +26,10 @@ export function FooterNavRow({ links }: FooterNavRowProps) {
                         <a href={item.href} target="_blank" rel="noopener noreferrer" className="hover:text-brand">
                             {item.label}
                         </a>
-                    ) : item.hash ? (
-                        <a href={item.href} className="hover:text-brand">
+                    ) : item.modal ? (
+                        <button type="button" data-modal={item.modal} className="uppercase hover:text-brand">
                             {item.label}
-                        </a>
+                        </button>
                     ) : (
                         <Link href={item.href} className="hover:text-brand">
                             {item.label}

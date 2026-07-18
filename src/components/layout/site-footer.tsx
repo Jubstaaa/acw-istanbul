@@ -49,11 +49,11 @@ export function SiteFooter({ locale }: { locale: Locale }) {
     // Order matches the legacy inner-page footer link row exactly (Sunum
     // Kataloğu → Hemen Teklif Al → İnsan Kaynakları → S.S.S → Gizlilik
     // Politikası). The old homepage footer has no such row (hidden there).
-    // İnsan Kaynakları opens the site-wide popup (#insan-kaynaklari), not a page.
+    // İnsan Kaynakları / Teklif Al open site-wide modals on click (no page, no URL).
     const legalLinks = [
         { href: presentationPdf.href, label: presentationPdf.label[locale], external: true },
-        { href: '#teklif-al', label: tn('getQuote'), hash: true },
-        { href: '#insan-kaynaklari', label: careers.label[locale], hash: true },
+        { href: '#teklif-al', label: tn('getQuote'), modal: 'teklif-al' },
+        { href: '#insan-kaynaklari', label: careers.label[locale], modal: 'insan-kaynaklari' },
         { href: '/sikca-sorulan-sorular', label: locale === 'en' ? 'FAQ' : 'S.S.S' },
         { href: '/gizlilik-politikasi', label: t('privacy') },
     ]

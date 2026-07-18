@@ -5,7 +5,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import Image from 'next/image'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
-import { faPaperPlane } from '@fortawesome/free-solid-svg-icons'
 import { useLocale } from 'next-intl'
 import { siteConfig } from '@/lib/site-config'
 
@@ -49,12 +48,22 @@ export function FloatingActions() {
             </AnimatePresence>
 
             {/* Legacy #acw-btn-teklif — fixed yellow pill, bottom-left on every
-                page, opens the site-wide quote popup (#teklif-al). */}
-            <a
-                href="#teklif-al"
+                page, opens the site-wide quote modal on click. The plane glyph is
+                the old site's exact inline SVG (its FA 6.x paper-plane differs from
+                our FA 7 build), so it matches pixel-for-pixel. */}
+            <button
+                type="button"
+                data-modal="teklif-al"
                 className="fixed bottom-20 left-5 z-[1111] flex h-[50px] w-[110px] items-center justify-center gap-1.5 rounded-[100px] bg-[#feec00] text-[13px] leading-4 font-bold text-[#101417] shadow-[0_4px_14px_rgba(0,0,0,0.3)] transition-transform hover:scale-105"
             >
-                <FontAwesomeIcon icon={faPaperPlane} className="size-4! shrink-0" aria-hidden="true" />
+                <svg
+                    viewBox="0 0 512 512"
+                    className="size-4 shrink-0"
+                    fill="currentColor"
+                    aria-hidden="true"
+                >
+                    <path d="M440 64L24 216c-37 14-35 68 3 78l111 29 29 111c10 38 64 40 78 3L448 72c8-20-12-40-32-32zM232 280l-56 56 16 64 40-120z" />
+                </svg>
                 <span>
                     {locale === 'en' ? (
                         <>
@@ -68,7 +77,7 @@ export function FloatingActions() {
                         </>
                     )}
                 </span>
-            </a>
+            </button>
 
             <a
                 href={`https://wa.me/${waNumber}`}

@@ -7,8 +7,6 @@ import { FaIcon } from '@/components/ui/fa-icon'
 import type { Locale } from '@/i18n/routing'
 import { CareerForm } from './career-form'
 
-const HASH = '#insan-kaynaklari'
-
 const copy = {
     tr: {
         title: 'İnsan Kaynakları',
@@ -22,32 +20,24 @@ const copy = {
     },
 }
 
-// Legacy İnsan Kaynakları was a site-wide popup (old `#login-popup`), opened
-// from the menu/footer links, not a standalone page. This modal reproduces that:
-// it opens whenever the URL hash is `#insan-kaynaklari` and closes by clearing it.
+// Legacy İnsan Kaynakları was a site-wide popup (old `#login-popup`), opened by a
+// plain JS onclick from the menu/footer links — no page, no URL change. This modal
+// reproduces that: a click on any İnsan Kaynakları trigger opens it, and it closes
+// locally. The URL is never touched (no hash), matching the old site exactly.
 export function CareerModal({ locale }: { locale: Locale }) {
     const [open, setOpen] = useState(false)
     const t = copy[locale] ?? copy.tr
 
     useEffect(() => {
-        const sync = () => setOpen(window.location.hash === HASH)
-        sync()
-        window.addEventListener('hashchange', sync)
-        // Bulletproof trigger: catch clicks on any #insan-kaynaklari anchor
-        // (hashchange alone can miss re-clicks when the hash is already set).
         const onClick = (e: MouseEvent) => {
-            const a = (e.target as HTMLElement)?.closest?.('a[href$="#insan-kaynaklari"]')
-            if (a) {
+            const trigger = (e.target as HTMLElement)?.closest?.('[data-modal="insan-kaynaklari"]')
+            if (trigger) {
                 e.preventDefault()
-                if (window.location.hash !== HASH) history.pushState(null, '', HASH)
                 setOpen(true)
             }
         }
         document.addEventListener('click', onClick)
-        return () => {
-            window.removeEventListener('hashchange', sync)
-            document.removeEventListener('click', onClick)
-        }
+        return () => document.removeEventListener('click', onClick)
     }, [])
 
     useEffect(() => {
@@ -57,10 +47,7 @@ export function CareerModal({ locale }: { locale: Locale }) {
         }
     }, [open])
 
-    const close = () => {
-        history.pushState(null, '', window.location.pathname + window.location.search)
-        setOpen(false)
-    }
+    const close = () => setOpen(false)
 
     useEffect(() => {
         if (!open) return

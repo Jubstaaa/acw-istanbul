@@ -36,9 +36,9 @@ const btHizmetleri = services.find((s) => s.slug === 'bt-hizmetleri')!
 
 // Middle column of the legacy bottom `nav.welcome` grid (SUNUM KATALOĞU →
 // İNSAN KAYNAKLARI → BT HİZMETLERİ → S.S.S. → BLOG).
-const bottomMiddleLinks: (NavItem & { external?: boolean; bold?: boolean })[] = [
+const bottomMiddleLinks: (NavItem & { external?: boolean; modal?: string; bold?: boolean })[] = [
     { ...presentationPdf, external: true, bold: true },
-    findNav(moreNav, '/insan-kaynaklari'),
+    { ...findNav(moreNav, '/insan-kaynaklari'), modal: 'insan-kaynaklari' },
     { href: `/${btHizmetleri.slug}`, label: btHizmetleri.title },
     findNav(moreNav, '/sikca-sorulan-sorular'),
     findNav(mainNav, '/blog'),
@@ -183,7 +183,17 @@ export function Hero({ locale }: { locale: Locale }) {
 
                     <ul className="col-span-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
                         {bottomMiddleLinks.map((item) =>
-                            item.external ? (
+                            item.modal ? (
+                                <li key={item.href}>
+                                    <button
+                                        type="button"
+                                        data-modal={item.modal}
+                                        className="text-base text-white/90 uppercase hover:text-white hover:underline"
+                                    >
+                                        {item.label[locale]}
+                                    </button>
+                                </li>
+                            ) : item.external ? (
                                 <li key={item.href}>
                                     <a
                                         href={item.href}

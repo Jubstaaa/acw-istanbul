@@ -16,8 +16,8 @@ const btHizmetleri = services.find((s) => s.slug === 'bt-hizmetleri')!
 const allNav = [...mainNav, ...moreNav]
 
 // Exact order from the legacy #menu list (see AGENTS.md task-2 brief).
-// İnsan Kaynakları opens the site-wide popup (#insan-kaynaklari), not a page.
-const slideLinks: (NavItem & { external?: boolean; hash?: boolean; bold?: boolean })[] = [
+// İnsan Kaynakları opens the site-wide modal on click (no page, no URL change).
+const slideLinks: (NavItem & { external?: boolean; modal?: string; bold?: boolean })[] = [
     homeLink,
     findNav(allNav, '/ekip'),
     findNav(allNav, '/hakkimizda'),
@@ -25,7 +25,7 @@ const slideLinks: (NavItem & { external?: boolean; hash?: boolean; bold?: boolea
     findNav(allNav, '/referanslar'),
     findNav(allNav, '/iletisim'),
     { ...presentationPdf, external: true, bold: true },
-    { ...findNav(allNav, '/insan-kaynaklari'), href: '#insan-kaynaklari', hash: true },
+    { ...findNav(allNav, '/insan-kaynaklari'), modal: 'insan-kaynaklari' },
     { href: `/${btHizmetleri.slug}`, label: btHizmetleri.title },
     findNav(allNav, '/sikca-sorulan-sorular'),
     findNav(allNav, '/blog'),
@@ -149,12 +149,22 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                         transition={{ duration: 0.5, ease: [0.77, 0.2, 0.05, 1] }}
                     >
                         {slideLinks.map((item) =>
-                            item.external || item.hash ? (
+                            item.modal ? (
+                                <button
+                                    key={item.href}
+                                    type="button"
+                                    data-modal={item.modal}
+                                    onClick={() => setOpen(false)}
+                                    className="py-1.5 text-left text-base text-[#101417]/75 uppercase hover:text-[#101417] hover:underline"
+                                >
+                                    {item.label[locale]}
+                                </button>
+                            ) : item.external ? (
                                 <a
                                     key={item.href}
                                     href={item.href}
-                                    target={item.external ? '_blank' : undefined}
-                                    rel={item.external ? 'noopener noreferrer' : undefined}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     onClick={() => setOpen(false)}
                                     className={cn(
                                         'py-1.5 text-base text-[#101417]/75 uppercase hover:text-[#101417] hover:underline',

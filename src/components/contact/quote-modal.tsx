@@ -7,37 +7,28 @@ import { FaIcon } from '@/components/ui/fa-icon'
 import type { Locale } from '@/i18n/routing'
 import { ContactForm } from './contact-form'
 
-const HASH = '#teklif-al'
-
 const copy = {
     tr: { title: 'Teklif Alın', close: 'Kapat' },
     en: { title: 'Get a Quote', close: 'Close' },
 }
 
-// Legacy "Teklif Al" was a site-wide quote popup (not a page hop). This modal
-// reproduces it: opens on the #teklif-al hash or a click on any such anchor,
-// closes by clearing the hash.
+// Legacy "Teklif Al" was a site-wide quote popup opened by a plain JS onclick —
+// not a page hop, no URL change. This modal reproduces it: a click on any Teklif
+// Al trigger opens it and it closes locally. The URL is never touched.
 export function QuoteModal({ locale }: { locale: Locale }) {
     const [open, setOpen] = useState(false)
     const t = copy[locale] ?? copy.tr
 
     useEffect(() => {
-        const sync = () => setOpen(window.location.hash === HASH)
-        sync()
-        window.addEventListener('hashchange', sync)
         const onClick = (e: MouseEvent) => {
-            const a = (e.target as HTMLElement)?.closest?.('a[href$="#teklif-al"]')
-            if (a) {
+            const trigger = (e.target as HTMLElement)?.closest?.('[data-modal="teklif-al"]')
+            if (trigger) {
                 e.preventDefault()
-                if (window.location.hash !== HASH) history.pushState(null, '', HASH)
                 setOpen(true)
             }
         }
         document.addEventListener('click', onClick)
-        return () => {
-            window.removeEventListener('hashchange', sync)
-            document.removeEventListener('click', onClick)
-        }
+        return () => document.removeEventListener('click', onClick)
     }, [])
 
     useEffect(() => {
@@ -47,10 +38,7 @@ export function QuoteModal({ locale }: { locale: Locale }) {
         }
     }, [open])
 
-    const close = () => {
-        history.pushState(null, '', window.location.pathname + window.location.search)
-        setOpen(false)
-    }
+    const close = () => setOpen(false)
 
     useEffect(() => {
         if (!open) return
