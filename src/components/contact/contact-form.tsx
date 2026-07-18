@@ -4,14 +4,27 @@ import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslations } from 'next-intl'
-import { Send, CheckCircle2, FileText } from 'lucide-react'
+import { Send, CheckCircle2, FileText, Lock } from 'lucide-react'
 import { contactSchema, type ContactInput } from '@/lib/contact-schema'
 import type { Locale } from '@/i18n/routing'
-import { services } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
+// Legacy .form-input — 14px padding, #ddd border, 10px radius, 15px text;
+// focus turns the border yellow with a soft 3px yellow ring.
 const inputClass =
-    'w-full rounded-lg border border-ink-900/15 bg-white px-4 py-3.5 text-[0.95rem] text-ink-900 outline-none transition-colors placeholder:text-ink-400 focus:border-brand focus:ring-4 focus:ring-brand/10'
+    'w-full rounded-[10px] border border-[#ddd] bg-white p-[14px] text-[15px] text-ink-900 outline-none transition-colors placeholder:text-ink-400 focus:border-[#feec00] focus:ring-[3px] focus:ring-[rgba(254,236,0,0.1)]'
+
+// Legacy service <select> options (form#acwforum2) — submitted verbatim.
+const serviceOptions: { tr: string; en: string }[] = [
+    { tr: '360° Dijital Pazarlama', en: '360° Digital Marketing' },
+    { tr: 'Sosyal Medya Yönetimi', en: 'Social Media Management' },
+    { tr: 'İçerik ve SEO', en: 'Content & SEO' },
+    { tr: 'Web Tasarım & Yazılım', en: 'Web Design & Development' },
+    { tr: 'Grafik Tasarım', en: 'Graphic Design' },
+    { tr: 'Tanıtım & Reklam Filmi', en: 'Promotional Film' },
+    { tr: 'Reklam Fotoğrafçılığı', en: 'Advertising Photography' },
+    { tr: 'PR & Organizasyon', en: 'PR & Events' },
+]
 
 export function ContactForm({ locale }: { locale: Locale }) {
     // Localize Zod's built-in validation messages to the active site language.
@@ -48,10 +61,10 @@ export function ContactForm({ locale }: { locale: Locale }) {
     }
 
     return (
-        <div className="rounded-2xl bg-white p-6 shadow-xl shadow-ink-900/10 md:rounded-[28px] md:p-10">
+        <div className="rounded-2xl bg-white p-6 shadow-[0_30px_60px_rgba(0,0,0,0.4)] md:rounded-[30px] md:p-[50px]">
             <div className="mb-8 text-center md:mb-10">
-                <h2 className="text-ink-900 flex items-center justify-center gap-2.5 text-xl font-extrabold md:text-2xl">
-                    <FileText className="text-brand-gold size-6" />
+                <h2 className="text-ink-900 flex items-center justify-center gap-2.5 text-xl font-extrabold md:text-[28px]">
+                    <FileText className="size-6 md:size-7" />
                     {t('formTitle')}
                 </h2>
                 <p className="text-ink-600 mx-auto mt-2 max-w-md text-sm">{t('formSubtitle')}</p>
@@ -67,13 +80,13 @@ export function ContactForm({ locale }: { locale: Locale }) {
                 />
 
                 <Field label={t('formName')} error={errors.name}>
-                    <input className={inputClass} {...register('name')} />
+                    <input className={inputClass} placeholder={t('phName')} {...register('name')} />
                 </Field>
                 <Field label={t('formEmail')} error={errors.email}>
-                    <input type="email" className={inputClass} {...register('email')} />
+                    <input type="email" className={inputClass} placeholder={t('phEmail')} {...register('email')} />
                 </Field>
                 <Field label={t('formPhone')} error={errors.phone}>
-                    <input type="tel" className={inputClass} {...register('phone')} />
+                    <input type="tel" className={inputClass} placeholder={t('phPhone')} {...register('phone')} />
                 </Field>
                 <Field label={t('formService')} error={errors.service}>
                     <select
@@ -84,9 +97,9 @@ export function ContactForm({ locale }: { locale: Locale }) {
                         <option value="" disabled>
                             {t('formSelect')}
                         </option>
-                        {services.map((s) => (
-                            <option key={s.slug} value={s.title[locale]}>
-                                {s.title[locale]}
+                        {serviceOptions.map((s) => (
+                            <option key={s.tr} value={s[locale]}>
+                                {s[locale]}
                             </option>
                         ))}
                     </select>
@@ -95,6 +108,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
                     <textarea
                         rows={4}
                         className={cn(inputClass, 'resize-y')}
+                        placeholder={t('phMessage')}
                         {...register('message')}
                     />
                 </Field>
@@ -108,12 +122,12 @@ export function ContactForm({ locale }: { locale: Locale }) {
 
                 <div className="sm:col-span-2">
                     <span className="text-ink-800 mb-2 block text-sm font-medium">{t('preferenceTitle')}</span>
-                    <div className="grid gap-3 sm:grid-cols-2">
-                        <label className="border-ink-900/15 flex cursor-pointer items-center gap-2.5 rounded-lg border p-3 text-sm text-ink-900 has-checked:border-brand">
+                    <div className="grid gap-[15px] sm:grid-cols-2">
+                        <label className="border-ink-900/15 flex cursor-pointer items-center gap-2.5 rounded-[10px] border p-3 text-sm text-ink-900 has-checked:border-brand">
                             <input type="radio" value="phone" className="accent-brand" {...register('preference')} />
                             {t('preferencePhone')}
                         </label>
-                        <label className="border-ink-900/15 flex cursor-pointer items-center gap-2.5 rounded-lg border p-3 text-sm text-ink-900 has-checked:border-brand">
+                        <label className="border-ink-900/15 flex cursor-pointer items-center gap-2.5 rounded-[10px] border p-3 text-sm text-ink-900 has-checked:border-brand">
                             <input type="radio" value="email" className="accent-brand" {...register('preference')} />
                             {t('preferenceEmail')}
                         </label>
@@ -121,15 +135,20 @@ export function ContactForm({ locale }: { locale: Locale }) {
                 </div>
 
                 <div className="sm:col-span-2">
+                    {/* Legacy .btn-submit — plane icon before the text, 16px font,
+                        12px radius, hover lifts 3px on #e5d500. */}
                     <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="bg-brand hover:bg-brand-600 text-ink-900 inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold tracking-wide uppercase transition-colors disabled:opacity-60"
+                        className="bg-brand text-ink-900 inline-flex w-full items-center justify-center gap-2.5 rounded-[12px] p-4 text-base font-bold tracking-wide uppercase transition-all hover:-translate-y-[3px] hover:bg-[#e5d500] disabled:opacity-60"
                     >
-                        {isSubmitting ? t('sending') : t('submit')}
                         {!isSubmitting && <Send className="size-4" />}
+                        {isSubmitting ? t('sending') : t('submit')}
                     </button>
-                    <p className="text-ink-400 mt-3 text-center text-xs">{t('privacyNote')}</p>
+                    <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-[#999] italic">
+                        <Lock className="size-3" />
+                        {t('privacyNote')}
+                    </p>
                 </div>
             </form>
         </div>

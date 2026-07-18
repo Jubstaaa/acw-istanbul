@@ -1,15 +1,13 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import { setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { localizedAlternates } from '@/lib/seo'
-import { services } from '@/lib/site-config'
-import { content, pick, whatWeDoIntroParagraphs, whatWeDoLeadLines } from '@/lib/content'
+import { content, pick } from '@/lib/content'
 import { PageHero } from '@/components/layout/page-hero'
-import { CTA } from '@/components/sections/cta'
+import { SubpagePanel } from '@/components/layout/subpage-panel'
+import { MarkedText } from '@/components/ui/marked-text'
 import { Reveal } from '@/components/ui/reveal'
-import { LeadParagraphs } from '@/components/ui/lead-paragraphs'
 
 export async function generateMetadata({
     params,
@@ -25,119 +23,154 @@ export async function generateMetadata({
     }
 }
 
+// Legacy /neler-yapiyoruz card copy — structure and line breaks match the old
+// page exactly (which differs from the homepage panel: no "Bu yüzden…" line,
+// single-line "Kurumsal kimlik mi lazım? Ürün lansmanı mı?", flowing
+// paragraphs instead of split lines).
+const COPY = {
+    tr: {
+        lead: 'Başarılı olmak için çoook çalışıyoruz...',
+        p1: '“Çok çalışmak” bizde sadece mesai uzatmak demek değil; yaratmak, çözmek, düşündürmek, hissettirmek demek.',
+        p2: 'İtiraf edelim: 10 parmağımızla başladık, şimdi hangi parmak hangi işi yapıyor biz de tam bilmiyoruz. Marka yaratıyoruz, strateji kurguluyoruz, satış odaklı kampanyalar tasarlıyoruz, PR yapıyoruz, içerik üretiyoruz, dijitalde var ediyoruz, tasarımda uçuyoruz... Arada kahve de yapıyoruz. Ama onu sadece kendimize.',
+        strengthen: 'ACW İstanbul ile Markanızı Güçlendirin',
+        p3: '**Kurumsal kimlik mi lazım? Ürün lansmanı mı?**',
+        p4: 'Kampanya, katalog, sosyal medya, web sitesi, reklam filmi, drone çekimi, logo tasarımı, belgesel, VR deneyimi, billboard, kutu tasarımı, TikTok senaryosu… Hepsi bizde. Hepsi kendi mutfağımızdan. Ve evet, o mutfakta her gün “bugün ne pişiriyoruz?” diye soruyoruz. Menü değişiyor ama lezzet sabit.',
+        calloutLead: '**Şunu bilmeniz önemli:**',
+        callout:
+            'Biz kurumsal çalışırız. Markanızın adının geçtiği her noktaya elimiz değiyorsa, o iş bizim işimizdir. Kartvizitten kurumsal filme, katalogdan mobil uygulamaya kadar her detay bizim radarımızda.',
+        quotes: [
+            '💬 “Bize bi\' katalog lazım ama çok kurcalamayın olur mu?”',
+            '💬 “Web sitesi kaça çıkar ama böyle çok sade olacak…”',
+            '💬 “Logo istiyoruz ama bizim yeğen bir şeyler çizmişti ona benzesin…”',
+            '💬 “Reklam filmi düşünüyorduk ama bütçe biraz… e yani…”',
+        ],
+        quotesTail: 'Derseniz… Cevaplarımız bol göz kırpmalı, az uykulu ve hafif tebessümlü olabilir. 😊',
+        finale: [
+            '**Ama eğer;**',
+            '“Markam için düşünen, üreten, sahiplenen bir ekip lazım” diyorsanız… O zaman biz buradayız.',
+            '**Acwistanbul – fikir çok, kahve hazır, işe başlıyoruz.**',
+        ],
+        areasHeading: 'HİZMET ALANLARIMIZ',
+    },
+    en: {
+        lead: 'We work very hard to succeed...',
+        p1: '"Working hard" for us doesn\'t just mean overtime; it means creating, solving, making people think, making them feel.',
+        p2: "Let's admit it: we started with 10 fingers, now we don't even know which finger does what. We build brands, develop strategies, design sales-focused campaigns, handle PR, produce content, establish digital presence, fly high in design... And sometimes we make coffee too. But that's just for us.",
+        strengthen: 'Strengthen Your Brand with ACW Istanbul',
+        p3: '**Need corporate identity? Product launch?**',
+        p4: 'Campaigns, catalogs, social media, websites, commercials, drone shots, logo design, documentaries, VR experiences, billboards, packaging design, TikTok scripts... We do it all. All from our own kitchen. And yes, in that kitchen we ask every day "what are we cooking today?" The menu changes but the flavor remains constant.',
+        calloutLead: '**This is important for you to know:**',
+        callout:
+            "We work professionally. If your brand name appears somewhere, that's our business. From business cards to corporate films, from catalogs to mobile apps — every detail is on our radar.",
+        quotes: [
+            '💬 "We need a catalog but don\'t overcomplicate it, okay?"',
+            '💬 "How much for a website but keep it super simple..."',
+            '💬 "We want a logo but our nephew drew something we\'d like it to resemble..."',
+            '💬 "We\'re thinking about a commercial but the budget is a bit... well..."',
+        ],
+        quotesTail: 'If you say... Our answers might come with lots of winks, little sleep and slight smiles. 😊',
+        finale: [
+            '**But if you say:**',
+            '"I need a team that thinks, creates and takes ownership for my brand"... Then we\'re here.',
+            "**Acwistanbul — plenty of ideas, coffee's ready, let's get to work.**",
+        ],
+        areasHeading: 'OUR SERVICE AREAS',
+    },
+}
+
+// Legacy .hizmet-grid cards — old order (no BT Hizmetleri), two-line labels.
+const AREA_CARDS: { slug: string; label: { tr: string; en: string } }[] = [
+    { slug: 'grafik-tasarim', label: { tr: 'Grafik\nTasarım', en: 'Graphic\nDesign' } },
+    { slug: 'sosyal-medya-yonetimi', label: { tr: 'Sosyal Medya\nYönetimi', en: 'Social Media\nManagement' } },
+    { slug: 'web-tasarim-ve-e-ticaret-yazilim', label: { tr: 'Web Sitesi\nYazılım', en: 'Web\nDevelopment' } },
+    { slug: 'tanitim-ve-reklam-filmi', label: { tr: 'Tanıtım ve\nReklam Filmi', en: 'Promotional\nFilm' } },
+    {
+        slug: 'icerik-yonetimi-ve-seo-calismalari',
+        label: { tr: 'İçerik Yönetimi ve\nSEO Çalışmaları', en: 'Content Management\n& SEO' },
+    },
+    { slug: 'yapay-zeka', label: { tr: 'Yapay\nZeka', en: 'Artificial\nIntelligence' } },
+    { slug: 'reklam-fotografciligi', label: { tr: 'Reklam\nFotoğrafçılığı', en: 'Advertising\nPhotography' } },
+    { slug: 'pr-ve-organizasyon', label: { tr: 'PR ve\nOrganizasyon', en: 'PR &\nOrganization' } },
+]
+
 export default async function WhatWeDoPage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale: raw } = await params
     const locale = raw as Locale
     setRequestLocale(locale)
 
-    const [subtitle, ...paragraphs] = whatWeDoIntroParagraphs(locale)
+    const copy = COPY[locale] ?? COPY.tr
     const title = locale === 'en' ? 'What We Do' : 'Hizmetlerimiz'
     const heading = locale === 'en' ? 'What We Do' : 'Neler Yapıyoruz'
-    const areasHeading = locale === 'en' ? 'Our Expertise' : 'Hizmet Alanlarımız'
-    const strengthenHeading =
-        locale === 'en' ? 'Strengthen Your Brand with ACW Istanbul' : 'ACW İstanbul ile Markanızı Güçlendirin'
+    const bodyClass = 'text-[15px] leading-[1.8] font-light text-white/90 md:text-[19px]'
 
     return (
         <>
             <PageHero title={title} />
 
-            <section className="panel bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-black py-16 text-white md:py-24">
-                <div className="bg-ink-950/80 pointer-events-none absolute inset-0" />
-                <div className="container-x relative">
-                    <Reveal className="mb-10 flex justify-center md:mb-14">
-                        <Link href="/" className="flex items-center gap-3">
-                            <Image
-                                src="/assets/images/logo-transparent.png"
-                                alt="ACW İstanbul"
-                                width={160}
-                                height={48}
-                                className="h-9 w-auto md:h-12"
-                            />
-                            <Image
-                                src="/assets/images/logo-seperaator.png"
-                                alt=""
-                                width={40}
-                                height={48}
-                                className="h-9 w-auto md:h-12"
-                            />
-                        </Link>
-                    </Reveal>
-
-                    <Reveal
-                        delay={0.08}
-                        className="bg-ink-900/80 rounded-2xl border border-white/10 p-6 shadow-[0_40px_100px_rgba(0,0,0,0.5)] backdrop-blur-xl md:rounded-[35px] md:p-[60px]"
-                    >
-                        <div className="mb-6 flex items-center gap-4">
-                            <span className="bg-brand h-10 w-1.5 shrink-0 rounded-full md:h-14" />
-                            <h2 className="text-brand font-display text-2xl font-black uppercase md:text-[40px] md:leading-[48px]">
-                                {heading}
-                            </h2>
-                        </div>
-
-                        {subtitle && (
-                            <p className="mb-5 text-xl font-semibold text-white md:text-2xl">{subtitle}</p>
-                        )}
-
-                        <LeadParagraphs
-                            paragraphs={paragraphs.slice(0, 3)}
-                            leadLine={(_lines, i) => whatWeDoLeadLines[i] ?? []}
-                            leadClassName="text-brand block font-bold"
-                            className="space-y-4 text-[15px] leading-[1.6] font-light text-white/85 md:text-[17px]"
-                        />
-
-                        <h3 className="text-brand mt-8 mb-4 text-xl font-extrabold md:text-2xl">
-                            {strengthenHeading}
+            <SubpagePanel
+                heading={heading}
+                after={
+                    <Reveal delay={0.12} className="mt-14 md:mt-[50px]">
+                        {/* Legacy grid heading — 28.6px/900, 3px letter-spacing. */}
+                        <h3 className="text-brand mb-[30px] text-center text-lg font-black tracking-[3px] uppercase md:text-[28.6px] md:leading-[1.3]">
+                            {copy.areasHeading}
                         </h3>
-
-                        <div className="border-brand/40 bg-brand/[0.07] mt-2 rounded-2xl border-l-4 p-5 md:p-6">
-                            <LeadParagraphs
-                                paragraphs={paragraphs.slice(3, 4)}
-                                leadLine={(_lines, i) => whatWeDoLeadLines[i + 3] ?? []}
-                                leadClassName="text-brand block font-bold"
-                                className="space-y-4 text-[15px] leading-[1.6] font-light text-white/85 md:text-[17px]"
-                            />
-                        </div>
-
-                        <div className="mt-6 text-white/70">
-                            <LeadParagraphs
-                                paragraphs={paragraphs.slice(4, 7)}
-                                leadLine={(_lines, i) => whatWeDoLeadLines[i + 4] ?? []}
-                                leadClassName="text-brand block font-bold"
-                                className="space-y-4 text-[15px] leading-[1.6] font-light md:text-[17px]"
-                            />
-                        </div>
-
-                        <div className="mt-8">
-                            <LeadParagraphs
-                                paragraphs={paragraphs.slice(7, 8)}
-                                leadLine={(_lines, i) => whatWeDoLeadLines[i + 7] ?? []}
-                                leadClassName="text-brand block font-bold"
-                                className="space-y-4 text-lg leading-[1.6] font-light text-white/85 md:text-xl"
-                            />
-                        </div>
-                    </Reveal>
-
-                    <Reveal delay={0.12} className="mt-14 md:mt-20">
-                        <h3 className="text-brand mb-8 text-center text-sm font-bold tracking-[0.25em] uppercase md:mb-10 md:text-base">
-                            {areasHeading}
-                        </h3>
-                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-5 lg:grid-cols-4">
-                            {services.map((s, i) => (
-                                <Reveal key={s.slug} delay={0.03 * i}>
+                        <div className="grid grid-cols-2 gap-2.5 md:[grid-template-columns:repeat(auto-fill,minmax(240px,1fr))] md:gap-5">
+                            {AREA_CARDS.map((card, i) => (
+                                <Reveal key={card.slug} delay={0.03 * i}>
                                     <Link
-                                        href={`/${s.slug}`}
-                                        className="hover:bg-brand hover:text-ink-900 group flex min-h-[110px] items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-6 text-center text-sm leading-tight font-semibold uppercase backdrop-blur transition-all duration-300 hover:-translate-y-2 hover:border-transparent hover:shadow-[0_20px_40px_rgba(254,236,0,0.2)]"
+                                        href={`/${card.slug}`}
+                                        className="hover:bg-brand hover:text-ink-900 flex min-h-[80px] items-center justify-center rounded-[20px] border border-white/10 bg-white/5 p-4 text-center text-[13px] leading-snug font-semibold whitespace-pre-line backdrop-blur-[10px] transition-all duration-300 hover:-translate-y-2.5 hover:border-transparent hover:shadow-[0_20px_40px_rgba(254,236,0,0.2)] md:min-h-[100px] md:p-[25px] md:text-base"
                                     >
-                                        {s.title[locale]}
+                                        {card.label[locale]}
                                     </Link>
                                 </Reveal>
                             ))}
                         </div>
                     </Reveal>
+                }
+            >
+                <p className={`mb-5 ${bodyClass}`}>{copy.lead}</p>
+                <div className={`space-y-4 ${bodyClass}`}>
+                    <p>{copy.p1}</p>
+                    <p>{copy.p2}</p>
                 </div>
-            </section>
 
-            <CTA locale={locale} />
+                <h3 className="text-brand mt-8 mb-4 text-xl font-extrabold md:text-2xl">{copy.strengthen}</h3>
+
+                <div className={`space-y-4 ${bodyClass}`}>
+                    <p>
+                        <MarkedText text={copy.p3} />
+                    </p>
+                    <p>{copy.p4}</p>
+                </div>
+
+                <div className="border-brand/40 bg-brand/[0.07] mt-6 rounded-2xl border-l-4 p-5 md:p-6">
+                    <p className={bodyClass}>
+                        <span className="block">
+                            <MarkedText text={copy.calloutLead} />
+                        </span>
+                        {copy.callout}
+                    </p>
+                </div>
+
+                <div className={`mt-6 space-y-1 ${bodyClass}`}>
+                    {copy.quotes.map((q) => (
+                        <p key={q}>{q}</p>
+                    ))}
+                    <p className="pt-3">{copy.quotesTail}</p>
+                </div>
+
+                {/* Legacy closing block — 22px wrapper. */}
+                <div className="mt-8 space-y-1 text-[17px] leading-[1.8] font-light text-white/90 md:text-[22px]">
+                    {copy.finale.map((line) => (
+                        <p key={line}>
+                            <MarkedText text={line} />
+                        </p>
+                    ))}
+                </div>
+            </SubpagePanel>
+
         </>
     )
 }

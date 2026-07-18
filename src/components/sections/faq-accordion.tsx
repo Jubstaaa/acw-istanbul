@@ -38,14 +38,15 @@ export function FaqAccordion({ items, locale, variant = 'light' }: FaqAccordionP
 
     if (variant === 'standalone') {
         return (
-            <section className="panel bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-black py-16 text-white md:py-24">
+            <section className="panel bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-fixed bg-center bg-black py-16 text-white md:py-[80px]">
                 <div className="bg-ink-950/85 pointer-events-none absolute inset-0" />
-                <div className="container-x relative mx-auto max-w-3xl">
-                    <Reveal className="border-brand mb-10 border-l-4 pl-5 md:mb-14 md:border-l-8 md:pl-8">
-                        <h2 className="text-brand font-display text-2xl font-extrabold tracking-tight uppercase md:text-5xl">
+                <div className="relative mx-auto w-full max-w-[1320px] px-4 md:px-3">
+                    {/* Legacy .acw-title-box — 10px yellow bar, 25px inset, 55px/900 title. */}
+                    <Reveal className="border-brand mb-10 border-l-4 pl-5 md:mb-[50px] md:border-l-[10px] md:pl-[25px]">
+                        <h2 className="text-brand font-display text-2xl font-black tracking-[-1px] uppercase md:text-[55px] md:leading-[1.1]">
                             {findNav(moreNav, '/sikca-sorulan-sorular').label[locale ?? 'tr']}
                         </h2>
-                        <p className="mt-3 text-white/70 md:text-lg">{INTRO[locale ?? 'tr']}</p>
+                        <p className="mt-2.5 text-base leading-6 text-white/70">{INTRO[locale ?? 'tr']}</p>
                     </Reveal>
 
                     <div className="flex flex-col gap-4">

@@ -22,7 +22,6 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { PostBody } from '@/components/blog/post-body'
 import { PostCard } from '@/components/blog/post-card'
 import { BlogSidebar } from '@/components/blog/blog-sidebar'
-import { CTA } from '@/components/sections/cta'
 
 export async function generateStaticParams() {
     return (await getPostSlugs()).map((slug) => ({ locale: routing.defaultLocale, slug }))
@@ -239,7 +238,6 @@ export default async function PostPage({
                 </section>
             )}
 
-            <CTA locale={locale} />
         </>
     )
 }

@@ -6,9 +6,7 @@ import { localizedAlternates } from '@/lib/seo'
 import { content, pick, pickList } from '@/lib/content'
 import { PageHero } from '@/components/layout/page-hero'
 import { SubpagePanel } from '@/components/layout/subpage-panel'
-import { Button } from '@/components/ui/button'
 import { LeadParagraphs } from '@/components/ui/lead-paragraphs'
-import { CTA } from '@/components/sections/cta'
 
 export async function generateMetadata({
     params,
@@ -38,13 +36,17 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 heading={pick(content.about.title, locale)}
                 headingClassName="md:text-[50px] md:leading-[45px]"
             >
+                {/* Legacy .acw-description — 20px/1.8/300 rgba(255,255,255,.9);
+                    only the lead lines of multi-line paragraphs go yellow. */}
                 <LeadParagraphs
                     paragraphs={paragraphs}
-                    className="space-y-5 text-[15px] leading-[1.6] font-light text-white/85 md:text-[17px]"
+                    leadLine={(lines) => (lines.length > 1 ? 0 : [])}
+                    className="space-y-5 text-[15px] leading-[1.8] font-light text-white/90 md:text-[20px]"
                     leadClassName="text-brand block font-bold"
                 />
 
-                <div className="from-brand to-brand-gold text-ink-900 mt-8 inline-flex flex-col items-center gap-0.5 rounded-full bg-gradient-to-r px-6 py-3 text-center text-sm font-extrabold uppercase md:px-9 md:text-base">
+                {/* Legacy badge — single-line pill, #feec00→#ffc107 gradient. */}
+                <div className="text-ink-900 mt-8 inline-flex flex-wrap items-center justify-center gap-x-2 rounded-[100px] bg-[linear-gradient(90deg,#feec00,#ffc107)] px-6 py-3 text-center text-sm font-extrabold uppercase md:mt-[50px] md:px-[35px] md:text-base">
                     {pick(content.about.badge, locale)
                         .split('\n')
                         .map((line, i) => (
@@ -52,23 +54,23 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                         ))}
                 </div>
 
-                <div className="mt-10 flex flex-wrap gap-4">
-                    <Link href="/referanslar">
-                        <Button size="lg">{locale === 'en' ? 'SEE OUR WORK' : 'İŞLERİMİZİ GÖRÜN'}</Button>
+                {/* Legacy .acw-main-btn group — 15px radius, 18/45 padding. */}
+                <div className="mt-10 flex flex-wrap gap-5 md:mt-[60px]">
+                    <Link
+                        href="/referanslar"
+                        className="bg-brand text-ink-900 inline-block rounded-[15px] px-[45px] py-[18px] text-base font-bold uppercase transition-transform hover:scale-105"
+                    >
+                        {locale === 'en' ? 'See Our Work' : 'İşlerimizi Görün'}
                     </Link>
-                    <Link href="/insan-kaynaklari">
-                        <Button
-                            size="lg"
-                            variant="ghost"
-                            className="border-2 border-white text-white hover:bg-white hover:text-ink-900"
-                        >
-                            {locale === 'en' ? 'JOIN US' : 'BİZE KATILIN'}
-                        </Button>
+                    <Link
+                        href="/insan-kaynaklari"
+                        className="hover:text-ink-900 inline-block rounded-[15px] border-2 border-white px-[45px] py-[18px] text-base font-bold text-white uppercase transition-colors hover:bg-white"
+                    >
+                        {locale === 'en' ? 'Join Us' : 'Bize Katılın'}
                     </Link>
                 </div>
             </SubpagePanel>
 
-            <CTA locale={locale} />
         </>
     )
 }

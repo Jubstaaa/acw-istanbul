@@ -23,24 +23,26 @@ interface SubpagePanelProps {
 // still inside the panel (e.g. referanslar's logo grid).
 export function SubpagePanel({ children, heading, headingClassName, beforeCard, after }: SubpagePanelProps) {
     return (
-        <section className="panel bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-black py-16 text-white md:py-24">
-            <div className="bg-ink-950/80 pointer-events-none absolute inset-0" />
+        // Legacy .acw-content-wrapper — fixed-attachment background photo with
+        // a dark rgba(13,16,18,.8) wash and 120px vertical padding.
+        <section className="panel bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-fixed bg-center bg-black py-16 text-white md:py-[120px]">
+            <div className="pointer-events-none absolute inset-0 bg-[rgba(13,16,18,0.8)]" />
             <div className="container-x relative">
                 <Reveal className="mb-10 flex justify-center md:mb-14">
                     <Link href="/" className="flex items-center gap-3">
                         <Image
                             src="/assets/images/logo-transparent.png"
                             alt="ACW İstanbul"
-                            width={160}
-                            height={48}
-                            className="h-9 w-auto md:h-12"
+                            width={168}
+                            height={56}
+                            className="h-9 w-auto md:h-[56px]"
                         />
                         <Image
                             src="/assets/images/logo-seperaator.png"
                             alt=""
-                            width={40}
-                            height={48}
-                            className="h-9 w-auto md:h-12"
+                            width={106}
+                            height={119}
+                            className="ml-[15px] h-9 w-auto md:h-[60px]"
                         />
                     </Link>
                 </Reveal>
@@ -49,14 +51,16 @@ export function SubpagePanel({ children, heading, headingClassName, beforeCard, 
 
                 <Reveal
                     delay={0.08}
-                    className="rounded-2xl border border-white/10 bg-ink-900/80 p-6 shadow-[0_40px_100px_rgba(0,0,0,0.5)] backdrop-blur-xl md:rounded-[35px] md:p-[60px]"
+                    className="rounded-2xl border border-white/10 bg-[rgba(20,24,28,0.7)] p-6 shadow-[0_40px_100px_rgba(0,0,0,0.5)] backdrop-blur-[20px] backdrop-saturate-[1.8] md:rounded-[30px] md:p-[60px]"
                 >
                     {heading && (
-                        <div className="mb-8 flex items-center gap-4 md:mb-10">
-                            <span className="bg-brand h-10 w-1.5 shrink-0 rounded-full md:h-14" />
+                        // Legacy title box — 12x60px yellow bar, 20px gap, 30px below,
+                        // clamp(28px,4vw,50px) 900-weight title.
+                        <div className="mb-[30px] flex items-center gap-5">
+                            <span className="bg-brand h-10 w-2 shrink-0 rounded-[10px] md:h-[60px] md:w-3" />
                             <h2
                                 className={cn(
-                                    'text-brand font-display text-2xl font-black uppercase md:text-[40px] md:leading-[48px]',
+                                    'text-brand font-display text-2xl font-black uppercase md:text-[clamp(28px,4vw,50px)] md:leading-[1.15]',
                                     headingClassName
                                 )}
                             >

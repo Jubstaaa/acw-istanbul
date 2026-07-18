@@ -1,13 +1,24 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { MapPin, Phone, Mail } from 'lucide-react'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import type { Locale } from '@/i18n/routing'
 import { localizedAlternates } from '@/lib/seo'
 import { siteConfig } from '@/lib/site-config'
 import { PageHero } from '@/components/layout/page-hero'
-import { socialIcons } from '@/components/layout/site-footer'
 import { ContactForm } from '@/components/contact/contact-form'
+
+// Legacy /iletisim left-card social strip — old order, vimeo included.
+const contactSocials = [
+    { key: 'facebook', href: siteConfig.socials.facebook, img: '/assets/images/facebook.png' },
+    { key: 'twitter', href: siteConfig.socials.twitter, img: '/assets/images/twitter.png' },
+    { key: 'instagram', href: siteConfig.socials.instagram, img: '/assets/images/instagram.png' },
+    { key: 'linkedin', href: siteConfig.socials.linkedin, img: '/assets/images/linkedin.png' },
+    { key: 'youtube', href: siteConfig.socials.youtube, img: '/assets/images/youtube.png' },
+    { key: 'pinterest', href: siteConfig.socials.pinterest, img: '/assets/images/pinterest.png' },
+    { key: 'behance', href: siteConfig.socials.behance, img: '/assets/images/Be.png' },
+    { key: 'vimeo', href: 'https://vimeo.com/manage/videos', img: '/assets/images/Vkontakte.png' },
+]
 
 export async function generateMetadata({
     params,
@@ -39,8 +50,8 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
             <section className="panel relative bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-black py-16 text-white md:py-24">
                 <div className="bg-ink-950/80 pointer-events-none absolute inset-0" />
 
-                <div className="container-x relative grid gap-8 lg:grid-cols-[1fr_1.5fr] lg:items-start">
-                    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl md:rounded-[30px] md:p-10">
+                <div className="container-x relative grid gap-8 lg:grid-cols-[1fr_2fr] lg:items-start">
+                    <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-[15px] md:rounded-[30px] md:p-[50px]">
                         <h2 className="font-display text-2xl font-black uppercase md:text-[40px] md:leading-[48px]">
                             {t('heroTitle')}
                         </h2>
@@ -77,17 +88,19 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                             <h4 className="text-brand text-xs font-bold tracking-widest uppercase">
                                 {t('socialTitle')}
                             </h4>
-                            <div className="mt-4 flex flex-wrap gap-2.5">
-                                {socialIcons.map(({ key, href, icon }) => (
+                            {/* Legacy left-card socials — 8 colored 24px PNGs in 44px
+                                boxes (facebook … vimeo, old order). */}
+                            <div className="mt-4 flex flex-wrap gap-3">
+                                {contactSocials.map(({ key, href, img }) => (
                                     <a
                                         key={key}
                                         href={href}
                                         target="_blank"
-                                        rel="noopener noreferrer"
+                                        rel="noopener noreferrer nofollow"
                                         aria-label={key}
-                                        className="hover:border-brand hover:bg-brand hover:text-ink-900 grid size-11 place-items-center rounded-lg border border-white/10 bg-white/5 text-white transition-colors"
+                                        className="hover:border-brand grid size-11 place-items-center rounded-[10px] border border-white/10 bg-white/5 transition-colors"
                                     >
-                                        <FontAwesomeIcon icon={icon} className="size-4!" />
+                                        <Image src={img} alt="" width={24} height={24} className="size-6" />
                                     </a>
                                 ))}
                             </div>

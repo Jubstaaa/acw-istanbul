@@ -7,7 +7,6 @@ import { content, pick } from '@/lib/content'
 import { JsonLd } from '@/components/seo/json-ld'
 import { PageHero } from '@/components/layout/page-hero'
 import { FaqAccordion } from '@/components/sections/faq-accordion'
-import { CTA } from '@/components/sections/cta'
 
 export async function generateMetadata({
     params,
@@ -47,7 +46,6 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
             />
             <PageHero title={title} />
             <FaqAccordion items={items} locale={locale} variant="standalone" />
-            <CTA locale={locale} />
         </>
     )
 }

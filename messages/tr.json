@@ -39,9 +39,9 @@
         "formName": "Ad Soyad",
         "formEmail": "E-posta",
         "formPhone": "Telefon",
-        "formService": "Teklif Almak İstediğiniz Hizmet",
+        "formService": "Hizmet Seçimi",
         "formBudget": "Aylık Reklam Bütçeniz",
-        "formMessage": "Projenizi kısaca anlatın",
+        "formMessage": "Proje Detayları",
         "formSelect": "Seçiniz...",
         "preferenceTitle": "İletişim Tercihiniz",
         "preferencePhone": "Telefon ile aranmak istiyorum",
@@ -50,7 +50,11 @@
         "sending": "Gönderiliyor...",
         "success": "Mesajınız alındı. En kısa sürede size döneceğiz.",
         "error": "Bir hata oluştu. Lütfen tekrar deneyin.",
-        "privacyNote": "Bilgileriniz gizli tutulur ve üçüncü kişilerle paylaşılmaz."
+        "privacyNote": "Bilgileriniz %100 güvende tutulur.",
+        "phName": "Adınız Soyadınız",
+        "phEmail": "E-posta adresiniz",
+        "phPhone": "05XX XXX XX XX",
+        "phMessage": "Projenizden kısaca bahsedin..."
     },
     "footer": {
         "callUs": "Bizi Arayınız",

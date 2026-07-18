@@ -21,9 +21,11 @@ const bizKimizToggle = { tr: 'Biz Kimiz', en: 'Who Are We' }
 const hakkimizdaItem = { tr: 'Hakkımızda', en: 'About Us' }
 const allServicesLink = { tr: 'Tüm Hizmetlerimiz', en: 'All Services' }
 
-const ekipNav = findNav(mainNav, '/ekip')
+// Legacy inner navbar wording differs from the homepage welcome-nav:
+// "EKİBİMİZ" and "REFERANSLARIMIZ" (live inner navbar markup).
+const ekipNav: NavItem = { href: '/ekip', label: { tr: 'Ekibimiz', en: 'Our Team' } }
 const nelerYapiyoruzNav = findNav(mainNav, '/neler-yapiyoruz')
-const referanslarNav = findNav(mainNav, '/referanslar')
+const referanslarNav: NavItem = { href: '/referanslar', label: { tr: 'Referanslarımız', en: 'Our References' } }
 const iletisimNav = findNav(mainNav, '/iletisim')
 const blogNav = findNav(mainNav, '/blog')
 const insanKaynaklariNav = findNav(moreNav, '/insan-kaynaklari')
@@ -92,9 +94,11 @@ export function InnerHeader({ locale }: { locale: Locale }) {
     const bizKimizActive = bizKimizItems.some((item) => !item.external && isActive(item.href))
     const whatWeDoActive = isActive(nelerYapiyoruzNav.href) || whatWeDoItems.some((item) => isActive(item.href))
 
+    // Legacy .nav-item::before — 5px yellow dot before every desktop item.
     const navLinkClass = (active: boolean) =>
         cn(
-            'px-3.5 py-2 text-[13px] font-bold tracking-[1px] uppercase transition-colors',
+            'inline-flex items-center gap-2 px-3.5 py-2 text-[13px] font-bold tracking-[1px] uppercase transition-colors',
+            "before:inline-block before:size-[5px] before:shrink-0 before:rounded-full before:bg-[#feec00] before:content-['']",
             active ? 'text-brand' : 'text-white hover:text-brand'
         )
 
@@ -103,8 +107,10 @@ export function InnerHeader({ locale }: { locale: Locale }) {
 
     return (
         <header className="fixed inset-x-0 top-0 z-[100]">
-            <nav className="border-brand/15 bg-ink-900/95 h-18 border-b backdrop-blur-sm">
-                <div className="container-x flex h-full items-center justify-between gap-4">
+            {/* Legacy .alt-header-bg — rgb(16 20 23 / 48%) + blur(5px) with the
+                centered hr-yellow.png gradient line at the bottom edge. */}
+            <nav className="h-18 bg-[rgba(16,20,23,0.48)] bg-[url('/assets/images/hr-yellow.png')] bg-bottom bg-no-repeat backdrop-blur-[5px]">
+                <div className="mx-auto flex h-full w-full items-center justify-between gap-4 px-5 md:px-[70px]">
                     <Link
                         href="/"
                         className="flex shrink-0 items-center gap-3"
@@ -116,7 +122,7 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                             width={140}
                             height={40}
                             priority
-                            className="h-8 w-auto md:h-9"
+                            className="h-8 w-auto md:h-10"
                         />
                         <span className="hidden h-7 w-px bg-white/20 md:block" />
                         <span className="text-brand hidden text-[11px] leading-tight font-extrabold uppercase md:block">

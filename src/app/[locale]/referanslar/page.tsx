@@ -6,7 +6,6 @@ import { localizedAlternates } from '@/lib/seo'
 import references from '@/content/references.json'
 import { PageHero } from '@/components/layout/page-hero'
 import { SubpagePanel } from '@/components/layout/subpage-panel'
-import { CTA } from '@/components/sections/cta'
 import { Reveal } from '@/components/ui/reveal'
 import { LeadParagraphs } from '@/components/ui/lead-paragraphs'
 
@@ -87,7 +86,6 @@ export default async function ReferencesPage({ params }: { params: Promise<{ loc
                 />
             </SubpagePanel>
 
-            <CTA locale={locale} />
         </>
     )
 }

@@ -7,7 +7,6 @@ import teamData from '@/content/team.json'
 import { JsonLd } from '@/components/seo/json-ld'
 import { PageHero } from '@/components/layout/page-hero'
 import { TeamGrid } from '@/components/sections/team-grid'
-import { CTA } from '@/components/sections/cta'
 
 export async function generateMetadata({
     params,
@@ -45,7 +44,6 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
                 subtitle={SUBTITLE[locale]}
                 variant="cards"
             />
-            <CTA locale={locale} />
         </>
     )
 }

@@ -31,6 +31,9 @@ export interface ServiceContent {
     intro: L
     sections: { heading: L; body: L }[]
     features: LList
+    // Legacy italic "Özetle: …" line rendered after the feature list
+    // (grafik-tasarim only on the old site).
+    summary?: L
 }
 
 export const content = data as unknown as {

@@ -23,7 +23,7 @@ export async function PageHero({ title, description, children, className, titleC
     return (
         <section
             className={cn(
-                'bg-ink-900 relative -mt-18 flex min-h-[250px] flex-col justify-center overflow-hidden text-white',
+                'bg-ink-900 relative flex min-h-[250px] flex-col justify-center overflow-hidden text-white',
                 className
             )}
         >
@@ -38,10 +38,12 @@ export async function PageHero({ title, description, children, className, titleC
             >
                 <source src="/media/video/istanbul.mp4" type="video/mp4" />
             </video>
-            {/* 45° diagonal darkening, matching the old .page-hero overlay */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#101417]/90 via-[#101417]/70 to-[#1a1e22]/60" />
+            {/* Exact legacy overlay: linear-gradient(45deg, rgba(16,20,23,.9) 30%, rgba(26,30,34,.6) 100%) */}
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(45deg,rgba(16,20,23,0.9)_30%,rgba(26,30,34,0.6)_100%)]" />
+            {/* Legacy .page-hero bottom rule */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-[#222]" />
 
-            <div className="container-x relative pt-36 pb-12 md:pb-16">
+            <div className="container-x relative pt-36 pb-8 md:pt-[150px] md:pb-[50px] min-[1680px]:pt-[200px] min-[1680px]:pb-[150px]">
                 <h1
                     className={cn(
                         'text-brand font-display text-2xl font-black tracking-tight uppercase md:text-[41.6px] md:leading-[49.92px]',

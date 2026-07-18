@@ -33,12 +33,22 @@ export function TeamGrid({ locale, title, subtitle, variant = 'grid' }: TeamGrid
     return (
         <section
             id="ekip"
-            className={cn('py-16 text-white md:py-20', cards ? 'bg-ink-950 bg-dots' : 'bg-ink-900')}
+            className={cn(
+                'text-white',
+                cards
+                    ? "relative bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-[#0d1012] bg-cover bg-fixed bg-center py-16 md:pt-[80px] md:pb-[120px]"
+                    : 'bg-ink-900 py-16 md:py-20'
+            )}
         >
-            <div className={cn(cards ? 'container-x' : 'mx-auto max-w-[1000px] px-4 md:px-0')}>
+            {cards && <div className="pointer-events-none absolute inset-0 bg-[rgba(13,16,18,0.85)]" />}
+            <div className={cn('relative', cards ? 'container-x' : 'mx-auto max-w-[1000px] px-4 md:px-0')}>
                 {cards ? (
-                    <h2 className="divider-line w-full pb-3 text-[24px] leading-[30px] text-brand uppercase md:text-[32px]">
-                        {heading}
+                    // Legacy /ekip section-title-area — centered 45px/900 yellow
+                    // heading over the hr-yellow line.
+                    <h2 className="divider-line w-full pb-3 text-center">
+                        <span className="text-brand mx-auto table text-[32px] leading-[1.2] font-black uppercase md:text-[45px]">
+                            {heading}
+                        </span>
                     </h2>
                 ) : (
                     // Legacy homepage #ekip — yellow heading centered inside the
@@ -52,8 +62,10 @@ export function TeamGrid({ locale, title, subtitle, variant = 'grid' }: TeamGrid
                 {subtitle && (
                     <p
                         className={cn(
-                            'mt-4 text-[13px] leading-6 md:text-base',
-                            cards ? 'text-muted max-w-xl' : 'mx-auto max-w-[550px] text-center text-white'
+                            'mt-4',
+                            cards
+                                ? 'text-center text-lg font-light text-white md:text-[20px]'
+                                : 'mx-auto max-w-[550px] text-center text-[13px] leading-6 text-white md:text-base'
                         )}
                     >
                         {subtitle}
@@ -63,7 +75,7 @@ export function TeamGrid({ locale, title, subtitle, variant = 'grid' }: TeamGrid
                     className={cn(
                         'mt-10 grid',
                         cards
-                            ? 'grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3'
+                            ? 'grid-cols-1 gap-[30px] sm:grid-cols-2 lg:grid-cols-3 md:mt-16'
                             : 'grid-cols-1 gap-y-10 sm:grid-cols-2 sm:gap-x-[35px] lg:grid-cols-4 lg:gap-y-5'
                     )}
                 >
@@ -72,17 +84,12 @@ export function TeamGrid({ locale, title, subtitle, variant = 'grid' }: TeamGrid
                             <li
                                 className={cn(
                                     cards &&
-                                        'group hover:border-brand h-full rounded-[20px] border border-white/10 bg-white/[0.03] p-6 text-center backdrop-blur-md transition-all duration-300 hover:-translate-y-2.5 hover:bg-white/[0.08]'
+                                        'group hover:border-brand h-full rounded-[20px] border border-white/10 bg-white/[0.03] p-[25px] text-center backdrop-blur-md transition-all duration-300 hover:-translate-y-2.5 hover:bg-white/[0.08]'
                                 )}
                             >
                                 {/* Legacy photos keep their natural portrait ratio (526x663)
                                     with 15px rounding on the homepage grid. */}
-                                <div
-                                    className={cn(
-                                        'relative w-full overflow-hidden bg-white/5',
-                                        cards ? 'aspect-square' : 'aspect-[526/663] rounded-[15px]'
-                                    )}
-                                >
+                                <div className="relative aspect-[526/663] w-full overflow-hidden rounded-[15px] bg-white/5">
                                     {m.photo ? (
                                         <Image
                                             src={m.photo}
@@ -104,16 +111,18 @@ export function TeamGrid({ locale, title, subtitle, variant = 'grid' }: TeamGrid
 
                                 {cards ? (
                                     <>
-                                        <h3 className="mt-5 text-xl font-extrabold text-white">{m.name}</h3>
-                                        <span className="text-brand mt-1 block text-sm font-bold uppercase">
-                                            {pick(m.role, locale)}
-                                        </span>
+                                        <div className="flex min-h-[100px] flex-col justify-center">
+                                            <h3 className="mt-5 text-xl font-extrabold text-white md:text-2xl">{m.name}</h3>
+                                            <span className="text-brand mt-1 block text-sm font-bold uppercase">
+                                                {pick(m.role, locale)}
+                                            </span>
+                                        </div>
                                         {m.code && (
-                                            <p className="text-brand mt-3 border-t border-white/10 pt-3 text-[15px] font-bold">
-                                                {codeLabel}: {m.code}
+                                            <p className="text-brand mt-5 border-t border-white/10 pt-5 text-[18px] font-bold">
+                                                {m.code === 'Falan Yok' ? `${codeLabel} ${m.code}` : `${codeLabel}: ${m.code}`}
                                             </p>
                                         )}
-                                        <p className="mt-2 text-[13px] leading-relaxed text-white/70">
+                                        <p className="mt-[15px] text-sm leading-[1.6] font-light text-white/80">
                                             {pick(m.bio, locale)}
                                         </p>
                                     </>

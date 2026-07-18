@@ -39,9 +39,9 @@
         "formName": "Full Name",
         "formEmail": "Email",
         "formPhone": "Phone",
-        "formService": "Service You Want a Quote For",
+        "formService": "Service Selection",
         "formBudget": "Monthly Ad Budget",
-        "formMessage": "Briefly describe your project",
+        "formMessage": "Project Details",
         "formSelect": "Select...",
         "preferenceTitle": "Contact Preference",
         "preferencePhone": "I want to be called",
@@ -50,7 +50,11 @@
         "sending": "Sending...",
         "success": "Your message has been received. We’ll get back to you shortly.",
         "error": "Something went wrong. Please try again.",
-        "privacyNote": "Your information is kept confidential and never shared with third parties."
+        "privacyNote": "Your information is kept 100% secure.",
+        "phName": "Your full name",
+        "phEmail": "Your e-mail address",
+        "phPhone": "Your phone number",
+        "phMessage": "Briefly tell us about your project..."
     },
     "footer": {
         "callUs": "Call Us",
