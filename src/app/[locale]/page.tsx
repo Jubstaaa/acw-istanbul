@@ -1,6 +1,6 @@
 import { setRequestLocale } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
-import { cleanFaqQuestion, content, pick } from '@/lib/content'
+import { content, pick } from '@/lib/content'
 import { videoSchema } from '@/lib/schema'
 import { JsonLd } from '@/components/seo/json-ld'
 import { Hero } from '@/components/sections/hero'
@@ -9,15 +9,16 @@ import { Philosophy } from '@/components/sections/philosophy'
 import { ServicesGrid } from '@/components/sections/services-grid'
 import { ReferenceMarquee } from '@/components/sections/reference-marquee'
 import { FaqAccordion } from '@/components/sections/faq-accordion'
-import { Reveal } from '@/components/ui/reveal'
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale: raw } = await params
     const locale = raw as Locale
     setRequestLocale(locale)
 
+    // Legacy homepage keeps the numbered questions ("1. ACW İstanbul hangi
+    // hizmetleri sunuyor?") — only the standalone FAQ page strips them.
     const faqItems = content.faq
-        .map((f) => ({ q: cleanFaqQuestion(pick(f.q, locale)), a: pick(f.a, locale) }))
+        .map((f) => ({ q: pick(f.q, locale), a: pick(f.a, locale) }))
         .filter((f) => f.q && f.a)
 
     return (
@@ -54,29 +55,57 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 }
             />
 
-            <section className="bg-ink-950 bg-dots py-16 text-center text-white md:py-24">
-                <div className="container-x">
-                    <Reveal className="mx-auto max-w-3xl">
-                        <h2 className="divider-line mx-auto table pb-3 text-[24px] leading-[30px] text-brand uppercase md:text-[32px]">
-                            {locale === 'en' ? 'Philosophy' : 'Felsefemiz'}
-                        </h2>
-                        <p className="mt-8 text-2xl leading-snug md:text-[32px] md:leading-[48px]">
-                            {pick(content.home.philosophyQuote, locale)}
-                        </p>
-                        <p className="text-brand-gold mt-6 text-[13px] font-semibold tracking-wide uppercase">
-                            {content.home.philosophyAuthor}
-                        </p>
-                    </Reveal>
+            {/* Legacy `section.transparent` — the Felsefemiz block sits ON the
+                light dots.png band (white text, yellow tail on the subtitle,
+                quote marks around the blockquote), NOT on a dark panel. */}
+            <section className="bg-dots py-[100px] text-center text-white">
+                <div className="mx-auto max-w-[1000px] px-4">
+                    <h2 className="mx-auto table bg-[url('/assets/images/divider.png')] bg-left bg-repeat-x pt-[15px] text-[24px] leading-[45px] md:text-[32px]">
+                        {locale === 'en' ? 'Philosophy' : 'Felsefemiz'}
+                    </h2>
+                    <p className="mt-[15px] text-base leading-[26px]">
+                        {locale === 'en' ? (
+                            <>
+                                Creativity leads to design, design to performance,{' '}
+                                <span className="text-[#fd0]">performance leads to success!</span>
+                            </>
+                        ) : (
+                            <>
+                                Yaratıcılık tasarıma, tasarım performansa,{' '}
+                                <span className="text-[#fd0]">performans başarıya götürür!</span>
+                            </>
+                        )}
+                    </p>
+                    <blockquote className="my-[15px] text-2xl leading-[36px] md:text-[32px] md:leading-[48px]">
+                        <span aria-hidden="true" className="relative -top-[15px] mr-2 inline-block">
+                            ❝
+                        </span>
+                        {locale === 'en'
+                            ? 'No sir, we can’t make your logo a bit bigger!'
+                            : 'Hayır efendim, logonuzu bir tık büyütemeyiz!'}
+                        <span aria-hidden="true" className="relative -bottom-[20px] ml-2 inline-block">
+                            ❞
+                        </span>
+                        <span className="block text-base">ACW - CREATİVE DİRECTOR - CÜNEYT ŞEKERCİ</span>
+                    </blockquote>
                 </div>
             </section>
 
             <Philosophy locale={locale} />
 
+            <div aria-hidden="true" className="bg-dots h-[281px]" />
+
             <ServicesGrid locale={locale} />
+
+            <div aria-hidden="true" className="bg-dots h-[281px]" />
 
             <ReferenceMarquee locale={locale} />
 
+            <div aria-hidden="true" className="bg-dots h-[281px]" />
+
             <FaqAccordion locale={locale} items={faqItems} variant="panel" />
+
+            <div aria-hidden="true" className="bg-dots h-[281px]" />
         </>
     )
 }

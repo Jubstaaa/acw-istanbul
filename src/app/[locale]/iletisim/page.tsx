@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { MapPin, Phone, Mail } from 'lucide-react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -98,23 +97,8 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                     <ContactForm locale={locale} />
                 </div>
             </section>
-
-            <Image
-                src="/assets/images/resim.webp"
-                alt="ACW İstanbul"
-                width={1600}
-                height={419}
-                sizes="100vw"
-                className="mt-12 h-auto w-full"
-            />
-
-            <iframe
-                src={siteConfig.contact.mapEmbedUrl}
-                title={locale === 'en' ? 'ACW İstanbul location' : 'ACW İstanbul konum haritası'}
-                className="block h-[450px] w-full border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-            />
+            {/* Legacy order: the İstanbul panorama + Google map render inside
+                the shared footer (SiteFooter) after the contact block. */}
         </>
     )
 }
