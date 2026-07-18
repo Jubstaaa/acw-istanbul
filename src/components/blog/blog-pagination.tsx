@@ -58,8 +58,8 @@ export function BlogPagination({
                         className={cn(
                             'flex size-10 items-center justify-center rounded-full border text-sm transition-colors',
                             token === page
-                                ? 'border-[#ffee00] bg-[#ffee00] text-[#23282d]'
-                                : 'border-[#e9e9e93b] bg-[#e9e9e991] text-[#494949] hover:bg-[#ffee00] hover:text-[#23282d]'
+                                ? 'border-[#feec00] bg-[#feec00] text-[#23282d]'
+                                : 'border-[#e9e9e93b] bg-[#e9e9e991] text-[#494949] hover:bg-[#feec00] hover:text-[#23282d]'
                         )}
                     >
                         {token}

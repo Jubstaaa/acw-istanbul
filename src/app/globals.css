@@ -288,7 +288,7 @@
         list-style: none;
         width: 20px;
         height: 20px;
-        background: rgba(255, 238, 0, 0.12);
+        background: rgba(254, 236, 0, 0.12);
         bottom: -160px;
         animation: blog-rise 25s linear infinite;
     }

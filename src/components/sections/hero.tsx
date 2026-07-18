@@ -174,7 +174,7 @@ export function Hero({ locale }: { locale: Locale }) {
                                         alt=""
                                         width={20}
                                         height={20}
-                                        className="transition-transform hover:scale-110 hover:outline hover:outline-offset-1 hover:outline-[#fff200]"
+                                        className="transition-transform hover:scale-110 hover:outline hover:outline-offset-1 hover:outline-[#feec00]"
                                     />
                                 </a>
                             </li>
@@ -218,7 +218,7 @@ export function Hero({ locale }: { locale: Locale }) {
                                     alt=""
                                     width={20}
                                     height={20}
-                                    className="transition-transform hover:scale-110 hover:outline hover:outline-offset-1 hover:outline-[#fff200]"
+                                    className="transition-transform hover:scale-110 hover:outline hover:outline-offset-1 hover:outline-[#feec00]"
                                 />
                             </a>
                         </li>

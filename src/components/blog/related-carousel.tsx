@@ -27,7 +27,7 @@ export function RelatedCarousel({ posts, locale, title }: { posts: PostMeta[]; l
                         type="button"
                         onClick={() => scrollBy(-1)}
                         aria-label={locale === 'en' ? 'Previous' : 'Önceki'}
-                        className="rounded-[15px] bg-[#efefef] px-4 py-1.5 text-[13px] text-[#494949] transition-colors hover:bg-[#ffee00] hover:text-[#1a1818]"
+                        className="rounded-[15px] bg-[#efefef] px-4 py-1.5 text-[13px] text-[#494949] transition-colors hover:bg-[#feec00] hover:text-[#1a1818]"
                     >
                         <FaIcon icon={faChevronLeft} className="size-4" />
                     </button>
@@ -35,7 +35,7 @@ export function RelatedCarousel({ posts, locale, title }: { posts: PostMeta[]; l
                         type="button"
                         onClick={() => scrollBy(1)}
                         aria-label={locale === 'en' ? 'Next' : 'Sonraki'}
-                        className="rounded-[15px] bg-[#efefef] px-4 py-1.5 text-[13px] text-[#494949] transition-colors hover:bg-[#ffee00] hover:text-[#1a1818]"
+                        className="rounded-[15px] bg-[#efefef] px-4 py-1.5 text-[13px] text-[#494949] transition-colors hover:bg-[#feec00] hover:text-[#1a1818]"
                     >
                         <FaIcon icon={faChevronRight} className="size-4" />
                     </button>

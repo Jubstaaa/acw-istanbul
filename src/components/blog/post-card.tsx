@@ -34,12 +34,12 @@ export function PostCard({ post, locale }: { post: PostMeta; locale: Locale }) {
 
                 <div className="absolute inset-x-0 bottom-0 p-4">
                     {post.categoryNames[0] && (
-                        <span className="text-[11px] uppercase text-[#ffee00]">{post.categoryNames[0]}</span>
+                        <span className="text-[11px] uppercase text-[#feec00]">{post.categoryNames[0]}</span>
                     )}
                     <h3 className="mt-1.5 line-clamp-2 text-[12.4px] leading-[16px] font-bold text-white">
                         {post.title}
                     </h3>
-                    <span className="mt-3 inline-flex items-center border-b-2 border-[#ffee00] pb-0.5 text-xs text-white transition-transform group-hover:translate-x-0.5">
+                    <span className="mt-3 inline-flex items-center border-b-2 border-[#feec00] pb-0.5 text-xs text-white transition-transform group-hover:translate-x-0.5">
                         {locale === 'tr' ? 'Hemen İncele' : 'Read now'}
                     </span>
                 </div>

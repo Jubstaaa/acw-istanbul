@@ -92,7 +92,7 @@ function CategoryRow({ href, name, count, active }: { href: string; name: string
                 <span
                     className={cn(
                         'rounded-full px-2 py-0.5 text-[10px] font-bold text-[#1a1818]',
-                        active ? 'bg-[#ffee00]' : 'bg-[#e9e9e991]'
+                        active ? 'bg-[#feec00]' : 'bg-[#e9e9e991]'
                     )}
                 >
                     {count}
@@ -105,7 +105,7 @@ function CategoryRow({ href, name, count, active }: { href: string; name: string
 function Widget({ title, children }: { title: string; children: React.ReactNode }) {
     return (
         <section className="bg-white p-5 shadow-[0_0_4px_#c0bfbf]">
-            <h2 className="mb-4 border-b-[3px] border-[#ffee00] pb-2 text-[0.9rem] font-bold tracking-[1px] text-[#231f20] uppercase">
+            <h2 className="mb-4 border-b-[3px] border-[#feec00] pb-2 text-[0.9rem] font-bold tracking-[1px] text-[#231f20] uppercase">
                 {title}
             </h2>
             {children}

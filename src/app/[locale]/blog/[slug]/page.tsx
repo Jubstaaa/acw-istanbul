@@ -111,7 +111,7 @@ export default async function PostPage({
                         )}
 
                         <div className="mt-5 flex items-center gap-3">
-                            <span className="rounded-[15px] bg-[#ffee00] px-2.5 py-1.5 text-xs font-bold text-[#1a1818] uppercase">
+                            <span className="rounded-[15px] bg-[#feec00] px-2.5 py-1.5 text-xs font-bold text-[#1a1818] uppercase">
                                 {locale === 'en' ? 'Review' : 'İnceleme'}
                             </span>
                             <time dateTime={post.date} className="text-xs text-[#666]">
@@ -162,7 +162,7 @@ export default async function PostPage({
                             </div>
                         )}
 
-                        <hr className="mt-8 border-0 border-t-2 border-[#ffee00]" />
+                        <hr className="mt-8 border-0 border-t-2 border-[#feec00]" />
 
                         <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                             <div className="flex items-center gap-4">

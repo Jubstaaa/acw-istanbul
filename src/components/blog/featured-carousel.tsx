@@ -79,7 +79,7 @@ export function FeaturedCarousel({ posts, locale }: { posts: PostMeta[]; locale:
                             onClick={() => setI(idx)}
                             className={cn(
                                 'size-2.5 rounded-full transition-colors',
-                                idx === i ? 'bg-[#ffee00]' : 'bg-white/70 hover:bg-white'
+                                idx === i ? 'bg-[#feec00]' : 'bg-white/70 hover:bg-white'
                             )}
                         />
                     ))}
