@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronDown, ChevronRight, Menu, X } from 'lucide-react'
+import { faBars, faChevronDown, faChevronRight, faXmark } from '@fortawesome/free-solid-svg-icons'
+import { FaIcon } from '@/components/ui/fa-icon'
 import { Link, usePathname } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { findNav, homeLink, mainNav, moreNav, presentationPdf, serviceBySlug } from '@/lib/site-config'
@@ -146,7 +147,7 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                                 className={cn(navLinkClass(bizKimizActive), 'inline-flex items-center gap-1')}
                             >
                                 {bizKimizToggle[locale]}
-                                <ChevronDown className="h-3 w-3" />
+                                <FaIcon icon={faChevronDown} className="h-3 w-3" />
                             </button>
                             <div className="invisible absolute top-full left-1/2 z-10 min-w-[230px] -translate-x-1/2 translate-y-2 rounded-b-lg border border-[#9b950a] border-t-[3px] bg-[#1a1e22] py-3 opacity-0 shadow-2xl transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                                 {bizKimizItems.map((item) =>
@@ -181,7 +182,7 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                                 className={cn(navLinkClass(whatWeDoActive), 'inline-flex items-center gap-1')}
                             >
                                 {nelerYapiyoruzNav.label[locale]}
-                                <ChevronDown className="h-3 w-3" />
+                                <FaIcon icon={faChevronDown} className="h-3 w-3" />
                             </button>
                             <div className="invisible absolute top-full left-1/2 z-10 min-w-[260px] -translate-x-1/2 translate-y-2 rounded-b-lg border border-[#9b950a] border-t-[3px] bg-[#1a1e22] py-3 opacity-0 shadow-2xl transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                                 {whatWeDoItems.map((item) => (
@@ -195,7 +196,7 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                                     className={cn(dropdownItemClass, 'flex items-center justify-between')}
                                 >
                                     {allServicesLink[locale]}
-                                    <ChevronRight className="h-3.5 w-3.5" />
+                                    <FaIcon icon={faChevronRight} className="h-3.5 w-3.5" />
                                 </Link>
                             </div>
                         </li>
@@ -247,7 +248,7 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                         aria-controls="acw-inner-mobile-menu"
                         className="text-brand lg:hidden"
                     >
-                        <Menu className="h-6 w-6" />
+                        <FaIcon icon={faBars} className="h-6 w-6" />
                     </button>
                 </div>
             </nav>
@@ -314,7 +315,7 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                                     aria-label={closeLabel[locale]}
                                     className="text-white"
                                 >
-                                    <X className="h-6 w-6" />
+                                    <FaIcon icon={faXmark} className="h-6 w-6" />
                                 </button>
                             </div>
                         </div>
@@ -355,7 +356,8 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                                         aria-label={toggleServicesLabel[locale]}
                                         className="text-brand p-2"
                                     >
-                                        <ChevronDown
+                                        <FaIcon
+                                            icon={faChevronDown}
                                             className={cn(
                                                 'h-4 w-4 transition-transform duration-300',
                                                 mobileServicesOpen && 'rotate-180'
@@ -390,7 +392,7 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                                                     className="text-brand flex items-center gap-1 py-1.5 text-xs font-bold uppercase"
                                                 >
                                                     {allServicesLink[locale]}
-                                                    <ChevronRight className="h-3 w-3" />
+                                                    <FaIcon icon={faChevronRight} className="h-3 w-3" />
                                                 </Link>
                                             </li>
                                         </motion.ul>

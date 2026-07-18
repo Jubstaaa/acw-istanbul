@@ -2,8 +2,17 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
-import { Camera, Code, Paintbrush, Rocket, ThumbsUp, Users, Video, Zap } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import {
+    faBolt,
+    faCamera,
+    faCode,
+    faPaintbrush,
+    faRocket,
+    faThumbsUp,
+    faUsers,
+    faVideo,
+} from '@fortawesome/free-solid-svg-icons'
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
 import { Link } from '@/i18n/navigation'
 import { routing, type Locale } from '@/i18n/routing'
 import { services, serviceBySlug } from '@/lib/site-config'
@@ -14,6 +23,7 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { PageHero } from '@/components/layout/page-hero'
 import { SubpagePanel } from '@/components/layout/subpage-panel'
 import { MarkedText } from '@/components/ui/marked-text'
+import { FaIcon } from '@/components/ui/fa-icon'
 
 // Legacy category pictograms (assets/category/*.png on the old site) and the
 // per-page yellow list glyphs (old uk-icon-*). bt-hizmetleri uses the old
@@ -29,15 +39,15 @@ const pictoBySlug: Record<string, string> = {
     'yapay-zeka': '/assets/images/yapay-zeka.png',
 }
 
-const listIconBySlug: Record<string, LucideIcon> = {
-    'grafik-tasarim': Paintbrush,
-    'tanitim-ve-reklam-filmi': Video,
-    'sosyal-medya-yonetimi': ThumbsUp,
-    'web-tasarim-ve-e-ticaret-yazilim': Code,
-    'reklam-fotografciligi': Camera,
-    'pr-ve-organizasyon': Users,
-    'icerik-yonetimi-ve-seo-calismalari': Rocket,
-    'yapay-zeka': Zap,
+const listIconBySlug: Record<string, IconDefinition> = {
+    'grafik-tasarim': faPaintbrush,
+    'tanitim-ve-reklam-filmi': faVideo,
+    'sosyal-medya-yonetimi': faThumbsUp,
+    'web-tasarim-ve-e-ticaret-yazilim': faCode,
+    'reklam-fotografciligi': faCamera,
+    'pr-ve-organizasyon': faUsers,
+    'icerik-yonetimi-ve-seo-calismalari': faRocket,
+    'yapay-zeka': faBolt,
 }
 
 export function generateStaticParams() {
@@ -214,7 +224,7 @@ export default async function ServicePage({
                                 const rest = sep > 0 ? f.slice(sep + 1) : f
                                 return (
                                     <li key={i} className="flex gap-3">
-                                        {ListIcon && <ListIcon className="text-brand mt-2 size-4 shrink-0 md:mt-2.5" />}
+                                        {ListIcon && <FaIcon icon={ListIcon} className="text-brand mt-2 size-4 shrink-0 md:mt-2.5" />}
                                         <span>
                                             {label && <strong className="text-brand font-bold">{label}</strong>}
                                             {rest}

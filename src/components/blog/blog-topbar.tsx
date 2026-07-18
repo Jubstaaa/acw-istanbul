@@ -1,7 +1,8 @@
 import Image from 'next/image'
-import { ChevronLeft, Search } from 'lucide-react'
+import { faChevronLeft, faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import { FaIcon } from '@/components/ui/fa-icon'
 
 // Legacy blog #topbar — solid yellow bar: "‹ Ana Sayfa" pill on the left,
 // centered dark ACW logo, a search form on the right (GET ?s= to /blog).
@@ -14,7 +15,7 @@ export function BlogTopbar({ locale }: { locale: Locale }) {
                     href="/"
                     className="inline-flex items-center gap-1 border-2 border-[#1a181894] px-3 py-[5px] text-sm font-semibold text-[#1a1818] transition-colors hover:bg-[#1a1818] hover:text-[#ffee00]"
                 >
-                    <ChevronLeft className="size-4" />
+                    <FaIcon icon={faChevronLeft} className="size-4" />
                     {home}
                 </Link>
 
@@ -42,7 +43,7 @@ export function BlogTopbar({ locale }: { locale: Locale }) {
                         aria-label={locale === 'en' ? 'Search' : 'Ara'}
                         className="grid place-items-center border-2 border-[#1a181894] bg-[#ffee00] px-2 text-[#1a1818] transition-colors hover:bg-[#1a1818] hover:text-[#ffee00]"
                     >
-                        <Search className="size-4" />
+                        <FaIcon icon={faMagnifyingGlass} className="size-4" />
                     </button>
                 </form>
             </div>

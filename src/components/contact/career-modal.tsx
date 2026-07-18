@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { X } from 'lucide-react'
+import { faXmark } from '@fortawesome/free-solid-svg-icons'
+import { FaIcon } from '@/components/ui/fa-icon'
 import type { Locale } from '@/i18n/routing'
 import { CareerForm } from './career-form'
 
@@ -93,7 +94,7 @@ export function CareerModal({ locale }: { locale: Locale }) {
                                 aria-label={t.close}
                                 className="text-ink-500 hover:text-ink-900 -mt-1 shrink-0 transition-colors"
                             >
-                                <X className="size-6" />
+                                <FaIcon icon={faXmark} className="size-6" />
                             </button>
                         </div>
                         <p className="mb-6 text-[#444] md:text-lg">{t.intro}</p>

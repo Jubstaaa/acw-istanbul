@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { X } from 'lucide-react'
+import { faXmark } from '@fortawesome/free-solid-svg-icons'
+import { FaIcon } from '@/components/ui/fa-icon'
 import type { Locale } from '@/i18n/routing'
 import { ContactForm } from './contact-form'
 
@@ -81,7 +82,7 @@ export function QuoteModal({ locale }: { locale: Locale }) {
                             aria-label={t.close}
                             className="absolute -top-9 right-0 z-10 text-white/80 transition-colors hover:text-white"
                         >
-                            <X className="size-7" />
+                            <FaIcon icon={faXmark} className="size-7" />
                         </button>
                         <ContactForm locale={locale} />
                     </motion.div>

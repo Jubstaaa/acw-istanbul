@@ -1,6 +1,6 @@
-import { Mail } from 'lucide-react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faFacebookF, faXTwitter, faLinkedinIn, faPinterestP } from '@fortawesome/free-brands-svg-icons'
+import { faEnvelope } from '@fortawesome/free-solid-svg-icons'
 import type { Locale } from '@/i18n/routing'
 
 // Legacy .mn-social-bottom — 30px yellow round share buttons after the article.
@@ -36,7 +36,7 @@ export function PostShare({ url, locale }: { url: string; locale: Locale }) {
                     aria-label="email"
                     className="grid size-[30px] place-items-center rounded-full bg-[#ffee00] text-[#1a1818] transition-colors hover:bg-[#1d2327] hover:text-[#ffee00]"
                 >
-                    <Mail className="size-3.5" />
+                    <FontAwesomeIcon icon={faEnvelope} className="size-3.5!" />
                 </a>
             </div>
         </div>

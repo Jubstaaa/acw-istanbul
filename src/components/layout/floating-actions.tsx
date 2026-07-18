@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import Image from 'next/image'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
-import { SendHorizontal } from 'lucide-react'
+import { faPaperPlane } from '@fortawesome/free-solid-svg-icons'
 import { useLocale } from 'next-intl'
 import { siteConfig } from '@/lib/site-config'
 
@@ -54,7 +54,7 @@ export function FloatingActions() {
                 href="#teklif-al"
                 className="fixed bottom-20 left-5 z-[1111] flex h-[50px] w-[110px] items-center justify-center gap-1.5 rounded-[100px] bg-[#feec00] text-[13px] leading-4 font-bold text-[#101417] shadow-[0_4px_14px_rgba(0,0,0,0.3)] transition-transform hover:scale-105"
             >
-                <SendHorizontal className="size-4 shrink-0" aria-hidden="true" />
+                <FontAwesomeIcon icon={faPaperPlane} className="size-4! shrink-0" aria-hidden="true" />
                 <span>
                     {locale === 'en' ? (
                         <>

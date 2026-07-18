@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
-import { MapPin, Phone, Mail } from 'lucide-react'
+import { faEnvelope, faLocationDot, faPhone } from '@fortawesome/free-solid-svg-icons'
 import type { Locale } from '@/i18n/routing'
 import { localizedAlternates } from '@/lib/seo'
 import { siteConfig } from '@/lib/site-config'
 import { PageHero } from '@/components/layout/page-hero'
 import { ContactForm } from '@/components/contact/contact-form'
+import { FaIcon } from '@/components/ui/fa-icon'
 
 // Legacy /iletisim left-card social strip — old order, vimeo included.
 const contactSocials = [
@@ -58,10 +59,10 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                         <p className="mt-3 text-white/70">{t('heroSubtitle')}</p>
 
                         <div className="mt-10 space-y-7">
-                            <InfoRow icon={<MapPin className="size-5" />} label={tc('address')}>
+                            <InfoRow icon={<FaIcon icon={faLocationDot} className="size-5" />} label={tc('address')}>
                                 {siteConfig.contact.address}
                             </InfoRow>
-                            <InfoRow icon={<Phone className="size-5" />} label={tc('phone')}>
+                            <InfoRow icon={<FaIcon icon={faPhone} className="size-5" />} label={tc('phone')}>
                                 <div className="flex flex-col">
                                     {siteConfig.contact.phones.map((p) => (
                                         <a
@@ -74,7 +75,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                                     ))}
                                 </div>
                             </InfoRow>
-                            <InfoRow icon={<Mail className="size-5" />} label={tc('email')}>
+                            <InfoRow icon={<FaIcon icon={faEnvelope} className="size-5" />} label={tc('email')}>
                                 <a
                                     href={`mailto:${siteConfig.contact.email}`}
                                     className="hover:text-brand transition-colors"

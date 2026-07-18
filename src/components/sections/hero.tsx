@@ -161,7 +161,10 @@ export function Hero({ locale }: { locale: Locale }) {
                 </ul>
                 <hr className="mt-2.5 border-white/60" />
 
-                <div className="container-x mt-3 grid grid-cols-4 items-center gap-4">
+                {/* Legacy nav.welcome bottom grid is full-bleed (uk-grid with no
+                    uk-container) — social floats to the left edge (margin-left:15px)
+                    and the location pin to the right edge, so NO max-width here. */}
+                <div className="mt-3 grid grid-cols-4 items-center gap-4 px-[15px]">
                     <ul className="col-span-1 flex items-center gap-5">
                         {bottomSocialLinks.map(({ key, href, src }) => (
                             <li key={key}>

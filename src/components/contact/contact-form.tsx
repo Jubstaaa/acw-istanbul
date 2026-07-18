@@ -4,10 +4,11 @@ import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslations } from 'next-intl'
-import { Send, CheckCircle2, FileText, Lock } from 'lucide-react'
+import { faCircleCheck, faFileInvoice, faLock, faPaperPlane } from '@fortawesome/free-solid-svg-icons'
 import { contactSchema, type ContactInput } from '@/lib/contact-schema'
 import type { Locale } from '@/i18n/routing'
 import { cn } from '@/lib/utils'
+import { FaIcon } from '@/components/ui/fa-icon'
 
 // Legacy .form-input — 14px padding, #ddd border, 10px radius, 15px text;
 // focus turns the border yellow with a soft 3px yellow ring.
@@ -54,7 +55,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
     if (isSubmitSuccessful) {
         return (
             <div className="border-brand/40 flex flex-col items-center justify-center rounded-2xl border bg-white p-10 text-center shadow-xl shadow-ink-900/10 md:rounded-[28px]">
-                <CheckCircle2 className="text-brand-gold size-12" />
+                <FaIcon icon={faCircleCheck} className="text-brand-gold size-12" />
                 <p className="text-ink-900 mt-4 text-lg font-semibold">{t('success')}</p>
             </div>
         )
@@ -64,7 +65,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
         <div className="rounded-2xl bg-white p-6 shadow-[0_30px_60px_rgba(0,0,0,0.4)] md:rounded-[30px] md:p-[50px]">
             <div className="mb-8 text-center md:mb-10">
                 <h2 className="text-ink-900 flex items-center justify-center gap-2.5 text-xl font-extrabold md:text-[28px]">
-                    <FileText className="size-6 md:size-7" />
+                    <FaIcon icon={faFileInvoice} className="size-6 md:size-7" />
                     {t('formTitle')}
                 </h2>
                 <p className="text-ink-600 mx-auto mt-2 max-w-md text-sm">{t('formSubtitle')}</p>
@@ -142,11 +143,11 @@ export function ContactForm({ locale }: { locale: Locale }) {
                         disabled={isSubmitting}
                         className="bg-brand text-ink-900 inline-flex w-full items-center justify-center gap-2.5 rounded-[12px] p-4 text-base font-bold tracking-wide uppercase transition-all hover:-translate-y-[3px] hover:bg-[#e5d500] disabled:opacity-60"
                     >
-                        {!isSubmitting && <Send className="size-4" />}
+                        {!isSubmitting && <FaIcon icon={faPaperPlane} className="size-4" />}
                         {isSubmitting ? t('sending') : t('submit')}
                     </button>
                     <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-[#999] italic">
-                        <Lock className="size-3" />
+                        <FaIcon icon={faLock} className="size-3" />
                         {t('privacyNote')}
                     </p>
                 </div>

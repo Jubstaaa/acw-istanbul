@@ -1,8 +1,9 @@
 'use client'
 
 import { useRef } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons'
 import type { Locale } from '@/i18n/routing'
+import { FaIcon } from '@/components/ui/fa-icon'
 import type { PostMeta } from '@/lib/blog'
 import { PostCard } from './post-card'
 
@@ -28,7 +29,7 @@ export function RelatedCarousel({ posts, locale, title }: { posts: PostMeta[]; l
                         aria-label={locale === 'en' ? 'Previous' : 'Önceki'}
                         className="rounded-[15px] bg-[#efefef] px-4 py-1.5 text-[13px] text-[#494949] transition-colors hover:bg-[#ffee00] hover:text-[#1a1818]"
                     >
-                        <ChevronLeft className="size-4" />
+                        <FaIcon icon={faChevronLeft} className="size-4" />
                     </button>
                     <button
                         type="button"
@@ -36,7 +37,7 @@ export function RelatedCarousel({ posts, locale, title }: { posts: PostMeta[]; l
                         aria-label={locale === 'en' ? 'Next' : 'Sonraki'}
                         className="rounded-[15px] bg-[#efefef] px-4 py-1.5 text-[13px] text-[#494949] transition-colors hover:bg-[#ffee00] hover:text-[#1a1818]"
                     >
-                        <ChevronRight className="size-4" />
+                        <FaIcon icon={faChevronRight} className="size-4" />
                     </button>
                 </div>
             </div>

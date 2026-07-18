@@ -3,11 +3,12 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Send, CheckCircle2, Upload } from 'lucide-react'
+import { faCircleCheck, faPaperclip, faPaperPlane } from '@fortawesome/free-solid-svg-icons'
 import type { Locale } from '@/i18n/routing'
 import { hrPositions } from '@/lib/site-config'
 import { makeCareerSchema, type CareerInput } from '@/lib/career-schema'
 import { cn } from '@/lib/utils'
+import { FaIcon } from '@/components/ui/fa-icon'
 
 const inputClass =
     'w-full rounded-lg border border-ink-900/15 bg-white px-4 py-3.5 text-[0.95rem] text-ink-900 outline-none transition-colors placeholder:text-ink-400 focus:border-brand focus:ring-4 focus:ring-brand/10'
@@ -55,7 +56,7 @@ export function CareerForm({ locale }: { locale: Locale }) {
     if (isSubmitSuccessful && !errors.root) {
         return (
             <div className="border-brand/40 flex flex-col items-center justify-center rounded-2xl border bg-white p-10 text-center shadow-xl shadow-ink-900/10 md:rounded-[28px]">
-                <CheckCircle2 className="text-brand-gold size-12" />
+                <FaIcon icon={faCircleCheck} className="text-brand-gold size-12" />
                 <p className="text-ink-900 mt-4 text-lg font-semibold">{t.success[locale]}</p>
             </div>
         )
@@ -91,7 +92,7 @@ export function CareerForm({ locale }: { locale: Locale }) {
             <Field label={t.cv[locale]} error={errors.cv} className="sm:col-span-2">
                 <label className="border-ink-900/15 flex cursor-pointer items-center gap-3 rounded-lg border bg-white p-2 pr-4">
                     <span className="bg-ink-900 hover:bg-ink-800 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition-colors">
-                        <Upload className="size-4" />
+                        <FaIcon icon={faPaperclip} className="size-4" />
                         {t.choose[locale]}
                     </span>
                     <span className={cn('truncate text-sm', fileName ? 'text-ink-900' : 'text-ink-400')}>
@@ -117,7 +118,7 @@ export function CareerForm({ locale }: { locale: Locale }) {
                     className="bg-ink-900 hover:bg-ink-800 inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold tracking-wide uppercase text-white transition-colors disabled:opacity-60"
                 >
                     {isSubmitting ? t.sending[locale] : t.submit[locale]}
-                    {!isSubmitting && <Send className="size-4" />}
+                    {!isSubmitting && <FaIcon icon={faPaperPlane} className="size-4" />}
                 </button>
                 {errors.root && <p className="mt-3 text-center text-sm text-red-600">{errors.root.message}</p>}
             </div>
