@@ -137,6 +137,7 @@ function deploy(res) {
 
 let handleNext = null
 let nextError = null
+let readyPromise = null
 
 createServer((req, res) => {
     const url = new URL(req.url, 'http://localhost')
@@ -155,8 +156,19 @@ createServer((req, res) => {
         return
     }
     if (!handleNext) {
-        res.statusCode = 503
-        res.end(nextError ? `app failed to start: ${nextError.message}` : 'app starting')
+        // Cold start after an iisnode recycle: hold the request until Next
+        // finishes preparing instead of bouncing it with a placeholder (which
+        // showed "app starting" and forced a manual refresh).
+        if (!readyPromise) {
+            res.statusCode = 503
+            res.end('app starting')
+            return
+        }
+        readyPromise.then(() => {
+            if (handleNext) return handleNext(req, res)
+            res.statusCode = 503
+            res.end(nextError ? `app failed to start: ${nextError.message}` : 'app starting')
+        })
         return
     }
     handleNext(req, res)
@@ -171,7 +183,10 @@ try {
 try {
     const next = require('next')
     const app = next({ dev: false })
-    app.prepare()
+    // Resolves (never rejects) once prepare settles; the request handler waits
+    // on it during cold start. On failure nextError is set and stays resolved.
+    readyPromise = app
+        .prepare()
         .then(() => {
             handleNext = app.getRequestHandler()
         })
@@ -181,5 +196,6 @@ try {
         })
 } catch (err) {
     nextError = err
+    readyPromise = Promise.resolve()
     console.error('Failed to load Next.js:', err)
 }
