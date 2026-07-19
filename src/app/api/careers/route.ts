@@ -38,7 +38,11 @@ export async function POST(request: Request) {
         )
     }
 
-    let attachment: { content: string; filename: string } | null = null
+    let attachment: {
+        content: string
+        encoding: string
+        filename: string
+    } | null = null
     if (cv && cv instanceof File && cv.size > 0) {
         if (cv.size > MAX_CV_BYTES) {
             return NextResponse.json(
@@ -47,7 +51,11 @@ export async function POST(request: Request) {
             )
         }
         const buffer = Buffer.from(await cv.arrayBuffer())
-        attachment = { content: buffer.toString('base64'), filename: cv.name }
+        attachment = {
+            content: buffer.toString('base64'),
+            encoding: 'base64',
+            filename: cv.name,
+        }
     }
 
     const to = process.env.FORM_TO_EMAIL || siteConfig.contact.email
