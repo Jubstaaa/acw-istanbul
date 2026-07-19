@@ -102,6 +102,7 @@
 
     .divider-line {
         background: url('/assets/images/hr-yellow.png') left bottom no-repeat;
+        background-size: 100% 4px;
     }
 
     .panel {

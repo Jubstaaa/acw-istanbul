@@ -38,7 +38,7 @@ export function ReferenceMarquee({ locale }: { locale: Locale }) {
             <PanelBrand />
             <div className="relative z-10 w-auto max-w-[calc(100vw-2rem)] px-4 md:w-[min(1000px,calc(100vw-7rem))] md:max-w-none md:px-0 md:pt-[120px] md:ml-[clamp(1rem,10.5vw,150px)]">
                 <Reveal>
-                    <h2 className="divider-line w-full pb-3 text-[24px] leading-[30px] text-brand uppercase md:pl-[100px] md:text-[32px]">
+                    <h2 className="divider-line w-full pb-0 text-[24px] leading-[30px] text-brand uppercase md:pl-[100px] md:text-[32px]">
                         {title}
                     </h2>
                     <LeadParagraphs
@@ -57,7 +57,7 @@ export function ReferenceMarquee({ locale }: { locale: Locale }) {
                                     target="_blank"
                                     rel="noopener noreferrer nofollow"
                                     title={logo.name}
-                                    className="group block rounded-[18px] border border-transparent bg-white transition-colors duration-300 hover:border-[#da251c]"
+                                    className="group block rounded-[5px] border border-transparent bg-white transition-colors duration-300 hover:border-[#da251c]"
                                 >
                                     <div className="relative aspect-square w-full">
                                         <Image
@@ -65,7 +65,7 @@ export function ReferenceMarquee({ locale }: { locale: Locale }) {
                                             alt={logo.name}
                                             fill
                                             sizes="(max-width: 768px) 30vw, 130px"
-                                            className="rounded-[18px] object-contain grayscale transition-all duration-300 group-hover:grayscale-0"
+                                            className="rounded-[5px] object-contain grayscale transition-all duration-300 group-hover:grayscale-0"
                                         />
                                     </div>
                                 </a>
