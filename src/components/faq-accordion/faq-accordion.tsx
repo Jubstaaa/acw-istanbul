@@ -12,25 +12,8 @@ import type { Locale } from '@/i18n/routing'
 import { findNav, moreNav } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
-export interface FaqItem {
-    a: string
-    q: string
-}
-
-const SUBTITLE = {
-    en: 'Frequently Asked Questions',
-    tr: 'Sıkça Sorulan Sorular',
-}
-
-interface FaqAccordionProps {
-    items: FaqItem[]
-    variant?: 'light' | 'panel' | 'standalone'
-}
-
-const INTRO = {
-    en: 'As ACW İstanbul, we brought together the details you’re curious about on your brand’s digital journey and the questions we’re asked most about how we work. Learn more about the solutions that add value to your projects.',
-    tr: 'ACW İstanbul olarak, markanızın dijital yolculuğunda merak ettiğiniz tüm detayları ve iş süreçlerimize dair en çok sorulan soruları sizler için bir araya getirdik. Projelerinize değer katacak çözümlerimiz hakkında daha fazla bilgi edinin.',
-}
+import { INTRO, SUBTITLE } from './faq-accordion.constants'
+import type { FaqAccordionProps } from './faq-accordion.types'
 
 export function FaqAccordion({ items, variant = 'light' }: FaqAccordionProps) {
     const locale = useLocale() as Locale

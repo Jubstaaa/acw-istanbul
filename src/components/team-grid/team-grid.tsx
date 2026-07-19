@@ -3,27 +3,13 @@ import Image from 'next/image'
 import { getLocale } from 'next-intl/server'
 
 import { Reveal } from '@/components/ui/reveal'
-import teamData from '@/content/team.json'
 import type { Locale } from '@/i18n/routing'
 import { pick } from '@/lib/content'
 import { findNav, mainNav } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
-interface TeamMember {
-    bio: { en: string; tr: string }
-    code: string
-    name: string
-    photo: string | null
-    role: { en: string; tr: string }
-}
-
-const team = teamData as TeamMember[]
-
-interface TeamGridProps {
-    subtitle?: string
-    title?: string
-    variant?: 'grid' | 'cards'
-}
+import { team } from './team-grid.constants'
+import type { TeamGridProps } from './team-grid.types'
 
 export async function TeamGrid({
     subtitle,

@@ -1,22 +1,10 @@
-import type { ReactNode } from 'react'
-
 import { getLocale } from 'next-intl/server'
 
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 
-interface PageHeroProps {
-    children?: ReactNode
-    className?: string
-    description?: string
-    title: string
-    titleClassName?: string
-}
-
-const breadcrumbCopy = {
-    en: { current: 'Details', home: 'Home' },
-    tr: { current: 'Detay', home: 'Anasayfa' },
-}
+import { breadcrumbCopy } from './page-hero.constants'
+import type { PageHeroProps } from './page-hero.types'
 
 export async function PageHero({
     children,
