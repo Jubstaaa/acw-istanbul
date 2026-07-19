@@ -103,8 +103,12 @@ export function InnerHeader({ locale }: { locale: Locale }) {
             active ? 'text-brand' : 'text-white hover:text-brand'
         )
 
-    const dropdownItemClass =
-        'block px-6 py-2.5 text-sm font-semibold text-white uppercase transition-colors hover:bg-brand hover:text-brand-foreground'
+    const dropdownItemClass = cn(
+        'flex items-center gap-2.5 px-6 py-2.5 text-sm font-semibold text-white uppercase transition-colors hover:bg-brand hover:text-brand-foreground',
+        // Legacy yellow nav dot on the left of every dropdown item; on hover the
+        // row goes yellow, so the dot flips dark to stay visible.
+        "before:inline-block before:size-[5px] before:shrink-0 before:rounded-full before:bg-[#ffe900] before:content-[''] hover:before:bg-brand-foreground"
+    )
 
     return (
         <header className="fixed inset-x-0 top-0 z-[100]">
@@ -148,7 +152,7 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                                 {bizKimizToggle[locale]}
                                 <FaIcon icon={faSortDown} className="text-xs -translate-y-[3px]" />
                             </button>
-                            <div className="invisible absolute top-full left-0 z-10 mt-2 min-w-[230px] translate-y-2 before:absolute before:-top-2 before:left-0 before:h-2 before:w-full before:content-[''] rounded-b-lg border border-[#9b950a] border-t-[3px] bg-[#1a1e22] py-3 opacity-0 shadow-2xl transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                            <div className="invisible absolute top-full left-0 z-10 mt-3 min-w-[230px] translate-y-2 before:absolute before:-top-2 before:left-0 before:h-2 before:w-full before:content-[''] rounded-b-lg border border-[#9b950a] border-t-[3px] bg-[#1a1e22] py-3 opacity-0 shadow-2xl transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                                 {bizKimizItems.map((item) =>
                                     item.modal ? (
                                         <button
@@ -192,7 +196,7 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                                 {nelerYapiyoruzNav.label[locale]}
                                 <FaIcon icon={faSortDown} className="text-xs -translate-y-[3px]" />
                             </button>
-                            <div className="invisible absolute top-full left-0 z-10 mt-2 min-w-[260px] translate-y-2 before:absolute before:-top-2 before:left-0 before:h-2 before:w-full before:content-[''] rounded-b-lg border border-[#9b950a] border-t-[3px] bg-[#1a1e22] py-3 opacity-0 shadow-2xl transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                            <div className="invisible absolute top-full left-0 z-10 mt-3 min-w-[260px] translate-y-2 before:absolute before:-top-2 before:left-0 before:h-2 before:w-full before:content-[''] rounded-b-lg border border-[#9b950a] border-t-[3px] bg-[#1a1e22] py-3 opacity-0 shadow-2xl transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                                 {whatWeDoItems.map((item) => (
                                     <Link key={item.href} href={item.href} className={dropdownItemClass}>
                                         {item.label[locale]}

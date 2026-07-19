@@ -25,11 +25,11 @@ export function SubpagePanel({ children, heading, headingClassName, beforeCard, 
     return (
         // Legacy .acw-content-wrapper — fixed-attachment background photo with
         // a dark rgba(13,16,18,.8) wash and 120px vertical padding.
-        <section className="panel bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-fixed bg-center bg-black py-16 text-white md:py-[120px]">
+        <section className="panel bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-fixed bg-center bg-black py-16 text-white md:py-[100px]">
             <div className="pointer-events-none absolute inset-0 bg-[rgba(13,16,18,0.8)]" />
             <div className="container-x relative">
                 <Reveal className="mb-10 flex justify-center md:mb-14">
-                    <Link href="/" className="flex items-center gap-3">
+                    <Link href="/" className="flex items-center gap-4">
                         <Image
                             src="/assets/images/logo-transparent.png"
                             alt="ACW İstanbul"
@@ -42,7 +42,7 @@ export function SubpagePanel({ children, heading, headingClassName, beforeCard, 
                             alt=""
                             width={106}
                             height={119}
-                            className="ml-[15px] h-9 w-auto md:h-[60px]"
+                            className="h-9 w-auto md:h-[50px]"
                         />
                     </Link>
                 </Reveal>
@@ -57,10 +57,10 @@ export function SubpagePanel({ children, heading, headingClassName, beforeCard, 
                         // Legacy title box — 12x60px yellow bar, 20px gap, 30px below,
                         // clamp(28px,4vw,50px) 900-weight title.
                         <div className="mb-[30px] flex items-center gap-5">
-                            <span className="bg-brand h-10 w-2 shrink-0 rounded-[10px] md:h-[60px] md:w-3" />
+                            <span className="bg-brand h-10 w-2 shrink-0 rounded-[10px]" />
                             <h2
                                 className={cn(
-                                    'text-brand font-display text-2xl font-black uppercase md:text-[clamp(28px,4vw,50px)] md:leading-[1.15]',
+                                    'text-brand font-display text-2xl font-black uppercase md:text-[clamp(28px,4vw,45px)] md:leading-[1.15]',
                                     headingClassName
                                 )}
                             >
