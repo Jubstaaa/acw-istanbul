@@ -80,7 +80,14 @@ export default async function CategoryPagePaginated({
                 ])}
             />
             <section className="mx-auto container-x px-4 pt-8 pb-14 text-center">
-                <p className="text-sm font-bold text-[#333]">{cat.name}</p>
+                <p className="text-sm font-bold text-[#333]">
+                    {locale === 'en'
+                        ? 'This blog is the official publication of ACW İSTANBUL ADVERTISING AGENCY.'
+                        : 'Bu Blog, ACW İSTANBUL REKLAM AJANSI Resmi Yayın Organıdır.'}
+                </p>
+                <p className="mt-3 text-sm text-[#666]">
+                    {locale === 'en' ? 'Category' : 'Kategori'}: <b>{cat.name}</b>
+                </p>
             </section>
             <section className="mx-auto container-x px-4 pb-14">
                 <CategoryIndex
