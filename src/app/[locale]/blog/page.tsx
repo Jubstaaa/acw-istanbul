@@ -60,7 +60,7 @@ export default async function BlogPage({
                 </p>
             </section>
             <section className="mx-auto container-x px-4 pb-14">
-                <BlogSearch locale={locale} />
+                <BlogSearch locale={locale}>
                 <BlogIndex
                     posts={posts}
                     featured={featured}
@@ -72,6 +72,7 @@ export default async function BlogPage({
                     totalPages={totalPages}
                     totalPosts={allPosts.length}
                 />
+                </BlogSearch>
             </section>
         </>
     )

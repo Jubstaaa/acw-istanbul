@@ -19,7 +19,7 @@ const PER_PAGE = 12
 // the browser — zero per-search server cost. Matches WP-style full-text search:
 // title (10) > tags/categories (4) > description/excerpt (3) > body (1); every
 // term must land somewhere, most relevant first.
-export function BlogSearch({ locale }: { locale: Locale }) {
+export function BlogSearch({ locale, children }: { locale: Locale; children?: React.ReactNode }) {
     const [q, setQ] = useState('')
     const [active, setActive] = useState('')
     const [index, setIndex] = useState<Entry[] | null>(null)
@@ -100,7 +100,7 @@ export function BlogSearch({ locale }: { locale: Locale }) {
                 </button>
             </form>
 
-            {active && (
+            {active ? (
                 <div className="mt-8">
                     <p className="mb-6 text-center text-sm text-[#666]">
                         {loading
@@ -146,6 +146,8 @@ export function BlogSearch({ locale }: { locale: Locale }) {
                         </>
                     )}
                 </div>
+            ) : (
+                children
             )}
         </div>
     )
