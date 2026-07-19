@@ -286,11 +286,21 @@ export async function getCategoriesWithCounts(): Promise<Category[]> {
 export async function searchPostsList(query: string): Promise<PostMeta[]> {
     const q = query.trim().toLocaleLowerCase('tr')
     if (!q) return []
-    return (await getAllPosts()).filter(
-        (p) =>
-            p.title.toLocaleLowerCase('tr').includes(q) ||
-            (p.description ?? '').toLocaleLowerCase('tr').includes(q)
-    )
+    // Full-text-ish match like the old WordPress search: scan title, description,
+    // excerpt, tags and category names, and require every search term to appear.
+    const terms = q.split(/\s+/).filter(Boolean)
+    return (await getAllPosts()).filter((p) => {
+        const haystack = [
+            p.title,
+            p.description ?? '',
+            p.excerpt ?? '',
+            ...(p.tags ?? []),
+            ...(p.categoryNames ?? []),
+        ]
+            .join(' ')
+            .toLocaleLowerCase('tr')
+        return terms.every((term) => haystack.includes(term))
+    })
 }
 
 // Blog list hero — old theme's `#category-random-carousel` picked one random post

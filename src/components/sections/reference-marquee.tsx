@@ -34,7 +34,6 @@ export function ReferenceMarquee({ locale }: { locale: Locale }) {
             id="referanslar"
             className="relative bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-black bg-cover bg-left bg-no-repeat py-16 text-white md:py-24"
         >
-            <div className="pointer-events-none absolute inset-0 bg-ink-950/80" />
             <PanelBrand />
             <div className="relative z-10 w-auto max-w-[calc(100vw-2rem)] px-4 md:w-[min(1000px,calc(100vw-7rem))] md:max-w-none md:px-0 md:pt-[120px] md:ml-[clamp(1rem,10.5vw,150px)]">
                 <Reveal>
@@ -56,7 +55,7 @@ export function ReferenceMarquee({ locale }: { locale: Locale }) {
                                 target="_blank"
                                 rel="noopener noreferrer nofollow"
                                 title={logo.name}
-                                className="group block aspect-square rounded-[18px] border border-transparent bg-white p-2.5 transition-colors duration-300 hover:border-[#da251c] md:p-4"
+                                className="group block aspect-square rounded-[18px] border border-transparent bg-white p-3 transition-colors duration-300 hover:border-[#da251c] md:p-2.5"
                             >
                                 <div className="relative h-full w-full">
                                     <Image
