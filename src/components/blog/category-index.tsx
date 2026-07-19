@@ -5,15 +5,12 @@ import { BlogSidebar } from './blog-sidebar'
 import { BlogPagination } from './blog-pagination'
 import { Reveal } from '@/components/ui/reveal'
 
-function pageHref(slug: string, page: number) {
-    return page === 1 ? `/blog/kategori/${slug}` : `/blog/kategori/${slug}/page/${page}`
-}
-
-// Shared category-archive body (posts grid + sidebar + pagination), reused by
-// both the page-1 route and the `/page/[num]` route — mirrors how BlogIndex is
-// shared between the main list's page.tsx and page/[num]/page.tsx.
+// Shared archive body (posts grid + sidebar + pagination), reused by the
+// category AND tag routes (page-1 + `/page/[num]`). `basePath` picks the URL
+// prefix — '/blog/kategori' for categories, '/blog/etiket' for tags.
 export function CategoryIndex({
     slug,
+    basePath = '/blog/kategori',
     posts,
     categories,
     recentPosts,
@@ -26,6 +23,7 @@ export function CategoryIndex({
     paginationLabel,
 }: {
     slug: string
+    basePath?: string
     posts: PostMeta[]
     categories: Category[]
     recentPosts: PostMeta[]
@@ -37,6 +35,7 @@ export function CategoryIndex({
     emptyLabel: string
     paginationLabel: string
 }) {
+    const pageHref = (p: number) => (p === 1 ? `${basePath}/${slug}` : `${basePath}/${slug}/page/${p}`)
     return (
         <div className="grid grid-cols-1 gap-x-8 gap-y-12 lg:grid-cols-[minmax(0,1fr)_285px] lg:items-start">
             <div>
@@ -56,7 +55,7 @@ export function CategoryIndex({
                     page={page}
                     totalPages={totalPages}
                     label={paginationLabel}
-                    hrefFor={(p) => pageHref(slug, p)}
+                    hrefFor={(p) => pageHref(p)}
                 />
             </div>
 

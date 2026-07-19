@@ -169,6 +169,40 @@ export async function getPostsByCategory(categorySlug: string): Promise<PostMeta
     return (await getAllPosts()).filter((p) => p.categories.includes(categorySlug))
 }
 
+// Tags are stored as raw names (no Payload slug), so derive a URL slug on the
+// fly — Turkish-aware — for the /blog/etiket/[slug] archive.
+export function slugifyTag(name: string): string {
+    return name
+        .toLowerCase()
+        .replaceAll('ı', 'i')
+        .replaceAll('i̇', 'i')
+        .replaceAll('ğ', 'g')
+        .replaceAll('ü', 'u')
+        .replaceAll('ş', 's')
+        .replaceAll('ö', 'o')
+        .replaceAll('ç', 'c')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+}
+
+export async function getPostsByTag(tagSlug: string): Promise<PostMeta[]> {
+    return (await getAllPosts()).filter((p) => p.tags.some((t) => slugifyTag(t) === tagSlug))
+}
+
+export async function getTagBySlug(tagSlug: string): Promise<string | undefined> {
+    for (const p of await getAllPosts()) {
+        const match = p.tags.find((t) => slugifyTag(t) === tagSlug)
+        if (match) return match
+    }
+    return undefined
+}
+
+export async function getAllTagSlugs(): Promise<string[]> {
+    const set = new Set<string>()
+    for (const p of await getAllPosts()) for (const t of p.tags) set.add(slugifyTag(t))
+    return Array.from(set)
+}
+
 export interface CategoryPostsPage {
     posts: PostMeta[]
     page: number
@@ -333,4 +367,17 @@ export async function searchPosts(query: string, limit = 3): Promise<PostSearchR
 export const categoryPageCopy = {
     tr: { empty: 'Bu kategoride henüz yazı yok.', pagination: 'Sayfalandırma' },
     en: { empty: 'No posts in this category yet.', pagination: 'Pagination' },
+}
+
+export const tagPageCopy = {
+    tr: { empty: 'Bu etikette henüz yazı yok.', pagination: 'Sayfalandırma' },
+    en: { empty: 'No posts with this tag yet.', pagination: 'Pagination' },
+}
+
+export async function getPostsByTagPage(tagSlug: string, page: number): Promise<CategoryPostsPage> {
+    const all = await getPostsByTag(tagSlug)
+    const totalDocs = all.length
+    const totalPages = Math.max(1, Math.ceil(totalDocs / POSTS_PER_PAGE))
+    const posts = all.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE)
+    return { posts, page, totalPages, totalDocs }
 }

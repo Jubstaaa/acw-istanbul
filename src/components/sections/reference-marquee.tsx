@@ -48,7 +48,7 @@ export function ReferenceMarquee({ locale }: { locale: Locale }) {
                     />
                 </Reveal>
 
-                <ul className="mt-[35px] grid grid-cols-3 gap-2.5 md:ml-[100px] md:w-[85%] md:grid-cols-6 md:gap-3">
+                <ul className="mt-[35px] grid grid-cols-3 gap-2.5 md:ml-[100px] md:w-[85%] md:grid-cols-6 md:gap-5">
                     {references.map((logo, i) => (
                         <Reveal key={logo.name} delay={(i % 12) * 0.02} y={12}>
                             <a
@@ -56,7 +56,7 @@ export function ReferenceMarquee({ locale }: { locale: Locale }) {
                                 target="_blank"
                                 rel="noopener noreferrer nofollow"
                                 title={logo.name}
-                                className="group block aspect-square rounded-[8px] border border-transparent bg-white p-3 transition-colors duration-300 hover:border-[#da251c] md:p-4"
+                                className="group block aspect-square rounded-[18px] border border-transparent bg-white p-2.5 transition-colors duration-300 hover:border-[#da251c] md:p-4"
                             >
                                 <div className="relative h-full w-full">
                                     <Image

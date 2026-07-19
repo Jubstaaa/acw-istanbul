@@ -1,5 +1,6 @@
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import { slugifyTag } from '@/lib/blog'
 import type { Category, PostMeta, TagCount } from '@/lib/blog'
 import { cn } from '@/lib/utils'
 
@@ -67,12 +68,13 @@ export function BlogSidebar({
                 <Widget title={t.tags}>
                     <div className="flex flex-wrap gap-1.5">
                         {tags.map(({ tag }) => (
-                            <span
+                            <Link
                                 key={tag}
-                                className="rounded-[2px] border border-[#e9e9e9] bg-[#c4c4c445] px-2 py-0.5 text-[11px] text-[#270f0f]"
+                                href={`/blog/etiket/${slugifyTag(tag)}`}
+                                className="rounded-[2px] border border-[#e9e9e9] bg-[#c4c4c445] px-2 py-0.5 text-[11px] text-[#270f0f] transition-colors hover:border-[#feec00] hover:bg-[#feec00] hover:text-[#1a1818]"
                             >
                                 #{tag}
-                            </span>
+                            </Link>
                         ))}
                     </div>
                 </Widget>
