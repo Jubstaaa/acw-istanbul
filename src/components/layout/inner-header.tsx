@@ -146,9 +146,9 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                                 className={cn(navLinkClass(bizKimizActive), 'inline-flex items-center gap-1')}
                             >
                                 {bizKimizToggle[locale]}
-                                <FaIcon icon={faSortDown} className="size-3 -translate-y-[3px]" />
+                                <FaIcon icon={faSortDown} className="text-xs -translate-y-[3px]" />
                             </button>
-                            <div className="invisible absolute top-full left-1/2 z-10 min-w-[230px] -translate-x-1/2 translate-y-2 rounded-b-lg border border-[#9b950a] border-t-[3px] bg-[#1a1e22] py-3 opacity-0 shadow-2xl transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                            <div className="invisible absolute top-full left-0 z-10 mt-2 min-w-[230px] translate-y-2 before:absolute before:-top-2 before:left-0 before:h-2 before:w-full before:content-[''] rounded-b-lg border border-[#9b950a] border-t-[3px] bg-[#1a1e22] py-3 opacity-0 shadow-2xl transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                                 {bizKimizItems.map((item) =>
                                     item.modal ? (
                                         <button
@@ -190,9 +190,9 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                                 className={cn(navLinkClass(whatWeDoActive), 'inline-flex items-center gap-1')}
                             >
                                 {nelerYapiyoruzNav.label[locale]}
-                                <FaIcon icon={faSortDown} className="size-3 -translate-y-[3px]" />
+                                <FaIcon icon={faSortDown} className="text-xs -translate-y-[3px]" />
                             </button>
-                            <div className="invisible absolute top-full left-1/2 z-10 min-w-[260px] -translate-x-1/2 translate-y-2 rounded-b-lg border border-[#9b950a] border-t-[3px] bg-[#1a1e22] py-3 opacity-0 shadow-2xl transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                            <div className="invisible absolute top-full left-0 z-10 mt-2 min-w-[260px] translate-y-2 before:absolute before:-top-2 before:left-0 before:h-2 before:w-full before:content-[''] rounded-b-lg border border-[#9b950a] border-t-[3px] bg-[#1a1e22] py-3 opacity-0 shadow-2xl transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                                 {whatWeDoItems.map((item) => (
                                     <Link key={item.href} href={item.href} className={dropdownItemClass}>
                                         {item.label[locale]}
