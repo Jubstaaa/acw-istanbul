@@ -104,8 +104,60 @@ export function FaqAccordion({ items, locale, variant = 'light' }: FaqAccordionP
         )
     }
 
-    const list = (
-        <div className={cn('divide-y', dark ? 'divide-white/10' : 'divide-ink-900/10 border-ink-900/10 border-y')}>
+    const list = dark ? (
+        // Legacy #sss .accordion — rows split by a 1px #e5e5e5 rule, a round outline
+        // +/- icon whose vertical bar collapses to a minus when open, and the open
+        // row (button + icon) turns brand-yellow. Only one row open at a time.
+        <div className="text-[#868f98]">
+            {items.map((item, i) => {
+                const isOpen = open === i
+                return (
+                    <div key={i} className="border-b border-[#e5e5e5]/60">
+                        <button
+                            onClick={() => setOpen(isOpen ? null : i)}
+                            aria-expanded={isOpen}
+                            className={cn(
+                                'group relative block w-full py-[1em] pr-10 text-left text-[1.15rem] font-normal transition-colors',
+                                isOpen ? 'text-brand' : 'text-[#868f98] hover:text-brand'
+                            )}
+                        >
+                            {item.q}
+                            <span
+                                className={cn(
+                                    'absolute top-[18px] right-0 grid size-5 place-items-center rounded-full border transition-colors',
+                                    isOpen ? 'border-brand text-brand' : 'border-current group-hover:border-brand'
+                                )}
+                            >
+                                <span className="relative block size-[10px]">
+                                    <span className="absolute top-1/2 left-0 h-[2px] w-full -translate-y-1/2 bg-current" />
+                                    <span
+                                        className={cn(
+                                            'absolute top-0 left-1/2 h-full w-[2px] -translate-x-1/2 bg-current transition-transform duration-200',
+                                            isOpen && 'scale-y-0'
+                                        )}
+                                    />
+                                </span>
+                            </span>
+                        </button>
+                        <AnimatePresence initial={false}>
+                            {isOpen && (
+                                <motion.div
+                                    initial={{ height: 0, opacity: 0 }}
+                                    animate={{ height: 'auto', opacity: 1 }}
+                                    exit={{ height: 0, opacity: 0 }}
+                                    transition={{ duration: 0.2, ease: 'linear' }}
+                                    className="overflow-hidden"
+                                >
+                                    <p className="pb-[2em] text-base font-light text-white">{item.a}</p>
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+                    </div>
+                )
+            })}
+        </div>
+    ) : (
+        <div className="divide-ink-900/10 border-ink-900/10 divide-y border-y">
             {items.map((item, i) => {
                 const isOpen = open === i
                 return (
@@ -113,36 +165,16 @@ export function FaqAccordion({ items, locale, variant = 'light' }: FaqAccordionP
                         <button
                             onClick={() => setOpen(isOpen ? null : i)}
                             aria-expanded={isOpen}
-                            className={cn(
-                                'group flex w-full items-center justify-between gap-6 py-5 text-left transition-colors',
-                                dark
-                                    ? cn('text-[15px] font-normal md:text-[20px]', isOpen ? 'text-brand' : 'text-muted hover:text-brand')
-                                    : 'py-6'
-                            )}
+                            className="group flex w-full items-center justify-between gap-6 py-6 text-left transition-colors"
                         >
-                            <span className={dark ? undefined : 'text-ink-900 text-lg font-semibold'}>{item.q}</span>
+                            <span className="text-ink-900 text-lg font-semibold">{item.q}</span>
                             <span
                                 className={cn(
-                                    'grid size-6 shrink-0 place-items-center rounded-full border transition-colors',
-                                    dark
-                                        ? isOpen
-                                            ? 'border-brand text-brand'
-                                            : 'border-muted text-muted group-hover:border-brand group-hover:text-brand'
-                                        : cn(
-                                              'border-ink-900/15 size-8',
-                                              isOpen && 'border-brand bg-brand rotate-45 text-brand-foreground'
-                                          )
+                                    'border-ink-900/15 grid size-8 shrink-0 place-items-center rounded-full border transition-colors',
+                                    isOpen && 'border-brand bg-brand rotate-45 text-brand-foreground'
                                 )}
                             >
-                                {dark ? (
-                                    isOpen ? (
-                                        <Minus className="size-3" />
-                                    ) : (
-                                        <Plus className="size-3" />
-                                    )
-                                ) : (
-                                    <Plus className="size-4" />
-                                )}
+                                <Plus className="size-4" />
                             </span>
                         </button>
                         <AnimatePresence initial={false}>
@@ -154,14 +186,7 @@ export function FaqAccordion({ items, locale, variant = 'light' }: FaqAccordionP
                                     transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                                     className="overflow-hidden"
                                 >
-                                    <p
-                                        className={cn(
-                                            'pb-6 text-sm leading-relaxed',
-                                            dark ? 'pr-0 text-white md:text-base' : 'text-ink-600 pr-14'
-                                        )}
-                                    >
-                                        {item.a}
-                                    </p>
+                                    <p className="text-ink-600 pr-14 pb-6 text-sm leading-relaxed">{item.a}</p>
                                 </motion.div>
                             )}
                         </AnimatePresence>

@@ -48,7 +48,7 @@ export function ReferenceMarquee({ locale }: { locale: Locale }) {
                     />
                 </Reveal>
 
-                <ul className="mt-[35px] grid grid-cols-3 md:ml-[100px] md:w-[850px] md:grid-cols-6">
+                <ul className="mt-[35px] grid grid-cols-3 md:ml-[100px] md:w-[85%] md:grid-cols-6">
                     {references.map((logo, i) => (
                         <Reveal key={logo.name} delay={(i % 12) * 0.02} y={12}>
                             <li className="p-[3px]">
