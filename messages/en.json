@@ -20,7 +20,8 @@
         "tags": "Tags",
         "phone": "Phone",
         "email": "Email",
-        "address": "Address"
+        "address": "Address",
+        "home": "Home"
     },
     "home": {
         "philosophyKicker": "Our Philosophy",
@@ -63,6 +64,10 @@
     },
     "privacy": {
         "title": "Privacy Policy"
+    },
+    "service": {
+        "inShort": "In short: ",
+        "getQuote": "Get a Quote Now"
     },
     "blog": {
         "title": "Blog",

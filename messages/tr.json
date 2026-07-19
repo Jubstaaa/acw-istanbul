@@ -20,7 +20,8 @@
         "tags": "Etiketler",
         "phone": "Telefon",
         "email": "E-Posta",
-        "address": "Adres"
+        "address": "Adres",
+        "home": "Ana Sayfa"
     },
     "home": {
         "philosophyKicker": "Felsefemiz",
@@ -63,6 +64,10 @@
     },
     "privacy": {
         "title": "Gizlilik Politikası"
+    },
+    "service": {
+        "inShort": "Özetle: ",
+        "getQuote": "Hemen Teklif Al"
     },
     "blog": {
         "title": "Blog",
