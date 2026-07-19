@@ -4,6 +4,7 @@ import { useState } from 'react'
 
 import { AnimatePresence, motion } from 'framer-motion'
 import { Minus, Plus } from 'lucide-react'
+import { useLocale } from 'next-intl'
 
 import { PanelBrand } from '@/components/ui/panel-brand'
 import { Reveal } from '@/components/ui/reveal'
@@ -23,7 +24,6 @@ const SUBTITLE = {
 
 interface FaqAccordionProps {
     items: FaqItem[]
-    locale?: Locale
     variant?: 'light' | 'panel' | 'standalone'
 }
 
@@ -32,13 +32,8 @@ const INTRO = {
     tr: 'ACW İstanbul olarak, markanızın dijital yolculuğunda merak ettiğiniz tüm detayları ve iş süreçlerimize dair en çok sorulan soruları sizler için bir araya getirdik. Projelerinize değer katacak çözümlerimiz hakkında daha fazla bilgi edinin.',
 }
 
-export function FaqAccordion({
-    items,
-    locale,
-    variant = 'light',
-}: FaqAccordionProps) {
-    // Legacy markup renders every accordion item collapsed (aria-expanded="false")
-    // on both the homepage #sss section and the standalone FAQ page.
+export function FaqAccordion({ items, variant = 'light' }: FaqAccordionProps) {
+    const locale = useLocale() as Locale
     const [open, setOpen] = useState<number | null>(null)
     const dark = variant === 'panel'
 
@@ -47,16 +42,15 @@ export function FaqAccordion({
             <section className="panel bg-black bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-fixed bg-center py-16 text-white md:py-[80px]">
                 <div className="bg-ink-950/85 pointer-events-none absolute inset-0" />
                 <div className="relative mx-auto w-full max-w-[1320px] px-4 md:px-3">
-                    {/* Legacy .acw-title-box — 10px yellow bar, 25px inset, 55px/900 title. */}
                     <Reveal className="border-brand mb-10 border-l-4 pl-5 md:mb-[50px] md:border-l-[10px] md:pl-[25px]">
                         <h2 className="text-brand font-display text-2xl font-black tracking-[-1px] uppercase md:text-[55px] md:leading-[1.1]">
                             {
                                 findNav(moreNav, '/sikca-sorulan-sorular')
-                                    .label[locale ?? 'tr']
+                                    .label[locale]
                             }
                         </h2>
                         <p className="mt-2.5 text-base leading-6 text-white/70">
-                            {INTRO[locale ?? 'tr']}
+                            {INTRO[locale]}
                         </p>
                     </Reveal>
 
@@ -132,9 +126,6 @@ export function FaqAccordion({
     }
 
     const list = dark ? (
-        // Legacy #sss .accordion — rows split by a 1px #e5e5e5 rule, a round outline
-        // +/- icon whose vertical bar collapses to a minus when open, and the open
-        // row (button + icon) turns brand-yellow. Only one row open at a time.
         <div className="text-[#868f98]">
             {items.map((item, i) => {
                 const isOpen = open === i
@@ -236,15 +227,10 @@ export function FaqAccordion({
 
     if (!dark) return list
 
-    const title = findNav(moreNav, '/sikca-sorulan-sorular').label[
-        locale ?? 'tr'
-    ]
+    const title = findNav(moreNav, '/sikca-sorulan-sorular').label[locale]
 
     return (
         <section
-            // bg-fixed: the background is sized to the viewport, not the section, so
-            // opening accordions (which grows the section) no longer zooms/scales the
-            // image — it just reveals more of the same fixed backdrop.
             className="relative bg-black bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-cover bg-fixed bg-left bg-no-repeat py-16 text-white md:py-24"
             id="sss">
             <PanelBrand />
@@ -254,7 +240,7 @@ export function FaqAccordion({
                         {title}
                     </h2>
                     <p className="mt-4 text-[15px] leading-[24px] text-white md:pl-[100px] md:text-[23px]">
-                        {SUBTITLE[locale ?? 'tr']}
+                        {SUBTITLE[locale]}
                     </p>
                 </Reveal>
 

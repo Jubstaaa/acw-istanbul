@@ -23,7 +23,13 @@
         "address": "Address"
     },
     "home": {
-        "philosophyKicker": "Our Philosophy"
+        "philosophyKicker": "Our Philosophy",
+        "philosophyLine": "Creativity leads to design, design to performance,",
+        "philosophyLineAccent": "performance leads to success!",
+        "philosophyQuote": "No sir, we can’t make your logo a bit bigger!",
+        "philosophyAuthor": "ACW - CREATİVE DİRECTOR - CÜNEYT ŞEKERCİ",
+        "teamSubtitle": "In the industry, ACW's accomplished team members have become whole through their skills and ideas.",
+        "videoDescription": "ACW İstanbul advertising agency showreel."
     },
     "blog": {
         "title": "Blog",

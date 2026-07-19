@@ -1,10 +1,13 @@
+import { getLocale } from 'next-intl/server'
+
 import { LeadParagraphs } from '@/components/ui/lead-paragraphs'
 import { PanelBrand } from '@/components/ui/panel-brand'
 import { Reveal } from '@/components/ui/reveal'
 import type { Locale } from '@/i18n/routing'
 import { content, pick, pickList } from '@/lib/content'
 
-export function Philosophy({ locale }: { locale: Locale }) {
+export async function Philosophy() {
+    const locale = (await getLocale()) as Locale
     const title = pick(content.about.title, locale)
     const paragraphs = pickList(content.about.paragraphs, locale)
     const badgeLines = pick(content.about.badge, locale)

@@ -55,7 +55,7 @@ export default async function FaqPage({
                 ])}
             />
             <PageHero title={title} />
-            <FaqAccordion items={items} locale={locale} variant="standalone" />
+            <FaqAccordion items={items} variant="standalone" />
         </>
     )
 }

@@ -49,7 +49,6 @@ export default async function TeamPage({
                 }
             />
             <TeamGrid
-                locale={locale}
                 subtitle={SUBTITLE[locale]}
                 title={locale === 'en' ? 'Our Team' : 'Ekibimiz'}
                 variant="cards"

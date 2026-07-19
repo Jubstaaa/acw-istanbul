@@ -1,3 +1,5 @@
+import { getLocale } from 'next-intl/server'
+
 import { LeadParagraphs } from '@/components/ui/lead-paragraphs'
 import { PanelBrand } from '@/components/ui/panel-brand'
 import { Reveal } from '@/components/ui/reveal'
@@ -6,66 +8,10 @@ import type { Locale } from '@/i18n/routing'
 import { whatWeDoIntroParagraphs, whatWeDoLeadLines } from '@/lib/content'
 import { findNav, mainNav } from '@/lib/site-config'
 
-// Legacy #neler-yapiyoruz .work-list-text — 8 services in the original order
-// (no BT Hizmetleri here), desktop only. Each label is forced onto exactly TWO
-// lines like the old markup (<br>), which keeps every column the same height.
-const WORK_LIST: { label: Record<Locale, [string, string]>; slug: string }[] = [
-    {
-        label: {
-            en: ['Brand Identity', 'and Design'],
-            tr: ['Grafik', 'Tasarım'],
-        },
-        slug: 'grafik-tasarim',
-    },
-    {
-        label: {
-            en: ['Social Media', 'Management'],
-            tr: ['Sosyal Medya', 'Yönetimi'],
-        },
-        slug: 'sosyal-medya-yonetimi',
-    },
-    {
-        label: {
-            en: ['Web Design and', 'E-Commerce'],
-            tr: ['Web Sitesi', 'Yazılım'],
-        },
-        slug: 'web-tasarim-ve-e-ticaret-yazilim',
-    },
-    {
-        label: {
-            en: ['Promotional and', 'Commercial Film'],
-            tr: ['Tanıtım ve', 'Reklam Filmi'],
-        },
-        slug: 'tanitim-ve-reklam-filmi',
-    },
-    {
-        label: {
-            en: ['Content Strategy', 'and SEO'],
-            tr: ['İçerik Yönetimi ve', 'SEO Çalışmaları'],
-        },
-        slug: 'icerik-yonetimi-ve-seo-calismalari',
-    },
-    {
-        label: { en: ['AI-Powered', 'Solutions'], tr: ['Yapay', 'Zeka'] },
-        slug: 'yapay-zeka',
-    },
-    {
-        label: {
-            en: ['Commercial', 'Photography'],
-            tr: ['Reklam', 'Fotoğrafçılığı'],
-        },
-        slug: 'reklam-fotografciligi',
-    },
-    {
-        label: {
-            en: ['Public Relations', 'and Events'],
-            tr: ['PR ve', 'Organizasyon'],
-        },
-        slug: 'pr-ve-organizasyon',
-    },
-]
+import { WORK_LIST } from './services-grid.constants'
 
-export function ServicesGrid({ locale }: { locale: Locale }) {
+export async function ServicesGrid() {
+    const locale = (await getLocale()) as Locale
     const title = findNav(mainNav, '/neler-yapiyoruz').label[locale]
     const [subtitle, ...paragraphs] = whatWeDoIntroParagraphs(locale)
 

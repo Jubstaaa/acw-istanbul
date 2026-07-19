@@ -1,5 +1,7 @@
 import Image from 'next/image'
 
+import { getLocale } from 'next-intl/server'
+
 import { Reveal } from '@/components/ui/reveal'
 import teamData from '@/content/team.json'
 import type { Locale } from '@/i18n/routing'
@@ -18,20 +20,17 @@ interface TeamMember {
 const team = teamData as TeamMember[]
 
 interface TeamGridProps {
-    locale: Locale
     subtitle?: string
     title?: string
-    // 'grid' = homepage's plain square 4-col grid; 'cards' = the /ekip page's
-    // grayscale glass-card 3-col layout (matches the old site's two designs).
     variant?: 'grid' | 'cards'
 }
 
-export function TeamGrid({
-    locale,
+export async function TeamGrid({
     subtitle,
     title,
     variant = 'grid',
 }: TeamGridProps) {
+    const locale = (await getLocale()) as Locale
     const heading = title ?? findNav(mainNav, '/ekip').label[locale]
     const codeLabel = locale === 'en' ? 'Codename' : 'Kod Adı'
     const cards = variant === 'cards'
@@ -54,16 +53,12 @@ export function TeamGrid({
                     cards ? 'container' : 'mx-auto max-w-[1000px] px-4 md:px-0'
                 )}>
                 {cards ? (
-                    // Legacy /ekip section-title-area — centered 45px/900 yellow
-                    // heading over the hr-yellow line.
                     <h2 className="divider-line w-full pb-3 text-center">
                         <span className="text-brand mx-auto table text-[28px] leading-[1.2] font-black uppercase md:text-[32px]">
                             {heading}
                         </span>
                     </h2>
                 ) : (
-                    // Legacy homepage #ekip — yellow heading centered inside the
-                    // full-width hr-yellow underline, white centered subtitle.
                     <h2 className="divider-line w-full pb-3">
                         <span className="text-brand mx-auto table text-[24px] leading-[30px] uppercase md:text-[32px]">
                             {heading}
@@ -97,8 +92,6 @@ export function TeamGrid({
                                     cards &&
                                         'group hover:border-brand h-full rounded-[20px] border border-white/10 bg-white/[0.03] p-[25px] text-center backdrop-blur-md transition-all duration-300 hover:-translate-y-2.5 hover:bg-white/[0.08]'
                                 )}>
-                                {/* Legacy photos keep their natural portrait ratio (526x663)
-                                    with 15px rounding on the homepage grid. */}
                                 <div className="relative aspect-[526/663] w-full overflow-hidden rounded-[15px] bg-white/5">
                                     {m.photo ? (
                                         <Image
