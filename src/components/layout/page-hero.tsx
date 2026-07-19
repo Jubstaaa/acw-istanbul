@@ -23,7 +23,7 @@ export async function PageHero({ title, description, children, className, titleC
     return (
         <section
             className={cn(
-                'bg-ink-900 relative flex min-h-[250px] flex-col justify-center overflow-hidden text-white',
+                'bg-ink-900 relative flex min-h-[440px] flex-col justify-center overflow-hidden text-white',
                 className
             )}
         >

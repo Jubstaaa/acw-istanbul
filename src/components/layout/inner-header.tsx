@@ -22,11 +22,10 @@ const bizKimizToggle = { tr: 'Biz Kimiz', en: 'Who Are We' }
 const hakkimizdaItem = { tr: 'Hakkımızda', en: 'About Us' }
 const allServicesLink = { tr: 'Tüm Hizmetlerimiz', en: 'All Services' }
 
-// Legacy inner navbar wording differs from the homepage welcome-nav:
-// "EKİBİMİZ" and "REFERANSLARIMIZ" (live inner navbar markup).
-const ekipNav: NavItem = { href: '/ekip', label: { tr: 'Ekibimiz', en: 'Team' } }
+// Inner navbar wording: short "Ekip" / "Referanslar" (client preference).
+const ekipNav: NavItem = { href: '/ekip', label: { tr: 'Ekip', en: 'Team' } }
 const nelerYapiyoruzNav = findNav(mainNav, '/neler-yapiyoruz')
-const referanslarNav: NavItem = { href: '/referanslar', label: { tr: 'Referanslarımız', en: 'References' } }
+const referanslarNav: NavItem = { href: '/referanslar', label: { tr: 'Referanslar', en: 'References' } }
 const iletisimNav = findNav(mainNav, '/iletisim')
 const blogNav = findNav(mainNav, '/blog')
 // İnsan Kaynakları is a site-wide popup (#insan-kaynaklari), not a route.
@@ -99,7 +98,7 @@ export function InnerHeader({ locale }: { locale: Locale }) {
     // Legacy .nav-item::before — 5px yellow dot before every desktop item.
     const navLinkClass = (active: boolean) =>
         cn(
-            'inline-flex items-center gap-2 px-3.5 py-2 text-[13px] font-bold tracking-[1px] uppercase transition-colors',
+            'inline-flex items-center gap-2 px-[7px] py-2 text-[16px] font-bold tracking-[1px] whitespace-nowrap uppercase transition-colors',
             "before:inline-block before:size-[5px] before:shrink-0 before:rounded-full before:bg-[#ffe900] before:content-['']",
             active ? 'text-brand' : 'text-white hover:text-brand'
         )
@@ -147,7 +146,7 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                                 className={cn(navLinkClass(bizKimizActive), 'inline-flex items-center gap-1')}
                             >
                                 {bizKimizToggle[locale]}
-                                <FaIcon icon={faChevronDown} className="h-3 w-3" />
+                                <span className="caret-down" aria-hidden="true" />
                             </button>
                             <div className="invisible absolute top-full left-1/2 z-10 min-w-[230px] -translate-x-1/2 translate-y-2 rounded-b-lg border border-[#9b950a] border-t-[3px] bg-[#1a1e22] py-3 opacity-0 shadow-2xl transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                                 {bizKimizItems.map((item) =>
@@ -191,7 +190,7 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                                 className={cn(navLinkClass(whatWeDoActive), 'inline-flex items-center gap-1')}
                             >
                                 {nelerYapiyoruzNav.label[locale]}
-                                <FaIcon icon={faChevronDown} className="h-3 w-3" />
+                                <span className="caret-down" aria-hidden="true" />
                             </button>
                             <div className="invisible absolute top-full left-1/2 z-10 min-w-[260px] -translate-x-1/2 translate-y-2 rounded-b-lg border border-[#9b950a] border-t-[3px] bg-[#1a1e22] py-3 opacity-0 shadow-2xl transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                                 {whatWeDoItems.map((item) => (
@@ -233,7 +232,7 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                             locale="tr"
                             replace
                             aria-current={locale === 'tr' ? 'true' : undefined}
-                            className={cn(locale === 'tr' ? 'text-brand' : 'font-normal text-white/70')}
+                            className={cn(locale === 'tr' ? 'text-brand' : 'font-normal text-white')}
                         >
                             TR
                         </Link>
@@ -243,7 +242,7 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                             locale="en"
                             replace
                             aria-current={locale === 'en' ? 'true' : undefined}
-                            className={cn(locale === 'en' ? 'text-brand' : 'font-normal text-white/70')}
+                            className={cn(locale === 'en' ? 'text-brand' : 'font-normal text-white')}
                         >
                             EN
                         </Link>
@@ -303,7 +302,7 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                                         locale="tr"
                                         replace
                                         aria-current={locale === 'tr' ? 'true' : undefined}
-                                        className={cn(locale === 'tr' ? 'text-brand' : 'font-normal text-white/70')}
+                                        className={cn(locale === 'tr' ? 'text-brand' : 'font-normal text-white')}
                                     >
                                         TR
                                     </Link>
@@ -313,7 +312,7 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                                         locale="en"
                                         replace
                                         aria-current={locale === 'en' ? 'true' : undefined}
-                                        className={cn(locale === 'en' ? 'text-brand' : 'font-normal text-white/70')}
+                                        className={cn(locale === 'en' ? 'text-brand' : 'font-normal text-white')}
                                     >
                                         EN
                                     </Link>
