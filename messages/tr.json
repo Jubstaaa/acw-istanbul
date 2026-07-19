@@ -70,6 +70,7 @@
     },
     "contact": {
         "title": "İletişim",
+        "metaDescription": "ACW İstanbul reklam ajansına ulaşın — Şişli, İstanbul. Arayın, e-posta gönderin veya projenizi iletin.",
         "heroTitle": "Teklif Alın",
         "heroSubtitle": "Projenizi birlikte hayata geçirelim.",
         "formTitle": "Hızlı Teklif Formu",
@@ -93,7 +94,8 @@
         "phName": "Adınız Soyadınız",
         "phEmail": "E-posta adresiniz",
         "phPhone": "05XX XXX XX XX",
-        "phMessage": "Projenizden kısaca bahsedin..."
+        "phMessage": "Projenizden kısaca bahsedin...",
+        "phBudget": "Örn: 20.000 TL"
     },
     "footer": {
         "callUs": "Bizi Arayınız",

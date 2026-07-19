@@ -15,9 +15,6 @@ const copy = {
     tr: { close: 'Kapat', title: 'Teklif Alın' },
 }
 
-// Legacy "Teklif Al" was a site-wide quote popup opened by a plain JS onclick —
-// not a page hop, no URL change. This modal reproduces it: a click on any Teklif
-// Al trigger opens it and it closes locally. The URL is never touched.
 export function QuoteModal({ locale }: { locale: Locale }) {
     const [open, setOpen] = useState(false)
     const t = copy[locale] ?? copy.tr
@@ -77,7 +74,7 @@ export function QuoteModal({ locale }: { locale: Locale }) {
                             onClick={close}>
                             <FaIcon className="size-7" icon={faXmark} />
                         </button>
-                        <ContactForm locale={locale} />
+                        <ContactForm />
                     </motion.div>
                 </motion.div>
             )}

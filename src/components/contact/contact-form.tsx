@@ -9,7 +9,7 @@ import {
     faPaperPlane,
 } from '@fortawesome/free-solid-svg-icons'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { z } from 'zod'
 
 import { FaIcon } from '@/components/ui/fa-icon'
@@ -17,25 +17,10 @@ import type { Locale } from '@/i18n/routing'
 import { type ContactInput, contactSchema } from '@/lib/contact-schema'
 import { cn } from '@/lib/utils'
 
-// Legacy .form-input — 14px padding, #ddd border, 10px radius, 15px text;
-// focus turns the border yellow with a soft 3px yellow ring.
-const inputClass =
-    'w-full rounded-[10px] border border-[#ddd] bg-white p-[14px] text-[15px] text-ink-900 outline-none transition-colors placeholder:text-ink-400 focus:border-[#ffe900] focus:ring-[3px] focus:ring-[rgba(255,233,0,0.1)]'
+import { inputClass, serviceOptions } from './contact-form.constants'
 
-// Legacy service <select> options (form#acwforum2) — submitted verbatim.
-const serviceOptions: { en: string; tr: string }[] = [
-    { en: '360° Digital Marketing', tr: '360° Dijital Pazarlama' },
-    { en: 'Social Media Management', tr: 'Sosyal Medya Yönetimi' },
-    { en: 'Content & SEO', tr: 'İçerik ve SEO' },
-    { en: 'Web Design & Development', tr: 'Web Tasarım & Yazılım' },
-    { en: 'Graphic Design', tr: 'Grafik Tasarım' },
-    { en: 'Promotional Film', tr: 'Tanıtım & Reklam Filmi' },
-    { en: 'Advertising Photography', tr: 'Reklam Fotoğrafçılığı' },
-    { en: 'PR & Events', tr: 'PR & Organizasyon' },
-]
-
-export function ContactForm({ locale }: { locale: Locale }) {
-    // Localize Zod's built-in validation messages to the active site language.
+export function ContactForm() {
+    const locale = useLocale() as Locale
     z.config(locale === 'en' ? z.locales.en() : z.locales.tr())
 
     const t = useTranslations('contact')
@@ -148,9 +133,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
                 <Field className="sm:col-span-2" label={t('formBudget')}>
                     <input
                         className={inputClass}
-                        placeholder={
-                            locale === 'tr' ? 'Örn: 20.000 TL' : 'e.g. $2,000'
-                        }
+                        placeholder={t('phBudget')}
                         {...register('budget')}
                     />
                 </Field>
@@ -182,8 +165,6 @@ export function ContactForm({ locale }: { locale: Locale }) {
                 </div>
 
                 <div className="sm:col-span-2">
-                    {/* Legacy .btn-submit — plane icon before the text, 16px font,
-                        12px radius, hover lifts 3px on #e5d500. */}
                     <button
                         className="bg-brand text-ink-900 inline-flex w-full items-center justify-center gap-2.5 rounded-[12px] p-4 text-base font-bold tracking-wide uppercase transition-all hover:-translate-y-[3px] hover:bg-[#e5d500] disabled:opacity-60"
                         disabled={isSubmitting}
