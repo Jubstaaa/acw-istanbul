@@ -22,7 +22,9 @@ const PER_PAGE = 12
 export function BlogSearch({ locale, children }: { locale: Locale; children?: ReactNode }) {
     const [active, setActive] = useState('')
     useEffect(() => {
-        setActive((new URLSearchParams(window.location.search).get('s') ?? '').trim())
+        const handler = (e: Event) => setActive(((e as CustomEvent<string>).detail ?? '').trim())
+        window.addEventListener('blogsearch', handler)
+        return () => window.removeEventListener('blogsearch', handler)
     }, [])
 
     const [index, setIndex] = useState<Entry[] | null>(null)
