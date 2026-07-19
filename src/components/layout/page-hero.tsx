@@ -44,9 +44,7 @@ export async function PageHero({
                 preload="none">
                 <source src="/media/video/istanbul.mp4" type="video/mp4" />
             </video>
-            {/* Exact legacy overlay: linear-gradient(45deg, rgba(16,20,23,.9) 30%, rgba(26,30,34,.6) 100%) */}
             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(45deg,rgba(16,20,23,0.9)_30%,rgba(26,30,34,0.6)_100%)]" />
-            {/* Legacy .page-hero bottom rule */}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-[#222]" />
 
             <div className="relative container pt-36 pb-8 min-[1680px]:pt-[200px] min-[1680px]:pb-[150px] md:pt-[150px] md:pb-[50px]">
