@@ -165,6 +165,20 @@ export async function getPost(slug: string): Promise<Post | undefined> {
     return { ...toMeta(doc), content: doc.content }
 }
 
+// Client-side search index: every post's PostMeta + its plaintext body, so the
+// browser can filter/rank/paginate with zero server cost. Served by the cached
+// route handler at /blog-search-index.json (revalidated via POSTS_TAG when a
+// post changes in Payload — same freshness as the rest of the blog).
+export interface SearchIndexEntry extends PostMeta {
+    body: string
+}
+
+export async function getSearchIndex(): Promise<SearchIndexEntry[]> {
+    const [all, docs] = await Promise.all([getAllPosts(), loadSearchDocs()])
+    const bodyBySlug = new Map(docs.map((d) => [d.slug, d.body]))
+    return all.map((p) => ({ ...p, body: (bodyBySlug.get(p.slug) ?? '').slice(0, 2000) }))
+}
+
 export async function getPostsByCategory(categorySlug: string): Promise<PostMeta[]> {
     return (await getAllPosts()).filter((p) => p.categories.includes(categorySlug))
 }
