@@ -1,97 +1,41 @@
 import { unstable_cache } from 'next/cache'
 
-import type { DefaultTypedEditorState } from '@payloadcms/richtext-lexical'
-import { convertLexicalToPlaintext } from '@payloadcms/richtext-lexical/plaintext'
 import { getPayload } from 'payload'
 
 import config from '@payload-config'
 
 import { POSTS_TAG } from './blog-cache'
+import { POSTS_PER_PAGE } from './blog.constants'
+import type {
+    Category,
+    CategoryDoc,
+    CategoryPostsPage,
+    Post,
+    PostDoc,
+    PostMeta,
+    PostSearchResult,
+    PostsPage,
+    SearchIndexEntry,
+    TagCount,
+} from './blog.types'
+import { plaintext, slugifyTag, toMeta } from './blog.utils'
 
-// Payload doc shapes we rely on (generated types are skipped — see AGENTS notes).
-interface MediaDoc {
-    url?: string | null
-}
-interface CategoryDoc {
-    description?: string | null
-    name: string
-    slug: string
-}
-interface PostDoc {
-    categories?: (CategoryDoc | string)[] | null
-    content: DefaultTypedEditorState
-    cover?: MediaDoc | string | null
-    createdAt: string
-    description?: string | null
-    excerpt?: string | null
-    publishedAt?: string | null
-    slug: string
-    tags?: string[] | null
-    title: string
-    updatedAt: string
-}
-
-export interface Category {
-    count: number
-    description: string
-    name: string
-    slug: string
-}
-
-export interface PostMeta {
-    categories: string[]
-    categoryNames: string[]
-    cover: string | null
-    date: string
-    description: string
-    excerpt: string
-    modified?: string
-    slug: string
-    tags: string[]
-    title: string
-}
-
-export interface Post extends PostMeta {
-    content: DefaultTypedEditorState
-}
+export { categoryPageCopy, POSTS_PER_PAGE, tagPageCopy } from './blog.constants'
+export type {
+    Category,
+    CategoryPostsPage,
+    Post,
+    PostMeta,
+    PostSearchResult,
+    PostsPage,
+    SearchIndexEntry,
+    TagCount,
+} from './blog.types'
+export { slugifyTag } from './blog.utils'
 
 let cached: Awaited<ReturnType<typeof getPayload>> | null = null
 async function db() {
     return (cached ??= await getPayload({ config }))
-}
-
-function plaintext(content: DefaultTypedEditorState): string {
-    try {
-        return convertLexicalToPlaintext({ data: content })
-    } catch {
-        return ''
-    }
-}
-
-// Payload builds media URLs from serverURL (absolute). Strip the origin so
-// next/image treats them as same-origin paths — no remotePatterns/host config.
-function mediaPath(cover: MediaDoc | string | null | undefined): string | null {
-    const url = cover && typeof cover === 'object' ? cover.url : null
-    if (!url) return null
-    return url.replace(/^https?:\/\/[^/]+/, '')
-}
-
-function toMeta(doc: PostDoc): PostMeta {
-    const cats = Array.isArray(doc.categories) ? doc.categories : []
-    return {
-        categories: cats.map(c => (typeof c === 'object' ? c.slug : c)),
-        categoryNames: cats
-            .map(c => (typeof c === 'object' ? c.name : ''))
-            .filter((n): n is string => Boolean(n)),
-        cover: mediaPath(doc.cover),
-        date: doc.publishedAt ?? doc.createdAt,
-        description: doc.description ?? '',
-        excerpt: doc.excerpt ?? '',
-        modified: doc.updatedAt,
-        slug: doc.slug,
-        tags: doc.tags ?? [],
-        title: doc.title,
-    }
 }
 
 async function allDocs(depth: number): Promise<PostDoc[]> {
@@ -107,7 +51,6 @@ async function allDocs(depth: number): Promise<PostDoc[]> {
     return res.docs as unknown as PostDoc[]
 }
 
-// Cached once and reused across requests; invalidated via revalidateTag(POSTS_TAG).
 const loadAllMeta = unstable_cache(
     async () => (await allDocs(1)).map(toMeta),
     ['blog-all-meta'],
@@ -118,16 +61,6 @@ const loadAllMeta = unstable_cache(
 
 export async function getAllPosts(): Promise<PostMeta[]> {
     return loadAllMeta()
-}
-
-// Matches the old WordPress theme's posts-per-page (10 per `/blog/` and `/blog/page/N/`).
-export const POSTS_PER_PAGE = 10
-
-export interface PostsPage {
-    page: number
-    posts: PostMeta[]
-    totalDocs: number
-    totalPages: number
 }
 
 async function loadPostsPage(page: number): Promise<PostsPage> {
@@ -148,7 +81,6 @@ async function loadPostsPage(page: number): Promise<PostsPage> {
     }
 }
 
-// Cached per page; invalidated via revalidateTag(POSTS_TAG).
 const cachedPostsPage = unstable_cache(loadPostsPage, ['blog-posts-page'], {
     tags: [POSTS_TAG],
 })
@@ -174,14 +106,6 @@ export async function getPost(slug: string): Promise<Post | undefined> {
     return { ...toMeta(doc), content: doc.content }
 }
 
-// Client-side search index: every post's PostMeta + its plaintext body, so the
-// browser can filter/rank/paginate with zero server cost. Served by the cached
-// route handler at /blog-search-index.json (revalidated via POSTS_TAG when a
-// post changes in Payload — same freshness as the rest of the blog).
-export interface SearchIndexEntry extends PostMeta {
-    body: string
-}
-
 export async function getSearchIndex(): Promise<SearchIndexEntry[]> {
     const [all, docs] = await Promise.all([getAllPosts(), loadSearchDocs()])
     const bodyBySlug = new Map(docs.map(d => [d.slug, d.body]))
@@ -197,22 +121,6 @@ export async function getPostsByCategory(
     return (await getAllPosts()).filter(p =>
         p.categories.includes(categorySlug)
     )
-}
-
-// Tags are stored as raw names (no Payload slug), so derive a URL slug on the
-// fly — Turkish-aware — for the /blog/etiket/[slug] archive.
-export function slugifyTag(name: string): string {
-    return name
-        .toLowerCase()
-        .replaceAll('ı', 'i')
-        .replaceAll('i̇', 'i')
-        .replaceAll('ğ', 'g')
-        .replaceAll('ü', 'u')
-        .replaceAll('ş', 's')
-        .replaceAll('ö', 'o')
-        .replaceAll('ç', 'c')
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '')
 }
 
 export async function getPostsByTag(tagSlug: string): Promise<PostMeta[]> {
@@ -238,15 +146,6 @@ export async function getAllTagSlugs(): Promise<string[]> {
     return Array.from(set)
 }
 
-export interface CategoryPostsPage {
-    page: number
-    posts: PostMeta[]
-    totalDocs: number
-    totalPages: number
-}
-
-// Paged variant of getPostsByCategory, mirroring getPostsPage's shape so the
-// category archive can paginate by path segment the same way the blog list does.
 export async function getPostsByCategoryPage(
     categorySlug: string,
     page: number
@@ -280,19 +179,10 @@ export async function getRelatedPosts(
         .map(s => s.post)
 }
 
-// Sidebar "SON YAZILARIMIZ" widget — reuses the already-cached all-posts list.
 export async function getRecentPosts(limit = 5): Promise<PostMeta[]> {
     return (await getAllPosts()).slice(0, limit)
 }
 
-export interface TagCount {
-    count: number
-    tag: string
-}
-
-// Sidebar "ETİKET BULUTU" widget — aggregated from real post tags (no fabricated data).
-// Keeps the most-used tags, then sorts alphabetically for display (matches WP's
-// default tag-cloud behaviour: selection by frequency, display by name).
 export async function getTagCloud(limit = 40): Promise<TagCount[]> {
     const posts = await getAllPosts()
     const counts = new Map<string, number>()
@@ -328,19 +218,12 @@ export async function getCategoriesWithCounts(): Promise<Category[]> {
         .sort((a, b) => a.name.localeCompare(b.name, 'tr'))
 }
 
-// Case-insensitive TR title/description filter over all posts, for the blog
-// topbar's search form (`/blog?s=...`).
 export async function searchPostsList(query: string): Promise<PostMeta[]> {
     const q = query.trim().toLocaleLowerCase('tr')
     if (!q) return []
-    // Full-text-ish match like the old WordPress search: scan title, description,
-    // excerpt, tags and category names, and require every search term to appear.
     const terms = q.split(/\s+/).filter(Boolean)
     const [all, docs] = await Promise.all([getAllPosts(), loadSearchDocs()])
     const bodyBySlug = new Map(docs.map(d => [d.slug, d.body]))
-    // Score each post so the most relevant surface first: title hits weigh most,
-    // then tags/categories, then description/excerpt, then body. Every term must
-    // land somewhere (AND match) for the post to appear at all.
     return all
         .map(p => {
             const title = p.title.toLocaleLowerCase('tr')
@@ -370,9 +253,6 @@ export async function searchPostsList(query: string): Promise<PostMeta[]> {
         .map(x => x.post)
 }
 
-// Blog list hero — old theme's `#category-random-carousel` picked one random post
-// per category on every request. We render statically, so instead we pick the
-// newest covered post per category (real content, deterministic across builds).
 export async function getFeaturedByCategory(): Promise<PostMeta[]> {
     const [categories, posts] = await Promise.all([
         getCategoriesWithCounts(),
@@ -395,13 +275,6 @@ export async function getFeaturedByCategory(): Promise<PostMeta[]> {
     return featured
 }
 
-export interface PostSearchResult {
-    slug: string
-    text: string
-    title: string
-}
-
-// Plaintext bodies precomputed once and cached; invalidated via revalidateTag(POSTS_TAG).
 const loadSearchDocs = unstable_cache(
     async () =>
         (await allDocs(1)).map(d => ({
@@ -415,7 +288,6 @@ const loadSearchDocs = unstable_cache(
     { tags: [POSTS_TAG] }
 )
 
-// Lightweight keyword retrieval over all posts (title/tags/excerpt/body) for the chatbot.
 export async function searchPosts(
     query: string,
     limit = 3
@@ -452,16 +324,6 @@ export async function searchPosts(
             text: s.d.body.slice(0, 1800),
             title: s.d.title,
         }))
-}
-
-export const categoryPageCopy = {
-    en: { empty: 'No posts in this category yet.', pagination: 'Pagination' },
-    tr: { empty: 'Bu kategoride henüz yazı yok.', pagination: 'Sayfalandırma' },
-}
-
-export const tagPageCopy = {
-    en: { empty: 'No posts with this tag yet.', pagination: 'Pagination' },
-    tr: { empty: 'Bu etikette henüz yazı yok.', pagination: 'Sayfalandırma' },
 }
 
 export async function getPostsByTagPage(
