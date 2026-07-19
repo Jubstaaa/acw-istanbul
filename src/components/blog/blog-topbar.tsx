@@ -9,11 +9,11 @@ import { FaIcon } from '@/components/ui/fa-icon'
 export function BlogTopbar({ locale }: { locale: Locale }) {
     const home = locale === 'en' ? 'Home' : 'Ana Sayfa'
     return (
-        <div className="bg-[#feec00]">
+        <div className="bg-[#ffe900]">
             <div className="mx-auto flex max-w-[1140px] items-center justify-between gap-4 px-4 py-3">
                 <Link
                     href="/"
-                    className="inline-flex items-center gap-1 border-2 border-[#1a181894] px-3 py-[5px] text-sm font-semibold text-[#1a1818] transition-colors hover:bg-[#1a1818] hover:text-[#feec00]"
+                    className="inline-flex items-center gap-1 border-2 border-[#1a181894] px-3 py-[5px] text-sm font-semibold text-[#1a1818] transition-colors hover:bg-[#1a1818] hover:text-[#ffe900]"
                 >
                     <FaIcon icon={faChevronLeft} className="size-4" />
                     {home}
@@ -41,7 +41,7 @@ export function BlogTopbar({ locale }: { locale: Locale }) {
                     <button
                         type="submit"
                         aria-label={locale === 'en' ? 'Search' : 'Ara'}
-                        className="grid place-items-center border-2 border-[#1a181894] bg-[#feec00] px-2 text-[#1a1818] transition-colors hover:bg-[#1a1818] hover:text-[#feec00]"
+                        className="grid place-items-center border-2 border-[#1a181894] bg-[#ffe900] px-2 text-[#1a1818] transition-colors hover:bg-[#1a1818] hover:text-[#ffe900]"
                     >
                         <FaIcon icon={faMagnifyingGlass} className="size-4" />
                     </button>

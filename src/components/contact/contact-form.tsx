@@ -13,7 +13,7 @@ import { FaIcon } from '@/components/ui/fa-icon'
 // Legacy .form-input — 14px padding, #ddd border, 10px radius, 15px text;
 // focus turns the border yellow with a soft 3px yellow ring.
 const inputClass =
-    'w-full rounded-[10px] border border-[#ddd] bg-white p-[14px] text-[15px] text-ink-900 outline-none transition-colors placeholder:text-ink-400 focus:border-[#feec00] focus:ring-[3px] focus:ring-[rgba(254,236,0,0.1)]'
+    'w-full rounded-[10px] border border-[#ddd] bg-white p-[14px] text-[15px] text-ink-900 outline-none transition-colors placeholder:text-ink-400 focus:border-[#ffe900] focus:ring-[3px] focus:ring-[rgba(255,233,0,0.1)]'
 
 // Legacy service <select> options (form#acwforum2) — submitted verbatim.
 const serviceOptions: { tr: string; en: string }[] = [

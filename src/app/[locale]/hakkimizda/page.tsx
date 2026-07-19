@@ -45,8 +45,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                     leadClassName="text-brand block font-bold"
                 />
 
-                {/* Legacy badge — single-line pill, #feec00→#ffc107 gradient. */}
-                <div className="text-ink-900 mt-8 inline-flex flex-wrap items-center justify-center gap-x-2 rounded-[100px] bg-[linear-gradient(90deg,#feec00,#ffc107)] px-6 py-3 text-center text-sm font-extrabold uppercase md:mt-[50px] md:px-[35px] md:text-base">
+                {/* Legacy badge — single-line pill, #ffe900→#ffc107 gradient. */}
+                <div className="text-ink-900 mt-8 inline-flex flex-wrap items-center justify-center gap-x-2 rounded-[100px] bg-[linear-gradient(90deg,#ffe900,#ffc107)] px-6 py-3 text-center text-sm font-extrabold uppercase md:mt-[50px] md:px-[35px] md:text-base">
                     {pick(content.about.badge, locale)
                         .split('\n')
                         .map((line, i) => (

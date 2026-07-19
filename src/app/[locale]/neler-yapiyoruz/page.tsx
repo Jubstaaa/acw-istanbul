@@ -120,7 +120,7 @@ export default async function WhatWeDoPage({ params }: { params: Promise<{ local
                                 <Reveal key={card.slug} delay={0.03 * i}>
                                     <Link
                                         href={`/${card.slug}`}
-                                        className="hover:bg-brand hover:text-ink-900 flex min-h-[80px] items-center justify-center rounded-[20px] border border-white/10 bg-white/5 p-4 text-center text-[13px] leading-snug font-semibold whitespace-pre-line backdrop-blur-[10px] transition-all duration-300 hover:-translate-y-2.5 hover:border-transparent hover:shadow-[0_20px_40px_rgba(254,236,0,0.2)] md:min-h-[100px] md:p-[25px] md:text-base"
+                                        className="hover:bg-brand hover:text-ink-900 flex min-h-[80px] items-center justify-center rounded-[20px] border border-white/10 bg-white/5 p-4 text-center text-[13px] leading-snug font-semibold whitespace-pre-line backdrop-blur-[10px] transition-all duration-300 hover:-translate-y-2.5 hover:border-transparent hover:shadow-[0_20px_40px_rgba(255,233,0,0.2)] md:min-h-[100px] md:p-[25px] md:text-base"
                                     >
                                         {card.label[locale]}
                                     </Link>

@@ -1,7 +1,7 @@
 import { Body, Container, Head, Html, Preview, Section, Text } from '@react-email/components'
 import type { ReactNode } from 'react'
 
-const BRAND = '#feec00'
+const BRAND = '#ffe900'
 const INK = '#101417'
 
 export function EmailLayout({ preview, children }: { preview: string; children: ReactNode }) {

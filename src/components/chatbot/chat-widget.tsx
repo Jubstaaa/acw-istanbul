@@ -77,7 +77,7 @@ export function ChatWidget({ locale }: { locale: Locale }) {
             <button
                 onClick={() => setOpen((v) => !v)}
                 aria-label={t.title[locale]}
-                className="bg-brand text-ink-900 hover:bg-brand-600 fixed right-5 bottom-5 z-40 grid size-14 place-items-center rounded-full shadow-lg transition-transform hover:scale-105"
+                className="bg-brand text-ink-900 hover:bg-brand-600 fixed right-5 bottom-20 z-40 grid size-14 place-items-center rounded-full shadow-lg transition-transform hover:scale-105"
             >
                 {open ? <X className="size-6" /> : <MessageCircle className="size-6" />}
             </button>
@@ -89,7 +89,7 @@ export function ChatWidget({ locale }: { locale: Locale }) {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 20, scale: 0.96 }}
                         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                        className="border-ink-900/10 fixed right-5 bottom-24 z-40 flex h-[min(70vh,34rem)] w-[min(92vw,24rem)] flex-col overflow-hidden rounded-2xl border bg-white shadow-2xl"
+                        className="border-ink-900/10 fixed right-5 bottom-[152px] z-40 flex h-[min(70vh,34rem)] w-[min(92vw,24rem)] flex-col overflow-hidden rounded-2xl border bg-white shadow-2xl"
                     >
                         <div className="bg-ink-950 flex items-center gap-3 p-4 text-white">
                             <span className="bg-brand text-ink-900 grid size-9 place-items-center rounded-full">

@@ -100,7 +100,7 @@ export function InnerHeader({ locale }: { locale: Locale }) {
     const navLinkClass = (active: boolean) =>
         cn(
             'inline-flex items-center gap-2 px-3.5 py-2 text-[13px] font-bold tracking-[1px] uppercase transition-colors',
-            "before:inline-block before:size-[5px] before:shrink-0 before:rounded-full before:bg-[#feec00] before:content-['']",
+            "before:inline-block before:size-[5px] before:shrink-0 before:rounded-full before:bg-[#ffe900] before:content-['']",
             active ? 'text-brand' : 'text-white hover:text-brand'
         )
 

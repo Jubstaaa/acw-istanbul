@@ -14,7 +14,6 @@ export function Philosophy({ locale }: { locale: Locale }) {
             id="bizkimiz"
             className="panel bg-[url('/assets/images/bg-bizkimiz.jpg')] bg-black text-white md:flex md:items-end"
         >
-            <div className="pointer-events-none absolute inset-0 bg-ink-950/80" />
             <PanelBrand />
             <Reveal className="relative z-10 w-auto max-w-[calc(100vw-2rem)] px-4 py-12 md:w-[min(1000px,calc(100vw-7rem))] md:max-w-none md:px-0 md:pt-[200px] md:pb-0 md:mb-[clamp(1rem,11vh,100px)] md:ml-[clamp(1rem,10.5vw,150px)]">
                 <h2 className="divider-line w-full pb-3 text-[24px] leading-[30px] text-brand uppercase md:pl-[100px] md:text-[32px]">

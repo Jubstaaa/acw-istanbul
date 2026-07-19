@@ -14,7 +14,7 @@ export function ResetPasswordEmail({ url }: { url: string }) {
             <Button
                 href={url}
                 style={{
-                    backgroundColor: '#feec00',
+                    backgroundColor: '#ffe900',
                     color: '#101417',
                     fontSize: '15px',
                     fontWeight: 'bold',

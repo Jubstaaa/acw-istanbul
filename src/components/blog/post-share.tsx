@@ -26,7 +26,7 @@ export function PostShare({ url, locale }: { url: string; locale: Locale }) {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={key}
-                        className="grid size-[30px] place-items-center rounded-full bg-[#feec00] text-[#1a1818] transition-colors hover:bg-[#1d2327] hover:text-[#feec00]"
+                        className="grid size-[30px] place-items-center rounded-full bg-[#ffe900] text-[#1a1818] transition-colors hover:bg-[#1d2327] hover:text-[#ffe900]"
                     >
                         <FontAwesomeIcon icon={icon} className="size-3.5!" />
                     </a>
@@ -34,7 +34,7 @@ export function PostShare({ url, locale }: { url: string; locale: Locale }) {
                 <a
                     href={`mailto:?body=${e}`}
                     aria-label="email"
-                    className="grid size-[30px] place-items-center rounded-full bg-[#feec00] text-[#1a1818] transition-colors hover:bg-[#1d2327] hover:text-[#feec00]"
+                    className="grid size-[30px] place-items-center rounded-full bg-[#ffe900] text-[#1a1818] transition-colors hover:bg-[#1d2327] hover:text-[#ffe900]"
                 >
                     <FontAwesomeIcon icon={faEnvelope} className="size-3.5!" />
                 </a>

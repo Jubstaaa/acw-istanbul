@@ -178,7 +178,7 @@ export default async function ServicePage({
                                 (isBt ? (
                                     // Legacy bt .sub-heading — 25.6px/700 yellow with a faint
                                     // yellow bottom rule.
-                                    <h3 className="text-brand mb-5 border-b border-[rgba(254,236,0,0.2)] pb-2.5 text-xl font-bold md:text-[25.6px] md:leading-[33px]">
+                                    <h3 className="text-brand mb-5 border-b border-[rgba(255,233,0,0.2)] pb-2.5 text-xl font-bold md:text-[25.6px] md:leading-[33px]">
                                         {heading}
                                     </h3>
                                 ) : (
@@ -202,7 +202,7 @@ export default async function ServicePage({
                 {features.length > 0 &&
                     (isBt ? (
                         // Legacy bt "Özetle" box — pale yellow wash, 3px yellow left rule.
-                        <div className="border-brand mt-10 space-y-3 rounded-[15px] border-l-[3px] bg-[rgba(254,236,0,0.05)] p-5 md:p-6">
+                        <div className="border-brand mt-10 space-y-3 rounded-[15px] border-l-[3px] bg-[rgba(255,233,0,0.05)] p-5 md:p-6">
                             {features.map((f, i) => (
                                 <p key={i} className={bodyClass}>
                                     {i === 0 && (
@@ -247,7 +247,7 @@ export default async function ServicePage({
                     <div className="mt-[50px]">
                         <Link
                             href="/iletisim"
-                            className="bg-brand text-ink-900 inline-block rounded-[15px] px-[50px] py-[18px] text-lg font-extrabold uppercase shadow-[0_10px_20px_rgba(254,236,0,0.2)] transition-transform hover:scale-105"
+                            className="bg-brand text-ink-900 inline-block rounded-[15px] px-[50px] py-[18px] text-lg font-extrabold uppercase shadow-[0_10px_20px_rgba(255,233,0,0.2)] transition-transform hover:scale-105"
                         >
                             {locale === 'en' ? 'Get a Quote Now' : 'Hemen Teklif Al'}
                         </Link>

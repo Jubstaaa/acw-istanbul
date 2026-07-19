@@ -31,10 +31,11 @@ export function FloatingActions() {
                         exit={{ opacity: 0, scale: 0.6 }}
                         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                         aria-label="Yukarı çık"
-                        // Stacked directly above the 60px WhatsApp button (bottom-20 = 80px + its
-                        // own height + a small gap) — the legacy site never scraped an exact value
-                        // for #topcontrol's own offset, only its inner img (max-width:60px).
-                        className="fixed right-5 bottom-[150px] z-[1111] grid place-items-center"
+                        // Scroll-to-top only shows once scrolled (hero welcome-nav gone), so it
+                        // sits at the very bottom of the right rail, in the SAME 60px-wide column
+                        // as the WhatsApp button (w-[60px] + place-items-center centers the 40px
+                        // arrow on WhatsApp's axis).
+                        className="fixed right-5 bottom-3 z-[1111] flex justify-center items-center w-[60px]"
                     >
                         <Image
                             src="/assets/images/arrow3.png"
@@ -54,11 +55,11 @@ export function FloatingActions() {
             <button
                 type="button"
                 data-modal="teklif-al"
-                className="fixed bottom-20 left-5 z-[1111] flex h-[50px] w-[110px] items-center justify-center gap-1.5 rounded-[100px] bg-[#feec00] text-[13px] leading-4 font-bold text-[#101417] shadow-[0_4px_14px_rgba(0,0,0,0.3)] transition-transform hover:scale-105"
+                className="animate-breathet fixed bottom-20 left-5 z-[1111] flex h-[50px] w-[110px] items-center justify-center rounded-[100px] bg-[#ffe900] text-[13px] leading-4 font-bold text-[#101417] shadow-[0_4px_14px_rgba(0,0,0,0.3)] transition-transform hover:scale-105"
             >
                 <svg
                     viewBox="0 0 512 512"
-                    className="size-6 shrink-0"
+                    className="animate-beat size-9 shrink-0"
                     fill="currentColor"
                     aria-hidden="true"
                 >
@@ -84,7 +85,7 @@ export function FloatingActions() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="animate-breathe fixed right-5 bottom-20 z-[1111] grid size-[60px] place-items-center rounded-full bg-[#25d366] shadow-[0_2px_5px_rgba(0,0,0,0.3)]"
+                className="animate-breathe fixed right-5 bottom-[148px] z-[1111] grid size-[60px] place-items-center rounded-full bg-[#25d366] shadow-[0_2px_5px_rgba(0,0,0,0.3)]"
             >
                 <FontAwesomeIcon
                     icon={faWhatsapp}

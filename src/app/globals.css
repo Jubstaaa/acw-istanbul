@@ -8,8 +8,8 @@
 
 @theme {
     /* Brand (legacy ACW yellow) — the corporate/inner-page brand hex
-       (#feec00), used across the whole site to match the old design. */
-    --color-brand: #feec00;
+       (#ffe900), used across the whole site to match the old design. */
+    --color-brand: #ffe900;
     --color-brand-gold: #fdd400;
     --color-brand-600: #f5d800;
     --color-brand-foreground: #101417;
@@ -158,12 +158,30 @@
         animation: beat 2s ease-in-out infinite;
     }
 
+    /* Legacy #acw-btn-teklif "breathet" pulse — the yellow twin of the WhatsApp
+       breathe ring (brand #ffe900 = rgb(255 233 0)). */
+    .animate-breathet {
+        animation: breathet 2s ease-in-out infinite;
+    }
+
     @keyframes breathe {
         0% {
             box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
         }
         70% {
             box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+        }
+        100% {
+            box-shadow: 0 0 0 0 transparent;
+        }
+    }
+
+    @keyframes breathet {
+        0% {
+            box-shadow: 0 0 0 0 rgba(255, 233, 0, 0.5);
+        }
+        70% {
+            box-shadow: 0 0 0 15px rgba(255, 233, 0, 0);
         }
         100% {
             box-shadow: 0 0 0 0 transparent;
@@ -288,7 +306,7 @@
         list-style: none;
         width: 20px;
         height: 20px;
-        background: rgba(254, 236, 0, 0.12);
+        background: rgba(255, 233, 0, 0.12);
         bottom: -160px;
         animation: blog-rise 25s linear infinite;
     }

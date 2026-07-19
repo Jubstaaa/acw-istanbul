@@ -96,13 +96,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                         )}
                     </p>
                     <blockquote className="my-[15px] text-2xl leading-[36px] md:text-[32px] md:leading-[48px]">
-                        <FaIcon icon={faQuoteLeft} className="relative -top-[15px] mr-2 text-[0.7em]" />
+                        <FaIcon icon={faQuoteLeft} className="relative -top-[15px] mr-2 text-[1.2em]" />
                         {locale === 'en'
                             ? 'No sir, we can’t make your logo a bit bigger!'
                             : 'Hayır efendim, logonuzu bir tık büyütemeyiz!'}
-                        <FaIcon icon={faQuoteRight} className="relative -bottom-[20px] ml-2 text-[0.7em]" />
+                        <FaIcon icon={faQuoteRight} className="relative -bottom-[20px] ml-2 text-[1.2em]" />
 
-                        <span className="block text-base">ACW - CREATİVE DİRECTOR - CÜNEYT ŞEKERCİ</span>
+                        <span className="block text-base leading-12">ACW - CREATİVE DİRECTOR - CÜNEYT ŞEKERCİ</span>
                     </blockquote>
                 </div>
             </section>

@@ -86,7 +86,7 @@ export function BlogIndex({
 // blog index — a nudge back to the main site.
 function AcwBanner({ locale }: { locale: Locale }) {
     return (
-        <div className="relative my-5 overflow-hidden bg-[#feec00] px-6 py-8 md:px-10">
+        <div className="relative my-5 overflow-hidden bg-[#ffe900] px-6 py-8 md:px-10">
             <Image
                 src="/assets/images/cropped-logo-transparent-1.png"
                 alt=""
@@ -106,7 +106,7 @@ function AcwBanner({ locale }: { locale: Locale }) {
                 </p>
                 <Link
                     href="/"
-                    className="shrink-0 rounded-[20px] border-2 border-[#1a181894] px-5 py-2.5 text-sm font-semibold text-[#1a1818] transition-colors hover:bg-[#1a1818] hover:text-[#feec00]"
+                    className="shrink-0 rounded-[20px] border-2 border-[#1a181894] px-5 py-2.5 text-sm font-semibold text-[#1a1818] transition-colors hover:bg-[#1a1818] hover:text-[#ffe900]"
                 >
                     {locale === 'en' ? 'Homepage' : 'Ana Sayfa'}
                 </Link>
