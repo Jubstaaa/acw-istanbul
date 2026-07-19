@@ -63,7 +63,7 @@ export default async function BlogPage({
         ? allSearchResults.slice((searchPage - 1) * POSTS_PER_PAGE, searchPage * POSTS_PER_PAGE)
         : null
     const searchHref = (p: number) =>
-        p === 1 ? `/blog?s=${encodeURIComponent(query)}` : `/blog?s=${encodeURIComponent(query)}&page=${p}`
+        p === 1 ? `/blog?s=${encodeURIComponent(query)}` : `/blog/page/${p}?s=${encodeURIComponent(query)}`
 
     return (
         <>
