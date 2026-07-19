@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 
 import { AnimatePresence, motion } from 'framer-motion'
+import { useLocale } from 'next-intl'
 
 import { Link, usePathname } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
@@ -25,8 +26,6 @@ const closeLabel = { en: 'Close menu', tr: 'Menüyü kapat' }
 const btHizmetleri = services.find(s => s.slug === 'bt-hizmetleri')!
 const allNav = [...mainNav, ...moreNav]
 
-// Exact order from the legacy #menu list (see AGENTS.md task-2 brief).
-// İnsan Kaynakları opens the site-wide modal on click (no page, no URL change).
 const slideLinks: (NavItem & {
     bold?: boolean
     external?: boolean
@@ -45,15 +44,13 @@ const slideLinks: (NavItem & {
     findNav(allNav, '/blog'),
 ]
 
-export function SiteHeader({ locale }: { locale: Locale }) {
+export function SiteHeader() {
+    const locale = useLocale() as Locale
     const [open, setOpen] = useState(false)
     const [scrolled, setScrolled] = useState(false)
     const pathname = usePathname()
     const isHome = pathname === '/'
 
-    // Legacy behaviour: on the homepage the hamburger (#menuToggle) starts hidden
-    // and only appears past 300px of scroll — `$(window).scroll(...300<=scrollTop
-    // ? show : hide)`. The hero has no hamburger; it reveals as you scroll down.
     useEffect(() => {
         if (!isHome) return
         const onScroll = () => setScrolled(window.scrollY >= 300)
@@ -83,10 +80,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         return <InnerHeader locale={locale} />
     }
 
-    // Legacy dilclassul: the TR/EN text is white by default and switches to
-    // dark ink once the gold panel slides in underneath it (matches the old
-    // site's checkbox-driven color swap). The equalizer bars are always
-    // white — the old site never recolors them, only the language links.
     const controlText = open ? 'text-ink-900' : 'text-white'
 
     return (
@@ -97,7 +90,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                     controlText
                 )}>
                 <li>
-                    <MusicToggle locale={locale} />
+                    <MusicToggle />
                 </li>
                 <li className="flex items-center text-base font-bold uppercase">
                     <Link
@@ -139,9 +132,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                         : 'pointer-events-none opacity-0'
                 )}
                 onClick={() => setOpen(v => !v)}>
-                {/* 3 bars all centered on the button's mid-line, offset ±8px into a
-                    hamburger; on open they collapse to center and rotate ±45° around
-                    their own center → a clean, symmetric X. */}
                 <span
                     className={cn(
                         'absolute inset-x-0 top-1/2 -mt-0.5 h-1 rounded-sm transition-all duration-500',

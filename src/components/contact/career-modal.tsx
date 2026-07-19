@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 
 import { faXmark } from '@fortawesome/free-solid-svg-icons'
 import { AnimatePresence, motion } from 'framer-motion'
+import { useLocale } from 'next-intl'
 
 import { FaIcon } from '@/components/ui/fa-icon'
 import type { Locale } from '@/i18n/routing'
@@ -23,11 +24,8 @@ const copy = {
     },
 }
 
-// Legacy İnsan Kaynakları was a site-wide popup (old `#login-popup`), opened by a
-// plain JS onclick from the menu/footer links — no page, no URL change. This modal
-// reproduces that: a click on any İnsan Kaynakları trigger opens it, and it closes
-// locally. The URL is never touched (no hash), matching the old site exactly.
-export function CareerModal({ locale }: { locale: Locale }) {
+export function CareerModal() {
+    const locale = useLocale() as Locale
     const [open, setOpen] = useState(false)
     const t = copy[locale] ?? copy.tr
 
@@ -92,7 +90,7 @@ export function CareerModal({ locale }: { locale: Locale }) {
                             </button>
                         </div>
                         <p className="mb-6 text-[#444] md:text-lg">{t.intro}</p>
-                        <CareerForm locale={locale} />
+                        <CareerForm />
                     </motion.div>
                 </motion.div>
             )}

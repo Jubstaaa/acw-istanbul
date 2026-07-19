@@ -22,8 +22,7 @@ import { fontSans } from '@/lib/fonts'
 import { siteGraph } from '@/lib/schema'
 import { localizedAlternates } from '@/lib/seo'
 import { siteConfig } from '@/lib/site-config'
-// Site-only styles. Imported here (not the root layout) so Tailwind's preflight
-// reset doesn't leak into the Payload admin under (payload)/ and clobber its UI.
+
 import '../globals.css'
 
 export function generateStaticParams() {
@@ -103,19 +102,19 @@ export default async function LocaleLayout({
                 <JsonLd data={siteGraph(locale as Locale)} />
                 <NextIntlClientProvider>
                     <RouteVisible hidePrefixes={['/blog']}>
-                        <SiteHeader locale={locale as Locale} />
+                        <SiteHeader />
                     </RouteVisible>
                     <main className="flex-1">{children}</main>
                     <RouteVisible hidePrefixes={['/blog']}>
-                        <SiteFooter locale={locale as Locale} />
+                        <SiteFooter />
                     </RouteVisible>
                     <RouteVisible hidePrefixes={['/blog']}>
                         <FloatingActions />
                     </RouteVisible>
-                    <ChatWidget locale={locale as Locale} />
-                    <CareerModal locale={locale as Locale} />
-                    <QuoteModal locale={locale as Locale} />
-                    <CookieConsent locale={locale as Locale} />
+                    <ChatWidget />
+                    <CareerModal />
+                    <QuoteModal />
+                    <CookieConsent />
                 </NextIntlClientProvider>
                 <Analytics />
             </body>

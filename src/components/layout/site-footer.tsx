@@ -9,7 +9,7 @@ import {
     faXTwitter,
     faYoutube,
 } from '@fortawesome/free-brands-svg-icons'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
@@ -17,9 +17,6 @@ import { moreNav, presentationPdf, siteConfig } from '@/lib/site-config'
 
 import { FooterNavRow } from './footer-nav-row'
 
-// Exported so other legacy contact/social blocks (e.g. the `/iletisim` page's
-// own "Sosyal Medyada Biz" panel) can reuse the same icon set without
-// duplicating the platform → icon mapping.
 export const socialIcons = [
     { href: siteConfig.socials.instagram, icon: faInstagram, key: 'instagram' },
     { href: siteConfig.socials.linkedin, icon: faLinkedinIn, key: 'linkedin' },
@@ -34,8 +31,6 @@ export const socialIcons = [
     },
 ] as const
 
-// Legacy footer social strip — 20x20 PNG glyphs, visual order left→right
-// exactly as the old float:right list rendered them.
 const footerSocials = [
     {
         href: siteConfig.socials.facebook,
@@ -79,16 +74,13 @@ const footerSocials = [
     },
 ]
 
-export function SiteFooter({ locale }: { locale: Locale }) {
+export function SiteFooter() {
+    const locale = useLocale() as Locale
     const t = useTranslations('footer')
     const tn = useTranslations('nav')
 
     const careers = moreNav.find(item => item.href === '/insan-kaynaklari')!
 
-    // Order matches the legacy inner-page footer link row exactly (Sunum
-    // Kataloğu → Hemen Teklif Al → İnsan Kaynakları → S.S.S → Gizlilik
-    // Politikası). The old homepage footer has no such row (hidden there).
-    // İnsan Kaynakları / Teklif Al open site-wide modals on click (no page, no URL).
     const legalLinks = [
         {
             external: true,
@@ -109,9 +101,6 @@ export function SiteFooter({ locale }: { locale: Locale }) {
     ]
 
     return (
-        // Legacy `#iletisim` — the old site's single shared footer block:
-        // dark watermark background, contact column + social column, then the
-        // full-bleed İstanbul panorama (resim.webp) and the Google map.
         <footer
             className="bg-black bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-cover bg-top pt-[50px] text-[#ccc]"
             id="iletisim">
@@ -197,10 +186,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 <div className="mt-10 flex flex-wrap items-center justify-between gap-4 pb-2 text-base">
                     <p>
                         Copyright © {new Date().getFullYear()} ACW İstanbul
-                        Reklam Ajansı{' '}
-                        {locale === 'en'
-                            ? 'All Rights Reserved.'
-                            : 'Tüm Hakları Saklıdır.'}
+                        Reklam Ajansı {t('rights')}
                     </p>
                     <Link
                         className="text-brand hover:underline"
@@ -210,8 +196,6 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 </div>
             </div>
 
-            {/* Legacy footer visuals — full-bleed İstanbul panorama then the
-                borderless 450px Google map at the very bottom of every page. */}
             <Image
                 alt="ACW İstanbul Reklam Ajansı"
                 className="mt-[50px] h-auto w-full"

@@ -7,6 +7,7 @@ import ReactMarkdown from 'react-markdown'
 import { useChat } from '@ai-sdk/react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { MessageCircle, Send, Sparkles, X } from 'lucide-react'
+import { useLocale } from 'next-intl'
 import remarkGfm from 'remark-gfm'
 
 import { Link } from '@/i18n/navigation'
@@ -69,7 +70,8 @@ const t = {
     },
 }
 
-export function ChatWidget({ locale }: { locale: Locale }) {
+export function ChatWidget() {
+    const locale = useLocale() as Locale
     const [open, setOpen] = useState(false)
     const [input, setInput] = useState('')
     const { error, messages, sendMessage, status } = useChat()

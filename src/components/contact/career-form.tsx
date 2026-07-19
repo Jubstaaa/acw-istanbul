@@ -10,6 +10,7 @@ import {
     faPaperPlane,
 } from '@fortawesome/free-solid-svg-icons'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useLocale } from 'next-intl'
 
 import { FaIcon } from '@/components/ui/fa-icon'
 import type { Locale } from '@/i18n/routing'
@@ -41,7 +42,8 @@ const t = {
     },
 }
 
-export function CareerForm({ locale }: { locale: Locale }) {
+export function CareerForm() {
+    const locale = useLocale() as Locale
     const {
         formState: { errors, isSubmitSuccessful, isSubmitting },
         handleSubmit,

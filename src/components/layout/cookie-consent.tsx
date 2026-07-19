@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react'
 
+import { useLocale } from 'next-intl'
+
 import { Button } from '@/components/ui/button'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
@@ -17,7 +19,8 @@ const t = {
     more: { en: 'Learn more', tr: 'Daha fazla bilgi' },
 }
 
-export function CookieConsent({ locale }: { locale: Locale }) {
+export function CookieConsent() {
+    const locale = useLocale() as Locale
     const [show, setShow] = useState(false)
 
     useEffect(() => {

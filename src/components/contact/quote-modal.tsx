@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 
 import { faXmark } from '@fortawesome/free-solid-svg-icons'
 import { AnimatePresence, motion } from 'framer-motion'
+import { useLocale } from 'next-intl'
 
 import { FaIcon } from '@/components/ui/fa-icon'
 import type { Locale } from '@/i18n/routing'
@@ -15,7 +16,8 @@ const copy = {
     tr: { close: 'Kapat', title: 'Teklif Alın' },
 }
 
-export function QuoteModal({ locale }: { locale: Locale }) {
+export function QuoteModal() {
+    const locale = useLocale() as Locale
     const [open, setOpen] = useState(false)
     const t = copy[locale] ?? copy.tr
 

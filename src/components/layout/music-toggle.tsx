@@ -2,16 +2,13 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+import { useLocale } from 'next-intl'
+
 import type { Locale } from '@/i18n/routing'
 import { cn } from '@/lib/utils'
 
 const MUSIC_OFF = 'acw-music-off'
 
-// The Audio instance lives at module scope, not in component state, so it
-// survives React remounts. Switching locale (/tr <-> /en) tears down and
-// rebuilds the whole tree because <html> lives in [locale]/layout.tsx — if the
-// audio were owned by the component it would be paused and recreated on every
-// language change. A singleton keeps playback seamless across those remounts.
 let sharedAudio: HTMLAudioElement | null = null
 
 function getAudio() {
@@ -25,7 +22,8 @@ function getAudio() {
     return sharedAudio
 }
 
-export function MusicToggle({ locale }: { locale: Locale }) {
+export function MusicToggle() {
+    const locale = useLocale() as Locale
     const audioRef = useRef<HTMLAudioElement | null>(null)
     const [playing, setPlaying] = useState(() => {
         const audio = getAudio()
@@ -44,18 +42,13 @@ export function MusicToggle({ locale }: { locale: Locale }) {
         if (!audio) return
         audioRef.current = audio
 
-        // Keep the button in sync with the shared instance across remounts.
         const sync = () => setPlaying(!audio.paused)
         audio.addEventListener('play', sync)
         audio.addEventListener('pause', sync)
         sync()
 
-        // Respect the visitor's saved choice: if they turned music off before,
-        // never auto-start it again (even after a refresh).
         const optedOut = () => localStorage.getItem(MUSIC_OFF) === '1'
 
-        // Browsers only unlock audio on a real gesture (click/tap/key — NOT scroll),
-        // so keep listening until a play() actually succeeds.
         const events = ['pointerdown', 'touchstart', 'keydown'] as const
         const remove = () =>
             events.forEach(e => window.removeEventListener(e, tryStart))
@@ -76,8 +69,6 @@ export function MusicToggle({ locale }: { locale: Locale }) {
             )
         }
 
-        // Only detach listeners on unmount — never pause the shared audio, or
-        // it would stop on every locale switch (the whole reason for this bug).
         return () => {
             remove()
             audio.removeEventListener('play', sync)
