@@ -20,10 +20,14 @@ const PER_PAGE = 12
 // every term must land somewhere, most relevant first. When no query, it just
 // renders the normal blog list passed as children.
 export function BlogSearch({ locale, children }: { locale: Locale; children?: ReactNode }) {
-    const [active, setActive] = useState('')
-    useEffect(() => {
-        setActive((new URLSearchParams(window.location.search).get('s') ?? '').trim())
-    }, [])
+    // Read the query synchronously on the first client render (lazy init), not in
+    // an effect — so a ?s= URL shows results immediately instead of flashing the
+    // list first. No ?s= → renders children on both server and client (no flash).
+    const [active] = useState(() =>
+        typeof window === 'undefined'
+            ? ''
+            : (new URLSearchParams(window.location.search).get('s') ?? '').trim()
+    )
 
     const [index, setIndex] = useState<Entry[] | null>(null)
     const [loading, setLoading] = useState(false)
