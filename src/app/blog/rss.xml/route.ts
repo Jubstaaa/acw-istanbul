@@ -1,4 +1,5 @@
 import { Feed } from 'feed'
+
 import { getAllPosts } from '@/lib/blog'
 import { siteConfig } from '@/lib/site-config'
 
@@ -10,31 +11,31 @@ export async function GET() {
     const now = new Date()
 
     const feed = new Feed({
-        title: `${siteConfig.legalName} — Blog`,
-        description: 'ACW İstanbul reklam ajansı blog yazıları.',
-        id: `${siteConfig.domain}/blog`,
-        link: `${siteConfig.domain}/blog`,
-        language: 'tr',
         copyright: `© ${now.getFullYear()} ${siteConfig.legalName}`,
-        updated: posts[0]?.date ? new Date(posts[0].date) : now,
+        description: 'ACW İstanbul reklam ajansı blog yazıları.',
         feedLinks: { rss: `${siteConfig.domain}/blog/rss.xml` },
+        id: `${siteConfig.domain}/blog`,
+        language: 'tr',
+        link: `${siteConfig.domain}/blog`,
+        title: `${siteConfig.legalName} — Blog`,
+        updated: posts[0]?.date ? new Date(posts[0].date) : now,
     })
 
     for (const p of posts) {
         const url = `${siteConfig.domain}/blog/${p.slug}`
         feed.addItem({
-            title: p.title,
+            date: new Date(p.date),
+            description: p.description || p.excerpt || '',
             id: url,
             link: url,
-            description: p.description || p.excerpt || '',
-            date: new Date(p.date),
+            title: p.title,
         })
     }
 
     return new Response(feed.rss2(), {
         headers: {
-            'Content-Type': 'application/xml; charset=utf-8',
             'Cache-Control': 'public, max-age=3600',
+            'Content-Type': 'application/xml; charset=utf-8',
         },
     })
 }

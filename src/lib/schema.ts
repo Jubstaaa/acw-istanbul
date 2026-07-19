@@ -1,68 +1,76 @@
 import type { Locale } from '@/i18n/routing'
-import { siteConfig } from '@/lib/site-config'
 import { absoluteUrl } from '@/lib/seo'
+import { siteConfig } from '@/lib/site-config'
 
 const LOGO = `${siteConfig.domain}/media/images/logo.png`
-const sameAs = Object.values(siteConfig.socials).filter((v) => v.startsWith('http'))
+const sameAs = Object.values(siteConfig.socials).filter(v =>
+    v.startsWith('http')
+)
 
 const ORG_ID = `${siteConfig.domain}/#organization`
 const WEBSITE_ID = `${siteConfig.domain}/#website`
 
 export function organizationSchema() {
     return {
-        '@type': 'Organization',
         '@id': ORG_ID,
-        name: siteConfig.legalName,
-        alternateName: siteConfig.name,
-        url: siteConfig.domain,
-        logo: { '@type': 'ImageObject', url: LOGO },
-        foundingDate: String(siteConfig.foundedYear),
-        email: siteConfig.contact.email,
-        telephone: siteConfig.contact.phones[0],
+        '@type': 'Organization',
+        'alternateName': siteConfig.name,
+        'email': siteConfig.contact.email,
+        'foundingDate': String(siteConfig.foundedYear),
+        'logo': { '@type': 'ImageObject', 'url': LOGO },
+        'name': siteConfig.legalName,
         sameAs,
+        'telephone': siteConfig.contact.phones[0],
+        'url': siteConfig.domain,
     }
 }
 
 export function localBusinessSchema() {
     return {
-        '@type': 'ProfessionalService',
         '@id': `${siteConfig.domain}/#localbusiness`,
-        name: siteConfig.legalName,
-        image: LOGO,
-        url: siteConfig.domain,
-        telephone: siteConfig.contact.phones[0],
-        email: siteConfig.contact.email,
-        priceRange: '$$',
-        address: {
+        '@type': 'ProfessionalService',
+        'address': {
             '@type': 'PostalAddress',
-            streetAddress: siteConfig.contact.address,
-            addressLocality: 'İstanbul',
-            addressRegion: 'İstanbul',
-            addressCountry: 'TR',
+            'addressCountry': 'TR',
+            'addressLocality': 'İstanbul',
+            'addressRegion': 'İstanbul',
+            'streetAddress': siteConfig.contact.address,
         },
-        geo: {
+        'email': siteConfig.contact.email,
+        'geo': {
             '@type': 'GeoCoordinates',
-            latitude: siteConfig.contact.mapLat,
-            longitude: siteConfig.contact.mapLng,
+            'latitude': siteConfig.contact.mapLat,
+            'longitude': siteConfig.contact.mapLng,
         },
-        openingHoursSpecification: {
+        'image': LOGO,
+        'name': siteConfig.legalName,
+        'openingHoursSpecification': {
             '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-            opens: '09:00',
-            closes: '18:00',
+            'closes': '18:00',
+            'dayOfWeek': [
+                'Monday',
+                'Tuesday',
+                'Wednesday',
+                'Thursday',
+                'Friday',
+            ],
+            'opens': '09:00',
         },
+        'priceRange': '$$',
         sameAs,
+        'telephone': siteConfig.contact.phones[0],
+        'url': siteConfig.domain,
     }
 }
 
 export function websiteSchema(locale: Locale) {
     return {
-        '@type': 'WebSite',
         '@id': WEBSITE_ID,
-        url: siteConfig.domain,
-        name: siteConfig.name,
-        inLanguage: locale,
-        publisher: { '@id': ORG_ID },
+        '@type': 'WebSite',
+        'inLanguage': locale,
+        'name': siteConfig.name,
+        'publisher': { '@id': ORG_ID },
+        'url': siteConfig.domain,
     }
 }
 
@@ -70,7 +78,11 @@ export function websiteSchema(locale: Locale) {
 export function siteGraph(locale: Locale) {
     return {
         '@context': 'https://schema.org',
-        '@graph': [organizationSchema(), localBusinessSchema(), websiteSchema(locale)],
+        '@graph': [
+            organizationSchema(),
+            localBusinessSchema(),
+            websiteSchema(locale),
+        ],
     }
 }
 
@@ -83,23 +95,23 @@ export function breadcrumbSchema(locale: Locale, crumbs: Crumb[]) {
     return {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
-        itemListElement: crumbs.map((c, i) => ({
+        'itemListElement': crumbs.map((c, i) => ({
             '@type': 'ListItem',
-            position: i + 1,
-            name: c.name,
-            item: absoluteUrl(locale, c.path),
+            'item': absoluteUrl(locale, c.path),
+            'name': c.name,
+            'position': i + 1,
         })),
     }
 }
 
 interface ArticleInput {
-    title: string
-    description: string
-    slug: string
-    date: string
-    modified?: string
     cover?: string | null
+    date: string
+    description: string
     locale: Locale
+    modified?: string
+    slug: string
+    title: string
 }
 
 export function blogPostingSchema(post: ArticleInput) {
@@ -107,105 +119,115 @@ export function blogPostingSchema(post: ArticleInput) {
     return {
         '@context': 'https://schema.org',
         '@type': 'BlogPosting',
-        headline: post.title,
-        description: post.description,
-        datePublished: post.date,
-        dateModified: post.modified || post.date,
-        inLanguage: post.locale,
-        image: post.cover ? `${siteConfig.domain}${post.cover}` : LOGO,
-        author: { '@type': 'Organization', name: siteConfig.legalName, url: siteConfig.domain },
-        publisher: {
+        'author': {
             '@type': 'Organization',
-            name: siteConfig.legalName,
-            logo: { '@type': 'ImageObject', url: LOGO },
+            'name': siteConfig.legalName,
+            'url': siteConfig.domain,
         },
-        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+        'dateModified': post.modified || post.date,
+        'datePublished': post.date,
+        'description': post.description,
+        'headline': post.title,
+        'image': post.cover ? `${siteConfig.domain}${post.cover}` : LOGO,
+        'inLanguage': post.locale,
+        'mainEntityOfPage': { '@id': url, '@type': 'WebPage' },
+        'publisher': {
+            '@type': 'Organization',
+            'logo': { '@type': 'ImageObject', 'url': LOGO },
+            'name': siteConfig.legalName,
+        },
     }
 }
 
-export function serviceSchema(locale: Locale, opts: { name: string; description: string; slug: string }) {
+export function serviceSchema(
+    locale: Locale,
+    opts: { description: string; name: string; slug: string }
+) {
     return {
         '@context': 'https://schema.org',
         '@type': 'Service',
-        name: opts.name,
-        description: opts.description,
-        url: absoluteUrl(locale, `/${opts.slug}`),
-        serviceType: opts.name,
-        areaServed: { '@type': 'Country', name: 'Türkiye' },
-        provider: { '@id': ORG_ID },
+        'areaServed': { '@type': 'Country', 'name': 'Türkiye' },
+        'description': opts.description,
+        'name': opts.name,
+        'provider': { '@id': ORG_ID },
+        'serviceType': opts.name,
+        'url': absoluteUrl(locale, `/${opts.slug}`),
     }
 }
 
 export function videoSchema(opts: {
-    name: string
-    description: string
-    thumbnail: string
     contentUrl: string
+    description: string
+    name: string
+    thumbnail: string
     uploadDate: string
 }) {
     return {
         '@context': 'https://schema.org',
         '@type': 'VideoObject',
-        name: opts.name,
-        description: opts.description,
-        thumbnailUrl: `${siteConfig.domain}${opts.thumbnail}`,
-        contentUrl: `${siteConfig.domain}${opts.contentUrl}`,
-        uploadDate: opts.uploadDate,
-        publisher: { '@id': ORG_ID },
+        'contentUrl': `${siteConfig.domain}${opts.contentUrl}`,
+        'description': opts.description,
+        'name': opts.name,
+        'publisher': { '@id': ORG_ID },
+        'thumbnailUrl': `${siteConfig.domain}${opts.thumbnail}`,
+        'uploadDate': opts.uploadDate,
     }
 }
 
-export function blogListSchema(locale: Locale, posts: { title: string; slug: string }[]) {
+export function blogListSchema(
+    locale: Locale,
+    posts: { slug: string; title: string }[]
+) {
     return {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: locale === 'en' ? 'Blog' : 'Blog',
-        url: absoluteUrl(locale, '/blog'),
-        isPartOf: { '@id': WEBSITE_ID },
-        mainEntity: {
+        'isPartOf': { '@id': WEBSITE_ID },
+        'mainEntity': {
             '@type': 'ItemList',
-            itemListElement: posts.map((p, i) => ({
+            'itemListElement': posts.map((p, i) => ({
                 '@type': 'ListItem',
-                position: i + 1,
-                url: absoluteUrl(locale, `/blog/${p.slug}`),
-                name: p.title,
+                'name': p.title,
+                'position': i + 1,
+                'url': absoluteUrl(locale, `/blog/${p.slug}`),
             })),
         },
+        'name': locale === 'en' ? 'Blog' : 'Blog',
+        'url': absoluteUrl(locale, '/blog'),
     }
 }
 
 interface TeamMember {
     name: string
-    role: { tr: string; en: string }
     photo: string
+    role: { en: string; tr: string }
 }
 
 export function teamSchema(locale: Locale, members: TeamMember[]) {
     return {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
-        itemListElement: members.map((m, i) => ({
+        'itemListElement': members.map((m, i) => ({
             '@type': 'ListItem',
-            position: i + 1,
-            item: {
+            'item': {
                 '@type': 'Person',
-                name: m.name,
-                jobTitle: m.role[locale],
-                image: `${siteConfig.domain}${m.photo}`,
-                worksFor: { '@id': ORG_ID },
+                'image': `${siteConfig.domain}${m.photo}`,
+                'jobTitle': m.role[locale],
+                'name': m.name,
+                'worksFor': { '@id': ORG_ID },
             },
+            'position': i + 1,
         })),
     }
 }
 
-export function faqPageSchema(items: { q: string; a: string }[]) {
+export function faqPageSchema(items: { a: string; q: string }[]) {
     return {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: items.map((f) => ({
+        'mainEntity': items.map(f => ({
             '@type': 'Question',
-            name: f.q,
-            acceptedAnswer: { '@type': 'Answer', text: f.a },
+            'acceptedAnswer': { '@type': 'Answer', 'text': f.a },
+            'name': f.q,
         })),
     }
 }

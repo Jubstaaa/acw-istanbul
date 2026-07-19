@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { routing, type Locale } from '@/i18n/routing'
+
+import { type Locale, routing } from '@/i18n/routing'
 import { siteConfig } from '@/lib/site-config'
 
 // Builds a locale-prefixed relative path (as-needed: default locale has no prefix).
@@ -26,12 +27,15 @@ export function metaDescription(text: string, max = 155): string {
 }
 
 // canonical (self) + hreflang alternates for both locales + x-default.
-export function localizedAlternates(locale: Locale, path = '/'): Metadata['alternates'] {
+export function localizedAlternates(
+    locale: Locale,
+    path = '/'
+): Metadata['alternates'] {
     return {
         canonical: localizedPath(locale, path),
         languages: {
-            tr: localizedPath('tr', path),
-            en: localizedPath('en', path),
+            'en': localizedPath('en', path),
+            'tr': localizedPath('tr', path),
             'x-default': localizedPath('tr', path),
         },
     }
@@ -43,7 +47,7 @@ export function blogAlternates(path: string): Metadata['alternates'] {
     return {
         canonical: localizedPath('tr', path),
         languages: {
-            tr: localizedPath('tr', path),
+            'tr': localizedPath('tr', path),
             'x-default': localizedPath('tr', path),
         },
     }

@@ -1,22 +1,25 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+
 import { faXmark } from '@fortawesome/free-solid-svg-icons'
+import { AnimatePresence, motion } from 'framer-motion'
+
 import { FaIcon } from '@/components/ui/fa-icon'
 import type { Locale } from '@/i18n/routing'
+
 import { CareerForm } from './career-form'
 
 const copy = {
-    tr: {
-        title: 'İnsan Kaynakları',
-        intro: 'ACW İstanbul ailesine katılmak için formu eksiksiz doldurarak ve CV’nizi de ekleyerek başvuru yapabilirsiniz.',
-        close: 'Kapat',
-    },
     en: {
-        title: 'Careers',
-        intro: 'To join the ACW İstanbul family, fill in the form completely and attach your CV to apply.',
         close: 'Close',
+        intro: 'To join the ACW İstanbul family, fill in the form completely and attach your CV to apply.',
+        title: 'Careers',
+    },
+    tr: {
+        close: 'Kapat',
+        intro: 'ACW İstanbul ailesine katılmak için formu eksiksiz doldurarak ve CV’nizi de ekleyerek başvuru yapabilirsiniz.',
+        title: 'İnsan Kaynakları',
     },
 }
 
@@ -30,7 +33,9 @@ export function CareerModal({ locale }: { locale: Locale }) {
 
     useEffect(() => {
         const onClick = (e: MouseEvent) => {
-            const trigger = (e.target as HTMLElement)?.closest?.('[data-modal="insan-kaynaklari"]')
+            const trigger = (e.target as HTMLElement)?.closest?.(
+                '[data-modal="insan-kaynaklari"]'
+            )
             if (trigger) {
                 e.preventDefault()
                 setOpen(true)
@@ -60,28 +65,30 @@ export function CareerModal({ locale }: { locale: Locale }) {
         <AnimatePresence>
             {open && (
                 <motion.div
-                    className="fixed inset-0 z-[9999] flex items-start justify-center overflow-y-auto bg-black/70 p-4 py-10"
-                    initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
+                    className="fixed inset-0 z-[9999] flex items-start justify-center overflow-y-auto bg-black/70 p-4 py-10"
                     exit={{ opacity: 0 }}
-                    onClick={(e) => e.target === e.currentTarget && close()}
-                >
+                    initial={{ opacity: 0 }}
+                    onClick={e => e.target === e.currentTarget && close()}>
                     <motion.div
-                        className="relative w-full max-w-2xl rounded-[20px] bg-white p-6 md:p-10"
-                        initial={{ scale: 0.95, y: 20 }}
                         animate={{ scale: 1, y: 0 }}
+                        className="relative w-full max-w-2xl rounded-[20px] bg-white p-6 md:p-10"
                         exit={{ scale: 0.95, y: 20 }}
-                        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                    >
+                        initial={{ scale: 0.95, y: 20 }}
+                        transition={{
+                            duration: 0.25,
+                            ease: [0.16, 1, 0.3, 1],
+                        }}>
                         <div className="mb-4 flex items-start justify-between gap-4">
-                            <h2 className="text-2xl font-extrabold text-[#444]">{t.title}</h2>
+                            <h2 className="text-2xl font-extrabold text-[#444]">
+                                {t.title}
+                            </h2>
                             <button
-                                type="button"
-                                onClick={close}
                                 aria-label={t.close}
                                 className="text-ink-500 hover:text-ink-900 -mt-1 shrink-0 transition-colors"
-                            >
-                                <FaIcon icon={faXmark} className="size-6" />
+                                type="button"
+                                onClick={close}>
+                                <FaIcon className="size-6" icon={faXmark} />
                             </button>
                         </div>
                         <p className="mb-6 text-[#444] md:text-lg">{t.intro}</p>

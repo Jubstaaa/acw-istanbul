@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+
 import type { Locale } from '@/i18n/routing'
 import { cn } from '@/lib/utils'
 
@@ -56,17 +57,23 @@ export function MusicToggle({ locale }: { locale: Locale }) {
         // Browsers only unlock audio on a real gesture (click/tap/key — NOT scroll),
         // so keep listening until a play() actually succeeds.
         const events = ['pointerdown', 'touchstart', 'keydown'] as const
-        const remove = () => events.forEach((e) => window.removeEventListener(e, tryStart))
+        const remove = () =>
+            events.forEach(e => window.removeEventListener(e, tryStart))
         const tryStart = () => {
             if (optedOut() || !audio.paused) {
                 remove()
                 return
             }
-            audio.play().then(remove).catch(() => {})
+            audio
+                .play()
+                .then(remove)
+                .catch(() => {})
         }
 
         if (audio.paused && !optedOut()) {
-            events.forEach((e) => window.addEventListener(e, tryStart, { passive: true }))
+            events.forEach(e =>
+                window.addEventListener(e, tryStart, { passive: true })
+            )
         }
 
         // Only detach listeners on unmount — never pause the shared audio, or
@@ -96,17 +103,21 @@ export function MusicToggle({ locale }: { locale: Locale }) {
 
     return (
         <button
-            onClick={toggle}
             aria-label={label}
             aria-pressed={playing}
-            title={label}
             className="flex h-[30px] w-[26px] items-end justify-between"
-        >
-            {[0, 1, 2, 3].map((n) => (
+            title={label}
+            onClick={toggle}>
+            {[0, 1, 2, 3].map(n => (
                 <span
                     key={n}
-                    className={cn('w-[2px] bg-white', playing ? 'animate-eq' : 'h-[3px]')}
-                    style={playing ? { animationDelay: `${n * 0.15}s` } : undefined}
+                    className={cn(
+                        'w-[2px] bg-white',
+                        playing ? 'animate-eq' : 'h-[3px]'
+                    )}
+                    style={
+                        playing ? { animationDelay: `${n * 0.15}s` } : undefined
+                    }
                 />
             ))}
         </button>

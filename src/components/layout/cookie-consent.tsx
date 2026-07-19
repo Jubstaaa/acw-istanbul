@@ -1,19 +1,20 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+
+import { Button } from '@/components/ui/button'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
-import { Button } from '@/components/ui/button'
 
 const KEY = 'acw-cookie-consent'
 
 const t = {
+    accept: { en: 'Got it', tr: 'Tamam' },
     message: {
-        tr: 'Sitemizden en iyi şekilde faydalanabilmeniz için çerezler kullanılmaktadır. Bu siteye giriş yaparak çerez kullanımını kabul etmiş sayılıyorsunuz.',
         en: 'We use cookies to give you the best experience on our site. By entering this site you accept the use of cookies.',
+        tr: 'Sitemizden en iyi şekilde faydalanabilmeniz için çerezler kullanılmaktadır. Bu siteye giriş yaparak çerez kullanımını kabul etmiş sayılıyorsunuz.',
     },
-    more: { tr: 'Daha fazla bilgi', en: 'Learn more' },
-    accept: { tr: 'Tamam', en: 'Got it' },
+    more: { en: 'Learn more', tr: 'Daha fazla bilgi' },
 }
 
 export function CookieConsent({ locale }: { locale: Locale }) {
@@ -38,15 +39,16 @@ export function CookieConsent({ locale }: { locale: Locale }) {
             <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 sm:flex-row">
                 <p className="flex-1 leading-relaxed">
                     {t.message[locale]}{' '}
-                    <Link href="/gizlilik-politikasi" className="underline hover:no-underline">
+                    <Link
+                        className="underline hover:no-underline"
+                        href="/gizlilik-politikasi">
                         {t.more[locale]}
                     </Link>
                 </p>
                 <Button
-                    onClick={accept}
-                    size="sm"
                     className="shrink-0 rounded-md bg-[#2b6000] text-white hover:bg-[#234f00] focus-visible:outline-[#2b6000]"
-                >
+                    size="sm"
+                    onClick={accept}>
                     {t.accept[locale]}
                 </Button>
             </div>

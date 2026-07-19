@@ -1,13 +1,13 @@
+import references from '@/content/references.json'
+import teamData from '@/content/team.json'
+import { getAllPosts, type PostSearchResult } from '@/lib/blog'
 import { content } from '@/lib/content'
 import { services, siteConfig } from '@/lib/site-config'
-import references from '@/content/references.json'
-import { getAllPosts, type PostSearchResult } from '@/lib/blog'
-import teamData from '@/content/team.json'
 
 interface TeamMember {
-    name: string
-    role: { tr: string; en: string }
     code: string
+    name: string
+    role: { en: string; tr: string }
 }
 
 let cache: string | null = null
@@ -16,24 +16,31 @@ let cache: string | null = null
 export async function getKnowledgeBase(): Promise<string> {
     if (cache) return cache
 
-    const team = (teamData as TeamMember[]).map((m) => `- ${m.name} — ${m.role.tr} (${m.code})`).join('\n')
+    const team = (teamData as TeamMember[])
+        .map(m => `- ${m.name} — ${m.role.tr} (${m.code})`)
+        .join('\n')
 
     const serviceLines = services
-        .map((s) => {
-            const c = content.services.find((x) => x.slug === s.slug)
-            const intro = (c?.intro?.tr || '').replace(/\s+/g, ' ').slice(0, 400)
+        .map(s => {
+            const c = content.services.find(x => x.slug === s.slug)
+            const intro = (c?.intro?.tr || '')
+                .replace(/\s+/g, ' ')
+                .slice(0, 400)
             return `- ${s.title.tr} (URL: /${s.slug})${intro ? `: ${intro}` : ''}`
         })
         .join('\n')
 
     const faq = content.faq
-        .map((f) => `S: ${f.q.tr.replace(/^\s*\d+[.)]\s*/, '')}\nC: ${f.a.tr}`)
+        .map(f => `S: ${f.q.tr.replace(/^\s*\d+[.)]\s*/, '')}\nC: ${f.a.tr}`)
         .join('\n\n')
 
-    const refs = references.map((r) => r.name).join(', ')
+    const refs = references.map(r => r.name).join(', ')
 
     const posts = (await getAllPosts())
-        .map((p) => `- "${p.title}" [${p.categoryNames.join(', ')}] URL: /blog/${p.slug}`)
+        .map(
+            p =>
+                `- "${p.title}" [${p.categoryNames.join(', ')}] URL: /blog/${p.slug}`
+        )
         .join('\n')
 
     cache = `
@@ -79,10 +86,12 @@ ${posts}
     return cache
 }
 
-export async function buildChatSystemPrompt(relevantPosts: PostSearchResult[] = []): Promise<string> {
+export async function buildChatSystemPrompt(
+    relevantPosts: PostSearchResult[] = []
+): Promise<string> {
     const blogContext = relevantPosts.length
         ? `\n\n## SORUYLA İLGİLİ BLOG YAZILARI (tam içerik — cevaplarken bunları kullan ve URL'sini ver)\n${relevantPosts
-              .map((p) => `### ${p.title} (URL: /blog/${p.slug})\n${p.text}`)
+              .map(p => `### ${p.title} (URL: /blog/${p.slug})\n${p.text}`)
               .join('\n\n')}`
         : ''
 

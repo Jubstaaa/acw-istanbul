@@ -1,5 +1,11 @@
-import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, CollectionConfig } from 'payload'
 import { revalidatePath, revalidateTag } from 'next/cache'
+
+import type {
+    CollectionAfterChangeHook,
+    CollectionAfterDeleteHook,
+    CollectionConfig,
+} from 'payload'
+
 import { POSTS_TAG } from '@/lib/blog-cache'
 
 // On-demand ISR: pages are fully static and only regenerate when content changes.
@@ -34,29 +40,47 @@ const afterDelete: CollectionAfterDeleteHook = ({ doc }) => {
 }
 
 export const Posts: CollectionConfig = {
-    hooks: { afterChange: [afterChange], afterDelete: [afterDelete] },
-    slug: 'posts',
-    admin: {
-        useAsTitle: 'title',
-        defaultColumns: ['title', 'slug', 'publishedAt', '_status'],
-    },
     // Public REST/GraphQL locked to authenticated users; the site reads via the
     // Local API (overrideAccess) so rendering is unaffected.
     access: { read: ({ req }) => Boolean(req.user) },
-    versions: { drafts: true },
+    admin: {
+        defaultColumns: ['title', 'slug', 'publishedAt', '_status'],
+        useAsTitle: 'title',
+    },
     fields: [
-        { name: 'title', type: 'text', required: true },
-        { name: 'slug', type: 'text', required: true, unique: true, index: true },
+        { name: 'title', required: true, type: 'text' },
         {
+            index: true,
+            name: 'slug',
+            required: true,
+            type: 'text',
+            unique: true,
+        },
+        {
+            admin: {
+                date: { pickerAppearance: 'dayAndTime' },
+                position: 'sidebar',
+            },
             name: 'publishedAt',
             type: 'date',
-            admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime' } },
         },
         { name: 'excerpt', type: 'textarea' },
-        { name: 'description', type: 'textarea', admin: { description: 'SEO meta açıklaması' } },
-        { name: 'cover', type: 'upload', relationTo: 'media' },
-        { name: 'categories', type: 'relationship', relationTo: 'categories', hasMany: true },
-        { name: 'tags', type: 'text', hasMany: true },
+        {
+            admin: { description: 'SEO meta açıklaması' },
+            name: 'description',
+            type: 'textarea',
+        },
+        { name: 'cover', relationTo: 'media', type: 'upload' },
+        {
+            hasMany: true,
+            name: 'categories',
+            relationTo: 'categories',
+            type: 'relationship',
+        },
+        { hasMany: true, name: 'tags', type: 'text' },
         { name: 'content', type: 'richText' },
     ],
+    hooks: { afterChange: [afterChange], afterDelete: [afterDelete] },
+    slug: 'posts',
+    versions: { drafts: true },
 }

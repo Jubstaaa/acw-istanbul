@@ -1,30 +1,44 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+
 import { AnimatePresence, motion } from 'framer-motion'
+
 import { Link, usePathname } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
-import { findNav, homeLink, mainNav, moreNav, presentationPdf, services } from '@/lib/site-config'
+import {
+    findNav,
+    homeLink,
+    mainNav,
+    moreNav,
+    presentationPdf,
+    services,
+} from '@/lib/site-config'
 import type { NavItem } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
+
 import { InnerHeader } from './inner-header'
 import { MusicToggle } from './music-toggle'
 
-const menuLabel = { tr: 'Menü', en: 'Menu' }
-const closeLabel = { tr: 'Menüyü kapat', en: 'Close menu' }
-const btHizmetleri = services.find((s) => s.slug === 'bt-hizmetleri')!
+const menuLabel = { en: 'Menu', tr: 'Menü' }
+const closeLabel = { en: 'Close menu', tr: 'Menüyü kapat' }
+const btHizmetleri = services.find(s => s.slug === 'bt-hizmetleri')!
 const allNav = [...mainNav, ...moreNav]
 
 // Exact order from the legacy #menu list (see AGENTS.md task-2 brief).
 // İnsan Kaynakları opens the site-wide modal on click (no page, no URL change).
-const slideLinks: (NavItem & { external?: boolean; modal?: string; bold?: boolean })[] = [
+const slideLinks: (NavItem & {
+    bold?: boolean
+    external?: boolean
+    modal?: string
+})[] = [
     homeLink,
     findNav(allNav, '/ekip'),
     findNav(allNav, '/hakkimizda'),
     findNav(allNav, '/neler-yapiyoruz'),
     findNav(allNav, '/referanslar'),
     findNav(allNav, '/iletisim'),
-    { ...presentationPdf, external: true, bold: true },
+    { ...presentationPdf, bold: true, external: true },
     { ...findNav(allNav, '/insan-kaynaklari'), modal: 'insan-kaynaklari' },
     { href: `/${btHizmetleri.slug}`, label: btHizmetleri.title },
     findNav(allNav, '/sikca-sorulan-sorular'),
@@ -81,51 +95,59 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 className={cn(
                     'fixed top-2.5 right-5 z-[100] flex items-center gap-5',
                     controlText
-                )}
-            >
+                )}>
                 <li>
                     <MusicToggle locale={locale} />
                 </li>
                 <li className="flex items-center text-base font-bold uppercase">
                     <Link
-                        href={pathname}
-                        locale="tr"
                         replace
                         aria-current={locale === 'tr' ? 'true' : undefined}
-                        className={cn(locale === 'tr' ? 'font-bold' : 'font-normal opacity-80')}
-                    >
+                        href={pathname}
+                        locale="tr"
+                        className={cn(
+                            locale === 'tr'
+                                ? 'font-bold'
+                                : 'font-normal opacity-80'
+                        )}>
                         TR
                     </Link>
                     <span className="px-1 font-normal">/</span>
                     <Link
-                        href={pathname}
-                        locale="en"
                         replace
                         aria-current={locale === 'en' ? 'true' : undefined}
-                        className={cn(locale === 'en' ? 'font-bold' : 'font-normal opacity-80')}
-                    >
+                        href={pathname}
+                        locale="en"
+                        className={cn(
+                            locale === 'en'
+                                ? 'font-bold'
+                                : 'font-normal opacity-80'
+                        )}>
                         EN
                     </Link>
                 </li>
             </ul>
 
             <button
-                onClick={() => setOpen((v) => !v)}
-                aria-expanded={open}
                 aria-controls="acw-slide-menu"
+                aria-expanded={open}
                 aria-label={open ? closeLabel[locale] : menuLabel[locale]}
                 className={cn(
                     'fixed top-[50px] right-5 z-[90] h-8 w-[33px] transition-opacity duration-300',
-                    scrolled || open ? 'opacity-100' : 'pointer-events-none opacity-0'
+                    scrolled || open
+                        ? 'opacity-100'
+                        : 'pointer-events-none opacity-0'
                 )}
-            >
+                onClick={() => setOpen(v => !v)}>
                 {/* 3 bars all centered on the button's mid-line, offset ±8px into a
                     hamburger; on open they collapse to center and rotate ±45° around
                     their own center → a clean, symmetric X. */}
                 <span
                     className={cn(
                         'absolute inset-x-0 top-1/2 -mt-0.5 h-1 rounded-sm transition-all duration-500',
-                        open ? 'rotate-45 bg-ink-900' : '-translate-y-[8px] bg-[#cdcdcd]'
+                        open
+                            ? 'bg-ink-900 rotate-45'
+                            : '-translate-y-[8px] bg-[#cdcdcd]'
                     )}
                 />
                 <span
@@ -137,7 +159,9 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 <span
                     className={cn(
                         'absolute inset-x-0 top-1/2 -mt-0.5 h-1 rounded-sm transition-all duration-500',
-                        open ? '-rotate-45 bg-ink-900' : 'translate-y-[8px] bg-[#cdcdcd]'
+                        open
+                            ? 'bg-ink-900 -rotate-45'
+                            : 'translate-y-[8px] bg-[#cdcdcd]'
                     )}
                 />
             </button>
@@ -145,12 +169,12 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             <AnimatePresence>
                 {open && (
                     <motion.button
-                        aria-label={closeLabel[locale]}
-                        onClick={() => setOpen(false)}
-                        className="fixed inset-0 z-[70] cursor-default"
-                        initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
+                        aria-label={closeLabel[locale]}
+                        className="fixed inset-0 z-[70] cursor-default"
                         exit={{ opacity: 0 }}
+                        initial={{ opacity: 0 }}
+                        onClick={() => setOpen(false)}
                     />
                 )}
             </AnimatePresence>
@@ -158,46 +182,45 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             <AnimatePresence>
                 {open && (
                     <motion.nav
-                        id="acw-slide-menu"
+                        animate={{ x: 0 }}
                         aria-label={menuLabel[locale]}
                         className="fixed inset-y-0 right-0 z-[80] flex w-[260px] flex-col gap-1 overflow-y-auto bg-[#ddbe02] px-[50px] pt-[120px] pb-[50px]"
-                        initial={{ x: '100%' }}
-                        animate={{ x: 0 }}
                         exit={{ x: '100%' }}
-                        transition={{ duration: 0.5, ease: [0.77, 0.2, 0.05, 1] }}
-                    >
-                        {slideLinks.map((item) =>
+                        id="acw-slide-menu"
+                        initial={{ x: '100%' }}
+                        transition={{
+                            duration: 0.5,
+                            ease: [0.77, 0.2, 0.05, 1],
+                        }}>
+                        {slideLinks.map(item =>
                             item.modal ? (
                                 <button
                                     key={item.href}
-                                    type="button"
-                                    data-modal={item.modal}
-                                    onClick={() => setOpen(false)}
                                     className="py-1.5 text-left text-base text-[#101417]/75 uppercase hover:text-[#101417] hover:underline"
-                                >
+                                    data-modal={item.modal}
+                                    type="button"
+                                    onClick={() => setOpen(false)}>
                                     {item.label[locale]}
                                 </button>
                             ) : item.external ? (
                                 <a
                                     key={item.href}
                                     href={item.href}
-                                    target="_blank"
                                     rel="noopener noreferrer"
-                                    onClick={() => setOpen(false)}
+                                    target="_blank"
                                     className={cn(
                                         'py-1.5 text-base text-[#101417]/75 uppercase hover:text-[#101417] hover:underline',
                                         item.bold && 'font-bold'
                                     )}
-                                >
+                                    onClick={() => setOpen(false)}>
                                     {item.label[locale]}
                                 </a>
                             ) : (
                                 <Link
                                     key={item.href}
-                                    href={item.href}
-                                    onClick={() => setOpen(false)}
                                     className="py-1.5 text-base text-[#101417]/75 uppercase hover:text-[#101417] hover:underline"
-                                >
+                                    href={item.href}
+                                    onClick={() => setOpen(false)}>
                                     {item.label[locale]}
                                 </Link>
                             )

@@ -1,8 +1,11 @@
 import { unstable_cache } from 'next/cache'
-import { getPayload } from 'payload'
-import config from '@payload-config'
-import { convertLexicalToPlaintext } from '@payloadcms/richtext-lexical/plaintext'
+
 import type { DefaultTypedEditorState } from '@payloadcms/richtext-lexical'
+import { convertLexicalToPlaintext } from '@payloadcms/richtext-lexical/plaintext'
+import { getPayload } from 'payload'
+
+import config from '@payload-config'
+
 import { POSTS_TAG } from './blog-cache'
 
 // Payload doc shapes we rely on (generated types are skipped — see AGENTS notes).
@@ -10,42 +13,42 @@ interface MediaDoc {
     url?: string | null
 }
 interface CategoryDoc {
-    slug: string
-    name: string
     description?: string | null
+    name: string
+    slug: string
 }
 interface PostDoc {
-    slug: string
-    title: string
-    publishedAt?: string | null
-    createdAt: string
-    updatedAt: string
-    excerpt?: string | null
-    description?: string | null
-    tags?: string[] | null
-    cover?: MediaDoc | string | null
     categories?: (CategoryDoc | string)[] | null
     content: DefaultTypedEditorState
+    cover?: MediaDoc | string | null
+    createdAt: string
+    description?: string | null
+    excerpt?: string | null
+    publishedAt?: string | null
+    slug: string
+    tags?: string[] | null
+    title: string
+    updatedAt: string
 }
 
 export interface Category {
-    slug: string
-    name: string
     count: number
     description: string
+    name: string
+    slug: string
 }
 
 export interface PostMeta {
-    title: string
-    slug: string
-    date: string
-    modified?: string
-    excerpt: string
-    description: string
     categories: string[]
     categoryNames: string[]
-    tags: string[]
     cover: string | null
+    date: string
+    description: string
+    excerpt: string
+    modified?: string
+    slug: string
+    tags: string[]
+    title: string
 }
 
 export interface Post extends PostMeta {
@@ -76,18 +79,18 @@ function mediaPath(cover: MediaDoc | string | null | undefined): string | null {
 function toMeta(doc: PostDoc): PostMeta {
     const cats = Array.isArray(doc.categories) ? doc.categories : []
     return {
-        title: doc.title,
-        slug: doc.slug,
-        date: doc.publishedAt ?? doc.createdAt,
-        modified: doc.updatedAt,
-        excerpt: doc.excerpt ?? '',
-        description: doc.description ?? '',
-        categories: cats.map((c) => (typeof c === 'object' ? c.slug : c)),
+        categories: cats.map(c => (typeof c === 'object' ? c.slug : c)),
         categoryNames: cats
-            .map((c) => (typeof c === 'object' ? c.name : ''))
+            .map(c => (typeof c === 'object' ? c.name : ''))
             .filter((n): n is string => Boolean(n)),
-        tags: doc.tags ?? [],
         cover: mediaPath(doc.cover),
+        date: doc.publishedAt ?? doc.createdAt,
+        description: doc.description ?? '',
+        excerpt: doc.excerpt ?? '',
+        modified: doc.updatedAt,
+        slug: doc.slug,
+        tags: doc.tags ?? [],
+        title: doc.title,
     }
 }
 
@@ -95,19 +98,23 @@ async function allDocs(depth: number): Promise<PostDoc[]> {
     const payload = await db()
     const res = await payload.find({
         collection: 'posts',
-        where: { _status: { equals: 'published' } },
         depth,
         limit: 1000,
         pagination: false,
         sort: '-publishedAt',
+        where: { _status: { equals: 'published' } },
     })
     return res.docs as unknown as PostDoc[]
 }
 
 // Cached once and reused across requests; invalidated via revalidateTag(POSTS_TAG).
-const loadAllMeta = unstable_cache(async () => (await allDocs(1)).map(toMeta), ['blog-all-meta'], {
-    tags: [POSTS_TAG],
-})
+const loadAllMeta = unstable_cache(
+    async () => (await allDocs(1)).map(toMeta),
+    ['blog-all-meta'],
+    {
+        tags: [POSTS_TAG],
+    }
+)
 
 export async function getAllPosts(): Promise<PostMeta[]> {
     return loadAllMeta()
@@ -117,48 +124,50 @@ export async function getAllPosts(): Promise<PostMeta[]> {
 export const POSTS_PER_PAGE = 10
 
 export interface PostsPage {
-    posts: PostMeta[]
     page: number
-    totalPages: number
+    posts: PostMeta[]
     totalDocs: number
+    totalPages: number
 }
 
 async function loadPostsPage(page: number): Promise<PostsPage> {
     const payload = await db()
     const res = await payload.find({
         collection: 'posts',
-        where: { _status: { equals: 'published' } },
         depth: 1,
         limit: POSTS_PER_PAGE,
         page,
         sort: '-publishedAt',
+        where: { _status: { equals: 'published' } },
     })
     return {
-        posts: (res.docs as unknown as PostDoc[]).map(toMeta),
         page: res.page ?? page,
-        totalPages: res.totalPages,
+        posts: (res.docs as unknown as PostDoc[]).map(toMeta),
         totalDocs: res.totalDocs,
+        totalPages: res.totalPages,
     }
 }
 
 // Cached per page; invalidated via revalidateTag(POSTS_TAG).
-const cachedPostsPage = unstable_cache(loadPostsPage, ['blog-posts-page'], { tags: [POSTS_TAG] })
+const cachedPostsPage = unstable_cache(loadPostsPage, ['blog-posts-page'], {
+    tags: [POSTS_TAG],
+})
 
 export async function getPostsPage(page: number): Promise<PostsPage> {
     return cachedPostsPage(page)
 }
 
 export async function getPostSlugs(): Promise<string[]> {
-    return (await loadAllMeta()).map((p) => p.slug)
+    return (await loadAllMeta()).map(p => p.slug)
 }
 
 export async function getPost(slug: string): Promise<Post | undefined> {
     const payload = await db()
     const res = await payload.find({
         collection: 'posts',
-        where: { slug: { equals: slug }, _status: { equals: 'published' } },
         depth: 1,
         limit: 1,
+        where: { _status: { equals: 'published' }, slug: { equals: slug } },
     })
     const doc = res.docs[0] as unknown as PostDoc | undefined
     if (!doc) return undefined
@@ -175,12 +184,19 @@ export interface SearchIndexEntry extends PostMeta {
 
 export async function getSearchIndex(): Promise<SearchIndexEntry[]> {
     const [all, docs] = await Promise.all([getAllPosts(), loadSearchDocs()])
-    const bodyBySlug = new Map(docs.map((d) => [d.slug, d.body]))
-    return all.map((p) => ({ ...p, body: (bodyBySlug.get(p.slug) ?? '').slice(0, 2000) }))
+    const bodyBySlug = new Map(docs.map(d => [d.slug, d.body]))
+    return all.map(p => ({
+        ...p,
+        body: (bodyBySlug.get(p.slug) ?? '').slice(0, 2000),
+    }))
 }
 
-export async function getPostsByCategory(categorySlug: string): Promise<PostMeta[]> {
-    return (await getAllPosts()).filter((p) => p.categories.includes(categorySlug))
+export async function getPostsByCategory(
+    categorySlug: string
+): Promise<PostMeta[]> {
+    return (await getAllPosts()).filter(p =>
+        p.categories.includes(categorySlug)
+    )
 }
 
 // Tags are stored as raw names (no Payload slug), so derive a URL slug on the
@@ -200,12 +216,16 @@ export function slugifyTag(name: string): string {
 }
 
 export async function getPostsByTag(tagSlug: string): Promise<PostMeta[]> {
-    return (await getAllPosts()).filter((p) => p.tags.some((t) => slugifyTag(t) === tagSlug))
+    return (await getAllPosts()).filter(p =>
+        p.tags.some(t => slugifyTag(t) === tagSlug)
+    )
 }
 
-export async function getTagBySlug(tagSlug: string): Promise<string | undefined> {
+export async function getTagBySlug(
+    tagSlug: string
+): Promise<string | undefined> {
     for (const p of await getAllPosts()) {
-        const match = p.tags.find((t) => slugifyTag(t) === tagSlug)
+        const match = p.tags.find(t => slugifyTag(t) === tagSlug)
         if (match) return match
     }
     return undefined
@@ -213,15 +233,16 @@ export async function getTagBySlug(tagSlug: string): Promise<string | undefined>
 
 export async function getAllTagSlugs(): Promise<string[]> {
     const set = new Set<string>()
-    for (const p of await getAllPosts()) for (const t of p.tags) set.add(slugifyTag(t))
+    for (const p of await getAllPosts())
+        for (const t of p.tags) set.add(slugifyTag(t))
     return Array.from(set)
 }
 
 export interface CategoryPostsPage {
-    posts: PostMeta[]
     page: number
-    totalPages: number
+    posts: PostMeta[]
     totalDocs: number
+    totalPages: number
 }
 
 // Paged variant of getPostsByCategory, mirroring getPostsPage's shape so the
@@ -234,21 +255,29 @@ export async function getPostsByCategoryPage(
     const totalDocs = all.length
     const totalPages = Math.max(1, Math.ceil(totalDocs / POSTS_PER_PAGE))
     const posts = all.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE)
-    return { posts, page, totalPages, totalDocs }
+    return { page, posts, totalDocs, totalPages }
 }
 
-export async function getRelatedPosts(slug: string, limit = 3): Promise<PostMeta[]> {
+export async function getRelatedPosts(
+    slug: string,
+    limit = 3
+): Promise<PostMeta[]> {
     const [current, all] = await Promise.all([getPost(slug), getAllPosts()])
     if (!current) return []
     return all
-        .filter((p) => p.slug !== slug)
-        .map((p) => ({
+        .filter(p => p.slug !== slug)
+        .map(p => ({
             post: p,
-            score: p.categories.filter((c) => current.categories.includes(c)).length,
+            score: p.categories.filter(c => current.categories.includes(c))
+                .length,
         }))
-        .sort((a, b) => b.score - a.score || +new Date(b.post.date) - +new Date(a.post.date))
+        .sort(
+            (a, b) =>
+                b.score - a.score ||
+                +new Date(b.post.date) - +new Date(a.post.date)
+        )
         .slice(0, limit)
-        .map((s) => s.post)
+        .map(s => s.post)
 }
 
 // Sidebar "SON YAZILARIMIZ" widget — reuses the already-cached all-posts list.
@@ -257,8 +286,8 @@ export async function getRecentPosts(limit = 5): Promise<PostMeta[]> {
 }
 
 export interface TagCount {
-    tag: string
     count: number
+    tag: string
 }
 
 // Sidebar "ETİKET BULUTU" widget — aggregated from real post tags (no fabricated data).
@@ -272,7 +301,7 @@ export async function getTagCloud(limit = 40): Promise<TagCount[]> {
             counts.set(tag, (counts.get(tag) ?? 0) + 1)
         }
     }
-    return Array.from(counts, ([tag, count]) => ({ tag, count }))
+    return Array.from(counts, ([tag, count]) => ({ count, tag }))
         .sort((a, b) => b.count - a.count)
         .slice(0, limit)
         .sort((a, b) => a.tag.localeCompare(b.tag, 'tr'))
@@ -281,17 +310,21 @@ export async function getTagCloud(limit = 40): Promise<TagCount[]> {
 export async function getCategoriesWithCounts(): Promise<Category[]> {
     const payload = await db()
     const [cats, posts] = await Promise.all([
-        payload.find({ collection: 'categories', limit: 1000, pagination: false }),
+        payload.find({
+            collection: 'categories',
+            limit: 1000,
+            pagination: false,
+        }),
         getAllPosts(),
     ])
     return (cats.docs as unknown as CategoryDoc[])
-        .map((c) => ({
-            slug: c.slug,
-            name: c.name,
+        .map(c => ({
+            count: posts.filter(p => p.categories.includes(c.slug)).length,
             description: c.description ?? '',
-            count: posts.filter((p) => p.categories.includes(c.slug)).length,
+            name: c.name,
+            slug: c.slug,
         }))
-        .filter((c) => c.count > 0)
+        .filter(c => c.count > 0)
         .sort((a, b) => a.name.localeCompare(b.name, 'tr'))
 }
 
@@ -304,15 +337,20 @@ export async function searchPostsList(query: string): Promise<PostMeta[]> {
     // excerpt, tags and category names, and require every search term to appear.
     const terms = q.split(/\s+/).filter(Boolean)
     const [all, docs] = await Promise.all([getAllPosts(), loadSearchDocs()])
-    const bodyBySlug = new Map(docs.map((d) => [d.slug, d.body]))
+    const bodyBySlug = new Map(docs.map(d => [d.slug, d.body]))
     // Score each post so the most relevant surface first: title hits weigh most,
     // then tags/categories, then description/excerpt, then body. Every term must
     // land somewhere (AND match) for the post to appear at all.
     return all
-        .map((p) => {
+        .map(p => {
             const title = p.title.toLocaleLowerCase('tr')
-            const meta = [...(p.tags ?? []), ...(p.categoryNames ?? [])].join(' ').toLocaleLowerCase('tr')
-            const desc = `${p.description ?? ''} ${p.excerpt ?? ''}`.toLocaleLowerCase('tr')
+            const meta = [...(p.tags ?? []), ...(p.categoryNames ?? [])]
+                .join(' ')
+                .toLocaleLowerCase('tr')
+            const desc =
+                `${p.description ?? ''} ${p.excerpt ?? ''}`.toLocaleLowerCase(
+                    'tr'
+                )
             const body = (bodyBySlug.get(p.slug) ?? '').toLocaleLowerCase('tr')
             let score = 0
             let allMatch = true
@@ -325,23 +363,29 @@ export async function searchPostsList(query: string): Promise<PostMeta[]> {
                 if (s === 0) allMatch = false
                 score += s
             }
-            return { post: p, score, allMatch }
+            return { allMatch, post: p, score }
         })
-        .filter((x) => x.allMatch)
+        .filter(x => x.allMatch)
         .sort((a, b) => b.score - a.score)
-        .map((x) => x.post)
+        .map(x => x.post)
 }
 
 // Blog list hero — old theme's `#category-random-carousel` picked one random post
 // per category on every request. We render statically, so instead we pick the
 // newest covered post per category (real content, deterministic across builds).
 export async function getFeaturedByCategory(): Promise<PostMeta[]> {
-    const [categories, posts] = await Promise.all([getCategoriesWithCounts(), getAllPosts()])
+    const [categories, posts] = await Promise.all([
+        getCategoriesWithCounts(),
+        getAllPosts(),
+    ])
     const used = new Set<string>()
     const featured: PostMeta[] = []
     for (const category of categories) {
         const post = posts.find(
-            (p) => p.cover && p.categories.includes(category.slug) && !used.has(p.slug)
+            p =>
+                p.cover &&
+                p.categories.includes(category.slug) &&
+                !used.has(p.slug)
         )
         if (post) {
             used.add(post.slug)
@@ -352,36 +396,39 @@ export async function getFeaturedByCategory(): Promise<PostMeta[]> {
 }
 
 export interface PostSearchResult {
-    title: string
     slug: string
     text: string
+    title: string
 }
 
 // Plaintext bodies precomputed once and cached; invalidated via revalidateTag(POSTS_TAG).
 const loadSearchDocs = unstable_cache(
     async () =>
-        (await allDocs(1)).map((d) => ({
-            slug: d.slug,
-            title: d.title,
-            tags: (d.tags ?? []).join(' '),
-            excerpt: d.excerpt ?? '',
+        (await allDocs(1)).map(d => ({
             body: plaintext(d.content),
+            excerpt: d.excerpt ?? '',
+            slug: d.slug,
+            tags: (d.tags ?? []).join(' '),
+            title: d.title,
         })),
     ['blog-search-docs'],
-    { tags: [POSTS_TAG] },
+    { tags: [POSTS_TAG] }
 )
 
 // Lightweight keyword retrieval over all posts (title/tags/excerpt/body) for the chatbot.
-export async function searchPosts(query: string, limit = 3): Promise<PostSearchResult[]> {
+export async function searchPosts(
+    query: string,
+    limit = 3
+): Promise<PostSearchResult[]> {
     const terms = query
         .toLocaleLowerCase('tr')
         .replace(/[^\p{L}\p{N}\s]/gu, ' ')
         .split(/\s+/)
-        .filter((w) => w.length > 2)
+        .filter(w => w.length > 2)
     if (!terms.length) return []
 
     const docs = await loadSearchDocs()
-    const scored = docs.map((d) => {
+    const scored = docs.map(d => {
         const title = d.title.toLocaleLowerCase('tr')
         const tags = d.tags.toLocaleLowerCase('tr')
         const excerpt = d.excerpt.toLocaleLowerCase('tr')
@@ -397,26 +444,33 @@ export async function searchPosts(query: string, limit = 3): Promise<PostSearchR
     })
 
     return scored
-        .filter((s) => s.score > 0)
+        .filter(s => s.score > 0)
         .sort((a, b) => b.score - a.score)
         .slice(0, limit)
-        .map((s) => ({ title: s.d.title, slug: s.d.slug, text: s.d.body.slice(0, 1800) }))
+        .map(s => ({
+            slug: s.d.slug,
+            text: s.d.body.slice(0, 1800),
+            title: s.d.title,
+        }))
 }
 
 export const categoryPageCopy = {
-    tr: { empty: 'Bu kategoride henüz yazı yok.', pagination: 'Sayfalandırma' },
     en: { empty: 'No posts in this category yet.', pagination: 'Pagination' },
+    tr: { empty: 'Bu kategoride henüz yazı yok.', pagination: 'Sayfalandırma' },
 }
 
 export const tagPageCopy = {
-    tr: { empty: 'Bu etikette henüz yazı yok.', pagination: 'Sayfalandırma' },
     en: { empty: 'No posts with this tag yet.', pagination: 'Pagination' },
+    tr: { empty: 'Bu etikette henüz yazı yok.', pagination: 'Sayfalandırma' },
 }
 
-export async function getPostsByTagPage(tagSlug: string, page: number): Promise<CategoryPostsPage> {
+export async function getPostsByTagPage(
+    tagSlug: string,
+    page: number
+): Promise<CategoryPostsPage> {
     const all = await getPostsByTag(tagSlug)
     const totalDocs = all.length
     const totalPages = Math.max(1, Math.ceil(totalDocs / POSTS_PER_PAGE))
     const posts = all.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE)
-    return { posts, page, totalPages, totalDocs }
+    return { page, posts, totalDocs, totalPages }
 }

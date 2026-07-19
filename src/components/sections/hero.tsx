@@ -1,8 +1,11 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+
 import Image from 'next/image'
+
 import { AnimatePresence, motion } from 'framer-motion'
+
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import {
@@ -32,12 +35,16 @@ const welcomeLinks: NavItem[] = [
     findNav(mainNav, '/iletisim'),
 ]
 
-const btHizmetleri = services.find((s) => s.slug === 'bt-hizmetleri')!
+const btHizmetleri = services.find(s => s.slug === 'bt-hizmetleri')!
 
 // Middle column of the legacy bottom `nav.welcome` grid (SUNUM KATALOĞU →
 // İNSAN KAYNAKLARI → BT HİZMETLERİ → S.S.S. → BLOG).
-const bottomMiddleLinks: (NavItem & { external?: boolean; modal?: string; bold?: boolean })[] = [
-    { ...presentationPdf, external: true, bold: true },
+const bottomMiddleLinks: (NavItem & {
+    bold?: boolean
+    external?: boolean
+    modal?: string
+})[] = [
+    { ...presentationPdf, bold: true, external: true },
     { ...findNav(moreNav, '/insan-kaynaklari'), modal: 'insan-kaynaklari' },
     { href: `/${btHizmetleri.slug}`, label: btHizmetleri.title },
     findNav(moreNav, '/sikca-sorulan-sorular'),
@@ -53,14 +60,46 @@ const bottomMiddleLinks: (NavItem & { external?: boolean; modal?: string; bold?:
 // profile), so it stays local instead of polluting `siteConfig.socials`
 // (used for the Organization JSON-LD `sameAs`).
 const bottomSocialLinks = [
-    { key: 'facebook', href: siteConfig.socials.facebook, src: '/assets/images/facebook.png' },
-    { key: 'twitter', href: siteConfig.socials.twitter, src: '/assets/images/twitter.png' },
-    { key: 'instagram', href: siteConfig.socials.instagram, src: '/assets/images/instagram.png' },
-    { key: 'linkedin', href: siteConfig.socials.linkedin, src: '/assets/images/linkedin.png' },
-    { key: 'youtube', href: siteConfig.socials.youtube, src: '/assets/images/youtube.png' },
-    { key: 'pinterest', href: siteConfig.socials.pinterest, src: '/assets/images/pinterest.png' },
-    { key: 'behance', href: siteConfig.socials.behance, src: '/assets/images/Be.png' },
-    { key: 'vimeo', href: 'https://vimeo.com/manage/videos', src: '/assets/images/Vkontakte.png' },
+    {
+        href: siteConfig.socials.facebook,
+        key: 'facebook',
+        src: '/assets/images/facebook.png',
+    },
+    {
+        href: siteConfig.socials.twitter,
+        key: 'twitter',
+        src: '/assets/images/twitter.png',
+    },
+    {
+        href: siteConfig.socials.instagram,
+        key: 'instagram',
+        src: '/assets/images/instagram.png',
+    },
+    {
+        href: siteConfig.socials.linkedin,
+        key: 'linkedin',
+        src: '/assets/images/linkedin.png',
+    },
+    {
+        href: siteConfig.socials.youtube,
+        key: 'youtube',
+        src: '/assets/images/youtube.png',
+    },
+    {
+        href: siteConfig.socials.pinterest,
+        key: 'pinterest',
+        src: '/assets/images/pinterest.png',
+    },
+    {
+        href: siteConfig.socials.behance,
+        key: 'behance',
+        src: '/assets/images/Be.png',
+    },
+    {
+        href: 'https://vimeo.com/manage/videos',
+        key: 'vimeo',
+        src: '/assets/images/Vkontakte.png',
+    },
 ] as const
 
 const mapUrl = 'https://goo.gl/maps/htU6Lfu99LdfJNAD7'
@@ -70,7 +109,10 @@ export function Hero({ locale }: { locale: Locale }) {
     const [showVideo, setShowVideo] = useState(false)
 
     useEffect(() => {
-        const id = setInterval(() => setI((v) => (v + 1) % heroQuotes.length), 3800)
+        const id = setInterval(
+            () => setI(v => (v + 1) % heroQuotes.length),
+            3800
+        )
         return () => clearInterval(id)
     }, [])
 
@@ -86,27 +128,25 @@ export function Hero({ locale }: { locale: Locale }) {
 
     return (
         <section
-            id="top"
             className="bg-ink-950 relative flex min-h-screen flex-col overflow-hidden text-white"
-        >
+            id="top">
             <Image
-                src={POSTER}
-                alt=""
                 fill
                 priority
+                alt=""
+                className="pointer-events-none object-cover"
                 fetchPriority="high"
                 sizes="100vw"
-                className="pointer-events-none object-cover"
+                src={POSTER}
             />
             {showVideo && (
                 <video
-                    className="pointer-events-none absolute inset-0 h-full w-full object-cover"
                     autoPlay
-                    muted
                     loop
+                    muted
                     playsInline
-                    preload="none"
-                >
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+                    preload="none">
                     <source src="/media/video/istanbul.mp4" type="video/mp4" />
                 </video>
             )}
@@ -118,11 +158,10 @@ export function Hero({ locale }: { locale: Locale }) {
                 the slogan reads higher up with the welcome-nav filling the last 15%. */}
             <div className="container-x relative z-10 flex h-[85vh] flex-col items-center justify-center px-4 text-center">
                 <motion.h1
-                    initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     className="mx-auto inline-block border-b-0 text-[18px] leading-[30px] tracking-[2px] uppercase min-[600px]:border-b min-[600px]:border-white min-[600px]:text-base min-[600px]:leading-[42px]"
-                >
+                    initial={{ opacity: 0, y: 20 }}
+                    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
                     {brand}
                     <span>♥</span>
                     {rest}
@@ -132,11 +171,10 @@ export function Hero({ locale }: { locale: Locale }) {
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={i}
-                            initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
-                            transition={{ duration: 0.6, ease: 'easeInOut' }}
-                        >
+                            initial={{ opacity: 0 }}
+                            transition={{ duration: 0.6, ease: 'easeInOut' }}>
                             <p className="text-2xl leading-tight text-white min-[600px]:text-[64px] min-[600px]:leading-[64px]">
                                 {quote.text[locale]}
                             </p>
@@ -148,14 +186,15 @@ export function Hero({ locale }: { locale: Locale }) {
                 </div>
             </div>
 
-            <nav aria-label="ACW İstanbul" className="absolute inset-x-0 bottom-[25px] z-10 max-[599px]:hidden">
+            <nav
+                aria-label="ACW İstanbul"
+                className="absolute inset-x-0 bottom-[25px] z-10 max-[599px]:hidden">
                 <ul className="mx-auto flex w-fit items-center gap-x-5">
-                    {welcomeLinks.map((item) => (
+                    {welcomeLinks.map(item => (
                         <li key={item.href}>
                             <Link
-                                href={item.href}
                                 className="text-base leading-[25.6px] text-white/90 uppercase hover:text-white hover:underline"
-                            >
+                                href={item.href}>
                                 {item.label[locale]}
                             </Link>
                         </li>
@@ -168,15 +207,20 @@ export function Hero({ locale }: { locale: Locale }) {
                     and the location pin to the right edge, so NO max-width here. */}
                 <div className="mt-3 grid grid-cols-4 items-center gap-4 px-[15px]">
                     <ul className="col-span-1 flex items-center gap-5">
-                        {bottomSocialLinks.map(({ key, href, src }) => (
+                        {bottomSocialLinks.map(({ href, key, src }) => (
                             <li key={key}>
-                                <a href={href} target="_blank" rel="noopener noreferrer nofollow" aria-label={key} className="block">
+                                <a
+                                    aria-label={key}
+                                    className="block"
+                                    href={href}
+                                    rel="noopener noreferrer nofollow"
+                                    target="_blank">
                                     <Image
-                                        src={src}
                                         alt=""
-                                        width={20}
-                                        height={20}
                                         className="transition-transform hover:scale-110 hover:outline hover:outline-offset-1 hover:outline-[#ffe900]"
+                                        height={20}
+                                        src={src}
+                                        width={20}
                                     />
                                 </a>
                             </li>
@@ -184,14 +228,13 @@ export function Hero({ locale }: { locale: Locale }) {
                     </ul>
 
                     <ul className="col-span-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
-                        {bottomMiddleLinks.map((item) =>
+                        {bottomMiddleLinks.map(item =>
                             item.modal ? (
                                 <li key={item.href}>
                                     <button
-                                        type="button"
-                                        data-modal={item.modal}
                                         className="text-base text-white/90 uppercase hover:text-white hover:underline"
-                                    >
+                                        data-modal={item.modal}
+                                        type="button">
                                         {item.label[locale]}
                                     </button>
                                 </li>
@@ -199,22 +242,20 @@ export function Hero({ locale }: { locale: Locale }) {
                                 <li key={item.href}>
                                     <a
                                         href={item.href}
-                                        target="_blank"
                                         rel="noopener noreferrer"
+                                        target="_blank"
                                         className={cn(
                                             'text-base text-white/90 uppercase hover:text-white hover:underline',
                                             item.bold && 'font-bold'
-                                        )}
-                                    >
+                                        )}>
                                         {item.label[locale]}
                                     </a>
                                 </li>
                             ) : (
                                 <li key={item.href}>
                                     <Link
-                                        href={item.href}
                                         className="text-base text-white/90 uppercase hover:text-white hover:underline"
-                                    >
+                                        href={item.href}>
                                         {item.label[locale]}
                                     </Link>
                                 </li>
@@ -224,13 +265,18 @@ export function Hero({ locale }: { locale: Locale }) {
 
                     <ul className="col-span-1 flex justify-end">
                         <li>
-                            <a href={mapUrl} target="_blank" rel="noopener noreferrer nofollow" aria-label="Location" className="block">
+                            <a
+                                aria-label="Location"
+                                className="block"
+                                href={mapUrl}
+                                rel="noopener noreferrer nofollow"
+                                target="_blank">
                                 <Image
-                                    src="/assets/images/location.png"
                                     alt=""
-                                    width={20}
-                                    height={20}
                                     className="transition-transform hover:scale-110 hover:outline hover:outline-offset-1 hover:outline-[#ffe900]"
+                                    height={20}
+                                    src="/assets/images/location.png"
+                                    width={20}
                                 />
                             </a>
                         </li>

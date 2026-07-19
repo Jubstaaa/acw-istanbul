@@ -1,5 +1,6 @@
 import Script from 'next/script'
-import { GoogleTagManager, GoogleAnalytics } from '@next/third-parties/google'
+
+import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
 
 // Her sağlayıcı ilgili env değeri girilince otomatik aktif olur, boşsa hiç render edilmez.
 // Eski acwistanbul.com'daki tüm takip araçları buraya taşındı (ölü UA hariç).
@@ -56,9 +57,9 @@ function YandexMetrica({ yandexId }: { yandexId: string }) {
                 <div>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                        src={`https://mc.yandex.ru/watch/${yandexId}`}
-                        style={{ position: 'absolute', left: '-9999px' }}
                         alt=""
+                        src={`https://mc.yandex.ru/watch/${yandexId}`}
+                        style={{ left: '-9999px', position: 'absolute' }}
                     />
                 </div>
             </noscript>
@@ -75,11 +76,11 @@ function FacebookPixel({ pixelId }: { pixelId: string }) {
             <noscript>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                    height="1"
-                    width="1"
-                    style={{ display: 'none' }}
-                    src={`https://www.facebook.com/tr?id=${pixelId}&ev=PageView&noscript=1`}
                     alt=""
+                    height="1"
+                    src={`https://www.facebook.com/tr?id=${pixelId}&ev=PageView&noscript=1`}
+                    style={{ display: 'none' }}
+                    width="1"
                 />
             </noscript>
         </>

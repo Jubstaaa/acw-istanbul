@@ -1,15 +1,17 @@
 import type { Metadata } from 'next'
+
 import { setRequestLocale } from 'next-intl/server'
-import { routing, type Locale } from '@/i18n/routing'
+
+import { BlogIndex } from '@/components/blog/blog-index'
+import { type Locale, routing } from '@/i18n/routing'
 import {
-    searchPostsList,
+    getAllPosts,
     getCategoriesWithCounts,
     getRecentPosts,
     getTagCloud,
-    getAllPosts,
     POSTS_PER_PAGE,
+    searchPostsList,
 } from '@/lib/blog'
-import { BlogIndex } from '@/components/blog/blog-index'
 
 export function generateStaticParams() {
     return [{ locale: routing.defaultLocale }]
@@ -19,8 +21,8 @@ export function generateStaticParams() {
 // dynamic one and is never indexed. Load is light: searchPostsList reads the
 // cached getAllPosts() (no DB per request) and just filters in memory.
 export const metadata: Metadata = {
+    robots: { follow: false, index: false },
     title: 'Arama',
-    robots: { index: false, follow: false },
 }
 
 export default async function BlogSearchPage({
@@ -28,10 +30,10 @@ export default async function BlogSearchPage({
     searchParams,
 }: {
     params: Promise<{ locale: string }>
-    searchParams: Promise<{ s?: string; page?: string }>
+    searchParams: Promise<{ page?: string; s?: string }>
 }) {
     const { locale: raw } = await params
-    const { s, page: pageParam } = await searchParams
+    const { page: pageParam, s } = await searchParams
     const locale = raw as Locale
     setRequestLocale(locale)
     const query = (s ?? '').trim()
@@ -53,7 +55,7 @@ export default async function BlogSearchPage({
 
     return (
         <>
-            <section className="mx-auto container-x px-4 pt-8 pb-10 text-center">
+            <section className="container-x mx-auto px-4 pt-8 pb-10 text-center">
                 <p className="text-sm font-bold text-[#333]">
                     {locale === 'en'
                         ? 'This blog is the official publication of ACW İSTANBUL ADVERTISING AGENCY.'
@@ -61,29 +63,33 @@ export default async function BlogSearchPage({
                 </p>
                 {query && (
                     <p className="mt-3 text-sm text-[#666]">
-                        {locale === 'en' ? 'Search results for' : 'Arama sonuçları'}: <b>“{query}”</b> (
-                        {all.length})
+                        {locale === 'en'
+                            ? 'Search results for'
+                            : 'Arama sonuçları'}
+                        : <b>“{query}”</b> ({all.length})
                     </p>
                 )}
             </section>
-            <section className="mx-auto container-x px-4 pb-14">
+            <section className="container-x mx-auto px-4 pb-14">
                 {query && all.length === 0 ? (
                     <p className="py-16 text-center text-[#666]">
-                        {locale === 'en' ? 'No results found.' : 'Sonuç bulunamadı.'}
+                        {locale === 'en'
+                            ? 'No results found.'
+                            : 'Sonuç bulunamadı.'}
                     </p>
                 ) : (
                     <BlogIndex
-                        posts={posts}
-                        featured={[]}
                         categories={categories}
-                        recentPosts={recentPosts}
-                        tags={tags}
+                        featured={[]}
+                        hrefFor={hrefFor}
                         locale={locale}
                         page={page}
+                        posts={posts}
+                        recentPosts={recentPosts}
+                        showBanner={false}
+                        tags={tags}
                         totalPages={totalPages}
                         totalPosts={allPosts.length}
-                        showBanner={false}
-                        hrefFor={hrefFor}
                     />
                 )}
             </section>

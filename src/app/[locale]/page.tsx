@@ -1,18 +1,23 @@
-import { setRequestLocale } from 'next-intl/server'
 import { faQuoteLeft, faQuoteRight } from '@fortawesome/free-solid-svg-icons'
+import { setRequestLocale } from 'next-intl/server'
+
+import { FaqAccordion } from '@/components/sections/faq-accordion'
+import { Hero } from '@/components/sections/hero'
+import { Philosophy } from '@/components/sections/philosophy'
+import { ReferenceMarquee } from '@/components/sections/reference-marquee'
+import { ServicesGrid } from '@/components/sections/services-grid'
+import { TeamGrid } from '@/components/sections/team-grid'
+import { JsonLd } from '@/components/seo/json-ld'
+import { FaIcon } from '@/components/ui/fa-icon'
 import type { Locale } from '@/i18n/routing'
 import { content, pick } from '@/lib/content'
-import { FaIcon } from '@/components/ui/fa-icon'
 import { videoSchema } from '@/lib/schema'
-import { JsonLd } from '@/components/seo/json-ld'
-import { Hero } from '@/components/sections/hero'
-import { TeamGrid } from '@/components/sections/team-grid'
-import { Philosophy } from '@/components/sections/philosophy'
-import { ServicesGrid } from '@/components/sections/services-grid'
-import { ReferenceMarquee } from '@/components/sections/reference-marquee'
-import { FaqAccordion } from '@/components/sections/faq-accordion'
 
-export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function HomePage({
+    params,
+}: {
+    params: Promise<{ locale: string }>
+}) {
     const { locale: raw } = await params
     const locale = raw as Locale
     setRequestLocale(locale)
@@ -20,23 +25,23 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     // Legacy homepage keeps the numbered questions ("1. ACW İstanbul hangi
     // hizmetleri sunuyor?") — only the standalone FAQ page strips them.
     const faqItems = content.faq
-        .map((f) => ({ q: pick(f.q, locale), a: pick(f.a, locale) }))
-        .filter((f) => f.q && f.a)
+        .map(f => ({ a: pick(f.a, locale), q: pick(f.q, locale) }))
+        .filter(f => f.q && f.a)
 
     return (
         <>
             <JsonLd
                 data={videoSchema({
-                    name:
-                        locale === 'en'
-                            ? 'ACW İstanbul — Creative Workshop'
-                            : 'ACW İstanbul — Creative Workshop',
+                    contentUrl: '/media/video/istanbul.mp4',
                     description:
                         locale === 'en'
                             ? 'ACW İstanbul advertising agency showreel.'
                             : 'ACW İstanbul reklam ajansı tanıtım videosu.',
+                    name:
+                        locale === 'en'
+                            ? 'ACW İstanbul — Creative Workshop'
+                            : 'ACW İstanbul — Creative Workshop',
                     thumbnail: '/media/video/istanbul-reklam-ajanslari.webp',
-                    contentUrl: '/media/video/istanbul.mp4',
                     uploadDate: '2023-01-01T00:00:00+03:00',
                 })}
             />
@@ -51,15 +56,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 parallax background, matching the old site. Opaque dark panels
                 cover it. */}
             <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                aria-hidden="true"
                 className="pointer-events-none fixed inset-0 -z-10 h-full w-full object-cover"
                 poster="/media/video/istanbul-reklam-ajanslari.webp"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="none"
-                aria-hidden="true"
-            >
+                preload="none">
                 <source src="/media/video/istanbul.mp4" type="video/mp4" />
             </video>
 
@@ -85,24 +89,37 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     <p className="mt-[15px] text-base leading-[26px]">
                         {locale === 'en' ? (
                             <>
-                                Creativity leads to design, design to performance,{' '}
-                                <span className="text-[#fd0]">performance leads to success!</span>
+                                Creativity leads to design, design to
+                                performance,{' '}
+                                <span className="text-[#fd0]">
+                                    performance leads to success!
+                                </span>
                             </>
                         ) : (
                             <>
                                 Yaratıcılık tasarıma, tasarım performansa,{' '}
-                                <span className="text-[#fd0]">performans başarıya götürür!</span>
+                                <span className="text-[#fd0]">
+                                    performans başarıya götürür!
+                                </span>
                             </>
                         )}
                     </p>
                     <blockquote className="my-[15px] text-2xl leading-[36px] md:text-[32px] md:leading-[48px]">
-                        <FaIcon icon={faQuoteLeft} className="relative -top-[15px] mr-2 text-[1.2em]" />
+                        <FaIcon
+                            className="relative -top-[15px] mr-2 text-[1.2em]"
+                            icon={faQuoteLeft}
+                        />
                         {locale === 'en'
                             ? 'No sir, we can’t make your logo a bit bigger!'
                             : 'Hayır efendim, logonuzu bir tık büyütemeyiz!'}
-                        <FaIcon icon={faQuoteRight} className="relative -bottom-[20px] ml-2 text-[1.2em]" />
+                        <FaIcon
+                            className="relative -bottom-[20px] ml-2 text-[1.2em]"
+                            icon={faQuoteRight}
+                        />
 
-                        <span className="block text-base leading-12">ACW - CREATİVE DİRECTOR - CÜNEYT ŞEKERCİ</span>
+                        <span className="block text-base leading-12">
+                            ACW - CREATİVE DİRECTOR - CÜNEYT ŞEKERCİ
+                        </span>
                     </blockquote>
                 </div>
             </section>
@@ -119,7 +136,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
             <div aria-hidden="true" className="bg-dots h-[281px]" />
 
-            <FaqAccordion locale={locale} items={faqItems} variant="panel" />
+            <FaqAccordion items={faqItems} locale={locale} variant="panel" />
 
             <div aria-hidden="true" className="bg-dots h-[281px]" />
         </>

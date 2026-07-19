@@ -1,8 +1,11 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+
 import Image from 'next/image'
+
 import { AnimatePresence, motion } from 'framer-motion'
+
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import type { PostMeta } from '@/lib/blog'
@@ -12,12 +15,18 @@ import { cn } from '@/lib/utils'
 // auto-rotating with dot navigation, 480px tall. Reimplemented with Tailwind +
 // framer-motion (no OWL Carousel JS), following the same rotation pattern as the
 // homepage hero's quote slider (`components/sections/hero.tsx`).
-export function FeaturedCarousel({ posts, locale }: { posts: PostMeta[]; locale: Locale }) {
+export function FeaturedCarousel({
+    locale,
+    posts,
+}: {
+    locale: Locale
+    posts: PostMeta[]
+}) {
     const [i, setI] = useState(0)
 
     useEffect(() => {
         if (posts.length < 2) return
-        const id = setInterval(() => setI((v) => (v + 1) % posts.length), 5000)
+        const id = setInterval(() => setI(v => (v + 1) % posts.length), 5000)
         return () => clearInterval(id)
     }, [posts.length])
 
@@ -29,21 +38,22 @@ export function FeaturedCarousel({ posts, locale }: { posts: PostMeta[]; locale:
             <AnimatePresence initial={false}>
                 <motion.div
                     key={post.slug}
-                    initial={{ x: '100%' }}
                     animate={{ x: 0 }}
-                    exit={{ x: '-100%' }}
-                    transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                     className="absolute inset-0"
-                >
-                    <Link href={`/blog/${post.slug}`} className="group relative block h-full w-full">
+                    exit={{ x: '-100%' }}
+                    initial={{ x: '100%' }}
+                    transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
+                    <Link
+                        className="group relative block h-full w-full"
+                        href={`/blog/${post.slug}`}>
                         {post.cover ? (
                             <Image
-                                src={post.cover}
-                                alt={post.title}
                                 fill
+                                alt={post.title}
+                                className="object-cover"
                                 priority={i === 0}
                                 sizes="(max-width: 1024px) 100vw, 912px"
-                                className="object-cover"
+                                src={post.cover}
                             />
                         ) : (
                             <div className="bg-ink-900 h-full w-full" />
@@ -69,18 +79,20 @@ export function FeaturedCarousel({ posts, locale }: { posts: PostMeta[]; locale:
 
             {posts.length > 1 && (
                 // Legacy owl dots — stacked vertically, centered on the right edge.
-                <div className="absolute right-10 top-[25%] z-10 flex flex-col gap-2.5">
+                <div className="absolute top-[25%] right-10 z-10 flex flex-col gap-2.5">
                     {posts.map((p, idx) => (
                         <button
                             key={p.slug}
-                            type="button"
-                            aria-label={`${idx + 1}`}
                             aria-current={idx === i}
-                            onClick={() => setI(idx)}
+                            aria-label={`${idx + 1}`}
+                            type="button"
                             className={cn(
                                 'size-2.5 rounded-full transition-colors',
-                                idx === i ? 'bg-[#ffe900]' : 'bg-white/70 hover:bg-white'
+                                idx === i
+                                    ? 'bg-[#ffe900]'
+                                    : 'bg-white/70 hover:bg-white'
                             )}
+                            onClick={() => setI(idx)}
                         />
                     ))}
                 </div>

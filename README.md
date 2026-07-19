@@ -38,12 +38,12 @@ bun run lint
 
 All optional — the app runs without them (forms log instead of sending, chatbot returns 503).
 
-| Variable | Purpose |
-|---|---|
-| `RESEND_API_KEY` | Contact / careers email delivery (Resend) |
-| `GOOGLE_GENERATIVE_AI_API_KEY` | AI chatbot via Google Gemini free tier |
-| `AI_GATEWAY_API_KEY` | AI chatbot via Vercel AI Gateway (auto on Vercel) |
-| `NEXT_PUBLIC_GTM_ID` / `NEXT_PUBLIC_GA_ID` | Analytics (legacy GTM was `GTM-5BFN4GL`) |
+| Variable                                   | Purpose                                           |
+| ------------------------------------------ | ------------------------------------------------- |
+| `RESEND_API_KEY`                           | Contact / careers email delivery (Resend)         |
+| `GOOGLE_GENERATIVE_AI_API_KEY`             | AI chatbot via Google Gemini free tier            |
+| `AI_GATEWAY_API_KEY`                       | AI chatbot via Vercel AI Gateway (auto on Vercel) |
+| `NEXT_PUBLIC_GTM_ID` / `NEXT_PUBLIC_GA_ID` | Analytics (legacy GTM was `GTM-5BFN4GL`)          |
 
 The chatbot auto-detects a working Gemini model at runtime (no version pinning). Sender/recipient email addresses are constants in code (`acw@acwistanbul.com`).
 

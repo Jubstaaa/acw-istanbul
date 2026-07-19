@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
+
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
-import { setRequestLocale } from 'next-intl/server'
+
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
 import {
     faBolt,
     faCamera,
@@ -12,46 +14,49 @@ import {
     faUsers,
     faVideo,
 } from '@fortawesome/free-solid-svg-icons'
-import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
-import { Link } from '@/i18n/navigation'
-import { routing, type Locale } from '@/i18n/routing'
-import { services, serviceBySlug } from '@/lib/site-config'
-import { getServiceContent, pick } from '@/lib/content'
-import { localizedAlternates, localizedPath } from '@/lib/seo'
-import { breadcrumbSchema, serviceSchema } from '@/lib/schema'
-import { JsonLd } from '@/components/seo/json-ld'
+import { setRequestLocale } from 'next-intl/server'
+
 import { PageHero } from '@/components/layout/page-hero'
 import { SubpagePanel } from '@/components/layout/subpage-panel'
-import { MarkedText } from '@/components/ui/marked-text'
+import { JsonLd } from '@/components/seo/json-ld'
 import { FaIcon } from '@/components/ui/fa-icon'
+import { MarkedText } from '@/components/ui/marked-text'
+import { Link } from '@/i18n/navigation'
+import { type Locale, routing } from '@/i18n/routing'
+import { getServiceContent, pick } from '@/lib/content'
+import { breadcrumbSchema, serviceSchema } from '@/lib/schema'
+import { localizedAlternates, localizedPath } from '@/lib/seo'
+import { serviceBySlug, services } from '@/lib/site-config'
 
 // Legacy category pictograms (assets/category/*.png on the old site) and the
 // per-page yellow list glyphs (old uk-icon-*). bt-hizmetleri uses the old
 // site's own bare template: no pictogram, no list glyphs, no CTA button.
 const pictoBySlug: Record<string, string> = {
     'grafik-tasarim': '/assets/images/picto01.png',
-    'tanitim-ve-reklam-filmi': '/assets/images/picto02.png',
-    'sosyal-medya-yonetimi': '/assets/images/picto03.png',
-    'web-tasarim-ve-e-ticaret-yazilim': '/assets/images/picto04.png',
-    'reklam-fotografciligi': '/assets/images/picto05.png',
-    'pr-ve-organizasyon': '/assets/images/picto06.png',
     'icerik-yonetimi-ve-seo-calismalari': '/assets/images/seo-analizi.png',
+    'pr-ve-organizasyon': '/assets/images/picto06.png',
+    'reklam-fotografciligi': '/assets/images/picto05.png',
+    'sosyal-medya-yonetimi': '/assets/images/picto03.png',
+    'tanitim-ve-reklam-filmi': '/assets/images/picto02.png',
+    'web-tasarim-ve-e-ticaret-yazilim': '/assets/images/picto04.png',
     'yapay-zeka': '/assets/images/yapay-zeka.png',
 }
 
 const listIconBySlug: Record<string, IconDefinition> = {
     'grafik-tasarim': faPaintbrush,
-    'tanitim-ve-reklam-filmi': faVideo,
-    'sosyal-medya-yonetimi': faThumbsUp,
-    'web-tasarim-ve-e-ticaret-yazilim': faCode,
-    'reklam-fotografciligi': faCamera,
-    'pr-ve-organizasyon': faUsers,
     'icerik-yonetimi-ve-seo-calismalari': faRocket,
+    'pr-ve-organizasyon': faUsers,
+    'reklam-fotografciligi': faCamera,
+    'sosyal-medya-yonetimi': faThumbsUp,
+    'tanitim-ve-reklam-filmi': faVideo,
+    'web-tasarim-ve-e-ticaret-yazilim': faCode,
     'yapay-zeka': faBolt,
 }
 
 export function generateStaticParams() {
-    return routing.locales.flatMap((locale) => services.map((s) => ({ locale, service: s.slug })))
+    return routing.locales.flatMap(locale =>
+        services.map(s => ({ locale, service: s.slug }))
+    )
 }
 
 export async function generateMetadata({
@@ -69,16 +74,16 @@ export async function generateMetadata({
         .replace(/\s+/g, ' ')
         .slice(0, 155)
     return {
-        title,
-        description,
         alternates: localizedAlternates(l, `/${service}`),
+        description,
         openGraph: {
-            title,
             description,
-            siteName: 'ACW İstanbul',
             locale: l === 'en' ? 'en_US' : 'tr_TR',
+            siteName: 'ACW İstanbul',
+            title,
             url: localizedPath(l, `/${service}`),
         },
+        title,
     }
 }
 
@@ -112,7 +117,7 @@ export default async function ServicePage({
     const subtitle = pick(c?.subtitle, locale)
     const intro = pick(c?.intro, locale)
     const introParagraphs = intro.split('\n\n').filter(Boolean)
-    const sections = (c?.sections ?? []).filter((s) => s.body?.[locale])
+    const sections = (c?.sections ?? []).filter(s => s.body?.[locale])
     const features = c?.features?.[locale] ?? []
     const summary = pick(c?.summary, locale)
 
@@ -129,15 +134,19 @@ export default async function ServicePage({
         <>
             <JsonLd
                 data={serviceSchema(locale, {
-                    name: title,
                     description: intro.replace(/\s+/g, ' ').slice(0, 300),
+                    name: title,
                     slug: service,
                 })}
             />
             <JsonLd
                 data={breadcrumbSchema(locale, [
                     { name: locale === 'tr' ? 'Ana Sayfa' : 'Home', path: '/' },
-                    { name: locale === 'tr' ? 'Neler Yapıyoruz' : 'What We Do', path: '/neler-yapiyoruz' },
+                    {
+                        name:
+                            locale === 'tr' ? 'Neler Yapıyoruz' : 'What We Do',
+                        path: '/neler-yapiyoruz',
+                    },
                     { name: title, path: `/${service}` },
                 ])}
             />
@@ -145,7 +154,14 @@ export default async function ServicePage({
 
             <SubpagePanel>
                 {picto && !isBt && (
-                    <Image src={picto} alt="" aria-hidden="true" width={62} height={59} className="mb-6 h-auto w-[55px] md:w-[62px]" />
+                    <Image
+                        alt=""
+                        aria-hidden="true"
+                        className="mb-6 h-auto w-[55px] md:w-[62px]"
+                        height={59}
+                        src={picto}
+                        width={62}
+                    />
                 )}
 
                 {/* Legacy category h2 — inside the glass card, 32px/800 yellow,
@@ -170,7 +186,10 @@ export default async function ServicePage({
 
                 {sections.map((sec, i) => {
                     const heading = pick(sec.heading, locale)
-                    const body = cleanSectionBody(pick(sec.body, locale), heading)
+                    const body = cleanSectionBody(
+                        pick(sec.body, locale),
+                        heading
+                    )
                     const paragraphs = body.split('\n\n').filter(Boolean)
                     return (
                         <div key={i} className={isBt ? 'mt-[45px]' : 'mt-8'}>
@@ -184,7 +203,8 @@ export default async function ServicePage({
                                 ) : (
                                     // Legacy category pages: the "heading" is just a yellow
                                     // bold lead line inside the flow — no divider.
-                                    <p className={`text-brand mb-3 font-bold ${bodyClass.replace('font-light', '')}`}>
+                                    <p
+                                        className={`text-brand mb-3 font-bold ${bodyClass.replace('font-light', '')}`}>
                                         {heading}
                                     </p>
                                 ))}
@@ -207,7 +227,9 @@ export default async function ServicePage({
                                 <p key={i} className={bodyClass}>
                                     {i === 0 && (
                                         <strong className="text-brand font-bold">
-                                            {locale === 'en' ? 'In short: ' : 'Özetle: '}
+                                            {locale === 'en'
+                                                ? 'In short: '
+                                                : 'Özetle: '}
                                         </strong>
                                     )}
                                     {f}
@@ -220,13 +242,23 @@ export default async function ServicePage({
                         <ul className="mt-8 space-y-1.5 text-[15px] leading-[2.2] text-[#ccc] md:text-[17px]">
                             {features.map((f, i) => {
                                 const sep = f.indexOf(':')
-                                const label = sep > 0 ? f.slice(0, sep + 1) : null
+                                const label =
+                                    sep > 0 ? f.slice(0, sep + 1) : null
                                 const rest = sep > 0 ? f.slice(sep + 1) : f
                                 return (
                                     <li key={i} className="flex gap-3">
-                                        {ListIcon && <FaIcon icon={ListIcon} className="text-brand mt-2 size-4 shrink-0 md:mt-2.5" />}
+                                        {ListIcon && (
+                                            <FaIcon
+                                                className="text-brand mt-2 size-4 shrink-0 md:mt-2.5"
+                                                icon={ListIcon}
+                                            />
+                                        )}
                                         <span>
-                                            {label && <strong className="text-brand font-bold">{label}</strong>}
+                                            {label && (
+                                                <strong className="text-brand font-bold">
+                                                    {label}
+                                                </strong>
+                                            )}
                                             {rest}
                                         </span>
                                     </li>
@@ -238,7 +270,7 @@ export default async function ServicePage({
                 {summary && (
                     // Legacy grafik-tasarim "Özetle" line — italic gray with a yellow
                     // left rule, after the list.
-                    <p className="border-brand mt-8 border-l-[3px] pl-[15px] text-[15px] italic md:text-base text-[#888]">
+                    <p className="border-brand mt-8 border-l-[3px] pl-[15px] text-[15px] text-[#888] italic md:text-base">
                         {summary}
                     </p>
                 )}
@@ -246,15 +278,15 @@ export default async function ServicePage({
                 {!isBt && (
                     <div className="mt-[50px]">
                         <Link
-                            href="/iletisim"
                             className="bg-brand text-ink-900 inline-block rounded-[15px] px-[50px] py-[18px] text-lg font-extrabold uppercase shadow-[0_10px_20px_rgba(255,233,0,0.2)] transition-transform hover:scale-105"
-                        >
-                            {locale === 'en' ? 'Get a Quote Now' : 'Hemen Teklif Al'}
+                            href="/iletisim">
+                            {locale === 'en'
+                                ? 'Get a Quote Now'
+                                : 'Hemen Teklif Al'}
                         </Link>
                     </div>
                 )}
             </SubpagePanel>
-
         </>
     )
 }

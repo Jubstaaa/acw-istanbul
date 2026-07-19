@@ -20,17 +20,24 @@ let cached: LanguageModel | null = null
 export function chatAvailable() {
     return Boolean(
         process.env.GOOGLE_GENERATIVE_AI_API_KEY ||
-            process.env.AI_GATEWAY_API_KEY ||
-            process.env.VERCEL
+        process.env.AI_GATEWAY_API_KEY ||
+        process.env.VERCEL
     )
 }
 
 async function probe(model: string, key: string): Promise<boolean> {
     try {
         const res = await fetch(`${GATEWAY}/chat/completions`, {
+            body: JSON.stringify({
+                max_tokens: 1,
+                messages: [{ content: 'ok', role: 'user' }],
+                model,
+            }),
+            headers: {
+                'Authorization': `Bearer ${key}`,
+                'Content-Type': 'application/json',
+            },
             method: 'POST',
-            headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ model, messages: [{ role: 'user', content: 'ok' }], max_tokens: 1 }),
             signal: AbortSignal.timeout(6000),
         })
         return res.ok

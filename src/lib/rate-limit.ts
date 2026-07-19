@@ -17,7 +17,12 @@ export interface RateResult {
     retryAfter: number
 }
 
-export function rateLimit(req: Request, name: string, max: number, windowSec: number): RateResult {
+export function rateLimit(
+    req: Request,
+    name: string,
+    max: number,
+    windowSec: number
+): RateResult {
     const now = Date.now()
 
     // Occasionally prune expired buckets to bound memory.
@@ -43,7 +48,10 @@ export function rateLimit(req: Request, name: string, max: number, windowSec: nu
 
 export function tooMany(retryAfter: number): Response {
     return new Response(JSON.stringify({ error: 'rate_limited' }), {
+        headers: {
+            'Content-Type': 'application/json',
+            'Retry-After': String(retryAfter),
+        },
         status: 429,
-        headers: { 'Content-Type': 'application/json', 'Retry-After': String(retryAfter) },
     })
 }

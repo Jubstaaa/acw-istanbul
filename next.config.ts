@@ -23,8 +23,14 @@ const nextConfig: NextConfig = {
                     { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
                     { key: 'X-Content-Type-Options', value: 'nosniff' },
                     { key: 'X-XSS-Protection', value: '1; mode=block' },
-                    { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-                    { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
+                    {
+                        key: 'Referrer-Policy',
+                        value: 'strict-origin-when-cross-origin',
+                    },
+                    {
+                        key: 'Strict-Transport-Security',
+                        value: 'max-age=31536000',
+                    },
                 ],
             },
         ]
@@ -34,7 +40,11 @@ const nextConfig: NextConfig = {
             { source: '/index.php', destination: '/', permanent: true },
             // Blog is Turkish-only; funnel any EN blog URL to the single canonical TR page.
             { source: '/en/blog', destination: '/blog', permanent: true },
-            { source: '/en/blog/:path*', destination: '/blog/:path*', permanent: true },
+            {
+                source: '/en/blog/:path*',
+                destination: '/blog/:path*',
+                permanent: true,
+            },
         ]
     },
 }

@@ -1,11 +1,14 @@
 import { NextResponse } from 'next/server'
-import { getPayload } from 'payload'
-import config from '@payload-config'
+
 import { render } from '@react-email/render'
-import { contactSchema } from '@/lib/contact-schema'
+import { getPayload } from 'payload'
+
+import config from '@payload-config'
+
 import { ContactEmail } from '@/emails/contact-email'
-import { siteConfig } from '@/lib/site-config'
+import { contactSchema } from '@/lib/contact-schema'
 import { rateLimit, tooMany } from '@/lib/rate-limit'
+import { siteConfig } from '@/lib/site-config'
 
 export async function POST(request: Request) {
     const limit = rateLimit(request, 'contact', 5, 60)
@@ -15,12 +18,18 @@ export async function POST(request: Request) {
     try {
         body = await request.json()
     } catch {
-        return NextResponse.json({ ok: false, error: 'invalid_json' }, { status: 400 })
+        return NextResponse.json(
+            { error: 'invalid_json', ok: false },
+            { status: 400 }
+        )
     }
 
     const parsed = contactSchema.safeParse(body)
     if (!parsed.success) {
-        return NextResponse.json({ ok: false, error: 'validation' }, { status: 422 })
+        return NextResponse.json(
+            { error: 'validation', ok: false },
+            { status: 422 }
+        )
     }
 
     const data = parsed.data
@@ -32,27 +41,30 @@ export async function POST(request: Request) {
     const to = process.env.FORM_TO_EMAIL || siteConfig.contact.email
     const html = await render(
         ContactEmail({
-            name: data.name,
-            email: data.email,
-            phone: data.phone,
-            service: data.service,
             budget: data.budget,
-            preference: data.preference,
+            email: data.email,
             message: data.message,
+            name: data.name,
+            phone: data.phone,
+            preference: data.preference,
+            service: data.service,
         })
     )
 
     try {
         const payload = await getPayload({ config })
         await payload.sendEmail({
-            to,
+            html,
             replyTo: data.email,
             subject: `Yeni talep: ${data.name} — ${data.service}`,
-            html,
+            to,
         })
-        return NextResponse.json({ ok: true, delivered: true })
+        return NextResponse.json({ delivered: true, ok: true })
     } catch (error) {
         console.error('[contact] send failed', error)
-        return NextResponse.json({ ok: false, error: 'send_failed' }, { status: 502 })
+        return NextResponse.json(
+            { error: 'send_failed', ok: false },
+            { status: 502 }
+        )
     }
 }

@@ -4,7 +4,7 @@ import { usePathname } from '@/i18n/navigation'
 import { Link } from '@/i18n/navigation'
 
 interface FooterNavRowProps {
-    links: { href: string; label: string; external?: boolean; modal?: string }[]
+    links: { external?: boolean; href: string; label: string; modal?: string }[]
 }
 
 // Legacy footers differ: inner pages render the link row (SUNUM KATALOĞU |
@@ -18,20 +18,27 @@ export function FooterNavRow({ links }: FooterNavRowProps) {
             {links.map((item, i) => (
                 <span key={item.href} className="flex items-center gap-x-3">
                     {i > 0 && (
-                        <span className="text-[#444]" aria-hidden="true">
+                        <span aria-hidden="true" className="text-[#444]">
                             |
                         </span>
                     )}
                     {item.external ? (
-                        <a href={item.href} target="_blank" rel="noopener noreferrer" className="hover:text-brand">
+                        <a
+                            className="hover:text-brand"
+                            href={item.href}
+                            rel="noopener noreferrer"
+                            target="_blank">
                             {item.label}
                         </a>
                     ) : item.modal ? (
-                        <button type="button" data-modal={item.modal} className="uppercase hover:text-brand">
+                        <button
+                            className="hover:text-brand uppercase"
+                            data-modal={item.modal}
+                            type="button">
                             {item.label}
                         </button>
                     ) : (
-                        <Link href={item.href} className="hover:text-brand">
+                        <Link className="hover:text-brand" href={item.href}>
                             {item.label}
                         </Link>
                     )}

@@ -1,29 +1,33 @@
-import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
+
+import type { Metadata } from 'next'
+
 import { notFound } from 'next/navigation'
+
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { setRequestLocale } from 'next-intl/server'
-import { routing, type Locale } from '@/i18n/routing'
-import { fontSans } from '@/lib/fonts'
-import { siteConfig } from '@/lib/site-config'
-import { localizedAlternates } from '@/lib/seo'
-import { siteGraph } from '@/lib/schema'
-import { JsonLd } from '@/components/seo/json-ld'
-import { Analytics } from '@/components/seo/analytics'
-import { SiteHeader } from '@/components/layout/site-header'
-import { SiteFooter } from '@/components/layout/site-footer'
-import { FloatingActions } from '@/components/layout/floating-actions'
-import { RouteVisible } from '@/components/layout/route-visible'
+
+import { ChatWidget } from '@/components/chatbot/chat-widget'
 import { CareerModal } from '@/components/contact/career-modal'
 import { QuoteModal } from '@/components/contact/quote-modal'
 import { CookieConsent } from '@/components/layout/cookie-consent'
-import { ChatWidget } from '@/components/chatbot/chat-widget'
+import { FloatingActions } from '@/components/layout/floating-actions'
+import { RouteVisible } from '@/components/layout/route-visible'
+import { SiteFooter } from '@/components/layout/site-footer'
+import { SiteHeader } from '@/components/layout/site-header'
+import { Analytics } from '@/components/seo/analytics'
+import { JsonLd } from '@/components/seo/json-ld'
+import { type Locale, routing } from '@/i18n/routing'
+import { fontSans } from '@/lib/fonts'
+import { siteGraph } from '@/lib/schema'
+import { localizedAlternates } from '@/lib/seo'
+import { siteConfig } from '@/lib/site-config'
 // Site-only styles. Imported here (not the root layout) so Tailwind's preflight
 // reset doesn't leak into the Payload admin under (payload)/ and clobber its UI.
 import '../globals.css'
 
 export function generateStaticParams() {
-    return routing.locales.map((locale) => ({ locale }))
+    return routing.locales.map(locale => ({ locale }))
 }
 
 export async function generateMetadata({
@@ -35,33 +39,44 @@ export async function generateMetadata({
     const locale = raw as Locale
     const en = locale === 'en'
     return {
+        alternates: localizedAlternates(locale, '/'),
+        description: en
+            ? 'ACW Advertising Agency in Istanbul offers web software, web design, corporate identity, social media management and film production services with its creative team.'
+            : "İstanbul'daki ACW Reklam Ajansı, yaratıcı ekibiyle web yazılım, web tasarım, kurumsal kimlik, sosyal medya yönetimi ve film prodüksiyonu hizmetleri sunar.",
         metadataBase: new URL(siteConfig.domain),
+        openGraph: {
+            alternateLocale: en ? 'tr_TR' : 'en_US',
+            images: [
+                {
+                    alt: 'ACW İstanbul',
+                    height: 630,
+                    url: '/opengraph-image',
+                    width: 1200,
+                },
+            ],
+            locale: en ? 'en_US' : 'tr_TR',
+            siteName: 'ACW İstanbul',
+            type: 'website',
+        },
+        robots: {
+            follow: true,
+            googleBot: {
+                'follow': true,
+                'index': true,
+                'max-image-preview': 'large',
+            },
+            index: true,
+        },
         title: {
             default: en
                 ? 'ACW İstanbul | Advertising Agency, Social Media Agency, Web Software'
                 : 'ACW İstanbul | Reklam Ajansı, Sosyal Medya Ajansı, Web Yazılım',
             template: '%s | ACW İstanbul',
         },
-        description: en
-            ? 'ACW Advertising Agency in Istanbul offers web software, web design, corporate identity, social media management and film production services with its creative team.'
-            : "İstanbul'daki ACW Reklam Ajansı, yaratıcı ekibiyle web yazılım, web tasarım, kurumsal kimlik, sosyal medya yönetimi ve film prodüksiyonu hizmetleri sunar.",
-        alternates: localizedAlternates(locale, '/'),
-        openGraph: {
-            type: 'website',
-            siteName: 'ACW İstanbul',
-            locale: en ? 'en_US' : 'tr_TR',
-            alternateLocale: en ? 'tr_TR' : 'en_US',
-            images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'ACW İstanbul' }],
-        },
         twitter: {
             card: 'summary_large_image',
-            site: '@acwistanbul',
             images: ['/opengraph-image'],
-        },
-        robots: {
-            index: true,
-            follow: true,
-            googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
+            site: '@acwistanbul',
         },
     }
 }
@@ -79,14 +94,12 @@ export default async function LocaleLayout({
 
     return (
         <html
-            lang={locale}
-            data-scroll-behavior="smooth"
             className={fontSans.variable}
-        >
+            data-scroll-behavior="smooth"
+            lang={locale}>
             <body
-                className="bg-paper text-ink-900 flex min-h-dvh flex-col"
                 suppressHydrationWarning
-            >
+                className="bg-paper text-ink-900 flex min-h-dvh flex-col">
                 <JsonLd data={siteGraph(locale as Locale)} />
                 <NextIntlClientProvider>
                     <RouteVisible hidePrefixes={['/blog']}>

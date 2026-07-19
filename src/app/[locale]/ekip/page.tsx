@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
+
 import { setRequestLocale } from 'next-intl/server'
-import type { Locale } from '@/i18n/routing'
-import { localizedAlternates } from '@/lib/seo'
-import { teamSchema } from '@/lib/schema'
-import teamData from '@/content/team.json'
-import { JsonLd } from '@/components/seo/json-ld'
+
 import { PageHero } from '@/components/layout/page-hero'
 import { TeamGrid } from '@/components/sections/team-grid'
+import { JsonLd } from '@/components/seo/json-ld'
+import teamData from '@/content/team.json'
+import type { Locale } from '@/i18n/routing'
+import { teamSchema } from '@/lib/schema'
+import { localizedAlternates } from '@/lib/seo'
 
 export async function generateMetadata({
     params,
@@ -15,21 +17,25 @@ export async function generateMetadata({
 }): Promise<Metadata> {
     const { locale } = await params
     return {
-        title: locale === 'en' ? 'Team' : 'Ekip',
+        alternates: localizedAlternates(locale as Locale, '/ekip'),
         description:
             locale === 'en'
                 ? 'Meet the creative team behind ACW İstanbul — strategists, designers, developers and filmmakers.'
                 : 'ACW İstanbul’un yaratıcı ekibiyle tanışın — stratejist, tasarımcı, yazılımcı ve film ekibi.',
-        alternates: localizedAlternates(locale as Locale, '/ekip'),
+        title: locale === 'en' ? 'Team' : 'Ekip',
     }
 }
 
 const SUBTITLE = {
-    tr: 'Yaratıcı beyinler, stratejik düşünürler.',
     en: 'Creative minds, strategic thinkers.',
+    tr: 'Yaratıcı beyinler, stratejik düşünürler.',
 }
 
-export default async function TeamPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function TeamPage({
+    params,
+}: {
+    params: Promise<{ locale: string }>
+}) {
     const { locale: raw } = await params
     const locale = raw as Locale
     setRequestLocale(locale)
@@ -37,11 +43,15 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
     return (
         <>
             <JsonLd data={teamSchema(locale, teamData)} />
-            <PageHero title={locale === 'en' ? 'Our Creative Team' : 'Yaratıcı Ekibimiz'} />
+            <PageHero
+                title={
+                    locale === 'en' ? 'Our Creative Team' : 'Yaratıcı Ekibimiz'
+                }
+            />
             <TeamGrid
                 locale={locale}
-                title={locale === 'en' ? 'Our Team' : 'Ekibimiz'}
                 subtitle={SUBTITLE[locale]}
+                title={locale === 'en' ? 'Our Team' : 'Ekibimiz'}
                 variant="cards"
             />
         </>

@@ -1,0 +1,17 @@
+.next
+node_modules
+out
+build
+dist
+media
+public
+payload-data
+.playwright-mcp
+server.js
+web.config
+scripts
+bun.lock
+package-lock.json
+*.tsbuildinfo
+src/app/(payload)
+next-env.d.ts

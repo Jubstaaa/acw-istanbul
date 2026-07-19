@@ -1,11 +1,4 @@
-type LeadLine = number | number[]
-
-interface LeadParagraphsProps {
-    paragraphs: string[]
-    className?: string
-    leadClassName?: string
-    leadLine?: LeadLine | ((lines: string[], index: number) => LeadLine)
-}
+import type { LeadParagraphsProps } from './lead-paragraphs.types'
 
 // Renders paragraphs split on '\n', bolding the designated "lead" line(s) per
 // paragraph in the brand yellow (matching the legacy site's <strong
@@ -15,17 +8,22 @@ interface LeadParagraphsProps {
 // second line instead, and neler-yapiyoruz's copy where some paragraphs bold
 // two separate lines.
 export function LeadParagraphs({
-    paragraphs,
     className,
     leadClassName = 'block font-bold text-brand',
     leadLine = 0,
+    paragraphs,
 }: LeadParagraphsProps) {
     return (
         <div className={className}>
             {paragraphs.map((paragraph, i) => {
                 const lines = paragraph.split('\n')
-                const resolved = typeof leadLine === 'function' ? leadLine(lines, i) : leadLine
-                const leadSet = new Set(Array.isArray(resolved) ? resolved : [resolved])
+                const resolved =
+                    typeof leadLine === 'function'
+                        ? leadLine(lines, i)
+                        : leadLine
+                const leadSet = new Set(
+                    Array.isArray(resolved) ? resolved : [resolved]
+                )
                 if (lines.length <= 1 && !leadSet.has(0)) {
                     return <p key={i}>{paragraph}</p>
                 }
@@ -40,7 +38,7 @@ export function LeadParagraphs({
                                 <span key={j} className="block">
                                     {line}
                                 </span>
-                            ),
+                            )
                         )}
                     </p>
                 )

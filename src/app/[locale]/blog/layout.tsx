@@ -1,17 +1,25 @@
 import type { ReactNode } from 'react'
+
 import { getLocale } from 'next-intl/server'
-import type { Locale } from '@/i18n/routing'
-import { BlogTopbar } from '@/components/blog/blog-topbar'
+
 import { BlogFooter } from '@/components/blog/blog-footer'
+import { BlogTopbar } from '@/components/blog/blog-topbar'
+import type { Locale } from '@/i18n/routing'
 
 // Legacy blog is a light WordPress theme with its own chrome and the floating
 // "circles2" decoration rising behind the content. The nested layout swaps the
 // dark site shell for a white one on every /blog route.
-export default async function BlogLayout({ children }: { children: ReactNode }) {
+export default async function BlogLayout({
+    children,
+}: {
+    children: ReactNode
+}) {
     const locale = (await getLocale()) as Locale
     return (
         <div className="relative flex min-h-dvh flex-col overflow-hidden bg-white text-[#231f20]">
-            <ul className="blog-circles pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+            <ul
+                aria-hidden="true"
+                className="blog-circles pointer-events-none absolute inset-0 z-0">
                 {Array.from({ length: 10 }).map((_, i) => (
                     <li key={i} />
                 ))}

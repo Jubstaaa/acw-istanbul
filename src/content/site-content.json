@@ -841,10 +841,7 @@
     ],
     "contact": {
         "address": "Mecidiyeköy Mah. Şehit Ahmet Sk. İz Çınar Konakları No:12/14 Daire:1, Şişli - Mecidiyeköy/İstanbul",
-        "phones": [
-            "+90 212 216 0119",
-            "+90 532 645 33 80"
-        ],
+        "phones": ["+90 212 216 0119", "+90 532 645 33 80"],
         "email": "acw@acwistanbul.com",
         "mapLat": 41.061484,
         "mapLng": 28.992203,

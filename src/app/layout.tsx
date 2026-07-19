@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
+
 import type { Metadata, Viewport } from 'next'
+
 import { siteConfig } from '@/lib/site-config'
 
 export const metadata: Metadata = {
@@ -7,9 +9,9 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-    width: 'device-width',
     initialScale: 1,
     maximumScale: 1,
+    width: 'device-width',
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {

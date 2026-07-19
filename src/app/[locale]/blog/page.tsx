@@ -1,32 +1,37 @@
 import type { Metadata } from 'next'
-import { setRequestLocale, getTranslations } from 'next-intl/server'
-import { routing, type Locale } from '@/i18n/routing'
-import { blogAlternates } from '@/lib/seo'
-import { blogListSchema } from '@/lib/schema'
+
+import { getTranslations, setRequestLocale } from 'next-intl/server'
+
+import { BlogIndex } from '@/components/blog/blog-index'
+import { JsonLd } from '@/components/seo/json-ld'
+import { type Locale, routing } from '@/i18n/routing'
 import {
-    getPostsPage,
+    getAllPosts,
     getCategoriesWithCounts,
+    getFeaturedByCategory,
+    getPostsPage,
     getRecentPosts,
     getTagCloud,
-    getFeaturedByCategory,
-    getAllPosts,
 } from '@/lib/blog'
-import { JsonLd } from '@/components/seo/json-ld'
-import { BlogIndex } from '@/components/blog/blog-index'
+import { blogListSchema } from '@/lib/schema'
+import { blogAlternates } from '@/lib/seo'
 
 export function generateStaticParams() {
     return [{ locale: routing.defaultLocale }]
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-    const t = await getTranslations({ locale: routing.defaultLocale, namespace: 'blog' })
+    const t = await getTranslations({
+        locale: routing.defaultLocale,
+        namespace: 'blog',
+    })
     return {
-        title: t('title'),
-        description: t('subtitle'),
         alternates: {
             ...blogAlternates('/blog'),
             types: { 'application/rss+xml': '/blog/rss.xml' },
         },
+        description: t('subtitle'),
+        title: t('title'),
     }
 }
 
@@ -39,7 +44,14 @@ export default async function BlogPage({
     const locale = raw as Locale
     setRequestLocale(locale)
 
-    const [{ posts, totalPages }, categories, recentPosts, tags, featured, allPosts] = await Promise.all([
+    const [
+        { posts, totalPages },
+        categories,
+        recentPosts,
+        tags,
+        featured,
+        allPosts,
+    ] = await Promise.all([
         getPostsPage(1),
         getCategoriesWithCounts(),
         getRecentPosts(),
@@ -51,22 +63,22 @@ export default async function BlogPage({
     return (
         <>
             <JsonLd data={blogListSchema(locale, posts)} />
-            <section className="mx-auto container-x px-4 pt-8 pb-10 text-center">
+            <section className="container-x mx-auto px-4 pt-8 pb-10 text-center">
                 <p className="text-sm font-bold text-[#333]">
                     {locale === 'en'
                         ? 'This blog is the official publication of ACW İSTANBUL ADVERTISING AGENCY.'
                         : 'Bu Blog, ACW İSTANBUL REKLAM AJANSI Resmi Yayın Organıdır.'}
                 </p>
             </section>
-            <section className="mx-auto container-x px-4 pb-14">
+            <section className="container-x mx-auto px-4 pb-14">
                 <BlogIndex
-                    posts={posts}
-                    featured={featured}
                     categories={categories}
-                    recentPosts={recentPosts}
-                    tags={tags}
+                    featured={featured}
                     locale={locale}
                     page={1}
+                    posts={posts}
+                    recentPosts={recentPosts}
+                    tags={tags}
                     totalPages={totalPages}
                     totalPosts={allPosts.length}
                 />

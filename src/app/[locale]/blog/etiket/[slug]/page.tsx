@@ -1,7 +1,12 @@
 import type { Metadata } from 'next'
+
 import { notFound } from 'next/navigation'
+
 import { setRequestLocale } from 'next-intl/server'
-import { routing, type Locale } from '@/i18n/routing'
+
+import { CategoryIndex } from '@/components/blog/category-index'
+import { JsonLd } from '@/components/seo/json-ld'
+import { type Locale, routing } from '@/i18n/routing'
 import {
     getAllPosts,
     getAllTagSlugs,
@@ -12,13 +17,14 @@ import {
     getTagCloud,
     tagPageCopy,
 } from '@/lib/blog'
-import { blogAlternates } from '@/lib/seo'
 import { breadcrumbSchema } from '@/lib/schema'
-import { JsonLd } from '@/components/seo/json-ld'
-import { CategoryIndex } from '@/components/blog/category-index'
+import { blogAlternates } from '@/lib/seo'
 
 export async function generateStaticParams() {
-    return (await getAllTagSlugs()).map((slug) => ({ locale: routing.defaultLocale, slug }))
+    return (await getAllTagSlugs()).map(slug => ({
+        locale: routing.defaultLocale,
+        slug,
+    }))
 }
 
 export async function generateMetadata({
@@ -30,9 +36,9 @@ export async function generateMetadata({
     const tag = await getTagBySlug(slug)
     if (!tag) return {}
     return {
-        title: `${tag} Etiketli Yazılar`,
-        description: `${tag} etiketli blog yazıları.`,
         alternates: blogAlternates(`/blog/etiket/${slug}`),
+        description: `${tag} etiketli blog yazıları.`,
+        title: `${tag} Etiketli Yazılar`,
     }
 }
 
@@ -48,13 +54,14 @@ export default async function TagPage({
     setRequestLocale(locale)
     const t = tagPageCopy[locale] ?? tagPageCopy.tr
 
-    const [{ posts, totalPages }, categories, recentPosts, tags, allPosts] = await Promise.all([
-        getPostsByTagPage(slug, 1),
-        getCategoriesWithCounts(),
-        getRecentPosts(),
-        getTagCloud(),
-        getAllPosts(),
-    ])
+    const [{ posts, totalPages }, categories, recentPosts, tags, allPosts] =
+        await Promise.all([
+            getPostsByTagPage(slug, 1),
+            getCategoriesWithCounts(),
+            getRecentPosts(),
+            getTagCloud(),
+            getAllPosts(),
+        ])
 
     return (
         <>
@@ -65,7 +72,7 @@ export default async function TagPage({
                     { name: `#${tag}`, path: `/blog/etiket/${slug}` },
                 ])}
             />
-            <section className="mx-auto container-x px-4 pt-8 pb-10 text-center">
+            <section className="container-x mx-auto px-4 pt-8 pb-10 text-center">
                 <p className="text-sm font-bold text-[#333]">
                     {locale === 'en'
                         ? 'This blog is the official publication of ACW İSTANBUL ADVERTISING AGENCY.'
@@ -75,20 +82,20 @@ export default async function TagPage({
                     {locale === 'en' ? 'Tag' : 'Etiket'}: <b>#{tag}</b>
                 </p>
             </section>
-            <section className="mx-auto container-x px-4 pb-14">
+            <section className="container-x mx-auto px-4 pb-14">
                 <CategoryIndex
-                    slug={slug}
                     basePath="/blog/etiket"
-                    posts={posts}
                     categories={categories}
-                    recentPosts={recentPosts}
-                    tags={tags}
+                    emptyLabel={t.empty}
                     locale={locale}
                     page={1}
+                    paginationLabel={t.pagination}
+                    posts={posts}
+                    recentPosts={recentPosts}
+                    slug={slug}
+                    tags={tags}
                     totalPages={totalPages}
                     totalPosts={allPosts.length}
-                    emptyLabel={t.empty}
-                    paginationLabel={t.pagination}
                 />
             </section>
         </>

@@ -1,3 +1,5 @@
+import { NextResponse } from 'next/server'
+
 import {
     convertToModelMessages,
     createUIMessageStreamResponse,
@@ -5,10 +7,10 @@ import {
     toUIMessageStream,
     type UIMessage,
 } from 'ai'
-import { NextResponse } from 'next/server'
+
 import { chatAvailable, resolveChatModel } from '@/lib/ai-model'
-import { buildChatSystemPrompt } from '@/lib/chatbot-knowledge'
 import { searchPosts } from '@/lib/blog'
+import { buildChatSystemPrompt } from '@/lib/chatbot-knowledge'
 import { rateLimit, tooMany } from '@/lib/rate-limit'
 
 export const maxDuration = 30
@@ -21,8 +23,8 @@ function lastUserText(messages: UIMessage[]): string {
         const m = messages[i]
         if (m.role !== 'user') continue
         return m.parts
-            .filter((p) => p.type === 'text')
-            .map((p) => (p as { text: string }).text)
+            .filter(p => p.type === 'text')
+            .map(p => (p as { text: string }).text)
             .join(' ')
     }
     return ''
@@ -39,7 +41,10 @@ export async function POST(req: Request) {
     const { messages }: { messages: UIMessage[] } = await req.json()
 
     if (!Array.isArray(messages) || messages.length > MAX_MESSAGES) {
-        return NextResponse.json({ error: 'too_many_messages' }, { status: 400 })
+        return NextResponse.json(
+            { error: 'too_many_messages' },
+            { status: 400 }
+        )
     }
 
     const question = lastUserText(messages)
@@ -51,15 +56,15 @@ export async function POST(req: Request) {
     const relevant = await searchPosts(question, 3)
 
     const result = streamText({
-        model: await resolveChatModel(),
-        system: await buildChatSystemPrompt(relevant),
-        messages: await convertToModelMessages(messages),
         maxOutputTokens: 1500,
+        messages: await convertToModelMessages(messages),
+        model: await resolveChatModel(),
         // Gemini 2.5 "thinking" tokens were eating the whole budget and truncating
         // replies — disable thinking so the full budget goes to the answer.
         providerOptions: {
             google: { thinkingConfig: { thinkingBudget: 0 } },
         },
+        system: await buildChatSystemPrompt(relevant),
     })
 
     return createUIMessageStreamResponse({
