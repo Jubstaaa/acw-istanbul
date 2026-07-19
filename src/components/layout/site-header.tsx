@@ -77,7 +77,7 @@ export function SiteHeader() {
     }, [open, isHome])
 
     if (!isHome) {
-        return <InnerHeader locale={locale} />
+        return <InnerHeader />
     }
 
     const controlText = open ? 'text-ink-900' : 'text-white'
