@@ -289,13 +289,16 @@ export async function searchPostsList(query: string): Promise<PostMeta[]> {
     // Full-text-ish match like the old WordPress search: scan title, description,
     // excerpt, tags and category names, and require every search term to appear.
     const terms = q.split(/\s+/).filter(Boolean)
-    return (await getAllPosts()).filter((p) => {
+    const [all, docs] = await Promise.all([getAllPosts(), loadSearchDocs()])
+    const bodyBySlug = new Map(docs.map((d) => [d.slug, d.body]))
+    return all.filter((p) => {
         const haystack = [
             p.title,
             p.description ?? '',
             p.excerpt ?? '',
             ...(p.tags ?? []),
             ...(p.categoryNames ?? []),
+            bodyBySlug.get(p.slug) ?? '', // full post body (plaintext) — like WP search
         ]
             .join(' ')
             .toLocaleLowerCase('tr')
