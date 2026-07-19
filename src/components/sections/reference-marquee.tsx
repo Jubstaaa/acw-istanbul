@@ -48,28 +48,26 @@ export function ReferenceMarquee({ locale }: { locale: Locale }) {
                     />
                 </Reveal>
 
-                <ul className="mt-[35px] grid grid-cols-3 md:ml-[100px] md:w-[85%] md:grid-cols-6">
+                <ul className="mt-[35px] grid grid-cols-3 gap-2.5 md:ml-[100px] md:w-[85%] md:grid-cols-6 md:gap-3">
                     {references.map((logo, i) => (
                         <Reveal key={logo.name} delay={(i % 12) * 0.02} y={12}>
-                            <li className="p-[3px]">
-                                <a
-                                    href={logo.href}
-                                    target="_blank"
-                                    rel="noopener noreferrer nofollow"
-                                    title={logo.name}
-                                    className="group block rounded-[5px] border border-transparent bg-white transition-colors duration-300 hover:border-[#da251c]"
-                                >
-                                    <div className="relative aspect-square w-full">
-                                        <Image
-                                            src={logo.src}
-                                            alt={logo.name}
-                                            fill
-                                            sizes="(max-width: 768px) 30vw, 130px"
-                                            className="rounded-[5px] object-contain grayscale transition-all duration-300 group-hover:grayscale-0"
-                                        />
-                                    </div>
-                                </a>
-                            </li>
+                            <a
+                                href={logo.href}
+                                target="_blank"
+                                rel="noopener noreferrer nofollow"
+                                title={logo.name}
+                                className="group block aspect-square rounded-[8px] border border-transparent bg-white p-3 transition-colors duration-300 hover:border-[#da251c] md:p-4"
+                            >
+                                <div className="relative h-full w-full">
+                                    <Image
+                                        src={logo.src}
+                                        alt={logo.name}
+                                        fill
+                                        sizes="(max-width: 768px) 30vw, 130px"
+                                        className="object-contain grayscale transition-all duration-300 group-hover:grayscale-0"
+                                    />
+                                </div>
+                            </a>
                         </Reveal>
                     ))}
                 </ul>

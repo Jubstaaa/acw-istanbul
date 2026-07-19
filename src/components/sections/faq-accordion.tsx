@@ -210,11 +210,13 @@ export function FaqAccordion({ items, locale, variant = 'light' }: FaqAccordionP
         >
             <PanelBrand />
             <div className="relative z-10 w-auto max-w-[calc(100vw-2rem)] px-4 md:w-[min(950px,calc(100vw-7rem))] md:max-w-none md:px-0 md:pt-[200px] md:ml-[clamp(1rem,10.5vw,150px)]">
-                <Reveal className="md:pl-[100px]">
-                    <h2 className="divider-line w-full pb-0 text-[24px] leading-[30px] text-brand uppercase md:text-[32px]">
+                <Reveal>
+                    <h2 className="divider-line w-full pb-0 text-[24px] leading-[30px] text-brand uppercase md:pl-[100px] md:text-[32px]">
                         {title}
                     </h2>
-                    <p className="mt-4 text-[15px] leading-[24px] text-white md:text-[23px]">{SUBTITLE[locale ?? 'tr']}</p>
+                    <p className="mt-4 text-[15px] leading-[24px] text-white md:pl-[100px] md:text-[23px]">
+                        {SUBTITLE[locale ?? 'tr']}
+                    </p>
                 </Reveal>
 
                 <div className="mt-8 md:pl-[100px]">{list}</div>
