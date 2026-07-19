@@ -2,8 +2,8 @@ import Image from 'next/image'
 
 import { getLocale, getTranslations } from 'next-intl/server'
 
-import { PageHero } from '@/components/layout/page-hero'
-import { SubpagePanel } from '@/components/layout/subpage-panel'
+import { PageHero } from '@/components/page-hero/page-hero'
+import { SubpagePanel } from '@/components/subpage-panel/subpage-panel'
 import { LeadParagraphs } from '@/components/ui/lead-paragraphs'
 import { Reveal } from '@/components/ui/reveal'
 import references from '@/content/references.json'

@@ -1,8 +1,8 @@
 import { getLocale, getTranslations } from 'next-intl/server'
 
-import { FaqAccordion } from '@/components/sections/faq-accordion'
-import { TeamGrid } from '@/components/sections/team-grid'
-import { JsonLd } from '@/components/seo/json-ld'
+import { FaqAccordion } from '@/components/faq-accordion/faq-accordion'
+import { JsonLd } from '@/components/json-ld/json-ld'
+import { TeamGrid } from '@/components/team-grid/team-grid'
 import type { Locale } from '@/i18n/routing'
 import { content, pick } from '@/lib/content'
 import { videoSchema } from '@/lib/schema'

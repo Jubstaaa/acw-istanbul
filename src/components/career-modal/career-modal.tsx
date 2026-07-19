@@ -6,17 +6,24 @@ import { faXmark } from '@fortawesome/free-solid-svg-icons'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useLocale } from 'next-intl'
 
+import { CareerForm } from '@/components/career-form/career-form'
 import { FaIcon } from '@/components/ui/fa-icon'
 import type { Locale } from '@/i18n/routing'
 
-import { ContactForm } from './contact-form'
-
 const copy = {
-    en: { close: 'Close', title: 'Get a Quote' },
-    tr: { close: 'Kapat', title: 'Teklif Alın' },
+    en: {
+        close: 'Close',
+        intro: 'To join the ACW İstanbul family, fill in the form completely and attach your CV to apply.',
+        title: 'Careers',
+    },
+    tr: {
+        close: 'Kapat',
+        intro: 'ACW İstanbul ailesine katılmak için formu eksiksiz doldurarak ve CV’nizi de ekleyerek başvuru yapabilirsiniz.',
+        title: 'İnsan Kaynakları',
+    },
 }
 
-export function QuoteModal() {
+export function CareerModal() {
     const locale = useLocale() as Locale
     const [open, setOpen] = useState(false)
     const t = copy[locale] ?? copy.tr
@@ -24,7 +31,7 @@ export function QuoteModal() {
     useEffect(() => {
         const onClick = (e: MouseEvent) => {
             const trigger = (e.target as HTMLElement)?.closest?.(
-                '[data-modal="teklif-al"]'
+                '[data-modal="insan-kaynaklari"]'
             )
             if (trigger) {
                 e.preventDefault()
@@ -62,21 +69,27 @@ export function QuoteModal() {
                     onClick={e => e.target === e.currentTarget && close()}>
                     <motion.div
                         animate={{ scale: 1, y: 0 }}
-                        className="relative w-full max-w-2xl"
+                        className="relative w-full max-w-2xl rounded-[20px] bg-white p-6 md:p-10"
                         exit={{ scale: 0.95, y: 20 }}
                         initial={{ scale: 0.95, y: 20 }}
                         transition={{
                             duration: 0.25,
                             ease: [0.16, 1, 0.3, 1],
                         }}>
-                        <button
-                            aria-label={t.close}
-                            className="absolute -top-9 right-0 z-10 text-white/80 transition-colors hover:text-white"
-                            type="button"
-                            onClick={close}>
-                            <FaIcon className="size-7" icon={faXmark} />
-                        </button>
-                        <ContactForm />
+                        <div className="mb-4 flex items-start justify-between gap-4">
+                            <h2 className="text-2xl font-extrabold text-[#444]">
+                                {t.title}
+                            </h2>
+                            <button
+                                aria-label={t.close}
+                                className="text-ink-500 hover:text-ink-900 -mt-1 shrink-0 transition-colors"
+                                type="button"
+                                onClick={close}>
+                                <FaIcon className="size-6" icon={faXmark} />
+                            </button>
+                        </div>
+                        <p className="mb-6 text-[#444] md:text-lg">{t.intro}</p>
+                        <CareerForm />
                     </motion.div>
                 </motion.div>
             )}

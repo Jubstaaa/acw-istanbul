@@ -9,7 +9,7 @@ import { BlogSidebar } from '@/components/blog/blog-sidebar'
 import { PostBody } from '@/components/blog/post-body'
 import { PostShare } from '@/components/blog/post-share'
 import { RelatedCarousel } from '@/components/blog/related-carousel'
-import { JsonLd } from '@/components/seo/json-ld'
+import { JsonLd } from '@/components/json-ld/json-ld'
 import { type Locale, routing } from '@/i18n/routing'
 import {
     getAllPosts,

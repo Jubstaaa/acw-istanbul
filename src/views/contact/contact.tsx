@@ -9,8 +9,8 @@ import {
 } from '@fortawesome/free-solid-svg-icons'
 import { getTranslations } from 'next-intl/server'
 
-import { ContactForm } from '@/components/contact/contact-form'
-import { PageHero } from '@/components/layout/page-hero'
+import { ContactForm } from '@/components/contact-form/contact-form'
+import { PageHero } from '@/components/page-hero/page-hero'
 import { FaIcon } from '@/components/ui/fa-icon'
 import { siteConfig } from '@/lib/site-config'
 

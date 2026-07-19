@@ -1,8 +1,8 @@
 import { getLocale, getTranslations } from 'next-intl/server'
 
-import { PageHero } from '@/components/layout/page-hero'
-import { FaqAccordion } from '@/components/sections/faq-accordion'
-import { JsonLd } from '@/components/seo/json-ld'
+import { FaqAccordion } from '@/components/faq-accordion/faq-accordion'
+import { JsonLd } from '@/components/json-ld/json-ld'
+import { PageHero } from '@/components/page-hero/page-hero'
 import type { Locale } from '@/i18n/routing'
 import { content, pick } from '@/lib/content'
 import { breadcrumbSchema, faqPageSchema } from '@/lib/schema'

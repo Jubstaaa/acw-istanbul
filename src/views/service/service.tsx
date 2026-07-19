@@ -3,9 +3,9 @@ import { notFound } from 'next/navigation'
 
 import { getLocale, getTranslations } from 'next-intl/server'
 
-import { PageHero } from '@/components/layout/page-hero'
-import { SubpagePanel } from '@/components/layout/subpage-panel'
-import { JsonLd } from '@/components/seo/json-ld'
+import { JsonLd } from '@/components/json-ld/json-ld'
+import { PageHero } from '@/components/page-hero/page-hero'
+import { SubpagePanel } from '@/components/subpage-panel/subpage-panel'
 import { FaIcon } from '@/components/ui/fa-icon'
 import { MarkedText } from '@/components/ui/marked-text'
 import { Link } from '@/i18n/navigation'

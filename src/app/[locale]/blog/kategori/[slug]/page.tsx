@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 
 import { CategoryIndex } from '@/components/blog/category-index'
-import { JsonLd } from '@/components/seo/json-ld'
+import { JsonLd } from '@/components/json-ld/json-ld'
 import { type Locale, routing } from '@/i18n/routing'
 import {
     categoryPageCopy,

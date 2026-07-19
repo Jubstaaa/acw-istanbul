@@ -5,6 +5,8 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useLocale } from 'next-intl'
 
+import { InnerHeader } from '@/components/inner-header/inner-header'
+import { MusicToggle } from '@/components/music-toggle/music-toggle'
 import { Link, usePathname } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import {
@@ -17,9 +19,6 @@ import {
 } from '@/lib/site-config'
 import type { NavItem } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
-
-import { InnerHeader } from './inner-header'
-import { MusicToggle } from './music-toggle'
 
 const menuLabel = { en: 'Menu', tr: 'Menü' }
 const closeLabel = { en: 'Close menu', tr: 'Menüyü kapat' }
