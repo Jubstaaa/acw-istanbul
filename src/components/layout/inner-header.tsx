@@ -112,7 +112,7 @@ export function InnerHeader({ locale }: { locale: Locale }) {
             {/* Legacy .alt-header-bg — rgb(16 20 23 / 48%) + blur(5px) with the
                 centered hr-yellow.png gradient line at the bottom edge. */}
             <nav className="h-18 bg-[rgba(16,20,23,0.48)] bg-[url('/assets/images/hr-yellow.png')] bg-bottom bg-no-repeat backdrop-blur-[5px]">
-                <div className="mx-auto flex h-full w-full items-center justify-between gap-4 px-5 md:px-[70px]">
+                <div className="container-x flex h-full items-center justify-between gap-4">
                     <Link
                         href="/"
                         className="flex shrink-0 items-center gap-3"
