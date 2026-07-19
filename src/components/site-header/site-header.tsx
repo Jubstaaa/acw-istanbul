@@ -9,39 +9,9 @@ import { InnerHeader } from '@/components/inner-header/inner-header'
 import { MusicToggle } from '@/components/music-toggle/music-toggle'
 import { Link, usePathname } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
-import {
-    findNav,
-    homeLink,
-    mainNav,
-    moreNav,
-    presentationPdf,
-    services,
-} from '@/lib/site-config'
-import type { NavItem } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
-const menuLabel = { en: 'Menu', tr: 'Menü' }
-const closeLabel = { en: 'Close menu', tr: 'Menüyü kapat' }
-const btHizmetleri = services.find(s => s.slug === 'bt-hizmetleri')!
-const allNav = [...mainNav, ...moreNav]
-
-const slideLinks: (NavItem & {
-    bold?: boolean
-    external?: boolean
-    modal?: string
-})[] = [
-    homeLink,
-    findNav(allNav, '/ekip'),
-    findNav(allNav, '/hakkimizda'),
-    findNav(allNav, '/neler-yapiyoruz'),
-    findNav(allNav, '/referanslar'),
-    findNav(allNav, '/iletisim'),
-    { ...presentationPdf, bold: true, external: true },
-    { ...findNav(allNav, '/insan-kaynaklari'), modal: 'insan-kaynaklari' },
-    { href: `/${btHizmetleri.slug}`, label: btHizmetleri.title },
-    findNav(allNav, '/sikca-sorulan-sorular'),
-    findNav(allNav, '/blog'),
-]
+import { closeLabel, menuLabel, slideLinks } from './site-header.constants'
 
 export function SiteHeader() {
     const locale = useLocale() as Locale

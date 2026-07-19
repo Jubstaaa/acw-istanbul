@@ -14,6 +14,8 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { cn } from '@/lib/utils'
 
+import { copy as t } from './chat-widget.constants'
+
 function MarkdownMessage({ text }: { text: string }) {
     return (
         <div className="[&_a]:text-ink-900 space-y-2 [&_a]:font-semibold [&_a]:underline [&_li]:ml-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_strong]:font-bold [&_ul]:list-disc [&_ul]:pl-5">
@@ -39,35 +41,6 @@ function MarkdownMessage({ text }: { text: string }) {
             </ReactMarkdown>
         </div>
     )
-}
-
-const t = {
-    error: {
-        en: 'The assistant is unavailable right now. Please try again later.',
-        tr: 'Asistan şu an yanıt veremiyor. Lütfen daha sonra tekrar deneyin.',
-    },
-    placeholder: { en: 'Ask something…', tr: 'Bir şey sorun…' },
-    subtitle: {
-        en: 'Usually replies in seconds',
-        tr: 'Genellikle birkaç saniyede yanıtlar',
-    },
-    suggestions: {
-        en: [
-            'What services do you offer?',
-            'How can I get a quote?',
-            'How do I contact you?',
-        ],
-        tr: [
-            'Hangi hizmetleri sunuyorsunuz?',
-            'Nasıl teklif alabilirim?',
-            'Sizinle nasıl iletişime geçerim?',
-        ],
-    },
-    title: { en: 'ACW Assistant', tr: 'ACW Asistan' },
-    welcome: {
-        en: 'Hi! 👋 I’m the ACW İstanbul assistant. Ask me anything about our services, team, references or blog.',
-        tr: 'Merhaba! 👋 ACW İstanbul asistanıyım. Hizmetlerimiz, ekibimiz, referanslarımız ya da blog içeriklerimiz hakkında dilediğinizi sorabilirsiniz.',
-    },
 }
 
 export function ChatWidget() {

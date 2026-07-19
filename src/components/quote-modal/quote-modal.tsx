@@ -10,10 +10,7 @@ import { ContactForm } from '@/components/contact-form/contact-form'
 import { FaIcon } from '@/components/ui/fa-icon'
 import type { Locale } from '@/i18n/routing'
 
-const copy = {
-    en: { close: 'Close', title: 'Get a Quote' },
-    tr: { close: 'Kapat', title: 'Teklif Alın' },
-}
+import { copy } from './quote-modal.constants'
 
 export function QuoteModal() {
     const locale = useLocale() as Locale

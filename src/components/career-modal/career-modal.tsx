@@ -10,18 +10,7 @@ import { CareerForm } from '@/components/career-form/career-form'
 import { FaIcon } from '@/components/ui/fa-icon'
 import type { Locale } from '@/i18n/routing'
 
-const copy = {
-    en: {
-        close: 'Close',
-        intro: 'To join the ACW İstanbul family, fill in the form completely and attach your CV to apply.',
-        title: 'Careers',
-    },
-    tr: {
-        close: 'Kapat',
-        intro: 'ACW İstanbul ailesine katılmak için formu eksiksiz doldurarak ve CV’nizi de ekleyerek başvuru yapabilirsiniz.',
-        title: 'İnsan Kaynakları',
-    },
-}
+import { copy } from './career-modal.constants'
 
 export function CareerModal() {
     const locale = useLocale() as Locale

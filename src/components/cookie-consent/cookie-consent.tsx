@@ -8,16 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 
-const KEY = 'acw-cookie-consent'
-
-const t = {
-    accept: { en: 'Got it', tr: 'Tamam' },
-    message: {
-        en: 'We use cookies to give you the best experience on our site. By entering this site you accept the use of cookies.',
-        tr: 'Sitemizden en iyi şekilde faydalanabilmeniz için çerezler kullanılmaktadır. Bu siteye giriş yaparak çerez kullanımını kabul etmiş sayılıyorsunuz.',
-    },
-    more: { en: 'Learn more', tr: 'Daha fazla bilgi' },
-}
+import { COOKIE_KEY, copy } from './cookie-consent.constants'
 
 export function CookieConsent() {
     const locale = useLocale() as Locale
@@ -25,7 +16,7 @@ export function CookieConsent() {
 
     useEffect(() => {
         const check = () => {
-            if (!localStorage.getItem(KEY)) setShow(true)
+            if (!localStorage.getItem(COOKIE_KEY)) setShow(true)
         }
         check()
     }, [])
@@ -33,7 +24,7 @@ export function CookieConsent() {
     if (!show) return null
 
     const accept = () => {
-        localStorage.setItem(KEY, '1')
+        localStorage.setItem(COOKIE_KEY, '1')
         setShow(false)
     }
 
@@ -41,18 +32,18 @@ export function CookieConsent() {
         <div className="fixed inset-x-0 bottom-0 z-[1000] bg-white px-4 py-4 text-sm text-black shadow-[0_-2px_10px_rgba(0,0,0,0.15)] sm:px-8">
             <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 sm:flex-row">
                 <p className="flex-1 leading-relaxed">
-                    {t.message[locale]}{' '}
+                    {copy.message[locale]}{' '}
                     <Link
                         className="underline hover:no-underline"
                         href="/gizlilik-politikasi">
-                        {t.more[locale]}
+                        {copy.more[locale]}
                     </Link>
                 </p>
                 <Button
                     className="shrink-0 rounded-md bg-[#2b6000] text-white hover:bg-[#234f00] focus-visible:outline-[#2b6000]"
                     size="sm"
                     onClick={accept}>
-                    {t.accept[locale]}
+                    {copy.accept[locale]}
                 </Button>
             </div>
         </div>
