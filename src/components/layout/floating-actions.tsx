@@ -58,7 +58,7 @@ export function FloatingActions() {
             >
                 <svg
                     viewBox="0 0 512 512"
-                    className="size-5 shrink-0"
+                    className="size-6 shrink-0"
                     fill="currentColor"
                     aria-hidden="true"
                 >

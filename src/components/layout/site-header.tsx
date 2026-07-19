@@ -79,14 +79,14 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         <header>
             <ul
                 className={cn(
-                    'fixed top-2.5 right-2.5 z-[100] flex items-center gap-5',
+                    'fixed top-2.5 right-5 z-[100] flex items-center gap-5',
                     controlText
                 )}
             >
                 <li>
                     <MusicToggle locale={locale} />
                 </li>
-                <li className="flex items-center text-sm font-bold uppercase">
+                <li className="flex items-center text-base font-bold uppercase">
                     <Link
                         href={pathname}
                         locale="tr"
@@ -115,7 +115,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 aria-controls="acw-slide-menu"
                 aria-label={open ? closeLabel[locale] : menuLabel[locale]}
                 className={cn(
-                    'fixed top-[50px] right-2.5 z-[90] flex h-8 w-[33px] flex-col justify-center gap-[5px] transition-opacity duration-300',
+                    'fixed top-[50px] right-5 z-[90] flex h-8 w-[33px] flex-col justify-center gap-[5px] transition-opacity duration-300',
                     scrolled || open ? 'opacity-100' : 'pointer-events-none opacity-0'
                 )}
             >
