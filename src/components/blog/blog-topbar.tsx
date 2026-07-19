@@ -1,6 +1,5 @@
 import Image from 'next/image'
-import { faChevronLeft } from '@fortawesome/free-solid-svg-icons'
-import { BlogSearchInput } from './blog-search-input'
+import { faChevronLeft, faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { FaIcon } from '@/components/ui/fa-icon'
@@ -31,7 +30,22 @@ export function BlogTopbar({ locale }: { locale: Locale }) {
                     />
                 </Link>
 
-                <BlogSearchInput locale={locale} />
+                <form action={`/${locale}/blog`} method="get" className="flex items-stretch">
+                    <input
+                        type="search"
+                        name="s"
+                        aria-label={locale === 'en' ? 'Search' : 'Ara'}
+                        className="w-24 border-2 border-r-0 border-[#1a181894] bg-transparent px-2 py-1 text-sm text-[#1a1818] outline-none placeholder:text-[#1a181880] focus:w-40 md:w-40 md:focus:w-52"
+                        placeholder={locale === 'en' ? 'Search...' : 'Ara...'}
+                    />
+                    <button
+                        type="submit"
+                        aria-label={locale === 'en' ? 'Search' : 'Ara'}
+                        className="grid place-items-center border-2 border-[#1a181894] bg-[#ffe900] px-2 text-[#1a1818] transition-colors hover:bg-[#1a1818] hover:text-[#ffe900]"
+                    >
+                        <FaIcon icon={faMagnifyingGlass} className="size-4" />
+                    </button>
+                </form>
             </div>
         </div>
     )
