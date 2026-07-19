@@ -1,23 +1,16 @@
-/* source(none) disables Tailwind's automatic source detection entirely.
-   Without a .git dir on the server, auto-detection scans stale build output
-   (.next-old etc.) whose HTML-escaped class strings (bg-[url(&#x27;...&#x27;)])
-   produce broken url() rules -> webpack "Cannot find module './&'".
-   Whitelist src only; never blacklist server junk dirs one by one. */
 @import 'tailwindcss' source(none);
 @source '../../src';
 
+@plugin '@tailwindcss/typography';
+
 @theme {
-    /* Brand (legacy ACW yellow) — the corporate/inner-page brand hex
-       (#ffe900), used across the whole site to match the old design. */
     --color-brand: #ffe900;
     --color-brand-gold: #fdd400;
     --color-brand-600: #f5d800;
     --color-brand-foreground: #101417;
 
-    /* Muted (legacy dark-body gray) */
     --color-muted: #868f98;
 
-    /* Ink (brand dark) */
     --color-ink-50: #f4f5f6;
     --color-ink-100: #e5e7e9;
     --color-ink-200: #c9cdd1;
@@ -29,24 +22,19 @@
     --color-ink-900: #101417;
     --color-ink-950: #000;
 
-    /* Paper (warm light) */
     --color-paper: #fafaf7;
     --color-paper-200: #f0f0ea;
 
-    /* Fonts */
     --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
     --font-display: var(--font-sans);
 
-    /* Type scale */
     --text-hero: clamp(2.75rem, 7vw, 6.5rem);
     --text-hero--line-height: 0.95;
     --text-display: clamp(2rem, 4.5vw, 3.75rem);
     --text-display--line-height: 1.02;
 
-    /* Motion */
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
-    /* Radius */
     --radius-xl: 1.25rem;
     --radius-2xl: 1.75rem;
 }
@@ -58,11 +46,7 @@
 
 @layer base {
     * {
-        border-color: color-mix(
-            in oklab,
-            var(--color-ink-900) 12%,
-            transparent
-        );
+        border-color: color-mix(in oklab, var(--color-ink-900) 12%, transparent);
     }
 
     html {
@@ -99,6 +83,27 @@
     }
 }
 
+@utility container {
+    margin-inline: auto;
+    padding-inline: 0.75rem;
+
+    @media (width >= 576px) {
+        max-width: 540px;
+    }
+    @media (width >= 768px) {
+        max-width: 720px;
+    }
+    @media (width >= 992px) {
+        max-width: 960px;
+    }
+    @media (width >= 1200px) {
+        max-width: 1140px;
+    }
+    @media (width >= 1400px) {
+        max-width: 1320px;
+    }
+}
+
 @layer utilities {
     .bg-dots {
         background-image: url('/assets/images/dots.png');
@@ -127,40 +132,6 @@
         line-height: var(--text-display--line-height);
     }
 
-    /* Matches the legacy site's Bootstrap `.container` responsive max-widths so
-       inner-page header/hero/content/footer line up with the old layout exactly. */
-    .container-x {
-        width: 100%;
-        margin-inline: auto;
-        padding-inline: 12px;
-    }
-
-    @media (min-width: 576px) {
-        .container-x {
-            max-width: 540px;
-        }
-    }
-    @media (min-width: 768px) {
-        .container-x {
-            max-width: 720px;
-        }
-    }
-    @media (min-width: 992px) {
-        .container-x {
-            max-width: 960px;
-        }
-    }
-    @media (min-width: 1200px) {
-        .container-x {
-            max-width: 1140px;
-        }
-    }
-    @media (min-width: 1400px) {
-        .container-x {
-            max-width: 1320px;
-        }
-    }
-
     .animate-eq {
         height: 0.75rem;
         animation: eq 0.9s ease-in-out infinite;
@@ -184,8 +155,6 @@
         animation: beat 2s ease-in-out infinite;
     }
 
-    /* Legacy #acw-btn-teklif "breathet" pulse — the yellow twin of the WhatsApp
-       breathe ring (brand #ffe900 = rgb(255 233 0)). */
     .animate-breathet {
         animation: breathet 2s ease-in-out infinite;
     }
@@ -224,107 +193,6 @@
         }
     }
 
-    .prose-acw {
-        width: 100%;
-        font-size: 0.9375rem;
-        line-height: 1.6;
-        color: var(--color-ink-700);
-    }
-    .prose-acw h2 {
-        font-size: 1.3rem;
-        font-weight: 500;
-        line-height: 1.4;
-        color: var(--color-ink-950);
-        margin-top: 2.75rem;
-        margin-bottom: 1.1rem;
-    }
-    .prose-acw h3 {
-        font-size: 1.2rem;
-        font-weight: 700;
-        color: var(--color-ink-950);
-        margin-top: 2rem;
-        margin-bottom: 0.65rem;
-    }
-    .prose-acw h4 {
-        font-size: 1.05rem;
-        font-weight: 700;
-        color: var(--color-ink-950);
-        margin-top: 1.6rem;
-        margin-bottom: 0.5rem;
-    }
-    .prose-acw p {
-        margin-bottom: 1.25rem;
-    }
-    .prose-acw ul,
-    .prose-acw ol {
-        margin: 1.25rem 0;
-        padding-left: 1.5rem;
-    }
-    .prose-acw ul {
-        list-style: none;
-        padding-left: 1.25rem;
-    }
-    .prose-acw ul li {
-        position: relative;
-        margin-bottom: 0.5rem;
-        padding-left: 1.25rem;
-    }
-    .prose-acw ul li::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 0.65em;
-        width: 0.5rem;
-        height: 0.5rem;
-        background: var(--color-brand);
-        border-radius: 2px;
-    }
-    .prose-acw ol {
-        list-style: decimal;
-        font-weight: 600;
-    }
-    .prose-acw ol li {
-        margin-bottom: 0.5rem;
-        padding-left: 0.25rem;
-        font-weight: 400;
-    }
-    .prose-acw ol li::marker {
-        color: var(--color-ink-950);
-        font-weight: 700;
-    }
-    .prose-acw a {
-        color: var(--color-ink-900);
-        text-decoration: underline;
-        text-decoration-color: var(--color-brand);
-        text-underline-offset: 3px;
-        font-weight: 600;
-    }
-    .prose-acw img {
-        border-radius: var(--radius-xl);
-        margin: 1.75rem 0;
-    }
-    .prose-acw strong {
-        color: var(--color-ink-950);
-        font-weight: 700;
-    }
-    .prose-acw blockquote {
-        border-left: 3px solid var(--color-brand);
-        padding-left: 1.25rem;
-        font-size: 1.1rem;
-        font-style: italic;
-        color: var(--color-ink-600);
-        margin: 1.75rem 0;
-    }
-    .prose-acw hr {
-        margin: 2.25rem 0;
-        border-color: color-mix(
-            in oklab,
-            var(--color-ink-900) 12%,
-            transparent
-        );
-    }
-
-    /* Legacy blog .circles2 — faint shapes drifting upward behind the content. */
     .blog-circles {
         margin: 0;
         padding: 0;

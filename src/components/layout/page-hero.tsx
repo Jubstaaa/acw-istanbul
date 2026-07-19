@@ -49,7 +49,7 @@ export async function PageHero({
             {/* Legacy .page-hero bottom rule */}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-[#222]" />
 
-            <div className="container-x relative pt-36 pb-8 min-[1680px]:pt-[200px] min-[1680px]:pb-[150px] md:pt-[150px] md:pb-[50px]">
+            <div className="relative container pt-36 pb-8 min-[1680px]:pt-[200px] min-[1680px]:pb-[150px] md:pt-[150px] md:pb-[50px]">
                 <h1
                     className={cn(
                         'text-brand font-display text-2xl font-black tracking-tight uppercase md:text-[41.6px] md:leading-[49.92px]',

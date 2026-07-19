@@ -15,7 +15,7 @@ export function BlogTopbar({ locale }: { locale: Locale }) {
     const home = locale === 'en' ? 'Home' : 'Ana Sayfa'
     return (
         <div className="bg-[#ffe900]">
-            <div className="container-x mx-auto flex items-center justify-between gap-4 px-4 py-3">
+            <div className="container mx-auto flex items-center justify-between gap-4 px-4 py-3">
                 <Link
                     className="inline-flex items-center gap-1 border-2 border-[#1a181894] px-3 py-[5px] text-sm font-semibold text-[#1a1818] transition-colors hover:bg-[#1a1818] hover:text-[#ffe900]"
                     href="/">

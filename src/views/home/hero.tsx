@@ -68,7 +68,7 @@ export function Hero() {
             <div className="bg-dots pointer-events-none absolute inset-0" />
             <div className="from-ink-950/70 via-ink-950/30 to-ink-950/80 pointer-events-none absolute inset-0 bg-gradient-to-b" />
 
-            <div className="container-x relative z-10 flex h-[85vh] flex-col items-center justify-center px-4 text-center">
+            <div className="relative z-10 container flex h-[85vh] flex-col items-center justify-center px-4 text-center">
                 <motion.h1
                     animate={{ opacity: 1, y: 0 }}
                     className="mx-auto inline-block border-b-0 text-[18px] leading-[30px] tracking-[2px] uppercase min-[600px]:border-b min-[600px]:border-white min-[600px]:text-base min-[600px]:leading-[42px]"

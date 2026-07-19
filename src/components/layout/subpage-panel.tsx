@@ -35,7 +35,7 @@ export function SubpagePanel({
         // a dark rgba(13,16,18,.8) wash and 120px vertical padding.
         <section className="panel bg-black bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-fixed bg-center py-16 text-white md:py-[100px]">
             <div className="pointer-events-none absolute inset-0 bg-[rgba(13,16,18,0.8)]" />
-            <div className="container-x relative">
+            <div className="relative container">
                 <Reveal className="mb-10 flex justify-center md:mb-14">
                     <Link className="flex items-center gap-4" href="/">
                         <Image

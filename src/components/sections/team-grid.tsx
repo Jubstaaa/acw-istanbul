@@ -51,9 +51,7 @@ export function TeamGrid({
             <div
                 className={cn(
                     'relative',
-                    cards
-                        ? 'container-x'
-                        : 'mx-auto max-w-[1000px] px-4 md:px-0'
+                    cards ? 'container' : 'mx-auto max-w-[1000px] px-4 md:px-0'
                 )}>
                 {cards ? (
                     // Legacy /ekip section-title-area — centered 45px/900 yellow

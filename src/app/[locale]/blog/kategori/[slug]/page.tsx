@@ -71,7 +71,7 @@ export default async function CategoryPage({
                     { name: cat.name, path: `/blog/kategori/${slug}` },
                 ])}
             />
-            <section className="container-x mx-auto px-4 pt-8 pb-14 text-center">
+            <section className="container mx-auto px-4 pt-8 pb-14 text-center">
                 <p className="text-sm font-bold text-[#333]">
                     {locale === 'en'
                         ? 'This blog is the official publication of ACW İSTANBUL ADVERTISING AGENCY.'
@@ -82,7 +82,7 @@ export default async function CategoryPage({
                     <b>{cat.name}</b>
                 </p>
             </section>
-            <section className="container-x mx-auto px-4 pb-14">
+            <section className="container mx-auto px-4 pb-14">
                 <CategoryIndex
                     categories={categories}
                     emptyLabel={t.empty}

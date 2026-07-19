@@ -10,7 +10,7 @@ export function CTA({ locale }: { locale: Locale }) {
     const quote = locale === 'en' ? 'Get a Quote' : 'Hemen Teklif Al'
 
     return (
-        <section className="container-x pt-0 pb-20 md:pb-28">
+        <section className="container pt-0 pb-20 md:pb-28">
             <div className="bg-brand relative overflow-hidden rounded-2xl px-8 py-14 md:px-16 md:py-16">
                 <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
                     <div>

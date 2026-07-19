@@ -115,7 +115,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         <footer
             className="bg-black bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-cover bg-top pt-[50px] text-[#ccc]"
             id="iletisim">
-            <div className="container-x">
+            <div className="container">
                 <div className="flex items-end">
                     <Image
                         alt="ACW İstanbul"

@@ -6,7 +6,7 @@ import { Link } from '@/i18n/navigation'
 export default function NotFound() {
     const t = useTranslations('notFound')
     return (
-        <section className="container-x flex min-h-[60vh] flex-col items-center justify-center py-24 text-center">
+        <section className="container flex min-h-[60vh] flex-col items-center justify-center py-24 text-center">
             <div className="font-display text-brand text-8xl font-bold">
                 404
             </div>

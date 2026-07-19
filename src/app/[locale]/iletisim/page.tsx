@@ -94,7 +94,7 @@ export default async function ContactPage({
             <section className="panel relative bg-black bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] py-16 text-white md:py-24">
                 <div className="bg-ink-950/80 pointer-events-none absolute inset-0" />
 
-                <div className="container-x relative grid gap-8 lg:grid-cols-[1fr_2fr] lg:items-start">
+                <div className="relative container grid gap-8 lg:grid-cols-[1fr_2fr] lg:items-start">
                     <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-[15px] md:rounded-[30px] md:p-[50px]">
                         <h2 className="font-display text-2xl font-black uppercase md:text-[40px] md:leading-[48px]">
                             {t('heroTitle')}
