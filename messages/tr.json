@@ -37,6 +37,33 @@
         "seeWork": "İşlerimizi Görün",
         "joinUs": "Bize Katılın"
     },
+    "team": {
+        "pageTitle": "Ekip",
+        "metaDescription": "ACW İstanbul’un yaratıcı ekibiyle tanışın — stratejist, tasarımcı, yazılımcı ve film ekibi.",
+        "heroTitle": "Yaratıcı Ekibimiz",
+        "gridTitle": "Ekibimiz",
+        "subtitle": "Yaratıcı beyinler, stratejik düşünürler."
+    },
+    "whatWeDo": {
+        "pageTitle": "Neler Yapıyoruz",
+        "heroTitle": "Hizmetlerimiz",
+        "heading": "Neler Yapıyoruz"
+    },
+    "references": {
+        "pageTitle": "Referanslar",
+        "metaDescription": "ACW İstanbul’a güvenen markalar — perakende, otelcilik, sanayi ve daha fazlasından seçme referanslar.",
+        "heroTitle": "Referanslar",
+        "heading": "Referanslarımız"
+    },
+    "faq": {
+        "pageTitle": "Sıkça Sorulan Sorular",
+        "metaDescription": "ACW İstanbul hakkında sıkça sorulan sorular.",
+        "heroTitle": "Sıkça Sorulan Sorular",
+        "home": "Ana Sayfa"
+    },
+    "privacy": {
+        "title": "Gizlilik Politikası"
+    },
     "blog": {
         "title": "Blog",
         "subtitle": "Bu Blog, ACW İSTANBUL REKLAM AJANSI Resmi Yayın Organıdır."

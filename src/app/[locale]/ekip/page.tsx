@@ -1,14 +1,10 @@
 import type { Metadata } from 'next'
 
-import { setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 
-import { PageHero } from '@/components/layout/page-hero'
-import { TeamGrid } from '@/components/sections/team-grid'
-import { JsonLd } from '@/components/seo/json-ld'
-import teamData from '@/content/team.json'
 import type { Locale } from '@/i18n/routing'
-import { teamSchema } from '@/lib/schema'
 import { localizedAlternates } from '@/lib/seo'
+import { TeamView } from '@/views/team/team'
 
 export async function generateMetadata({
     params,
@@ -16,19 +12,13 @@ export async function generateMetadata({
     params: Promise<{ locale: string }>
 }): Promise<Metadata> {
     const { locale } = await params
+    const l = locale as Locale
+    const t = await getTranslations({ locale: l, namespace: 'team' })
     return {
-        alternates: localizedAlternates(locale as Locale, '/ekip'),
-        description:
-            locale === 'en'
-                ? 'Meet the creative team behind ACW İstanbul — strategists, designers, developers and filmmakers.'
-                : 'ACW İstanbul’un yaratıcı ekibiyle tanışın — stratejist, tasarımcı, yazılımcı ve film ekibi.',
-        title: locale === 'en' ? 'Team' : 'Ekip',
+        alternates: localizedAlternates(l, '/ekip'),
+        description: t('metaDescription'),
+        title: t('pageTitle'),
     }
-}
-
-const SUBTITLE = {
-    en: 'Creative minds, strategic thinkers.',
-    tr: 'Yaratıcı beyinler, stratejik düşünürler.',
 }
 
 export default async function TeamPage({
@@ -36,23 +26,8 @@ export default async function TeamPage({
 }: {
     params: Promise<{ locale: string }>
 }) {
-    const { locale: raw } = await params
-    const locale = raw as Locale
-    setRequestLocale(locale)
+    const { locale } = await params
+    setRequestLocale(locale as Locale)
 
-    return (
-        <>
-            <JsonLd data={teamSchema(locale, teamData)} />
-            <PageHero
-                title={
-                    locale === 'en' ? 'Our Creative Team' : 'Yaratıcı Ekibimiz'
-                }
-            />
-            <TeamGrid
-                subtitle={SUBTITLE[locale]}
-                title={locale === 'en' ? 'Our Team' : 'Ekibimiz'}
-                variant="cards"
-            />
-        </>
-    )
+    return <TeamView />
 }

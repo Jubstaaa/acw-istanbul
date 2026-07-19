@@ -1,0 +1,49 @@
+import { getLocale, getTranslations } from 'next-intl/server'
+
+import { PageHero } from '@/components/layout/page-hero'
+import { SubpagePanel } from '@/components/layout/subpage-panel'
+import type { Locale } from '@/i18n/routing'
+import { content, pick } from '@/lib/content'
+
+import { parsePolicy } from './privacy.utils'
+
+export async function PrivacyView() {
+    const locale = (await getLocale()) as Locale
+    const t = await getTranslations('privacy')
+
+    const title = pick(content.privacy.title, locale) || t('title')
+    const blocks = parsePolicy(pick(content.privacy.html, locale))
+
+    return (
+        <>
+            <PageHero title={title} />
+            <SubpagePanel heading={title}>
+                <div className="space-y-5 text-[15px] leading-[1.6] whitespace-pre-line text-white/85 md:text-base">
+                    {blocks.map((block, i) => {
+                        if (block.type === 'heading') {
+                            return (
+                                <h3
+                                    key={i}
+                                    className="text-brand text-lg font-bold md:text-xl">
+                                    {block.lines[0]}
+                                </h3>
+                            )
+                        }
+                        if (block.type === 'list') {
+                            return (
+                                <ul
+                                    key={i}
+                                    className="list-disc space-y-2 pl-5">
+                                    {block.lines.map((line, j) => (
+                                        <li key={j}>{line}</li>
+                                    ))}
+                                </ul>
+                            )
+                        }
+                        return <p key={i}>{block.lines[0]}</p>
+                    })}
+                </div>
+            </SubpagePanel>
+        </>
+    )
+}

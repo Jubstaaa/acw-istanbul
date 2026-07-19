@@ -1,14 +1,10 @@
 import type { Metadata } from 'next'
 
-import { setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 
-import { PageHero } from '@/components/layout/page-hero'
-import { FaqAccordion } from '@/components/sections/faq-accordion'
-import { JsonLd } from '@/components/seo/json-ld'
 import type { Locale } from '@/i18n/routing'
-import { content, pick } from '@/lib/content'
-import { breadcrumbSchema, faqPageSchema } from '@/lib/schema'
 import { localizedAlternates } from '@/lib/seo'
+import { FaqView } from '@/views/faq/faq'
 
 export async function generateMetadata({
     params,
@@ -16,16 +12,12 @@ export async function generateMetadata({
     params: Promise<{ locale: string }>
 }): Promise<Metadata> {
     const { locale } = await params
+    const l = locale as Locale
+    const t = await getTranslations({ locale: l, namespace: 'faq' })
     return {
-        alternates: localizedAlternates(
-            locale as Locale,
-            '/sikca-sorulan-sorular'
-        ),
-        description:
-            locale === 'en'
-                ? 'Frequently asked questions about ACW İstanbul.'
-                : 'ACW İstanbul hakkında sıkça sorulan sorular.',
-        title: locale === 'en' ? 'FAQ' : 'Sıkça Sorulan Sorular',
+        alternates: localizedAlternates(l, '/sikca-sorulan-sorular'),
+        description: t('metaDescription'),
+        title: t('pageTitle'),
     }
 }
 
@@ -34,28 +26,8 @@ export default async function FaqPage({
 }: {
     params: Promise<{ locale: string }>
 }) {
-    const { locale: raw } = await params
-    const locale = raw as Locale
-    setRequestLocale(locale)
+    const { locale } = await params
+    setRequestLocale(locale as Locale)
 
-    const items = content.faq
-        .map(f => ({ a: pick(f.a, locale), q: pick(f.q, locale) }))
-        .filter(f => f.q && f.a)
-
-    const title =
-        locale === 'tr' ? 'Sıkça Sorulan Sorular' : 'Frequently Asked Questions'
-
-    return (
-        <>
-            <JsonLd data={faqPageSchema(items)} />
-            <JsonLd
-                data={breadcrumbSchema(locale, [
-                    { name: locale === 'tr' ? 'Ana Sayfa' : 'Home', path: '/' },
-                    { name: title, path: '/sikca-sorulan-sorular' },
-                ])}
-            />
-            <PageHero title={title} />
-            <FaqAccordion items={items} variant="standalone" />
-        </>
-    )
+    return <FaqView />
 }

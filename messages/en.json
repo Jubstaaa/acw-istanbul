@@ -37,6 +37,33 @@
         "seeWork": "See Our Work",
         "joinUs": "Join Us"
     },
+    "team": {
+        "pageTitle": "Team",
+        "metaDescription": "Meet the creative team behind ACW İstanbul — strategists, designers, developers and filmmakers.",
+        "heroTitle": "Our Creative Team",
+        "gridTitle": "Our Team",
+        "subtitle": "Creative minds, strategic thinkers."
+    },
+    "whatWeDo": {
+        "pageTitle": "What We Do",
+        "heroTitle": "What We Do",
+        "heading": "What We Do"
+    },
+    "references": {
+        "pageTitle": "References",
+        "metaDescription": "Brands that trust ACW İstanbul — a selection of clients across retail, hospitality, industry and more.",
+        "heroTitle": "References",
+        "heading": "Our References"
+    },
+    "faq": {
+        "pageTitle": "FAQ",
+        "metaDescription": "Frequently asked questions about ACW İstanbul.",
+        "heroTitle": "Frequently Asked Questions",
+        "home": "Home"
+    },
+    "privacy": {
+        "title": "Privacy Policy"
+    },
     "blog": {
         "title": "Blog",
         "subtitle": "The official publication of ACW İstanbul Advertising Agency."
