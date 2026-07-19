@@ -62,7 +62,14 @@ export default async function BlogPagePaginated({
     return (
         <>
             <JsonLd data={blogListSchema(locale, posts)} />
-            <section className="mx-auto container-x px-4 pt-10 pb-14">
+            <section className="mx-auto container-x px-4 pt-8 pb-10 text-center">
+                <p className="text-sm font-bold text-[#333]">
+                    {locale === 'en'
+                        ? 'This blog is the official publication of ACW İSTANBUL ADVERTISING AGENCY.'
+                        : 'Bu Blog, ACW İSTANBUL REKLAM AJANSI Resmi Yayın Organıdır.'}
+                </p>
+            </section>
+            <section className="mx-auto container-x px-4 pb-14">
                 <BlogIndex
                     posts={posts}
                     featured={[]}
