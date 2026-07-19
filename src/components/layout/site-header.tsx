@@ -115,26 +115,29 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 aria-controls="acw-slide-menu"
                 aria-label={open ? closeLabel[locale] : menuLabel[locale]}
                 className={cn(
-                    'fixed top-[50px] right-5 z-[90] flex h-8 w-[33px] flex-col justify-center gap-[5px] transition-opacity duration-300',
+                    'fixed top-[50px] right-5 z-[90] h-8 w-[33px] transition-opacity duration-300',
                     scrolled || open ? 'opacity-100' : 'pointer-events-none opacity-0'
                 )}
             >
+                {/* 3 bars all centered on the button's mid-line, offset ±8px into a
+                    hamburger; on open they collapse to center and rotate ±45° around
+                    their own center → a clean, symmetric X. */}
                 <span
                     className={cn(
-                        'h-1 w-full origin-top-left rounded-sm transition-all duration-500',
-                        open ? 'translate-x-px translate-y-[3px] rotate-45 bg-ink-900' : 'bg-[#cdcdcd]'
+                        'absolute inset-x-0 top-1/2 -mt-0.5 h-1 rounded-sm transition-all duration-500',
+                        open ? 'rotate-45 bg-ink-900' : '-translate-y-[8px] bg-[#cdcdcd]'
                     )}
                 />
                 <span
                     className={cn(
-                        'h-1 w-full rounded-sm transition-all duration-300',
-                        open ? 'scale-x-0 opacity-0' : 'bg-[#cdcdcd] opacity-100'
+                        'absolute inset-x-0 top-1/2 -mt-0.5 h-1 rounded-sm transition-all duration-300',
+                        open ? 'opacity-0' : 'bg-[#cdcdcd]'
                     )}
                 />
                 <span
                     className={cn(
-                        'h-1 w-full origin-top-left rounded-sm transition-all duration-500',
-                        open ? 'translate-x-px translate-y-[-1px] -rotate-45 bg-ink-900' : 'bg-[#cdcdcd]'
+                        'absolute inset-x-0 top-1/2 -mt-0.5 h-1 rounded-sm transition-all duration-500',
+                        open ? '-rotate-45 bg-ink-900' : 'translate-y-[8px] bg-[#cdcdcd]'
                     )}
                 />
             </button>
