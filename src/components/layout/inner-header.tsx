@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
-import { faBars, faChevronDown, faChevronRight, faXmark } from '@fortawesome/free-solid-svg-icons'
+import { faBars, faChevronDown, faChevronRight, faSortDown, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { FaIcon } from '@/components/ui/fa-icon'
 import { Link, usePathname } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
@@ -146,7 +146,7 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                                 className={cn(navLinkClass(bizKimizActive), 'inline-flex items-center gap-1')}
                             >
                                 {bizKimizToggle[locale]}
-                                <span className="caret-down" aria-hidden="true" />
+                                <FaIcon icon={faSortDown} className="size-3 -translate-y-[3px]" />
                             </button>
                             <div className="invisible absolute top-full left-1/2 z-10 min-w-[230px] -translate-x-1/2 translate-y-2 rounded-b-lg border border-[#9b950a] border-t-[3px] bg-[#1a1e22] py-3 opacity-0 shadow-2xl transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                                 {bizKimizItems.map((item) =>
@@ -190,7 +190,7 @@ export function InnerHeader({ locale }: { locale: Locale }) {
                                 className={cn(navLinkClass(whatWeDoActive), 'inline-flex items-center gap-1')}
                             >
                                 {nelerYapiyoruzNav.label[locale]}
-                                <span className="caret-down" aria-hidden="true" />
+                                <FaIcon icon={faSortDown} className="size-3 -translate-y-[3px]" />
                             </button>
                             <div className="invisible absolute top-full left-1/2 z-10 min-w-[260px] -translate-x-1/2 translate-y-2 rounded-b-lg border border-[#9b950a] border-t-[3px] bg-[#1a1e22] py-3 opacity-0 shadow-2xl transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                                 {whatWeDoItems.map((item) => (
