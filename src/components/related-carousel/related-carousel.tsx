@@ -7,11 +7,10 @@ import {
     faChevronRight,
 } from '@fortawesome/free-solid-svg-icons'
 
+import { PostCard } from '@/components/post-card/post-card'
 import { FaIcon } from '@/components/ui/fa-icon'
 import type { Locale } from '@/i18n/routing'
 import type { PostMeta } from '@/lib/blog'
-
-import { PostCard } from './post-card'
 
 // Legacy #digermakale-carousel — a horizontally scrollable strip of related
 // posts with prev/next pill arrows in the top-right.

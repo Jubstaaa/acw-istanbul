@@ -5,11 +5,11 @@ import { notFound } from 'next/navigation'
 
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
-import { BlogSidebar } from '@/components/blog/blog-sidebar'
-import { PostBody } from '@/components/blog/post-body'
-import { PostShare } from '@/components/blog/post-share'
-import { RelatedCarousel } from '@/components/blog/related-carousel'
+import { BlogSidebar } from '@/components/blog-sidebar/blog-sidebar'
 import { JsonLd } from '@/components/json-ld/json-ld'
+import { PostBody } from '@/components/post-body/post-body'
+import { PostShare } from '@/components/post-share/post-share'
+import { RelatedCarousel } from '@/components/related-carousel/related-carousel'
 import { type Locale, routing } from '@/i18n/routing'
 import {
     getAllPosts,

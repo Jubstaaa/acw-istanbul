@@ -1,10 +1,9 @@
+import { BlogPagination } from '@/components/blog-pagination/blog-pagination'
+import { BlogSidebar } from '@/components/blog-sidebar/blog-sidebar'
+import { PostCard } from '@/components/post-card/post-card'
 import { Reveal } from '@/components/ui/reveal'
 import type { Locale } from '@/i18n/routing'
 import type { Category, PostMeta, TagCount } from '@/lib/blog'
-
-import { BlogPagination } from './blog-pagination'
-import { BlogSidebar } from './blog-sidebar'
-import { PostCard } from './post-card'
 
 // Shared archive body (posts grid + sidebar + pagination), reused by the
 // category AND tag routes (page-1 + `/page/[num]`). `basePath` picks the URL

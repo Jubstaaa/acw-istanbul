@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 import { setRequestLocale } from 'next-intl/server'
 
-import { BlogIndex } from '@/components/blog/blog-index'
+import { BlogIndex } from '@/components/blog-index/blog-index'
 import { type Locale, routing } from '@/i18n/routing'
 import {
     getAllPosts,

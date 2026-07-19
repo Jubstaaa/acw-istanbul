@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
-import { BlogIndex } from '@/components/blog/blog-index'
+import { BlogIndex } from '@/components/blog-index/blog-index'
 import { JsonLd } from '@/components/json-ld/json-ld'
 import { type Locale, routing } from '@/i18n/routing'
 import {

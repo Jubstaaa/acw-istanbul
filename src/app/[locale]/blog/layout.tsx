@@ -2,8 +2,8 @@ import type { ReactNode } from 'react'
 
 import { getLocale } from 'next-intl/server'
 
-import { BlogFooter } from '@/components/blog/blog-footer'
-import { BlogTopbar } from '@/components/blog/blog-topbar'
+import { BlogFooter } from '@/components/blog-footer/blog-footer'
+import { BlogTopbar } from '@/components/blog-topbar/blog-topbar'
 import type { Locale } from '@/i18n/routing'
 
 // Legacy blog is a light WordPress theme with its own chrome and the floating

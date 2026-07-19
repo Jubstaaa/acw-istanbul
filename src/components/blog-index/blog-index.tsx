@@ -1,14 +1,14 @@
 import Image from 'next/image'
 
+import { BlogPagination } from '@/components/blog-pagination/blog-pagination'
+import { BlogSidebar } from '@/components/blog-sidebar/blog-sidebar'
+import { FeaturedCarousel } from '@/components/featured-carousel/featured-carousel'
+import { PostCard } from '@/components/post-card/post-card'
 import { Reveal } from '@/components/ui/reveal'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 
 import type { BlogIndexProps } from './blog-index.types'
-import { BlogPagination } from './blog-pagination'
-import { BlogSidebar } from './blog-sidebar'
-import { FeaturedCarousel } from './featured-carousel'
-import { PostCard } from './post-card'
 
 export function BlogIndex({
     activeSlug,

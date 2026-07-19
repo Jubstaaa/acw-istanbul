@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 
 import { setRequestLocale } from 'next-intl/server'
 
-import { CategoryIndex } from '@/components/blog/category-index'
+import { CategoryIndex } from '@/components/category-index/category-index'
 import { JsonLd } from '@/components/json-ld/json-ld'
 import { redirect } from '@/i18n/navigation'
 import { type Locale, routing } from '@/i18n/routing'
