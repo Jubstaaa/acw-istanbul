@@ -1,87 +1,23 @@
 import Image from 'next/image'
 
-import {
-    faBehance,
-    faFacebookF,
-    faInstagram,
-    faLinkedinIn,
-    faPinterestP,
-    faXTwitter,
-    faYoutube,
-} from '@fortawesome/free-brands-svg-icons'
-import { useLocale, useTranslations } from 'next-intl'
+import { getLocale, getTranslations } from 'next-intl/server'
 
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { moreNav, presentationPdf, siteConfig } from '@/lib/site-config'
 
 import { FooterNavRow } from './footer-nav-row'
+import { footerSocials } from './site-footer.constants'
+import type { FooterNavLink } from './site-footer.types'
 
-export const socialIcons = [
-    { href: siteConfig.socials.instagram, icon: faInstagram, key: 'instagram' },
-    { href: siteConfig.socials.linkedin, icon: faLinkedinIn, key: 'linkedin' },
-    { href: siteConfig.socials.behance, icon: faBehance, key: 'behance' },
-    { href: siteConfig.socials.facebook, icon: faFacebookF, key: 'facebook' },
-    { href: siteConfig.socials.twitter, icon: faXTwitter, key: 'twitter' },
-    { href: siteConfig.socials.youtube, icon: faYoutube, key: 'youtube' },
-    {
-        href: siteConfig.socials.pinterest,
-        icon: faPinterestP,
-        key: 'pinterest',
-    },
-] as const
-
-const footerSocials = [
-    {
-        href: siteConfig.socials.facebook,
-        img: '/assets/images/facebook.png',
-        key: 'facebook',
-    },
-    {
-        href: siteConfig.socials.twitter,
-        img: '/assets/images/twitter.png',
-        key: 'twitter',
-    },
-    {
-        href: siteConfig.socials.instagram,
-        img: '/assets/images/instagram.png',
-        key: 'instagram',
-    },
-    {
-        href: siteConfig.socials.linkedin,
-        img: '/assets/images/linkedin.png',
-        key: 'linkedin',
-    },
-    {
-        href: siteConfig.socials.youtube,
-        img: '/assets/images/youtube.png',
-        key: 'youtube',
-    },
-    {
-        href: siteConfig.socials.pinterest,
-        img: '/assets/images/pinterest.png',
-        key: 'pinterest',
-    },
-    {
-        href: siteConfig.socials.behance,
-        img: '/assets/images/Be.png',
-        key: 'behance',
-    },
-    {
-        href: 'https://vimeo.com/manage/videos',
-        img: '/assets/images/Vkontakte.png',
-        key: 'vimeo',
-    },
-]
-
-export function SiteFooter() {
-    const locale = useLocale() as Locale
-    const t = useTranslations('footer')
-    const tn = useTranslations('nav')
+export async function SiteFooter() {
+    const locale = (await getLocale()) as Locale
+    const t = await getTranslations('footer')
+    const tn = await getTranslations('nav')
 
     const careers = moreNav.find(item => item.href === '/insan-kaynaklari')!
 
-    const legalLinks = [
+    const legalLinks: FooterNavLink[] = [
         {
             external: true,
             href: presentationPdf.href,

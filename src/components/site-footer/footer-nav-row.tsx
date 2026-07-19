@@ -1,14 +1,9 @@
 'use client'
 
-import { usePathname } from '@/i18n/navigation'
-import { Link } from '@/i18n/navigation'
+import { Link, usePathname } from '@/i18n/navigation'
 
-interface FooterNavRowProps {
-    links: { external?: boolean; href: string; label: string; modal?: string }[]
-}
+import type { FooterNavRowProps } from './site-footer.types'
 
-// Legacy footers differ: inner pages render the link row (SUNUM KATALOĞU |
-// HEMEN TEKLİF AL | ...), the homepage footer does not.
 export function FooterNavRow({ links }: FooterNavRowProps) {
     const pathname = usePathname()
     if (pathname === '/') return null
