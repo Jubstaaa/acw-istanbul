@@ -2,7 +2,6 @@ import { faQuoteLeft, faQuoteRight } from '@fortawesome/free-solid-svg-icons'
 import { setRequestLocale } from 'next-intl/server'
 
 import { FaqAccordion } from '@/components/sections/faq-accordion'
-import { Hero } from '@/components/sections/hero'
 import { Philosophy } from '@/components/sections/philosophy'
 import { ReferenceMarquee } from '@/components/sections/reference-marquee'
 import { ServicesGrid } from '@/components/sections/services-grid'
@@ -12,6 +11,7 @@ import { FaIcon } from '@/components/ui/fa-icon'
 import type { Locale } from '@/i18n/routing'
 import { content, pick } from '@/lib/content'
 import { videoSchema } from '@/lib/schema'
+import { Hero } from '@/views/home/hero'
 
 export default async function HomePage({
     params,
@@ -67,7 +67,7 @@ export default async function HomePage({
                 <source src="/media/video/istanbul.mp4" type="video/mp4" />
             </video>
 
-            <Hero locale={locale} />
+            <Hero />
 
             <TeamGrid
                 locale={locale}

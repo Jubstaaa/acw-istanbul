@@ -5,106 +5,23 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 
 import { AnimatePresence, motion } from 'framer-motion'
+import { useLocale } from 'next-intl'
 
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
-import {
-    findNav,
-    heroQuotes,
-    heroTitle,
-    homeLink,
-    mainNav,
-    moreNav,
-    presentationPdf,
-    services,
-    siteConfig,
-} from '@/lib/site-config'
-import type { NavItem } from '@/lib/site-config'
+import { heroQuotes, heroTitle } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
-const POSTER = '/media/video/istanbul-reklam-ajanslari.webp'
+import {
+    bottomMiddleLinks,
+    bottomSocialLinks,
+    HERO_MAP_URL,
+    HERO_POSTER,
+    welcomeLinks,
+} from './hero.constants'
 
-// Exact order from the legacy bottom `nav.welcome` list (ANASAYFA → EKİP →
-// BİZ KİMİZ → NELER YAPIYORUZ → REFERANSLAR → İLETİŞİM).
-const welcomeLinks: NavItem[] = [
-    homeLink,
-    findNav(mainNav, '/ekip'),
-    findNav(mainNav, '/hakkimizda'),
-    findNav(mainNav, '/neler-yapiyoruz'),
-    findNav(mainNav, '/referanslar'),
-    findNav(mainNav, '/iletisim'),
-]
-
-const btHizmetleri = services.find(s => s.slug === 'bt-hizmetleri')!
-
-// Middle column of the legacy bottom `nav.welcome` grid (SUNUM KATALOĞU →
-// İNSAN KAYNAKLARI → BT HİZMETLERİ → S.S.S. → BLOG).
-const bottomMiddleLinks: (NavItem & {
-    bold?: boolean
-    external?: boolean
-    modal?: string
-})[] = [
-    { ...presentationPdf, bold: true, external: true },
-    { ...findNav(moreNav, '/insan-kaynaklari'), modal: 'insan-kaynaklari' },
-    { href: `/${btHizmetleri.slug}`, label: btHizmetleri.title },
-    findNav(moreNav, '/sikca-sorulan-sorular'),
-    findNav(mainNav, '/blog'),
-]
-
-// Left column social icons, legacy markup's exact order. These reuse the
-// legacy `assets/images/*.png` icon files verbatim — each PNG has its
-// bordered square frame baked into the image itself (confirmed by
-// measuring the old live site: `.social img` computed border is `0px
-// none`, so the visible box around every icon is part of the artwork, not
-// CSS). Vimeo's old href pointed at an internal admin URL (not a public
-// profile), so it stays local instead of polluting `siteConfig.socials`
-// (used for the Organization JSON-LD `sameAs`).
-const bottomSocialLinks = [
-    {
-        href: siteConfig.socials.facebook,
-        key: 'facebook',
-        src: '/assets/images/facebook.png',
-    },
-    {
-        href: siteConfig.socials.twitter,
-        key: 'twitter',
-        src: '/assets/images/twitter.png',
-    },
-    {
-        href: siteConfig.socials.instagram,
-        key: 'instagram',
-        src: '/assets/images/instagram.png',
-    },
-    {
-        href: siteConfig.socials.linkedin,
-        key: 'linkedin',
-        src: '/assets/images/linkedin.png',
-    },
-    {
-        href: siteConfig.socials.youtube,
-        key: 'youtube',
-        src: '/assets/images/youtube.png',
-    },
-    {
-        href: siteConfig.socials.pinterest,
-        key: 'pinterest',
-        src: '/assets/images/pinterest.png',
-    },
-    {
-        href: siteConfig.socials.behance,
-        key: 'behance',
-        src: '/assets/images/Be.png',
-    },
-    {
-        href: 'https://vimeo.com/manage/videos',
-        key: 'vimeo',
-        src: '/assets/images/Vkontakte.png',
-    },
-] as const
-
-const mapUrl = 'https://goo.gl/maps/htU6Lfu99LdfJNAD7'
-
-export function Hero({ locale }: { locale: Locale }) {
+export function Hero() {
+    const locale = useLocale() as Locale
     const [i, setI] = useState(0)
     const [showVideo, setShowVideo] = useState(false)
 
@@ -116,8 +33,6 @@ export function Hero({ locale }: { locale: Locale }) {
         return () => clearInterval(id)
     }, [])
 
-    // Load the background video shortly after first paint so the priority poster
-    // image is the LCP element and the video download doesn't compete with it.
     useEffect(() => {
         const id = window.setTimeout(() => setShowVideo(true), 500)
         return () => window.clearTimeout(id)
@@ -137,7 +52,7 @@ export function Hero({ locale }: { locale: Locale }) {
                 className="pointer-events-none object-cover"
                 fetchPriority="high"
                 sizes="100vw"
-                src={POSTER}
+                src={HERO_POSTER}
             />
             {showVideo && (
                 <video
@@ -153,9 +68,6 @@ export function Hero({ locale }: { locale: Locale }) {
             <div className="bg-dots pointer-events-none absolute inset-0" />
             <div className="from-ink-950/70 via-ink-950/30 to-ink-950/80 pointer-events-none absolute inset-0 bg-gradient-to-b" />
 
-            {/* Legacy hero text sits in `.uk-vertical-align{height:85%}` — centered
-                within the TOP 85% of the viewport (≈42.5% line), not dead center, so
-                the slogan reads higher up with the welcome-nav filling the last 15%. */}
             <div className="container-x relative z-10 flex h-[85vh] flex-col items-center justify-center px-4 text-center">
                 <motion.h1
                     animate={{ opacity: 1, y: 0 }}
@@ -202,9 +114,6 @@ export function Hero({ locale }: { locale: Locale }) {
                 </ul>
                 <hr className="mt-2.5 border-white/60" />
 
-                {/* Legacy nav.welcome bottom grid is full-bleed (uk-grid with no
-                    uk-container) — social floats to the left edge (margin-left:15px)
-                    and the location pin to the right edge, so NO max-width here. */}
                 <div className="mt-3 grid grid-cols-4 items-center gap-4 px-[15px]">
                     <ul className="col-span-1 flex items-center gap-5">
                         {bottomSocialLinks.map(({ href, key, src }) => (
@@ -268,7 +177,7 @@ export function Hero({ locale }: { locale: Locale }) {
                             <a
                                 aria-label="Location"
                                 className="block"
-                                href={mapUrl}
+                                href={HERO_MAP_URL}
                                 rel="noopener noreferrer nofollow"
                                 target="_blank">
                                 <Image
