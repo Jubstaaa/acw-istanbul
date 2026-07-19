@@ -94,7 +94,7 @@ export default async function PostPage({
                     { name: post.title, path: `/blog/${slug}` },
                 ])}
             />
-            <section className="mx-auto max-w-[1140px] px-4 pt-8 pb-14">
+            <section className="mx-auto container-x px-4 pt-8 pb-14">
                 <div className="grid grid-cols-1 gap-x-8 gap-y-12 lg:grid-cols-[minmax(0,1fr)_285px] lg:items-start">
                     <article>
                         {post.cover && (

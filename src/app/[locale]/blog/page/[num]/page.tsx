@@ -62,7 +62,7 @@ export default async function BlogPagePaginated({
     return (
         <>
             <JsonLd data={blogListSchema(locale, posts)} />
-            <section className="mx-auto max-w-[1140px] px-4 pt-10 pb-14">
+            <section className="mx-auto container-x px-4 pt-10 pb-14">
                 <BlogIndex
                     posts={posts}
                     featured={[]}

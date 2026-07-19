@@ -65,10 +65,10 @@ export default async function TagPage({
                     { name: `#${tag}`, path: `/blog/etiket/${slug}` },
                 ])}
             />
-            <section className="mx-auto max-w-[1140px] px-4 pt-8 pb-14 text-center">
+            <section className="mx-auto container-x px-4 pt-8 pb-14 text-center">
                 <p className="text-sm font-bold text-[#333]">#{tag}</p>
             </section>
-            <section className="mx-auto max-w-[1140px] px-4 pb-14">
+            <section className="mx-auto container-x px-4 pb-14">
                 <CategoryIndex
                     slug={slug}
                     basePath="/blog/etiket"

@@ -58,7 +58,7 @@ export default async function BlogPage({
     return (
         <>
             <JsonLd data={blogListSchema(locale, posts)} />
-            <section className="mx-auto max-w-[1140px] px-4 pt-8 pb-10 text-center">
+            <section className="mx-auto container-x px-4 pt-8 pb-10 text-center">
                 <p className="text-sm font-bold text-[#333]">
                     {locale === 'en'
                         ? 'This blog is the official publication of ACW İSTANBUL ADVERTISING AGENCY.'
@@ -71,7 +71,7 @@ export default async function BlogPage({
                     </p>
                 )}
             </section>
-            <section className="mx-auto max-w-[1140px] px-4 pb-14">
+            <section className="mx-auto container-x px-4 pb-14">
                 <BlogIndex
                     posts={searchResults ?? posts}
                     featured={query ? [] : featured}
