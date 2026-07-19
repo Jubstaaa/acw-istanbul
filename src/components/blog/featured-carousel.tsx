@@ -56,7 +56,7 @@ export function FeaturedCarousel({ posts, locale }: { posts: PostMeta[]; locale:
                                     {post.categoryNames[0]}
                                 </span>
                             )}
-                            <h2 className="mt-2 max-w-xl text-[16px] leading-[16px] font-bold text-white md:text-xl">
+                            <h2 className="mt-2 text-[16px] font-bold text-white md:text-xl">
                                 {post.title}
                             </h2>
                             <span className="border-brand mt-4 inline-flex items-center gap-1 border-b-2 pb-0.5 text-sm text-white transition-transform group-hover:translate-x-0.5">

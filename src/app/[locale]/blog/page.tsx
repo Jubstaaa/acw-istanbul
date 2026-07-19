@@ -8,6 +8,7 @@ import {
     getCategoriesWithCounts,
     getRecentPosts,
     getTagCloud,
+    POSTS_PER_PAGE,
     getFeaturedByCategory,
     getAllPosts,
     searchPostsList,
@@ -36,13 +37,14 @@ export default async function BlogPage({
     searchParams,
 }: {
     params: Promise<{ locale: string }>
-    searchParams: Promise<{ s?: string }>
+    searchParams: Promise<{ s?: string; page?: string }>
 }) {
     const { locale: raw } = await params
-    const { s } = await searchParams
+    const { s, page: pageParam } = await searchParams
     const locale = raw as Locale
     setRequestLocale(locale)
     const query = (s ?? '').trim()
+    const searchPage = Math.max(1, Number(pageParam) || 1)
 
     const [{ posts, totalPages }, categories, recentPosts, tags, featured, allPosts] = await Promise.all([
         getPostsPage(1),
@@ -53,7 +55,15 @@ export default async function BlogPage({
         getAllPosts(),
     ])
 
-    const searchResults = query ? await searchPostsList(query) : null
+    const allSearchResults = query ? await searchPostsList(query) : null
+    const searchTotalPages = allSearchResults
+        ? Math.max(1, Math.ceil(allSearchResults.length / POSTS_PER_PAGE))
+        : 1
+    const searchResults = allSearchResults
+        ? allSearchResults.slice((searchPage - 1) * POSTS_PER_PAGE, searchPage * POSTS_PER_PAGE)
+        : null
+    const searchHref = (p: number) =>
+        p === 1 ? `/blog?s=${encodeURIComponent(query)}` : `/blog?s=${encodeURIComponent(query)}&page=${p}`
 
     return (
         <>
@@ -67,7 +77,7 @@ export default async function BlogPage({
                 {query && (
                     <p className="mt-3 text-sm text-[#666]">
                         {locale === 'en' ? 'Search results for' : 'Arama sonuçları'}: <b>“{query}”</b> (
-                        {searchResults?.length ?? 0})
+                        {allSearchResults?.length ?? 0})
                     </p>
                 )}
             </section>
@@ -79,10 +89,11 @@ export default async function BlogPage({
                     recentPosts={recentPosts}
                     tags={tags}
                     locale={locale}
-                    page={1}
-                    totalPages={query ? 1 : totalPages}
+                    page={query ? searchPage : 1}
+                    totalPages={query ? searchTotalPages : totalPages}
                     totalPosts={allPosts.length}
                     showBanner={!query}
+                    hrefFor={query ? searchHref : undefined}
                 />
             </section>
         </>

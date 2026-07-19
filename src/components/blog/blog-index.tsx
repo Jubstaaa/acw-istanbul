@@ -20,6 +20,7 @@ export function BlogIndex({
     totalPosts,
     showBanner = true,
     activeSlug,
+    hrefFor,
 }: {
     posts: PostMeta[]
     featured: PostMeta[]
@@ -32,6 +33,7 @@ export function BlogIndex({
     totalPosts?: number
     showBanner?: boolean
     activeSlug?: string
+    hrefFor?: (page: number) => string
 }) {
     const t = {
         tr: { empty: 'Sonuç bulunamadı.', pagination: 'Sayfalandırma' },
@@ -67,7 +69,7 @@ export function BlogIndex({
                     </div>
                 )}
 
-                <BlogPagination page={page} totalPages={totalPages} label={t.pagination} hrefFor={pageHref} />
+                <BlogPagination page={page} totalPages={totalPages} label={t.pagination} hrefFor={hrefFor ?? pageHref} />
             </div>
 
             <BlogSidebar

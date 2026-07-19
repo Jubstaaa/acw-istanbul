@@ -291,19 +291,31 @@ export async function searchPostsList(query: string): Promise<PostMeta[]> {
     const terms = q.split(/\s+/).filter(Boolean)
     const [all, docs] = await Promise.all([getAllPosts(), loadSearchDocs()])
     const bodyBySlug = new Map(docs.map((d) => [d.slug, d.body]))
-    return all.filter((p) => {
-        const haystack = [
-            p.title,
-            p.description ?? '',
-            p.excerpt ?? '',
-            ...(p.tags ?? []),
-            ...(p.categoryNames ?? []),
-            bodyBySlug.get(p.slug) ?? '', // full post body (plaintext) — like WP search
-        ]
-            .join(' ')
-            .toLocaleLowerCase('tr')
-        return terms.every((term) => haystack.includes(term))
-    })
+    // Score each post so the most relevant surface first: title hits weigh most,
+    // then tags/categories, then description/excerpt, then body. Every term must
+    // land somewhere (AND match) for the post to appear at all.
+    return all
+        .map((p) => {
+            const title = p.title.toLocaleLowerCase('tr')
+            const meta = [...(p.tags ?? []), ...(p.categoryNames ?? [])].join(' ').toLocaleLowerCase('tr')
+            const desc = `${p.description ?? ''} ${p.excerpt ?? ''}`.toLocaleLowerCase('tr')
+            const body = (bodyBySlug.get(p.slug) ?? '').toLocaleLowerCase('tr')
+            let score = 0
+            let allMatch = true
+            for (const term of terms) {
+                let s = 0
+                if (title.includes(term)) s += 10
+                if (meta.includes(term)) s += 4
+                if (desc.includes(term)) s += 3
+                if (body.includes(term)) s += 1
+                if (s === 0) allMatch = false
+                score += s
+            }
+            return { post: p, score, allMatch }
+        })
+        .filter((x) => x.allMatch)
+        .sort((a, b) => b.score - a.score)
+        .map((x) => x.post)
 }
 
 // Blog list hero — old theme's `#category-random-carousel` picked one random post
