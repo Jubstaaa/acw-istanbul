@@ -30,7 +30,7 @@ export function BlogTopbar({ locale }: { locale: Locale }) {
                     />
                 </Link>
 
-                <form action={`/${locale}/blog`} method="get" className="flex items-stretch">
+                <form action={`/${locale}/blog/ara`} method="get" className="flex items-stretch">
                     <input
                         type="search"
                         name="s"
