@@ -15,7 +15,6 @@ import type {
     PostMeta,
     PostSearchResult,
     PostsPage,
-    SearchIndexEntry,
     TagCount,
 } from './blog.types'
 import { plaintext, slugifyTag, toMeta } from './blog.utils'
@@ -28,7 +27,6 @@ export type {
     PostMeta,
     PostSearchResult,
     PostsPage,
-    SearchIndexEntry,
     TagCount,
 } from './blog.types'
 export { slugifyTag } from './blog.utils'
@@ -104,15 +102,6 @@ export async function getPost(slug: string): Promise<Post | undefined> {
     const doc = res.docs[0] as unknown as PostDoc | undefined
     if (!doc) return undefined
     return { ...toMeta(doc), content: doc.content }
-}
-
-export async function getSearchIndex(): Promise<SearchIndexEntry[]> {
-    const [all, docs] = await Promise.all([getAllPosts(), loadSearchDocs()])
-    const bodyBySlug = new Map(docs.map(d => [d.slug, d.body]))
-    return all.map(p => ({
-        ...p,
-        body: (bodyBySlug.get(p.slug) ?? '').slice(0, 2000),
-    }))
 }
 
 export async function getPostsByCategory(
@@ -216,41 +205,6 @@ export async function getCategoriesWithCounts(): Promise<Category[]> {
         }))
         .filter(c => c.count > 0)
         .sort((a, b) => a.name.localeCompare(b.name, 'tr'))
-}
-
-export async function searchPostsList(query: string): Promise<PostMeta[]> {
-    const q = query.trim().toLocaleLowerCase('tr')
-    if (!q) return []
-    const terms = q.split(/\s+/).filter(Boolean)
-    const [all, docs] = await Promise.all([getAllPosts(), loadSearchDocs()])
-    const bodyBySlug = new Map(docs.map(d => [d.slug, d.body]))
-    return all
-        .map(p => {
-            const title = p.title.toLocaleLowerCase('tr')
-            const meta = [...(p.tags ?? []), ...(p.categoryNames ?? [])]
-                .join(' ')
-                .toLocaleLowerCase('tr')
-            const desc =
-                `${p.description ?? ''} ${p.excerpt ?? ''}`.toLocaleLowerCase(
-                    'tr'
-                )
-            const body = (bodyBySlug.get(p.slug) ?? '').toLocaleLowerCase('tr')
-            let score = 0
-            let allMatch = true
-            for (const term of terms) {
-                let s = 0
-                if (title.includes(term)) s += 10
-                if (meta.includes(term)) s += 4
-                if (desc.includes(term)) s += 3
-                if (body.includes(term)) s += 1
-                if (s === 0) allMatch = false
-                score += s
-            }
-            return { allMatch, post: p, score }
-        })
-        .filter(x => x.allMatch)
-        .sort((a, b) => b.score - a.score)
-        .map(x => x.post)
 }
 
 export async function getFeaturedByCategory(): Promise<PostMeta[]> {

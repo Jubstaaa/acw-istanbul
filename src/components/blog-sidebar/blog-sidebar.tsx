@@ -4,9 +4,6 @@ import { slugifyTag } from '@/lib/blog'
 import type { Category, PostMeta, TagCount } from '@/lib/blog'
 import { cn } from '@/lib/utils'
 
-// Legacy `#secondary` sidebar — white shadowed boxes, each title underlined by
-// a 3px yellow rule. Categories lead with "Genel" (all posts → /blog), then TR
-// alphabetical; tag cloud entries are "#"-prefixed pills.
 export function BlogSidebar({
     activeSlug,
     categories,

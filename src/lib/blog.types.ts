@@ -55,10 +55,6 @@ export interface PostsPage {
     totalPages: number
 }
 
-export interface SearchIndexEntry extends PostMeta {
-    body: string
-}
-
 export interface CategoryPostsPage {
     page: number
     posts: PostMeta[]
