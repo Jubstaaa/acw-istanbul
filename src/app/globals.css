@@ -123,16 +123,37 @@
         line-height: var(--text-display--line-height);
     }
 
+    /* Matches the legacy site's Bootstrap `.container` responsive max-widths so
+       inner-page header/hero/content/footer line up with the old layout exactly. */
     .container-x {
         width: 100%;
         margin-inline: auto;
-        max-width: 80rem;
-        padding-inline: 1.25rem;
+        padding-inline: 12px;
     }
 
+    @media (min-width: 576px) {
+        .container-x {
+            max-width: 540px;
+        }
+    }
     @media (min-width: 768px) {
         .container-x {
-            padding-inline: 2rem;
+            max-width: 720px;
+        }
+    }
+    @media (min-width: 992px) {
+        .container-x {
+            max-width: 960px;
+        }
+    }
+    @media (min-width: 1200px) {
+        .container-x {
+            max-width: 1140px;
+        }
+    }
+    @media (min-width: 1400px) {
+        .container-x {
+            max-width: 1320px;
         }
     }
 

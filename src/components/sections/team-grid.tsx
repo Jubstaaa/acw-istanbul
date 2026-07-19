@@ -46,7 +46,7 @@ export function TeamGrid({ locale, title, subtitle, variant = 'grid' }: TeamGrid
                     // Legacy /ekip section-title-area — centered 45px/900 yellow
                     // heading over the hr-yellow line.
                     <h2 className="divider-line w-full pb-3 text-center">
-                        <span className="text-brand mx-auto table text-[32px] leading-[1.2] font-black uppercase md:text-[45px]">
+                        <span className="text-brand mx-auto table text-[28px] leading-[1.2] font-black uppercase md:text-[32px]">
                             {heading}
                         </span>
                     </h2>

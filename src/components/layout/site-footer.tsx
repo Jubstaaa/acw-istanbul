@@ -66,7 +66,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             id="iletisim"
             className="bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-cover bg-top bg-black pt-[50px] text-[#ccc]"
         >
-            <div className="mx-auto max-w-[1000px] px-4 lg:px-0">
+            <div className="container-x">
                 <div className="flex items-end">
                     <Image
                         src="/assets/images/logo-transparent.png"
@@ -87,7 +87,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
 
                 <div className="mt-8 grid gap-10 lg:grid-cols-[2fr_1fr]">
                     <div>
-                        <h2 className="text-[24px] leading-[36px] text-[#ccc] md:text-[32px] md:leading-[48px]">
+                        <h2 className="text-[24px] leading-[36px] text-[#ccc]">
                             &quot;{t('callUs')}&quot;
                         </h2>
                         <p className="mt-2 text-base leading-[26px]">
