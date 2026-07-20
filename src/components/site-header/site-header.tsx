@@ -2,11 +2,16 @@
 
 import { useEffect, useState } from 'react'
 
+import Image from 'next/image'
+
+import { faXmark } from '@fortawesome/free-solid-svg-icons'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useLocale } from 'next-intl'
 
 import { InnerHeader } from '@/components/inner-header/inner-header'
 import { MusicToggle } from '@/components/music-toggle/music-toggle'
+import { footerSocials } from '@/components/site-footer/site-footer.constants'
+import { FaIcon } from '@/components/ui/fa-icon'
 import { Link, usePathname } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { cn } from '@/lib/utils'
@@ -58,10 +63,10 @@ export function SiteHeader() {
                     'fixed top-2.5 right-5 z-[100] flex items-end gap-5',
                     controlText
                 )}>
-                <li>
+                <li className="hidden md:block">
                     <MusicToggle />
                 </li>
-                <li className="flex items-center text-base leading-none font-bold uppercase">
+                <li className="hidden items-center text-base leading-none font-bold uppercase md:flex">
                     <Link
                         replace
                         aria-current={locale === 'tr' ? 'true' : undefined}
@@ -143,7 +148,7 @@ export function SiteHeader() {
                     <motion.nav
                         animate={{ x: 0 }}
                         aria-label={menuLabel[locale]}
-                        className="fixed inset-y-0 right-0 z-[80] flex w-[260px] flex-col gap-1 overflow-y-auto bg-[#ddbe02] px-[50px] pt-[120px] pb-[50px]"
+                        className="bg-ink-900 fixed inset-y-0 right-0 z-[80] flex w-[260px] flex-col gap-1 overflow-y-auto px-[50px] pt-[70px] pb-[50px]"
                         exit={{ x: '100%' }}
                         id="acw-slide-menu"
                         initial={{ x: '100%' }}
@@ -151,11 +156,19 @@ export function SiteHeader() {
                             duration: 0.5,
                             ease: [0.77, 0.2, 0.05, 1],
                         }}>
+                        <button
+                            aria-label={closeLabel[locale]}
+                            className="text-brand absolute top-4 right-5"
+                            type="button"
+                            onClick={() => setOpen(false)}>
+                            <FaIcon className="size-5" icon={faXmark} />
+                        </button>
+
                         {slideLinks.map(item =>
                             item.modal ? (
                                 <button
                                     key={item.href}
-                                    className="text-ink-900/75 hover:text-ink-900 py-1.5 text-left text-base uppercase hover:underline"
+                                    className="hover:text-brand py-1.5 text-left text-base text-white uppercase hover:underline"
                                     data-modal={item.modal}
                                     type="button"
                                     onClick={() => setOpen(false)}>
@@ -168,7 +181,7 @@ export function SiteHeader() {
                                     rel="noopener noreferrer"
                                     target="_blank"
                                     className={cn(
-                                        'text-ink-900/75 hover:text-ink-900 py-1.5 text-base uppercase hover:underline',
+                                        'hover:text-brand py-1.5 text-base text-white uppercase hover:underline',
                                         item.bold && 'font-bold'
                                     )}
                                     onClick={() => setOpen(false)}>
@@ -177,13 +190,67 @@ export function SiteHeader() {
                             ) : (
                                 <Link
                                     key={item.href}
-                                    className="text-ink-900/75 hover:text-ink-900 py-1.5 text-base uppercase hover:underline"
+                                    className="hover:text-brand py-1.5 text-base text-white uppercase hover:underline"
                                     href={item.href}
                                     onClick={() => setOpen(false)}>
                                     {item.label[locale]}
                                 </Link>
                             )
                         )}
+
+                        <div className="mt-4 flex items-center gap-2 text-base font-bold uppercase">
+                            <Link
+                                replace
+                                href={pathname}
+                                locale="tr"
+                                aria-current={
+                                    locale === 'tr' ? 'true' : undefined
+                                }
+                                className={cn(
+                                    locale === 'tr'
+                                        ? 'text-brand'
+                                        : 'text-white'
+                                )}
+                                onClick={() => setOpen(false)}>
+                                TR
+                            </Link>
+                            <span className="text-white/40">/</span>
+                            <Link
+                                replace
+                                href={pathname}
+                                locale="en"
+                                aria-current={
+                                    locale === 'en' ? 'true' : undefined
+                                }
+                                className={cn(
+                                    locale === 'en'
+                                        ? 'text-brand'
+                                        : 'text-white'
+                                )}
+                                onClick={() => setOpen(false)}>
+                                EN
+                            </Link>
+                        </div>
+
+                        <ul className="mt-4 flex flex-wrap gap-3">
+                            {footerSocials.map(s => (
+                                <li key={s.key}>
+                                    <a
+                                        aria-label={s.key}
+                                        href={s.href}
+                                        rel="noopener noreferrer"
+                                        target="_blank">
+                                        <Image
+                                            alt=""
+                                            className="size-5"
+                                            height={20}
+                                            src={s.img}
+                                            width={20}
+                                        />
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
                     </motion.nav>
                 )}
             </AnimatePresence>

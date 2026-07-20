@@ -49,7 +49,7 @@ export function FloatingActions() {
             </AnimatePresence>
 
             <button
-                className="animate-breathet bg-brand text-ink-900 fixed bottom-20 left-5 z-[1111] flex h-[50px] w-[110px] items-center justify-center rounded-[100px] text-[13px] leading-4 font-bold shadow-[0_4px_14px_rgba(0,0,0,0.3)] transition-transform hover:scale-105"
+                className="animate-breathet bg-brand text-ink-900 fixed bottom-[35px] left-5 z-[1111] flex h-[50px] w-[110px] items-center justify-center rounded-[100px] text-[13px] leading-4 font-bold shadow-[0_4px_14px_rgba(0,0,0,0.3)] transition-transform hover:scale-105 md:bottom-20"
                 data-modal="teklif-al"
                 type="button">
                 <svg

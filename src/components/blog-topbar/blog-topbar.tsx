@@ -13,10 +13,10 @@ export async function BlogTopbar() {
         <div className="bg-brand">
             <div className="relative container mx-auto flex items-center justify-center px-4 py-3">
                 <Link
-                    className="text-ink-900 border-ink-900/60 hover:bg-ink-900 hover:text-brand absolute left-4 inline-flex items-center gap-1 rounded-lg border-2 px-3 py-[5px] text-sm font-semibold transition-colors"
+                    className="text-ink-900 border-ink-900/60 hover:bg-ink-900 hover:text-brand absolute left-4 inline-flex items-center gap-1 rounded-lg border-2 px-2.5 py-[5px] text-sm font-semibold transition-colors sm:px-3"
                     href="/">
                     <FaIcon className="size-4" icon={faChevronLeft} />
-                    {t('home')}
+                    <span className="hidden sm:inline">{t('home')}</span>
                 </Link>
 
                 <Link aria-label="Blog" className="shrink-0 py-2" href="/blog">

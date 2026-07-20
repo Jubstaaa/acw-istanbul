@@ -31,6 +31,7 @@ export function MusicToggle() {
     const label = playing ? t('pauseMusic') : t('playMusic')
 
     useEffect(() => {
+        if (window.matchMedia('(max-width: 767px)').matches) return
         const audio = getAudio()
         if (!audio) return
         audioRef.current = audio

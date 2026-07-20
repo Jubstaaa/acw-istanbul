@@ -45,27 +45,55 @@ export async function HomeView() {
                 <source src="/media/video/istanbul.mp4" type="video/mp4" />
             </video>
 
-            <Hero />
+            <div className="flex flex-col">
+                <div className="order-1 md:order-1">
+                    <Hero />
+                </div>
 
-            <TeamGrid subtitle={t('teamSubtitle')} />
+                <div className="order-2 md:order-4">
+                    <Philosophy />
+                </div>
 
-            <PhilosophyQuote />
+                <div className="order-3 md:order-3">
+                    <PhilosophyQuote />
+                </div>
 
-            <Philosophy />
+                <div className="order-4 md:order-6">
+                    <ServicesGrid />
+                </div>
 
-            <div aria-hidden="true" className="bg-dots h-[281px]" />
+                <div
+                    aria-hidden="true"
+                    className="bg-dots order-5 h-[281px] md:order-5"
+                />
 
-            <ServicesGrid />
+                <div className="order-6 md:order-2">
+                    <TeamGrid subtitle={t('teamSubtitle')} />
+                </div>
 
-            <div aria-hidden="true" className="bg-dots h-[281px]" />
+                <div
+                    aria-hidden="true"
+                    className="bg-dots order-7 h-[281px] md:order-7"
+                />
 
-            <ReferenceMarquee />
+                <div className="order-8 md:order-8">
+                    <ReferenceMarquee />
+                </div>
 
-            <div aria-hidden="true" className="bg-dots h-[281px]" />
+                <div
+                    aria-hidden="true"
+                    className="bg-dots order-9 h-[281px] md:order-9"
+                />
 
-            <FaqAccordion items={faqItems} variant="panel" />
+                <div className="order-10 md:order-10">
+                    <FaqAccordion items={faqItems} variant="panel" />
+                </div>
 
-            <div aria-hidden="true" className="bg-dots h-[281px]" />
+                <div
+                    aria-hidden="true"
+                    className="bg-dots order-11 h-[281px] md:order-11"
+                />
+            </div>
         </>
     )
 }
