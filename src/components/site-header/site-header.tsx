@@ -100,10 +100,8 @@ export function SiteHeader() {
                 aria-expanded={open}
                 aria-label={open ? closeLabel[locale] : menuLabel[locale]}
                 className={cn(
-                    'fixed top-[50px] right-5 z-[90] h-8 w-[33px] transition-opacity duration-300',
-                    scrolled || open
-                        ? 'opacity-100'
-                        : 'pointer-events-none opacity-0'
+                    'fixed top-4 right-4 z-[90] h-8 w-[33px] opacity-100 transition-opacity duration-300 md:top-[50px] md:right-5',
+                    !(scrolled || open) && 'md:pointer-events-none md:opacity-0'
                 )}
                 onClick={() => setOpen(v => !v)}>
                 <span
