@@ -30,8 +30,6 @@ export interface ServiceContent {
     sections: { body: L; heading: L }[]
     slug: string
     subtitle: L
-    // Legacy italic "Özetle: …" line rendered after the feature list
-    // (grafik-tasarim only on the old site).
     summary?: L
     title: L
 }
@@ -54,10 +52,6 @@ export const content = data as unknown as {
     whatWeDo: { desc: L; title: L }[]
 }
 
-// Legacy `#neler-yapiyoruz` copy bolds two lines instead of one in some
-// paragraphs (e.g. "Kurumsal kimlik mi lazım? / Ürün lansmanı mı?"). Index
-// matches the paragraph order in `home.whatWeDoIntro` after the leading
-// subtitle line is split off.
 export const whatWeDoLeadLines: number[][] = [
     [],
     [],

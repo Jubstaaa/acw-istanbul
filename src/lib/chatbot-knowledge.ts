@@ -12,7 +12,6 @@ interface TeamMember {
 
 let cache: string | null = null
 
-// Assembles ALL public site information into one knowledge string for the chatbot.
 export async function getKnowledgeBase(): Promise<string> {
     if (cache) return cache
 

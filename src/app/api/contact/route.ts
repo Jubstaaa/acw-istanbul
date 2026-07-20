@@ -33,7 +33,6 @@ export async function POST(request: Request) {
     }
 
     const data = parsed.data
-    // Honeypot: silently accept bots without sending.
     if (data.website) {
         return NextResponse.json({ ok: true })
     }

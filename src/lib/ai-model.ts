@@ -3,9 +3,6 @@ import type { LanguageModel } from 'ai'
 
 const GATEWAY = 'https://ai-gateway.vercel.sh/v1'
 
-// Ordered candidates. The resolver probes and picks the first that actually
-// works on the current key/tier. The known free-tier model is first so a warm
-// pick needs a single probe (fast cold starts).
 const CANDIDATES = [
     'google/gemini-2.5-flash-lite',
     'google/gemini-2.5-flash',
@@ -49,8 +46,6 @@ async function probe(model: string, key: string): Promise<boolean> {
 export async function resolveChatModel(): Promise<LanguageModel> {
     if (cached) return cached
 
-    // Prefer the Vercel AI Gateway — its free tier serves gemini-2.5-flash-lite
-    // reliably, whereas the direct Google free tier is heavily restricted for new keys.
     const key = process.env.AI_GATEWAY_API_KEY
     if (key) {
         for (const model of CANDIDATES) {
@@ -61,8 +56,6 @@ export async function resolveChatModel(): Promise<LanguageModel> {
         }
     }
 
-    // Direct Google key (last resort): only "gemini-flash-latest" is available to
-    // new free-tier keys (≈20 req/day) — usable for a demo but limited.
     if (process.env.GOOGLE_GENERATIVE_AI_API_KEY) {
         cached = google('gemini-flash-latest')
         return cached

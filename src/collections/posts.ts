@@ -8,25 +8,18 @@ import type {
 
 import { POSTS_TAG } from '@/lib/blog-cache'
 
-// On-demand ISR: pages are fully static and only regenerate when content changes.
 function revalidateBlog(slug?: string) {
     if (process.env.DISABLE_REVALIDATE) return
-    // Static pages — reliable, on-demand.
     try {
         revalidatePath('/blog')
         revalidatePath('/blog/rss.xml')
         revalidatePath('/sitemap.xml')
         revalidatePath('/blog/kategori/[slug]', 'page')
         if (slug) revalidatePath(`/blog/${slug}`)
-    } catch {
-        // Called outside a Next request scope (e.g. the migration script) — ignore.
-    }
-    // Chatbot data cache (has a 1h TTL fallback if this no-ops).
+    } catch {}
     try {
         revalidateTag(POSTS_TAG, 'max')
-    } catch {
-        // ignore
-    }
+    } catch {}
 }
 
 const afterChange: CollectionAfterChangeHook = ({ doc }) => {
@@ -40,8 +33,6 @@ const afterDelete: CollectionAfterDeleteHook = ({ doc }) => {
 }
 
 export const Posts: CollectionConfig = {
-    // Public REST/GraphQL locked to authenticated users; the site reads via the
-    // Local API (overrideAccess) so rendering is unaffected.
     access: { read: ({ req }) => Boolean(req.user) },
     admin: {
         defaultColumns: ['title', 'slug', 'publishedAt', '_status'],

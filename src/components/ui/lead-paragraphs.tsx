@@ -1,12 +1,5 @@
 import type { LeadParagraphsProps } from './lead-paragraphs.types'
 
-// Renders paragraphs split on '\n', bolding the designated "lead" line(s) per
-// paragraph in the brand yellow (matching the legacy site's <strong
-// style="color:#ffe900"> lines). `leadLine` is the line index (or indices) to
-// bold — almost always just the first line (0, the default), except
-// referanslar's third intro paragraph where the legacy markup bolds the
-// second line instead, and neler-yapiyoruz's copy where some paragraphs bold
-// two separate lines.
 export function LeadParagraphs({
     className,
     leadClassName = 'block font-bold text-brand',

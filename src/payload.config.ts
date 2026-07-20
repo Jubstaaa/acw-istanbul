@@ -29,8 +29,6 @@ export default buildConfig({
         },
     }),
     editor: lexicalEditor(),
-    // Form + admin auth emails via the Plesk server's own SMTP (self-hosted,
-    // no external provider). Set SMTP_* env on the server.
     email: nodemailerAdapter({
         defaultFromAddress: process.env.SMTP_FROM || 'noreply@acwistanbul.com',
         defaultFromName: 'ACW İstanbul',
@@ -42,8 +40,6 @@ export default buildConfig({
             host: process.env.SMTP_HOST,
             port: Number(process.env.SMTP_PORT || 587),
             secure: process.env.SMTP_PORT === '465',
-            // Self-hosted Plesk mail has no valid public cert; accept it so
-            // STARTTLS doesn't fail on hostname/self-signed mismatch.
             tls: { rejectUnauthorized: false },
         },
     }),

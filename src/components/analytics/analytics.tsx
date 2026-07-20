@@ -2,8 +2,6 @@ import Script from 'next/script'
 
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
 
-// Her sağlayıcı ilgili env değeri girilince otomatik aktif olur, boşsa hiç render edilmez.
-// Eski acwistanbul.com'daki tüm takip araçları buraya taşındı (ölü UA hariç).
 const gtmId = process.env.NEXT_PUBLIC_GTM_ID
 const gaId = process.env.NEXT_PUBLIC_GA_ID
 const adsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID

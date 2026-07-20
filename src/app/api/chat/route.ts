@@ -52,15 +52,12 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: 'input_too_long' }, { status: 400 })
     }
 
-    // Retrieve blog posts relevant to the question and inject their full text.
     const relevant = await searchPosts(question, 3)
 
     const result = streamText({
         maxOutputTokens: 1500,
         messages: await convertToModelMessages(messages),
         model: await resolveChatModel(),
-        // Gemini 2.5 "thinking" tokens were eating the whole budget and truncating
-        // replies — disable thinking so the full budget goes to the answer.
         providerOptions: {
             google: { thinkingConfig: { thinkingBudget: 0 } },
         },

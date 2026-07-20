@@ -1,4 +1,3 @@
-// Lightweight in-memory, per-IP rate limiter (best-effort; per serverless instance).
 interface Bucket {
     count: number
     reset: number
@@ -25,7 +24,6 @@ export function rateLimit(
 ): RateResult {
     const now = Date.now()
 
-    // Occasionally prune expired buckets to bound memory.
     if (store.size > 5000) {
         for (const [k, v] of store) if (now > v.reset) store.delete(k)
     }

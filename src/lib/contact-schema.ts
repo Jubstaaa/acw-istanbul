@@ -8,7 +8,6 @@ export const contactSchema = z.object({
     phone: z.string().min(7).max(30),
     preference: z.enum(['phone', 'email']).optional(),
     service: z.string().min(1).max(120),
-    // honeypot — must stay empty
     website: z.string().max(0),
 })
 

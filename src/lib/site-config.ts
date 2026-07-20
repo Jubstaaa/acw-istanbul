@@ -2,9 +2,6 @@ import type { Locale } from '@/i18n/routing'
 
 type L = Record<Locale, string>
 
-// Canonical base URL. Prefer an explicit NEXT_PUBLIC_SITE_URL (set to the
-// final domain in production), otherwise fall back to the Vercel-provided
-// production domain so previews/deploys self-reference correctly.
 const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -40,7 +37,6 @@ export const siteConfig = {
     },
 } as const
 
-// Hero slider quotes — exact strings from the original site (TR: welcome.php, EN: /en).
 export const heroTitle: L = {
     en: 'ACW ♥ ISTANBUL CREATIVE WORKSHOP ADVERTISING AGENCY',
     tr: 'ACW ♥ İSTANBUL CREATIVE WORKSHOP REKLAM AJANSI',
@@ -167,9 +163,6 @@ export interface NavItem {
     label: L
 }
 
-// Shared "home" entry, prepended to nav lists that reproduce the legacy
-// menu/welcome-nav order (not part of `mainNav`/`moreNav` since those map
-// 1:1 to the header's visible links).
 export const homeLink: NavItem = {
     href: '/',
     label: { en: 'Home', tr: 'Anasayfa' },
@@ -179,7 +172,6 @@ export function findNav(items: NavItem[], href: string): NavItem {
     return items.find(item => item.href === href)!
 }
 
-// Primary navigation shown in the desktop header.
 export const mainNav: NavItem[] = [
     { href: '/hakkimizda', label: { en: 'Who Are We', tr: 'Biz Kimiz' } },
     {
@@ -192,7 +184,6 @@ export const mainNav: NavItem[] = [
     { href: '/iletisim', label: { en: 'Contact', tr: 'İletişim' } },
 ]
 
-// Secondary navigation — footer + mobile drawer (from the original menu).
 export const moreNav: NavItem[] = [
     { href: '/sikca-sorulan-sorular', label: { en: 'FAQ', tr: 'S.S.S.' } },
     {
@@ -201,16 +192,11 @@ export const moreNav: NavItem[] = [
     },
 ]
 
-// External / static PDF link (not a localized route) from the original menu.
 export const presentationPdf = {
     href: '/acw-sunum.pdf',
     label: { en: 'Presentation', tr: 'Sunum Kataloğu' },
 }
 
-// Position options for the Human Resources (İnsan Kaynakları) application
-// form. `value` is submitted as-is (kept in Turkish so the internal team's
-// notification email stays consistent regardless of which locale the
-// applicant used); `label` is what the select shows per locale.
 export const hrPositions: { label: L; value: string }[] = [
     { label: { en: 'Web Developer', tr: 'Web Yazılım' }, value: 'Web Yazılım' },
     { label: { en: 'Graphic Designer', tr: 'Grafiker' }, value: 'Grafiker' },

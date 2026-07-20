@@ -41,7 +41,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
                 ? path.slice('blog/'.length)
                 : null
         const isPost = slug !== null && postDates.has(slug)
-        // Blog is Turkish-only: no `en` alternate (those URLs redirect to TR).
         const isBlog = path === 'blog' || path.startsWith('blog/')
         return {
             alternates: {

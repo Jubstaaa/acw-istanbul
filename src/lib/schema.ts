@@ -74,7 +74,6 @@ export function websiteSchema(locale: Locale) {
     }
 }
 
-// Combined site-wide graph (Organization + LocalBusiness + WebSite).
 export function siteGraph(locale: Locale) {
     return {
         '@context': 'https://schema.org',

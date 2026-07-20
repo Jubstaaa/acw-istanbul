@@ -1,9 +1,5 @@
 import Image from 'next/image'
 
-// Legacy panel branding — every dark homepage panel (#bizkimiz,
-// #neler-yapiyoruz, #referanslar, #sss) renders the faded ACW logo at
-// top-left plus the yellow slash (logo-seperaator.png) bleeding out of the
-// panel's top edge (style.css: .transparent-logo / .separator).
 export function PanelBrand() {
     return (
         <>

@@ -4,8 +4,6 @@ import type { Locale } from '@/i18n/routing'
 
 const MAX_CV_BYTES = 8 * 1024 * 1024
 
-// Client-side schema for the careers form. `cv` is validated as a FileList via
-// z.custom (no runtime FileList reference, so it's SSR-safe).
 export function makeCareerSchema(locale: Locale) {
     z.config(locale === 'en' ? z.locales.en() : z.locales.tr())
 
