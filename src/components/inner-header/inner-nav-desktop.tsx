@@ -31,13 +31,13 @@ import {
 const navLinkClass = (active: boolean) =>
     cn(
         'inline-flex items-center gap-2 px-[7px] py-2 text-[16px] font-bold tracking-[1px] whitespace-nowrap uppercase transition-colors',
-        "before:inline-block before:size-[5px] before:shrink-0 before:rounded-full before:bg-[#ffe900] before:content-['']",
+        "before:inline-block before:size-[5px] before:shrink-0 before:rounded-full before:bg-brand before:content-['']",
         active ? 'text-brand' : 'text-white hover:text-brand'
     )
 
 const dropdownItemClass = cn(
     'flex items-center gap-2.5 px-6 py-2.5 text-sm font-semibold text-white uppercase transition-colors hover:bg-brand hover:text-brand-foreground',
-    "before:inline-block before:size-[5px] before:shrink-0 before:rounded-full before:bg-[#ffe900] before:content-[''] hover:before:bg-brand-foreground"
+    "before:inline-block before:size-[5px] before:shrink-0 before:rounded-full before:bg-brand before:content-[''] hover:before:bg-brand-foreground"
 )
 
 export function InnerNavDesktop({

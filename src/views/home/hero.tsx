@@ -126,7 +126,7 @@ export function Hero() {
                                     target="_blank">
                                     <Image
                                         alt=""
-                                        className="transition-transform hover:scale-110 hover:outline hover:outline-offset-1 hover:outline-[#ffe900]"
+                                        className="hover:outline-brand transition-transform hover:scale-110 hover:outline hover:outline-offset-1"
                                         height={20}
                                         src={src}
                                         width={20}
@@ -182,7 +182,7 @@ export function Hero() {
                                 target="_blank">
                                 <Image
                                     alt=""
-                                    className="transition-transform hover:scale-110 hover:outline hover:outline-offset-1 hover:outline-[#ffe900]"
+                                    className="hover:outline-brand transition-transform hover:scale-110 hover:outline hover:outline-offset-1"
                                     height={20}
                                     src="/assets/images/location.png"
                                     width={20}

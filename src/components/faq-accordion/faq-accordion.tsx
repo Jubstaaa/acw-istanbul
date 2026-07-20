@@ -109,7 +109,7 @@ export function FaqAccordion({ items, variant = 'light' }: FaqAccordionProps) {
     }
 
     const list = dark ? (
-        <div className="text-[#868f98]">
+        <div className="text-muted">
             {items.map((item, i) => {
                 const isOpen = open === i
                 return (
@@ -120,7 +120,7 @@ export function FaqAccordion({ items, variant = 'light' }: FaqAccordionProps) {
                                 'group relative block w-full py-[1em] pr-10 text-left text-[1.15rem] font-normal transition-colors',
                                 isOpen
                                     ? 'text-brand'
-                                    : 'hover:text-brand text-[#868f98]'
+                                    : 'hover:text-brand text-muted'
                             )}
                             onClick={() => setOpen(isOpen ? null : i)}>
                             {item.q}

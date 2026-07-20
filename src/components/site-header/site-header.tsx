@@ -55,13 +55,13 @@ export function SiteHeader() {
         <header>
             <ul
                 className={cn(
-                    'fixed top-2.5 right-5 z-[100] flex items-center gap-5',
+                    'fixed top-2.5 right-5 z-[100] flex items-end gap-5',
                     controlText
                 )}>
                 <li>
                     <MusicToggle />
                 </li>
-                <li className="flex items-center text-base font-bold uppercase">
+                <li className="flex items-center text-base leading-none font-bold uppercase">
                     <Link
                         replace
                         aria-current={locale === 'tr' ? 'true' : undefined}
@@ -155,7 +155,7 @@ export function SiteHeader() {
                             item.modal ? (
                                 <button
                                     key={item.href}
-                                    className="py-1.5 text-left text-base text-[#101417]/75 uppercase hover:text-[#101417] hover:underline"
+                                    className="text-ink-900/75 hover:text-ink-900 py-1.5 text-left text-base uppercase hover:underline"
                                     data-modal={item.modal}
                                     type="button"
                                     onClick={() => setOpen(false)}>
@@ -168,7 +168,7 @@ export function SiteHeader() {
                                     rel="noopener noreferrer"
                                     target="_blank"
                                     className={cn(
-                                        'py-1.5 text-base text-[#101417]/75 uppercase hover:text-[#101417] hover:underline',
+                                        'text-ink-900/75 hover:text-ink-900 py-1.5 text-base uppercase hover:underline',
                                         item.bold && 'font-bold'
                                     )}
                                     onClick={() => setOpen(false)}>
@@ -177,7 +177,7 @@ export function SiteHeader() {
                             ) : (
                                 <Link
                                     key={item.href}
-                                    className="py-1.5 text-base text-[#101417]/75 uppercase hover:text-[#101417] hover:underline"
+                                    className="text-ink-900/75 hover:text-ink-900 py-1.5 text-base uppercase hover:underline"
                                     href={item.href}
                                     onClick={() => setOpen(false)}>
                                     {item.label[locale]}
