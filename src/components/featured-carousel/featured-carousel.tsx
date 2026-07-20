@@ -5,23 +5,15 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 
 import { AnimatePresence, motion } from 'framer-motion'
+import { useTranslations } from 'next-intl'
 
 import { Link } from '@/i18n/navigation'
-import type { Locale } from '@/i18n/routing'
-import type { PostMeta } from '@/lib/blog'
 import { cn } from '@/lib/utils'
 
-// Old WP theme's `#category-random-carousel` — one featured post per category,
-// auto-rotating with dot navigation, 480px tall. Reimplemented with Tailwind +
-// framer-motion (no OWL Carousel JS), following the same rotation pattern as the
-// homepage hero's quote slider (`components/sections/hero.tsx`).
-export function FeaturedCarousel({
-    locale,
-    posts,
-}: {
-    locale: Locale
-    posts: PostMeta[]
-}) {
+import type { FeaturedCarouselProps } from './featured-carousel.types'
+
+export function FeaturedCarousel({ posts }: FeaturedCarouselProps) {
+    const t = useTranslations('blog')
     const [i, setI] = useState(0)
 
     useEffect(() => {
@@ -34,7 +26,7 @@ export function FeaturedCarousel({
     const post = posts[i]
 
     return (
-        <div className="relative mb-5 h-[480px] overflow-hidden">
+        <div className="relative mb-5 h-[480px] overflow-hidden rounded-2xl">
             <AnimatePresence initial={false}>
                 <motion.div
                     key={post.slug}
@@ -62,15 +54,15 @@ export function FeaturedCarousel({
 
                         <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
                             {post.categoryNames[0] && (
-                                <span className="text-brand text-[14px] leading-[16px] uppercase">
+                                <span className="text-brand text-sm font-semibold tracking-wide uppercase">
                                     {post.categoryNames[0]}
                                 </span>
                             )}
-                            <h2 className="mt-2 text-[16px] font-bold text-white md:text-xl">
+                            <h2 className="mt-2 text-base font-bold text-white md:text-xl">
                                 {post.title}
                             </h2>
                             <span className="border-brand mt-4 inline-flex items-center gap-1 border-b-2 pb-0.5 text-sm text-white transition-transform group-hover:translate-x-0.5">
-                                {locale === 'tr' ? 'Hemen İncele' : 'Read now'}
+                                {t('readNow')}
                             </span>
                         </div>
                     </Link>
@@ -78,7 +70,6 @@ export function FeaturedCarousel({
             </AnimatePresence>
 
             {posts.length > 1 && (
-                // Legacy owl dots — stacked vertically, centered on the right edge.
                 <div className="absolute top-[25%] right-10 z-10 flex flex-col gap-2.5">
                     {posts.map((p, idx) => (
                         <button
@@ -89,7 +80,7 @@ export function FeaturedCarousel({
                             className={cn(
                                 'size-2.5 rounded-full transition-colors',
                                 idx === i
-                                    ? 'bg-[#ffe900]'
+                                    ? 'bg-brand'
                                     : 'bg-white/70 hover:bg-white'
                             )}
                             onClick={() => setI(idx)}

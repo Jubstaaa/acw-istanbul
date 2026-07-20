@@ -19,7 +19,7 @@ import type {
 } from './blog.types'
 import { plaintext, slugifyTag, toMeta } from './blog.utils'
 
-export { categoryPageCopy, POSTS_PER_PAGE, tagPageCopy } from './blog.constants'
+export { POSTS_PER_PAGE } from './blog.constants'
 export type {
     Category,
     CategoryPostsPage,

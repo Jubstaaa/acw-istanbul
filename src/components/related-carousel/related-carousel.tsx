@@ -6,23 +6,16 @@ import {
     faChevronLeft,
     faChevronRight,
 } from '@fortawesome/free-solid-svg-icons'
+import { useTranslations } from 'next-intl'
 
 import { PostCard } from '@/components/post-card/post-card'
 import { FaIcon } from '@/components/ui/fa-icon'
-import type { Locale } from '@/i18n/routing'
-import type { PostMeta } from '@/lib/blog'
 
-// Legacy #digermakale-carousel — a horizontally scrollable strip of related
-// posts with prev/next pill arrows in the top-right.
-export function RelatedCarousel({
-    locale,
-    posts,
-    title,
-}: {
-    locale: Locale
-    posts: PostMeta[]
-    title: string
-}) {
+import type { RelatedCarouselProps } from './related-carousel.types'
+
+export function RelatedCarousel({ posts }: RelatedCarouselProps) {
+    const t = useTranslations('blog')
+    const tCommon = useTranslations('common')
     const ref = useRef<HTMLDivElement>(null)
 
     const scrollBy = (dir: 1 | -1) => {
@@ -34,18 +27,20 @@ export function RelatedCarousel({
     return (
         <section className="mt-14">
             <div className="mb-6 flex items-center justify-between gap-4">
-                <h3 className="text-lg font-bold text-[#24282b]">{title}</h3>
+                <h3 className="text-ink-900 text-lg font-bold">
+                    {tCommon('relatedPosts')}
+                </h3>
                 <div className="flex gap-2">
                     <button
-                        aria-label={locale === 'en' ? 'Previous' : 'Önceki'}
-                        className="rounded-[15px] bg-[#efefef] px-4 py-1.5 text-[13px] text-[#494949] transition-colors hover:bg-[#ffe900] hover:text-[#1a1818]"
+                        aria-label={t('prev')}
+                        className="bg-ink-50 text-ink-600 hover:bg-brand hover:text-ink-900 rounded-full px-4 py-1.5 text-sm transition-colors"
                         type="button"
                         onClick={() => scrollBy(-1)}>
                         <FaIcon className="size-4" icon={faChevronLeft} />
                     </button>
                     <button
-                        aria-label={locale === 'en' ? 'Next' : 'Sonraki'}
-                        className="rounded-[15px] bg-[#efefef] px-4 py-1.5 text-[13px] text-[#494949] transition-colors hover:bg-[#ffe900] hover:text-[#1a1818]"
+                        aria-label={t('next')}
+                        className="bg-ink-50 text-ink-600 hover:bg-brand hover:text-ink-900 rounded-full px-4 py-1.5 text-sm transition-colors"
                         type="button"
                         onClick={() => scrollBy(1)}>
                         <FaIcon className="size-4" icon={faChevronRight} />
@@ -59,7 +54,7 @@ export function RelatedCarousel({
                     <div
                         key={post.slug}
                         className="w-[280px] shrink-0 snap-start sm:w-[300px]">
-                        <PostCard locale={locale} post={post} />
+                        <PostCard post={post} />
                     </div>
                 ))}
             </div>

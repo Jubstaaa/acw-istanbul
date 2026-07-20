@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 import { notFound } from 'next/navigation'
 
-import { setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { CategoryIndex } from '@/components/category-index/category-index'
 import { JsonLd } from '@/components/json-ld/json-ld'
@@ -15,7 +15,6 @@ import {
     getRecentPosts,
     getTagBySlug,
     getTagCloud,
-    tagPageCopy,
 } from '@/lib/blog'
 import { breadcrumbSchema } from '@/lib/schema'
 import { blogAlternates } from '@/lib/seo'
@@ -52,7 +51,8 @@ export default async function TagPage({
     const tag = await getTagBySlug(slug)
     if (!tag) notFound()
     setRequestLocale(locale)
-    const t = tagPageCopy[locale] ?? tagPageCopy.tr
+    const t = await getTranslations('blog')
+    const tCommon = await getTranslations('common')
 
     const [{ posts, totalPages }, categories, recentPosts, tags, allPosts] =
         await Promise.all([
@@ -67,29 +67,24 @@ export default async function TagPage({
         <>
             <JsonLd
                 data={breadcrumbSchema(locale, [
-                    { name: locale === 'tr' ? 'Ana Sayfa' : 'Home', path: '/' },
+                    { name: tCommon('home'), path: '/' },
                     { name: 'Blog', path: '/blog' },
                     { name: `#${tag}`, path: `/blog/etiket/${slug}` },
                 ])}
             />
             <section className="container mx-auto px-4 pt-8 pb-10 text-center">
-                <p className="text-sm font-bold text-[#333]">
-                    {locale === 'en'
-                        ? 'This blog is the official publication of ACW İSTANBUL ADVERTISING AGENCY.'
-                        : 'Bu Blog, ACW İSTANBUL REKLAM AJANSI Resmi Yayın Organıdır.'}
+                <p className="text-ink-600 text-sm font-bold">
+                    {t('subtitle')}
                 </p>
-                <p className="mt-3 text-sm text-[#666]">
-                    {locale === 'en' ? 'Tag' : 'Etiket'}: <b>#{tag}</b>
+                <p className="text-ink-400 mt-3 text-sm">
+                    {t('tag')}: <b>#{tag}</b>
                 </p>
             </section>
             <section className="container mx-auto px-4 pb-14">
                 <CategoryIndex
                     basePath="/blog/etiket"
                     categories={categories}
-                    emptyLabel={t.empty}
-                    locale={locale}
                     page={1}
-                    paginationLabel={t.pagination}
                     posts={posts}
                     recentPosts={recentPosts}
                     slug={slug}

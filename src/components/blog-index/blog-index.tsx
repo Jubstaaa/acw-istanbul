@@ -1,21 +1,21 @@
 import Image from 'next/image'
 
+import { getTranslations } from 'next-intl/server'
+
 import { BlogPagination } from '@/components/blog-pagination/blog-pagination'
 import { BlogSidebar } from '@/components/blog-sidebar/blog-sidebar'
 import { FeaturedCarousel } from '@/components/featured-carousel/featured-carousel'
 import { PostCard } from '@/components/post-card/post-card'
 import { Reveal } from '@/components/ui/reveal'
 import { Link } from '@/i18n/navigation'
-import type { Locale } from '@/i18n/routing'
 
 import type { BlogIndexProps } from './blog-index.types'
 
-export function BlogIndex({
+export async function BlogIndex({
     activeSlug,
     categories,
     featured,
     hrefFor,
-    locale,
     page,
     posts,
     recentPosts,
@@ -24,20 +24,17 @@ export function BlogIndex({
     totalPages,
     totalPosts,
 }: BlogIndexProps) {
-    const t = {
-        en: { empty: 'No results found.', pagination: 'Pagination' },
-        tr: { empty: 'Sonuç bulunamadı.', pagination: 'Sayfalandırma' },
-    }[locale]
+    const t = await getTranslations('blog')
 
     return (
         <div className="grid grid-cols-1 gap-x-8 gap-y-12 lg:grid-cols-[minmax(0,1fr)_285px] lg:items-start">
             <div>
-                {featured.length > 0 && (
-                    <FeaturedCarousel locale={locale} posts={featured} />
-                )}
+                {featured.length > 0 && <FeaturedCarousel posts={featured} />}
 
                 {posts.length === 0 ? (
-                    <p className="py-16 text-center text-[#666]">{t.empty}</p>
+                    <p className="text-ink-400 py-16 text-center">
+                        {t('empty')}
+                    </p>
                 ) : (
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
                         {posts.slice(0, 6).map((post, i) => (
@@ -45,13 +42,13 @@ export function BlogIndex({
                                 key={post.slug}
                                 delay={(i % 3) * 0.05}
                                 y={16}>
-                                <PostCard locale={locale} post={post} />
+                                <PostCard post={post} />
                             </Reveal>
                         ))}
                     </div>
                 )}
 
-                {showBanner && <AcwBanner locale={locale} />}
+                {showBanner && <AcwBanner />}
 
                 {posts.length > 6 && (
                     <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
@@ -60,7 +57,7 @@ export function BlogIndex({
                                 key={post.slug}
                                 delay={(i % 3) * 0.05}
                                 y={16}>
-                                <PostCard locale={locale} post={post} />
+                                <PostCard post={post} />
                             </Reveal>
                         ))}
                     </div>
@@ -68,7 +65,7 @@ export function BlogIndex({
 
                 <BlogPagination
                     hrefFor={hrefFor ?? pageHref}
-                    label={t.pagination}
+                    label={t('pagination')}
                     page={page}
                     totalPages={totalPages}
                 />
@@ -77,7 +74,6 @@ export function BlogIndex({
             <BlogSidebar
                 activeSlug={activeSlug}
                 categories={categories}
-                locale={locale}
                 recentPosts={recentPosts}
                 tags={tags}
                 totalPosts={totalPosts}
@@ -86,11 +82,11 @@ export function BlogIndex({
     )
 }
 
-// Legacy full-width yellow banner injected after the second row of cards on the
-// blog index — a nudge back to the main site.
-function AcwBanner({ locale }: { locale: Locale }) {
+async function AcwBanner() {
+    const t = await getTranslations('blog')
+
     return (
-        <div className="relative my-5 overflow-hidden bg-[#ffe900] px-6 py-8 md:px-10">
+        <div className="bg-brand relative my-5 overflow-hidden rounded-2xl px-6 py-8 md:px-10">
             <Image
                 alt=""
                 aria-hidden="true"
@@ -100,18 +96,15 @@ function AcwBanner({ locale }: { locale: Locale }) {
                 width={168}
             />
             <div className="relative flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-                <p className="text-lg leading-snug text-[#1a1818]">
-                    <b>ACW İstanbul&apos;dan</b>{' '}
-                    {locale === 'en' ? 'To Get Service' : 'Hizmet Almak İçin'}
+                <p className="text-ink-900 text-lg leading-snug">
+                    <b>{t('bannerBrand')}</b> {t('bannerAction')}
                     <br />
-                    {locale === 'en'
-                        ? 'You can visit our homepage and request a quote.'
-                        : 'Ana Sayfamızı Ziyaret Edebilir Ve Teklif Alabilirsiniz.'}
+                    {t('bannerBody')}
                 </p>
                 <Link
-                    className="shrink-0 rounded-[20px] border-2 border-[#1a181894] px-5 py-2.5 text-sm font-semibold text-[#1a1818] transition-colors hover:bg-[#1a1818] hover:text-[#ffe900]"
+                    className="border-ink-900/60 text-ink-900 hover:bg-ink-900 hover:text-brand shrink-0 rounded-full border-2 px-5 py-2.5 text-sm font-semibold transition-colors"
                     href="/">
-                    {locale === 'en' ? 'Homepage' : 'Ana Sayfa'}
+                    {t('homepage')}
                 </Link>
             </div>
         </div>

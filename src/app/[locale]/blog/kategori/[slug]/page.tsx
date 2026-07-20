@@ -2,13 +2,12 @@ import type { Metadata } from 'next'
 
 import { notFound } from 'next/navigation'
 
-import { setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { CategoryIndex } from '@/components/category-index/category-index'
 import { JsonLd } from '@/components/json-ld/json-ld'
 import { type Locale, routing } from '@/i18n/routing'
 import {
-    categoryPageCopy,
     getAllPosts,
     getCategoriesWithCounts,
     getPostsByCategoryPage,
@@ -51,7 +50,8 @@ export default async function CategoryPage({
     const cat = (await getCategoriesWithCounts()).find(c => c.slug === slug)
     if (!cat) notFound()
     setRequestLocale(locale)
-    const t = categoryPageCopy[locale] ?? categoryPageCopy.tr
+    const t = await getTranslations('blog')
+    const tCommon = await getTranslations('common')
 
     const [{ posts, totalPages }, categories, recentPosts, tags, allPosts] =
         await Promise.all([
@@ -66,29 +66,23 @@ export default async function CategoryPage({
         <>
             <JsonLd
                 data={breadcrumbSchema(locale, [
-                    { name: locale === 'tr' ? 'Ana Sayfa' : 'Home', path: '/' },
+                    { name: tCommon('home'), path: '/' },
                     { name: 'Blog', path: '/blog' },
                     { name: cat.name, path: `/blog/kategori/${slug}` },
                 ])}
             />
             <section className="container mx-auto px-4 pt-8 pb-14 text-center">
-                <p className="text-sm font-bold text-[#333]">
-                    {locale === 'en'
-                        ? 'This blog is the official publication of ACW İSTANBUL ADVERTISING AGENCY.'
-                        : 'Bu Blog, ACW İSTANBUL REKLAM AJANSI Resmi Yayın Organıdır.'}
+                <p className="text-ink-600 text-sm font-bold">
+                    {t('subtitle')}
                 </p>
-                <p className="mt-3 text-sm text-[#666]">
-                    {locale === 'en' ? 'Category' : 'Kategori'}:{' '}
-                    <b>{cat.name}</b>
+                <p className="text-ink-400 mt-3 text-sm">
+                    {t('category')}: <b>{cat.name}</b>
                 </p>
             </section>
             <section className="container mx-auto px-4 pb-14">
                 <CategoryIndex
                     categories={categories}
-                    emptyLabel={t.empty}
-                    locale={locale}
                     page={1}
-                    paginationLabel={t.pagination}
                     posts={posts}
                     recentPosts={recentPosts}
                     slug={slug}

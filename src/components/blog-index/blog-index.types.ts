@@ -1,4 +1,3 @@
-import type { Locale } from '@/i18n/routing'
 import type { Category, PostMeta, TagCount } from '@/lib/blog'
 
 export interface BlogIndexProps {
@@ -6,7 +5,6 @@ export interface BlogIndexProps {
     categories: Category[]
     featured: PostMeta[]
     hrefFor?: (page: number) => string
-    locale: Locale
     page: number
     posts: PostMeta[]
     recentPosts: PostMeta[]

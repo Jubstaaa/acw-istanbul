@@ -69,7 +69,8 @@ export default async function PostPage({
     const post = await getPost(slug)
     if (!post) notFound()
     setRequestLocale(locale)
-    const t = await getTranslations('common')
+    const tCommon = await getTranslations('common')
+    const tBlog = await getTranslations('blog')
     const [related, categories, recentPosts, tags, allPosts] =
         await Promise.all([
             getRelatedPosts(slug, 12),
@@ -96,7 +97,7 @@ export default async function PostPage({
             />
             <JsonLd
                 data={breadcrumbSchema(locale, [
-                    { name: locale === 'tr' ? 'Ana Sayfa' : 'Home', path: '/' },
+                    { name: tCommon('home'), path: '/' },
                     { name: 'Blog', path: '/blog' },
                     { name: post.title, path: `/blog/${slug}` },
                 ])}
@@ -105,7 +106,7 @@ export default async function PostPage({
                 <div className="grid grid-cols-1 gap-x-8 gap-y-12 lg:grid-cols-[minmax(0,1fr)_285px] lg:items-start">
                     <article>
                         {post.cover && (
-                            <div className="relative mt-6 aspect-[2/1] overflow-hidden bg-[#e9e9e9]">
+                            <div className="bg-ink-100 relative mt-6 aspect-[2/1] overflow-hidden rounded-2xl">
                                 <Image
                                     fill
                                     priority
@@ -118,17 +119,17 @@ export default async function PostPage({
                         )}
 
                         <div className="mt-5 flex items-center gap-3">
-                            <span className="rounded-[15px] bg-[#ffe900] px-2.5 py-1.5 text-xs font-bold text-[#1a1818] uppercase">
-                                {locale === 'en' ? 'Review' : 'İnceleme'}
+                            <span className="bg-brand text-ink-900 rounded-full px-2.5 py-1.5 text-xs font-bold uppercase">
+                                {tBlog('review')}
                             </span>
                             <time
-                                className="text-xs text-[#666]"
+                                className="text-ink-400 text-xs"
                                 dateTime={post.date}>
                                 {formatDate(post.date, locale)}
                             </time>
                         </div>
 
-                        <h1 className="font-display mt-4 text-2xl leading-tight font-bold text-[#231f20]">
+                        <h1 className="font-display text-ink-900 mt-4 text-2xl leading-tight font-bold">
                             {post.title}
                         </h1>
 
@@ -141,13 +142,13 @@ export default async function PostPage({
                             <div className="mt-10 flex flex-col gap-4">
                                 {post.categoryNames.length > 0 && (
                                     <div className="flex flex-wrap items-center gap-2">
-                                        <span className="bg-[#1d2327] px-3 py-1 text-[11px] font-semibold text-white uppercase">
-                                            {t('categories')}
+                                        <span className="bg-ink-900 rounded-lg px-3 py-1 text-xs font-semibold text-white uppercase">
+                                            {tCommon('categories')}
                                         </span>
                                         {post.categoryNames.map(name => (
                                             <span
                                                 key={name}
-                                                className="border border-[#e9e9e9] px-2 text-[13px] leading-6 text-[#494949]">
+                                                className="border-ink-900/10 text-ink-600 rounded-lg border px-2 text-sm leading-6">
                                                 {name}
                                             </span>
                                         ))}
@@ -155,13 +156,13 @@ export default async function PostPage({
                                 )}
                                 {post.tags.length > 0 && (
                                     <div className="flex flex-wrap items-center gap-2">
-                                        <span className="bg-[#1d2327] px-3 py-1 text-[11px] font-semibold text-white uppercase">
-                                            {t('tags')}
+                                        <span className="bg-ink-900 rounded-lg px-3 py-1 text-xs font-semibold text-white uppercase">
+                                            {tCommon('tags')}
                                         </span>
                                         {post.tags.map(tag => (
                                             <span
                                                 key={tag}
-                                                className="border border-[#e9e9e9] px-2 text-[13px] leading-6 text-[#494949]">
+                                                className="border-ink-900/10 text-ink-600 rounded-lg border px-2 text-sm leading-6">
                                                 {tag}
                                             </span>
                                         ))}
@@ -170,7 +171,7 @@ export default async function PostPage({
                             </div>
                         )}
 
-                        <hr className="mt-8 border-0 border-t-2 border-[#ffe900]" />
+                        <hr className="border-brand mt-8 border-0 border-t-2" />
 
                         <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                             <div className="flex items-center gap-4">
@@ -182,38 +183,27 @@ export default async function PostPage({
                                     width={50}
                                 />
                                 <div>
-                                    <div className="text-[13px] font-bold text-[#231f20] uppercase">
+                                    <div className="text-ink-900 text-sm font-bold uppercase">
                                         ACWİSTANBUL
                                     </div>
-                                    <div className="text-xs text-[#666]">
+                                    <div className="text-ink-400 text-xs">
                                         Copywriter
                                     </div>
                                 </div>
                             </div>
-                            <PostShare locale={locale} url={shareUrl} />
+                            <PostShare url={shareUrl} />
                         </div>
                     </article>
 
                     <BlogSidebar
                         categories={categories}
-                        locale={locale}
                         recentPosts={recentPosts}
                         tags={tags}
                         totalPosts={allPosts.length}
                     />
                 </div>
 
-                {related.length > 0 && (
-                    <RelatedCarousel
-                        locale={locale}
-                        posts={related}
-                        title={
-                            locale === 'en'
-                                ? 'Check Out Our Other Articles!'
-                                : 'Diğer Makalelerimize Göz Atın!'
-                        }
-                    />
-                )}
+                {related.length > 0 && <RelatedCarousel posts={related} />}
             </section>
         </>
     )

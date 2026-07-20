@@ -71,7 +71,26 @@
     },
     "blog": {
         "title": "Blog",
-        "subtitle": "Bu Blog, ACW İSTANBUL REKLAM AJANSI Resmi Yayın Organıdır."
+        "subtitle": "Bu Blog, ACW İSTANBUL REKLAM AJANSI Resmi Yayın Organıdır.",
+        "empty": "Sonuç bulunamadı.",
+        "categoryEmpty": "Bu kategoride henüz yazı yok.",
+        "tagEmpty": "Bu etikette henüz yazı yok.",
+        "pagination": "Sayfalandırma",
+        "category": "Kategori",
+        "tag": "Etiket",
+        "readNow": "Hemen İncele",
+        "review": "İnceleme",
+        "share": "Makalemizi Paylaşabilirsiniz",
+        "prev": "Önceki",
+        "next": "Sonraki",
+        "sidebarCategories": "Blog Kategoriler",
+        "general": "Genel",
+        "recent": "Son Yazılarımız",
+        "tagCloud": "Etiket Bulutu",
+        "bannerBrand": "ACW İstanbul'dan",
+        "bannerAction": "Hizmet Almak İçin",
+        "bannerBody": "Ana Sayfamızı Ziyaret Edebilir Ve Teklif Alabilirsiniz.",
+        "homepage": "Ana Sayfa"
     },
     "contact": {
         "title": "İletişim",

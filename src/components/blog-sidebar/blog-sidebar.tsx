@@ -1,48 +1,29 @@
+import { getTranslations } from 'next-intl/server'
+
 import { Link } from '@/i18n/navigation'
-import type { Locale } from '@/i18n/routing'
 import { slugifyTag } from '@/lib/blog'
-import type { Category, PostMeta, TagCount } from '@/lib/blog'
 import { cn } from '@/lib/utils'
 
-export function BlogSidebar({
+import type { BlogSidebarProps } from './blog-sidebar.types'
+
+export async function BlogSidebar({
     activeSlug,
     categories,
-    locale,
     recentPosts,
     tags,
     totalPosts,
-}: {
-    activeSlug?: string
-    categories: Category[]
-    locale: Locale
-    recentPosts: PostMeta[]
-    tags: TagCount[]
-    totalPosts?: number
-}) {
-    const t = {
-        en: {
-            categories: 'Blog Categories',
-            general: 'General',
-            recent: 'Latest Posts',
-            tags: 'Tag Cloud',
-        },
-        tr: {
-            categories: 'Blog Kategoriler',
-            general: 'Genel',
-            recent: 'Son Yazılarımız',
-            tags: 'Etiket Bulutu',
-        },
-    }[locale]
+}: BlogSidebarProps) {
+    const t = await getTranslations('blog')
 
     return (
         <aside className="flex flex-col gap-6">
-            <Widget title={t.categories}>
+            <Widget title={t('sidebarCategories')}>
                 <ul>
                     <CategoryRow
                         active={!activeSlug}
                         count={totalPosts ?? 0}
                         href="/blog"
-                        name={t.general}
+                        name={t('general')}
                     />
                     {categories.map(c => (
                         <CategoryRow
@@ -56,14 +37,14 @@ export function BlogSidebar({
                 </ul>
             </Widget>
 
-            <Widget title={t.recent}>
-                <ul className="divide-y divide-[#e9e9e9]">
+            <Widget title={t('recent')}>
+                <ul className="divide-ink-900/10 divide-y">
                     {recentPosts.map(post => (
                         <li
                             key={post.slug}
                             className="py-2.5 first:pt-0 last:pb-0">
                             <Link
-                                className="block text-xs leading-normal text-[#333] transition-colors hover:text-[#1a1818]"
+                                className="text-ink-600 hover:text-ink-900 block text-xs leading-normal transition-colors"
                                 href={`/blog/${post.slug}`}>
                                 {post.title}
                             </Link>
@@ -73,12 +54,12 @@ export function BlogSidebar({
             </Widget>
 
             {tags.length > 0 && (
-                <Widget title={t.tags}>
+                <Widget title={t('tagCloud')}>
                     <div className="flex flex-wrap gap-1.5">
                         {tags.map(({ tag }) => (
                             <Link
                                 key={tag}
-                                className="rounded-[2px] border border-[#e9e9e9] bg-[#c4c4c445] px-2 py-0.5 text-[11px] text-[#270f0f] transition-colors hover:border-[#feec00] hover:bg-[#feec00] hover:text-[#1a1818]"
+                                className="border-ink-900/10 bg-ink-50 text-ink-700 hover:border-brand hover:bg-brand hover:text-ink-900 rounded-lg border px-2 py-0.5 text-xs transition-colors"
                                 href={`/blog/etiket/${slugifyTag(tag)}`}>
                                 #{tag}
                             </Link>
@@ -102,15 +83,15 @@ function CategoryRow({
     name: string
 }) {
     return (
-        <li className="border-b border-[#e9e9e9] last:border-0">
+        <li className="border-ink-900/10 border-b last:border-0">
             <Link
-                className="flex items-center justify-between gap-3 py-2.5 text-[13px] text-[#231f20] transition-colors hover:text-[#1a1818]"
+                className="text-ink-800 hover:text-ink-900 flex items-center justify-between gap-3 py-2.5 text-sm transition-colors"
                 href={href}>
                 <span>{name}</span>
                 <span
                     className={cn(
-                        'rounded-full px-2 py-0.5 text-[10px] font-bold text-[#1a1818]',
-                        active ? 'bg-[#ffe900]' : 'bg-[#e9e9e991]'
+                        'text-ink-900 rounded-full px-2 py-0.5 text-[11px] font-bold',
+                        active ? 'bg-brand' : 'bg-ink-100'
                     )}>
                     {count}
                 </span>
@@ -127,8 +108,8 @@ function Widget({
     title: string
 }) {
     return (
-        <section className="bg-white p-5 shadow-[0_0_4px_#c0bfbf]">
-            <h2 className="mb-4 border-b-[3px] border-[#ffe900] pb-2 text-[0.9rem] font-bold tracking-[1px] text-[#231f20] uppercase">
+        <section className="shadow-ink-900/5 rounded-2xl bg-white p-5 shadow-lg">
+            <h2 className="border-brand text-ink-900 mb-4 border-b-[3px] pb-2 text-sm font-bold tracking-[1px] uppercase">
                 {title}
             </h2>
             {children}

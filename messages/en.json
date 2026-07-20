@@ -71,7 +71,26 @@
     },
     "blog": {
         "title": "Blog",
-        "subtitle": "The official publication of ACW İstanbul Advertising Agency."
+        "subtitle": "The official publication of ACW İstanbul Advertising Agency.",
+        "empty": "No results found.",
+        "categoryEmpty": "No posts in this category yet.",
+        "tagEmpty": "No posts with this tag yet.",
+        "pagination": "Pagination",
+        "category": "Category",
+        "tag": "Tag",
+        "readNow": "Read now",
+        "review": "Review",
+        "share": "Share Our Article",
+        "prev": "Previous",
+        "next": "Next",
+        "sidebarCategories": "Blog Categories",
+        "general": "General",
+        "recent": "Latest Posts",
+        "tagCloud": "Tag Cloud",
+        "bannerBrand": "ACW İstanbul",
+        "bannerAction": "is at your service",
+        "bannerBody": "Visit our homepage to request a quote.",
+        "homepage": "Homepage"
     },
     "contact": {
         "title": "Contact",

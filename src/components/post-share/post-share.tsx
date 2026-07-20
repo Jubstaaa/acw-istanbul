@@ -6,11 +6,12 @@ import {
 } from '@fortawesome/free-brands-svg-icons'
 import { faEnvelope } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { getTranslations } from 'next-intl/server'
 
-import type { Locale } from '@/i18n/routing'
+import type { PostShareProps } from './post-share.types'
 
-// Legacy .mn-social-bottom — 30px yellow round share buttons after the article.
-export function PostShare({ locale, url }: { locale: Locale; url: string }) {
+export async function PostShare({ url }: PostShareProps) {
+    const t = await getTranslations('blog')
     const e = encodeURIComponent(url)
     const links = [
         {
@@ -37,17 +38,13 @@ export function PostShare({ locale, url }: { locale: Locale; url: string }) {
 
     return (
         <div className="flex items-center gap-3">
-            <span className="text-[13px] text-[#666]">
-                {locale === 'en'
-                    ? 'Share Our Article'
-                    : 'Makalemizi Paylaşabilirsiniz'}
-            </span>
+            <span className="text-ink-400 text-sm">{t('share')}</span>
             <div className="flex items-center gap-1.5">
                 {links.map(({ href, icon, key }) => (
                     <a
                         key={key}
                         aria-label={key}
-                        className="grid size-[30px] place-items-center rounded-full bg-[#ffe900] text-[#1a1818] transition-colors hover:bg-[#1d2327] hover:text-[#ffe900]"
+                        className="bg-brand text-ink-900 hover:bg-ink-900 hover:text-brand grid size-[30px] place-items-center rounded-full transition-colors"
                         href={href}
                         rel="noopener noreferrer"
                         target="_blank">
@@ -56,7 +53,7 @@ export function PostShare({ locale, url }: { locale: Locale; url: string }) {
                 ))}
                 <a
                     aria-label="email"
-                    className="grid size-[30px] place-items-center rounded-full bg-[#ffe900] text-[#1a1818] transition-colors hover:bg-[#1d2327] hover:text-[#ffe900]"
+                    className="bg-brand text-ink-900 hover:bg-ink-900 hover:text-brand grid size-[30px] place-items-center rounded-full transition-colors"
                     href={`mailto:?body=${e}`}>
                     <FontAwesomeIcon className="size-3.5!" icon={faEnvelope} />
                 </a>
