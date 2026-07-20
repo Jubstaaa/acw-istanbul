@@ -9,9 +9,9 @@ import {
 } from 'ai'
 
 import { chatAvailable, resolveChatModel } from '@/lib/ai-model'
-import { searchPosts } from '@/lib/blog'
 import { buildChatSystemPrompt } from '@/lib/chatbot-knowledge'
 import { rateLimit, tooMany } from '@/lib/rate-limit'
+import { retrieveRelevantPosts } from '@/lib/semantic-search'
 
 export const maxDuration = 30
 
@@ -52,7 +52,7 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: 'input_too_long' }, { status: 400 })
     }
 
-    const relevant = await searchPosts(question, 3)
+    const relevant = await retrieveRelevantPosts(question, 3)
 
     const result = streamText({
         maxOutputTokens: 1500,

@@ -229,7 +229,7 @@ export async function getFeaturedByCategory(): Promise<PostMeta[]> {
     return featured
 }
 
-const loadSearchDocs = unstable_cache(
+export const getSearchDocs = unstable_cache(
     async () =>
         (await allDocs(1)).map(d => ({
             body: plaintext(d.content),
@@ -253,7 +253,7 @@ export async function searchPosts(
         .filter(w => w.length > 2)
     if (!terms.length) return []
 
-    const docs = await loadSearchDocs()
+    const docs = await getSearchDocs()
     const scored = docs.map(d => {
         const title = d.title.toLocaleLowerCase('tr')
         const tags = d.tags.toLocaleLowerCase('tr')

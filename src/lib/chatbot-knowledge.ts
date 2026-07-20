@@ -1,6 +1,6 @@
 import references from '@/content/references.json'
 import teamData from '@/content/team.json'
-import { getAllPosts, type PostSearchResult } from '@/lib/blog'
+import type { PostSearchResult } from '@/lib/blog'
 import { content } from '@/lib/content'
 import { services, siteConfig } from '@/lib/site-config'
 
@@ -34,13 +34,6 @@ export async function getKnowledgeBase(): Promise<string> {
         .join('\n\n')
 
     const refs = references.map(r => r.name).join(', ')
-
-    const posts = (await getAllPosts())
-        .map(
-            p =>
-                `- "${p.title}" [${p.categoryNames.join(', ')}] URL: /blog/${p.slug}`
-        )
-        .join('\n')
 
     cache = `
 # ACW İSTANBUL REKLAM AJANSI — BİLGİ BANKASI
@@ -77,9 +70,6 @@ ${refs}
 ## Kariyer / İnsan Kaynakları
 Açık pozisyonlara CV ile başvuru sayfası: /insan-kaynaklari
 Pozisyonlar: Web Yazılım, Grafiker, 3D Artist, Sosyal Medya Yönetimi, Metin Yazarı, Kreatif Direktör.
-
-## Blog yazıları (başlık ve URL)
-${posts}
 `.trim()
 
     return cache
