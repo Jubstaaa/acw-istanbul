@@ -57,7 +57,7 @@ export async function TeamGrid({
                         className={cn(
                             cards
                                 ? 'mt-4 text-center text-lg font-light text-white md:text-[20px]'
-                                : 'mx-auto mt-[25px] max-w-[550px] text-center text-[13px] leading-6 text-white md:text-base'
+                                : 'mx-auto mt-[25px] max-w-[550px] text-center text-base leading-6 text-white'
                         )}>
                         {subtitle}
                     </p>
