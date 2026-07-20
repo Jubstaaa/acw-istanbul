@@ -31,7 +31,7 @@ export async function SiteFooter() {
         },
         {
             href: '/sikca-sorulan-sorular',
-            label: locale === 'en' ? 'FAQ' : 'S.S.S',
+            label: t('faq'),
         },
         { href: '/gizlilik-politikasi', label: t('privacy') },
     ]

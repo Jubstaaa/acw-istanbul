@@ -190,7 +190,7 @@ export function blogListSchema(
                 'url': absoluteUrl(locale, `/blog/${p.slug}`),
             })),
         },
-        'name': locale === 'en' ? 'Blog' : 'Blog',
+        'name': 'Blog',
         'url': absoluteUrl(locale, '/blog'),
     }
 }

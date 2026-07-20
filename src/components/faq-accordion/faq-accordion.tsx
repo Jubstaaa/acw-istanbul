@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import { AnimatePresence, motion } from 'framer-motion'
 import { Minus, Plus } from 'lucide-react'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 
 import { PanelBrand } from '@/components/ui/panel-brand'
 import { Reveal } from '@/components/ui/reveal'
@@ -12,11 +12,11 @@ import type { Locale } from '@/i18n/routing'
 import { findNav, moreNav } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
-import { INTRO, SUBTITLE } from './faq-accordion.constants'
 import type { FaqAccordionProps } from './faq-accordion.types'
 
 export function FaqAccordion({ items, variant = 'light' }: FaqAccordionProps) {
     const locale = useLocale() as Locale
+    const t = useTranslations('faq')
     const [open, setOpen] = useState<number | null>(null)
     const dark = variant === 'panel'
 
@@ -33,7 +33,7 @@ export function FaqAccordion({ items, variant = 'light' }: FaqAccordionProps) {
                             }
                         </h2>
                         <p className="mt-2.5 text-base leading-6 text-white/70">
-                            {INTRO[locale]}
+                            {t('intro')}
                         </p>
                     </Reveal>
 
@@ -223,7 +223,7 @@ export function FaqAccordion({ items, variant = 'light' }: FaqAccordionProps) {
                         {title}
                     </h2>
                     <p className="mt-4 text-[15px] leading-[24px] text-white md:pl-[100px] md:text-[23px]">
-                        {SUBTITLE[locale]}
+                        {t('subtitle')}
                     </p>
                 </Reveal>
 

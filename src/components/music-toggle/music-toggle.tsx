@@ -2,9 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-import { useLocale } from 'next-intl'
+import { useTranslations } from 'next-intl'
 
-import type { Locale } from '@/i18n/routing'
 import { cn } from '@/lib/utils'
 
 const MUSIC_OFF = 'acw-music-off'
@@ -23,19 +22,13 @@ function getAudio() {
 }
 
 export function MusicToggle() {
-    const locale = useLocale() as Locale
+    const t = useTranslations('common')
     const audioRef = useRef<HTMLAudioElement | null>(null)
     const [playing, setPlaying] = useState(() => {
         const audio = getAudio()
         return audio ? !audio.paused : false
     })
-    const label = playing
-        ? locale === 'en'
-            ? 'Pause music'
-            : 'Müziği durdur'
-        : locale === 'en'
-          ? 'Play music'
-          : 'Müziği çal'
+    const label = playing ? t('pauseMusic') : t('playMusic')
 
     useEffect(() => {
         const audio = getAudio()

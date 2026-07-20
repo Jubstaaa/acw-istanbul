@@ -21,7 +21,9 @@
         "phone": "Phone",
         "email": "Email",
         "address": "Address",
-        "home": "Home"
+        "home": "Home",
+        "playMusic": "Play music",
+        "pauseMusic": "Pause music"
     },
     "home": {
         "philosophyKicker": "Our Philosophy",
@@ -43,7 +45,8 @@
         "metaDescription": "Meet the creative team behind ACW İstanbul — strategists, designers, developers and filmmakers.",
         "heroTitle": "Our Creative Team",
         "gridTitle": "Our Team",
-        "subtitle": "Creative minds, strategic thinkers."
+        "subtitle": "Creative minds, strategic thinkers.",
+        "codename": "Codename"
     },
     "whatWeDo": {
         "pageTitle": "What We Do",
@@ -60,7 +63,9 @@
         "pageTitle": "FAQ",
         "metaDescription": "Frequently asked questions about ACW İstanbul.",
         "heroTitle": "Frequently Asked Questions",
-        "home": "Home"
+        "home": "Home",
+        "subtitle": "Frequently Asked Questions",
+        "intro": "As ACW İstanbul, we brought together the details you’re curious about on your brand’s digital journey and the questions we’re asked most about how we work. Learn more about the solutions that add value to your projects."
     },
     "privacy": {
         "title": "Privacy Policy"
@@ -91,6 +96,23 @@
         "bannerAction": "is at your service",
         "bannerBody": "Visit our homepage to request a quote.",
         "homepage": "Homepage"
+    },
+    "careers": {
+        "title": "Careers",
+        "intro": "To join the ACW İstanbul family, fill in the form completely and attach your CV to apply.",
+        "close": "Close",
+        "name": "Full Name",
+        "phone": "Phone",
+        "email": "Email",
+        "position": "Position",
+        "select": "Select...",
+        "cv": "CV file (Word, PDF, Odt)",
+        "choose": "Choose File",
+        "noFile": "No file chosen",
+        "sending": "Sending...",
+        "submit": "Send",
+        "success": "Your application has been received. Thank you.",
+        "error": "Something went wrong. Please try again."
     },
     "contact": {
         "title": "Contact",
@@ -125,7 +147,8 @@
         "callUs": "Call Us",
         "rights": "All Rights Reserved.",
         "privacy": "Privacy Policy",
-        "followUs": "Follow us on social media"
+        "followUs": "Follow us on social media",
+        "faq": "FAQ"
     },
     "notFound": {
         "title": "Page Not Found",

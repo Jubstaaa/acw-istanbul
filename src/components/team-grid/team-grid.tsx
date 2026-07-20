@@ -1,6 +1,6 @@
 import Image from 'next/image'
 
-import { getLocale } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 
 import { Reveal } from '@/components/ui/reveal'
 import type { Locale } from '@/i18n/routing'
@@ -17,8 +17,9 @@ export async function TeamGrid({
     variant = 'grid',
 }: TeamGridProps) {
     const locale = (await getLocale()) as Locale
+    const t = await getTranslations('team')
     const heading = title ?? findNav(mainNav, '/ekip').label[locale]
-    const codeLabel = locale === 'en' ? 'Codename' : 'Kod Adı'
+    const codeLabel = t('codename')
     const cards = variant === 'cards'
 
     return (

@@ -21,7 +21,9 @@
         "phone": "Telefon",
         "email": "E-Posta",
         "address": "Adres",
-        "home": "Ana Sayfa"
+        "home": "Ana Sayfa",
+        "playMusic": "Müziği çal",
+        "pauseMusic": "Müziği durdur"
     },
     "home": {
         "philosophyKicker": "Felsefemiz",
@@ -43,7 +45,8 @@
         "metaDescription": "ACW İstanbul’un yaratıcı ekibiyle tanışın — stratejist, tasarımcı, yazılımcı ve film ekibi.",
         "heroTitle": "Yaratıcı Ekibimiz",
         "gridTitle": "Ekibimiz",
-        "subtitle": "Yaratıcı beyinler, stratejik düşünürler."
+        "subtitle": "Yaratıcı beyinler, stratejik düşünürler.",
+        "codename": "Kod Adı"
     },
     "whatWeDo": {
         "pageTitle": "Neler Yapıyoruz",
@@ -60,7 +63,9 @@
         "pageTitle": "Sıkça Sorulan Sorular",
         "metaDescription": "ACW İstanbul hakkında sıkça sorulan sorular.",
         "heroTitle": "Sıkça Sorulan Sorular",
-        "home": "Ana Sayfa"
+        "home": "Ana Sayfa",
+        "subtitle": "Sıkça Sorulan Sorular",
+        "intro": "ACW İstanbul olarak, markanızın dijital yolculuğunda merak ettiğiniz tüm detayları ve iş süreçlerimize dair en çok sorulan soruları sizler için bir araya getirdik. Projelerinize değer katacak çözümlerimiz hakkında daha fazla bilgi edinin."
     },
     "privacy": {
         "title": "Gizlilik Politikası"
@@ -91,6 +96,23 @@
         "bannerAction": "Hizmet Almak İçin",
         "bannerBody": "Ana Sayfamızı Ziyaret Edebilir Ve Teklif Alabilirsiniz.",
         "homepage": "Ana Sayfa"
+    },
+    "careers": {
+        "title": "İnsan Kaynakları",
+        "intro": "ACW İstanbul ailesine katılmak için formu eksiksiz doldurarak ve CV’nizi de ekleyerek başvuru yapabilirsiniz.",
+        "close": "Kapat",
+        "name": "Adınız Soyadınız",
+        "phone": "Telefon Numaranız",
+        "email": "E-Posta Adresiniz",
+        "position": "Başvurmak İstediğiniz Pozisyon",
+        "select": "Seçiniz...",
+        "cv": "CV dosyası (Word, PDF, Odt)",
+        "choose": "Dosya Seç",
+        "noFile": "Dosya seçilmedi",
+        "sending": "Gönderiliyor...",
+        "submit": "Gönder",
+        "success": "Başvurunuz alındı. İlginiz için teşekkür ederiz.",
+        "error": "Bir hata oluştu. Lütfen tekrar deneyin."
     },
     "contact": {
         "title": "İletişim",
@@ -125,7 +147,8 @@
         "callUs": "Bizi Arayınız",
         "rights": "Tüm Hakları Saklıdır.",
         "privacy": "Gizlilik Politikası",
-        "followUs": "Sosyal medyada bizi takip ediniz"
+        "followUs": "Sosyal medyada bizi takip ediniz",
+        "faq": "S.S.S"
     },
     "notFound": {
         "title": "Sayfa Bulunamadı",

@@ -10,7 +10,7 @@ import {
     faPaperPlane,
 } from '@fortawesome/free-solid-svg-icons'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 
 import { FaIcon } from '@/components/ui/fa-icon'
 import type { Locale } from '@/i18n/routing'
@@ -18,10 +18,11 @@ import { type CareerInput, makeCareerSchema } from '@/lib/career-schema'
 import { hrPositions } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
-import { inputClass, copy as t } from './career-form.constants'
+import { inputClass } from './career-form.constants'
 
 export function CareerForm() {
     const locale = useLocale() as Locale
+    const t = useTranslations('careers')
     const {
         formState: { errors, isSubmitSuccessful, isSubmitting },
         handleSubmit,
@@ -42,7 +43,7 @@ export function CareerForm() {
         fd.append('pozisyon', values.pozisyon)
         if (values.cv?.[0]) fd.append('cv', values.cv[0])
         const res = await fetch('/api/careers', { body: fd, method: 'POST' })
-        if (!res.ok) setError('root', { message: t.error[locale] })
+        if (!res.ok) setError('root', { message: t('error') })
     }
 
     if (isSubmitSuccessful && !errors.root) {
@@ -53,7 +54,7 @@ export function CareerForm() {
                     icon={faCircleCheck}
                 />
                 <p className="text-ink-900 mt-4 text-lg font-semibold">
-                    {t.success[locale]}
+                    {t('success')}
                 </p>
             </div>
         )
@@ -63,30 +64,30 @@ export function CareerForm() {
         <form
             className="shadow-ink-900/10 grid gap-5 rounded-2xl bg-white p-6 shadow-xl sm:grid-cols-2 md:rounded-[28px] md:p-10"
             onSubmit={handleSubmit(onSubmit)}>
-            <Field error={errors.ad} label={t.name[locale]}>
+            <Field error={errors.ad} label={t('name')}>
                 <input className={inputClass} {...register('ad')} />
             </Field>
-            <Field error={errors.telefon} label={t.phone[locale]}>
+            <Field error={errors.telefon} label={t('phone')}>
                 <input
                     className={inputClass}
                     type="tel"
                     {...register('telefon')}
                 />
             </Field>
-            <Field error={errors.email} label={t.email[locale]}>
+            <Field error={errors.email} label={t('email')}>
                 <input
                     className={inputClass}
                     type="email"
                     {...register('email')}
                 />
             </Field>
-            <Field error={errors.pozisyon} label={t.position[locale]}>
+            <Field error={errors.pozisyon} label={t('position')}>
                 <select
                     className={cn(inputClass, 'appearance-none')}
                     defaultValue=""
                     {...register('pozisyon')}>
                     <option disabled value="">
-                        {t.select[locale]}
+                        {t('select')}
                     </option>
                     {hrPositions.map(p => (
                         <option key={p.value} value={p.value}>
@@ -96,21 +97,18 @@ export function CareerForm() {
                 </select>
             </Field>
 
-            <Field
-                className="sm:col-span-2"
-                error={errors.cv}
-                label={t.cv[locale]}>
+            <Field className="sm:col-span-2" error={errors.cv} label={t('cv')}>
                 <label className="border-ink-900/15 flex cursor-pointer items-center gap-3 rounded-lg border bg-white p-2 pr-4">
                     <span className="bg-ink-900 hover:bg-ink-800 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition-colors">
                         <FaIcon className="size-4" icon={faPaperclip} />
-                        {t.choose[locale]}
+                        {t('choose')}
                     </span>
                     <span
                         className={cn(
                             'truncate text-sm',
                             fileName ? 'text-ink-900' : 'text-ink-400'
                         )}>
-                        {fileName || t.noFile[locale]}
+                        {fileName || t('noFile')}
                     </span>
                     <input
                         accept=".pdf,.doc,.docx,.odt"
@@ -130,7 +128,7 @@ export function CareerForm() {
                     className="bg-ink-900 hover:bg-ink-800 inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold tracking-wide text-white uppercase transition-colors disabled:opacity-60"
                     disabled={isSubmitting}
                     type="submit">
-                    {isSubmitting ? t.sending[locale] : t.submit[locale]}
+                    {isSubmitting ? t('sending') : t('submit')}
                     {!isSubmitting && (
                         <FaIcon className="size-4" icon={faPaperPlane} />
                     )}
