@@ -18,6 +18,10 @@ export const Users: CollectionConfig = {
             generateEmailSubject: () => 'ACW İstanbul — Parola Sıfırlama',
         },
     },
-    fields: [{ name: 'name', type: 'text' }],
+    fields: [{ label: 'Ad', name: 'name', type: 'text' }],
+    labels: {
+        plural: 'Kullanıcılar',
+        singular: 'Kullanıcı',
+    },
     slug: 'users',
 }

@@ -2,7 +2,17 @@ import type { CollectionConfig } from 'payload'
 
 export const Media: CollectionConfig = {
     access: { read: () => true },
-    fields: [{ name: 'alt', type: 'text' }],
+    fields: [
+        {
+            label: 'Alternatif Metin',
+            name: 'alt',
+            type: 'text',
+        },
+    ],
+    labels: {
+        plural: 'Medya',
+        singular: 'Medya',
+    },
     slug: 'media',
     upload: true,
 }

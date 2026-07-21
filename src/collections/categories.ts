@@ -4,15 +4,29 @@ export const Categories: CollectionConfig = {
     access: { read: ({ req }) => Boolean(req.user) },
     admin: { defaultColumns: ['name', 'slug'], useAsTitle: 'name' },
     fields: [
-        { name: 'name', required: true, type: 'text' },
+        {
+            label: 'Ad',
+            name: 'name',
+            required: true,
+            type: 'text',
+        },
         {
             index: true,
+            label: 'URL (Slug)',
             name: 'slug',
             required: true,
             type: 'text',
             unique: true,
         },
-        { name: 'description', type: 'textarea' },
+        {
+            label: 'Açıklama',
+            name: 'description',
+            type: 'textarea',
+        },
     ],
+    labels: {
+        plural: 'Kategoriler',
+        singular: 'Kategori',
+    },
     slug: 'categories',
 }

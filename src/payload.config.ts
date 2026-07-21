@@ -4,7 +4,6 @@ import { fileURLToPath } from 'url'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
-import { en } from '@payloadcms/translations/languages/en'
 import { tr } from '@payloadcms/translations/languages/tr'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
@@ -19,7 +18,7 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
 const serverURL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 
 export default buildConfig({
-    admin: { theme: 'all', user: Users.slug },
+    admin: { theme: 'dark', user: Users.slug },
     collections: [Posts, Categories, Media, Users],
     cors: [serverURL],
     csrf: [serverURL],
@@ -45,7 +44,7 @@ export default buildConfig({
     }),
     i18n: {
         fallbackLanguage: 'tr',
-        supportedLanguages: { en, tr },
+        supportedLanguages: { tr },
     },
     secret: process.env.PAYLOAD_SECRET || '',
     serverURL,
