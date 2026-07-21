@@ -9,7 +9,7 @@ export async function PhilosophyQuote() {
     return (
         <section className="bg-dots py-[100px] text-center text-white">
             <div className="mx-auto max-w-[1000px] px-4">
-                <h2 className="mx-auto table bg-[url('/assets/images/divider.png')] bg-left bg-repeat-x pt-[15px] text-[24px] leading-[45px] md:text-[32px]">
+                <h2 className="mx-auto table bg-[url('/assets/images/divider.png')] bg-left bg-repeat-x pt-[15px] text-[32px] leading-[45px]">
                     {t('philosophyKicker')}
                 </h2>
                 <p className="mt-[15px] text-base leading-[26px]">
@@ -18,7 +18,7 @@ export async function PhilosophyQuote() {
                         {t('philosophyLineAccent')}
                     </span>
                 </p>
-                <blockquote className="my-[15px] text-2xl leading-[36px] md:text-[32px] md:leading-[48px]">
+                <blockquote className="my-[15px] text-[32px] leading-[48px]">
                     <FaIcon
                         className="relative -top-[15px] mr-2 text-[1.2em]"
                         icon={faQuoteLeft}

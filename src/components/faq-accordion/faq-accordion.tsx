@@ -217,7 +217,7 @@ export function FaqAccordion({ items, variant = 'light' }: FaqAccordionProps) {
             className="relative bg-black bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-cover bg-fixed bg-left bg-no-repeat py-16 text-white md:py-24"
             id="sss">
             <PanelBrand />
-            <div className="relative z-10 w-auto max-w-[calc(100vw-2rem)] px-4 md:ml-[clamp(1rem,10.5vw,150px)] md:w-[min(950px,calc(100vw-7rem))] md:max-w-none md:px-0 md:pt-[100px]">
+            <div className="relative z-10 w-auto max-w-[calc(100vw-2rem)] px-4 pt-[100px] md:ml-[clamp(1rem,10.5vw,150px)] md:w-[min(950px,calc(100vw-7rem))] md:max-w-none md:px-0">
                 <Reveal>
                     <h2 className="divider-line text-brand w-full pb-0 text-[24px] leading-[30px] uppercase md:pl-[100px] md:text-[32px]">
                         {title}

@@ -19,7 +19,7 @@ export async function Philosophy() {
             className="panel bg-black bg-[url('/assets/images/bg-bizkimiz.jpg')] text-white md:flex md:items-end"
             id="bizkimiz">
             <PanelBrand />
-            <Reveal className="relative z-10 w-auto max-w-[calc(100vw-2rem)] px-4 py-12 md:mb-[clamp(1rem,11vh,100px)] md:ml-[clamp(1rem,10.5vw,150px)] md:w-[min(1000px,calc(100vw-7rem))] md:max-w-none md:px-0 md:pt-[200px] md:pb-0">
+            <Reveal className="relative z-10 w-auto max-w-[calc(100vw-2rem)] px-4 py-12 pt-[200px] md:mb-[clamp(1rem,11vh,100px)] md:ml-[clamp(1rem,10.5vw,150px)] md:w-[min(1000px,calc(100vw-7rem))] md:max-w-none md:px-0 md:pb-0">
                 <h2 className="divider-line text-brand w-full pb-0 text-[24px] leading-[30px] uppercase md:pl-[100px] md:text-[32px]">
                     {title}
                 </h2>

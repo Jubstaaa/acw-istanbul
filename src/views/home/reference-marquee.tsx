@@ -20,7 +20,7 @@ export async function ReferenceMarquee() {
             className="relative bg-black bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-cover bg-left bg-no-repeat py-16 text-white md:py-24"
             id="referanslar">
             <PanelBrand />
-            <div className="relative z-10 w-auto max-w-[calc(100vw-2rem)] px-4 md:ml-[clamp(1rem,10.5vw,150px)] md:w-[min(1000px,calc(100vw-7rem))] md:max-w-none md:px-0 md:pt-[120px]">
+            <div className="relative z-10 w-auto max-w-[calc(100vw-2rem)] px-4 pt-[120px] md:ml-[clamp(1rem,10.5vw,150px)] md:w-[min(1000px,calc(100vw-7rem))] md:max-w-none md:px-0">
                 <Reveal>
                     <h2 className="divider-line text-brand w-full pb-0 text-[24px] leading-[30px] uppercase md:pl-[100px] md:text-[32px]">
                         {title}
@@ -32,11 +32,11 @@ export async function ReferenceMarquee() {
                     />
                 </Reveal>
 
-                <ul className="mt-[35px] grid grid-cols-3 gap-2.5 md:ml-[100px] md:w-[85%] md:grid-cols-6 md:gap-5">
+                <ul className="mt-[35px] grid grid-cols-6 gap-1.5 md:ml-[100px] md:w-[85%] md:grid-cols-3 md:grid-cols-6 md:gap-5">
                     {references.map((logo, i) => (
                         <Reveal key={logo.name} delay={(i % 12) * 0.02} y={12}>
                             <a
-                                className="group block aspect-square rounded-[18px] border border-transparent bg-white p-3 transition-colors duration-300 hover:border-[#da251c] md:p-2.5"
+                                className="group block aspect-square rounded-[5px] border border-transparent bg-white p-1 transition-colors duration-300 hover:border-[#da251c] md:rounded-[18px] md:p-2.5"
                                 href={logo.href}
                                 rel="noopener noreferrer nofollow"
                                 target="_blank"
