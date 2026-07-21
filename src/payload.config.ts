@@ -18,7 +18,23 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
 const serverURL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 
 export default buildConfig({
-    admin: { theme: 'dark', user: Users.slug },
+    admin: {
+        components: {
+            graphics: {
+                Icon: '/components/admin/admin-graphics#AdminIcon',
+                Logo: '/components/admin/admin-graphics#AdminLogo',
+            },
+        },
+        importMap: { baseDir: path.resolve(dirname) },
+        meta: {
+            description: 'ACW İstanbul blog yönetim paneli.',
+            icons: { icon: '/icon.png' },
+            title: 'ACW İstanbul',
+            titleSuffix: ' — Blog Yönetim Paneli',
+        },
+        theme: 'dark',
+        user: Users.slug,
+    },
     collections: [Posts, Categories, Media, Users],
     cors: [serverURL],
     csrf: [serverURL],
