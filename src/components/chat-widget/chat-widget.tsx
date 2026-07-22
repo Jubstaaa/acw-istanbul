@@ -10,6 +10,7 @@ import { MessageCircle, Send, Sparkles, X } from 'lucide-react'
 import { useLocale } from 'next-intl'
 import remarkGfm from 'remark-gfm'
 
+import { Turnstile } from '@/components/turnstile/turnstile'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import {
@@ -69,6 +70,7 @@ export function ChatWidget({
         [socialUrls, contactEmail]
     )
     const [open, setOpen] = useState(false)
+    const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
     const [input, setInput] = useState('')
     const { error, messages, sendMessage, status } = useChat()
     const scrollRef = useRef<HTMLDivElement>(null)
@@ -85,7 +87,7 @@ export function ChatWidget({
     const submit = (text: string) => {
         const value = text.trim()
         if (!value || busy) return
-        sendMessage({ text: value })
+        sendMessage({ text: value }, { body: { turnstileToken } })
         setInput('')
     }
 
@@ -133,6 +135,8 @@ export function ChatWidget({
                             <Bubble role="assistant">
                                 {t.welcome[locale]}
                             </Bubble>
+
+                            <Turnstile onVerify={setTurnstileToken} />
 
                             {messages.map(m => {
                                 const text = m.parts

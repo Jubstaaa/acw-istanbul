@@ -12,6 +12,7 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useLocale, useTranslations } from 'next-intl'
 
+import { Turnstile } from '@/components/turnstile/turnstile'
 import { FaIcon } from '@/components/ui/fa-icon'
 import type { Locale } from '@/i18n/routing'
 import { type CareerInput, makeCareerSchema } from '@/lib/career-schema'
@@ -34,6 +35,7 @@ export function CareerForm() {
 
     const [fileName, setFileName] = useState('')
     const cvReg = register('cv')
+    const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
 
     const onSubmit = async (values: CareerInput) => {
         const fd = new FormData()
@@ -42,6 +44,7 @@ export function CareerForm() {
         fd.append('email', values.email)
         fd.append('pozisyon', values.pozisyon)
         if (values.cv?.[0]) fd.append('cv', values.cv[0])
+        if (turnstileToken) fd.append('turnstileToken', turnstileToken)
         const res = await fetch('/api/careers', { body: fd, method: 'POST' })
         if (!res.ok) setError('root', { message: t('error') })
     }
@@ -124,6 +127,7 @@ export function CareerForm() {
             </Field>
 
             <div className="sm:col-span-2">
+                <Turnstile onVerify={setTurnstileToken} />
                 <button
                     className="bg-ink-900 hover:bg-ink-800 inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold tracking-wide text-white uppercase transition-colors disabled:opacity-60"
                     disabled={isSubmitting}

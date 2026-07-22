@@ -5,7 +5,7 @@ interface Bucket {
 
 const store = new Map<string, Bucket>()
 
-function clientIp(req: Request): string {
+export function clientIp(req: Request): string {
     // Behind Cloudflare the origin only accepts CF traffic, so CF-Connecting-IP
     // is the real client IP and cannot be spoofed (CF overwrites any client
     // value). Prefer it; fall back to forwarded headers for local dev.
@@ -47,6 +47,26 @@ export function rateLimit(
 
     bucket.count += 1
     return { ok: true, retryAfter: 0 }
+}
+
+// Hard ceiling on paid inference calls per day across all visitors, so a
+// scripted abuser (who can forge Origin but not exceed this) cannot run up the
+// bill. Resets on UTC date change and on container restart.
+const daily = new Map<string, { count: number; day: string }>()
+
+export function withinDailyQuota(name: string, max: number): boolean {
+    const day = new Date().toISOString().slice(0, 10)
+    const entry = daily.get(name)
+
+    if (!entry || entry.day !== day) {
+        daily.set(name, { count: 1, day })
+        return true
+    }
+
+    if (entry.count >= max) return false
+
+    entry.count += 1
+    return true
 }
 
 export function tooMany(retryAfter: number): Response {

@@ -1,5 +1,7 @@
 'use client'
 
+import { useState } from 'react'
+
 import { useForm } from 'react-hook-form'
 
 import {
@@ -12,6 +14,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useLocale, useTranslations } from 'next-intl'
 import { z } from 'zod'
 
+import { Turnstile } from '@/components/turnstile/turnstile'
 import { FaIcon } from '@/components/ui/fa-icon'
 import type { Locale } from '@/i18n/routing'
 import { type ContactInput, contactSchema } from '@/lib/contact-schema'
@@ -24,6 +27,7 @@ export function ContactForm() {
     z.config(locale === 'en' ? z.locales.en() : z.locales.tr())
 
     const t = useTranslations('contact')
+    const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
     const {
         formState: { errors, isSubmitSuccessful, isSubmitting },
         handleSubmit,
@@ -36,7 +40,7 @@ export function ContactForm() {
 
     const onSubmit = async (values: ContactInput) => {
         const res = await fetch('/api/contact', {
-            body: JSON.stringify(values),
+            body: JSON.stringify({ ...values, turnstileToken }),
             headers: { 'Content-Type': 'application/json' },
             method: 'POST',
         })
@@ -165,6 +169,7 @@ export function ContactForm() {
                 </div>
 
                 <div className="sm:col-span-2">
+                    <Turnstile onVerify={setTurnstileToken} />
                     <button
                         className="bg-brand text-ink-900 inline-flex w-full items-center justify-center gap-2.5 rounded-[12px] p-4 text-base font-bold tracking-wide uppercase transition-all hover:-translate-y-[3px] hover:bg-[#e5d500] disabled:opacity-60"
                         disabled={isSubmitting}

@@ -11,13 +11,20 @@ import {
 import { chatAvailable, resolveChatModel } from '@/lib/ai-model'
 import { injectionRefusal, isInjectionAttempt } from '@/lib/chat-guard'
 import { buildChatSystemPrompt } from '@/lib/chatbot-knowledge'
-import { rateLimit, tooMany } from '@/lib/rate-limit'
+import {
+    clientIp,
+    rateLimit,
+    tooMany,
+    withinDailyQuota,
+} from '@/lib/rate-limit'
 import { retrieveRelevantPosts } from '@/lib/semantic-search'
+import { verifyTurnstile } from '@/lib/turnstile'
 
 export const maxDuration = 30
 
 const MAX_MESSAGES = 24
 const MAX_INPUT_CHARS = 2000
+const DAILY_MAX = 500
 
 // The widget is the only legitimate caller and browsers always send Origin on a
 // fetch POST, so anything else (another site embedding the endpoint, or a bare
@@ -61,7 +68,18 @@ export async function POST(req: Request) {
     const limit = rateLimit(req, 'chat', 12, 60)
     if (!limit.ok) return tooMany(limit.retryAfter)
 
-    const { messages }: { messages: UIMessage[] } = await req.json()
+    if (!withinDailyQuota('chat', DAILY_MAX)) {
+        return NextResponse.json({ error: 'chat_unavailable' }, { status: 503 })
+    }
+
+    const {
+        messages,
+        turnstileToken,
+    }: { messages: UIMessage[]; turnstileToken?: string } = await req.json()
+
+    if (!(await verifyTurnstile(turnstileToken, clientIp(req)))) {
+        return NextResponse.json({ error: 'forbidden' }, { status: 403 })
+    }
 
     if (!Array.isArray(messages) || messages.length > MAX_MESSAGES) {
         return NextResponse.json(

@@ -7,7 +7,8 @@ import config from '@payload-config'
 
 import { CareerEmail } from '@/emails/career-email'
 import { getSiteSettings } from '@/lib/cms'
-import { rateLimit, tooMany } from '@/lib/rate-limit'
+import { clientIp, rateLimit, tooMany } from '@/lib/rate-limit'
+import { verifyTurnstile } from '@/lib/turnstile'
 
 const MAX_CV_BYTES = 8 * 1024 * 1024
 
@@ -22,6 +23,14 @@ export async function POST(request: Request) {
         return NextResponse.json(
             { error: 'invalid_form', ok: false },
             { status: 400 }
+        )
+    }
+
+    const token = String(form.get('turnstileToken') ?? '')
+    if (!(await verifyTurnstile(token, clientIp(request)))) {
+        return NextResponse.json(
+            { error: 'forbidden', ok: false },
+            { status: 403 }
         )
     }
 
