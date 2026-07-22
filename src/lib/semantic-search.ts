@@ -1,9 +1,6 @@
-import { unstable_cache } from 'next/cache'
-
 import { embed, embedMany } from 'ai'
 
 import { getSearchDocs, searchPosts } from './blog'
-import { POSTS_TAG } from './blog-cache'
 import type { PostSearchResult } from './blog.types'
 import { doInference } from './do-inference'
 
@@ -18,28 +15,37 @@ interface DocVector {
     vector: number[]
 }
 
-const getDocVectors = unstable_cache(
-    async (): Promise<DocVector[]> => {
-        const docs = await getSearchDocs()
-        if (!docs.length) return []
+interface VectorCache {
+    signature: string
+    vectors: DocVector[]
+}
 
-        const { embeddings } = await embedMany({
-            model: doInference.textEmbeddingModel(EMBEDDING_MODEL),
-            values: docs.map(d =>
-                `${d.title}\n${d.excerpt}\n${d.body}`.slice(0, MAX_EMBED_CHARS)
-            ),
-        })
+let cache: VectorCache | null = null
 
-        return docs.map((d, i) => ({
-            body: d.body,
-            slug: d.slug,
-            title: d.title,
-            vector: embeddings[i],
-        }))
-    },
-    ['blog-doc-embeddings'],
-    { tags: [POSTS_TAG] }
-)
+async function getDocVectors(): Promise<DocVector[]> {
+    const docs = await getSearchDocs()
+    if (!docs.length) return []
+
+    const signature = docs.map(d => `${d.slug}:${d.body.length}`).join('|')
+    if (cache?.signature === signature) return cache.vectors
+
+    const { embeddings } = await embedMany({
+        model: doInference.textEmbeddingModel(EMBEDDING_MODEL),
+        values: docs.map(d =>
+            `${d.title}\n${d.excerpt}\n${d.body}`.slice(0, MAX_EMBED_CHARS)
+        ),
+    })
+
+    const vectors = docs.map((d, i) => ({
+        body: d.body,
+        slug: d.slug,
+        title: d.title,
+        vector: embeddings[i],
+    }))
+
+    cache = { signature, vectors }
+    return vectors
+}
 
 function cosine(a: number[], b: number[]): number {
     let dot = 0
