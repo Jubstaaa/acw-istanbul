@@ -7,6 +7,8 @@ import { content, pick } from '@/lib/content'
 import { localizedAlternates } from '@/lib/seo'
 import { WhatWeDoView } from '@/views/what-we-do/what-we-do'
 
+export const dynamic = 'force-dynamic'
+
 export async function generateMetadata({
     params,
 }: {

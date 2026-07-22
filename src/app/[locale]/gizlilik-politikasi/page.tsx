@@ -7,6 +7,8 @@ import { content, pick } from '@/lib/content'
 import { localizedAlternates } from '@/lib/seo'
 import { PrivacyView } from '@/views/privacy/privacy'
 
+export const dynamic = 'force-dynamic'
+
 export async function generateMetadata({
     params,
 }: {
