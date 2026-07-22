@@ -6,6 +6,11 @@ interface Bucket {
 const store = new Map<string, Bucket>()
 
 function clientIp(req: Request): string {
+    // Behind Cloudflare the origin only accepts CF traffic, so CF-Connecting-IP
+    // is the real client IP and cannot be spoofed (CF overwrites any client
+    // value). Prefer it; fall back to forwarded headers for local dev.
+    const cf = req.headers.get('cf-connecting-ip')
+    if (cf) return cf.trim()
     const fwd = req.headers.get('x-forwarded-for')
     if (fwd) return fwd.split(',')[0].trim()
     return req.headers.get('x-real-ip') ?? 'unknown'
