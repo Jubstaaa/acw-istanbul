@@ -62,10 +62,7 @@ export async function POST(req: Request) {
     const result = streamText({
         maxOutputTokens: 1500,
         messages: await convertToModelMessages(messages),
-        model: await resolveChatModel(),
-        providerOptions: {
-            google: { thinkingConfig: { thinkingBudget: 0 } },
-        },
+        model: resolveChatModel(),
         system: await buildChatSystemPrompt(relevant),
     })
 
