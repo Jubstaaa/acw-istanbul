@@ -4,6 +4,27 @@ import { withPayload } from '@payloadcms/next/withPayload'
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 
+// Defense-in-depth against XSS: unknown script hosts, framing and form hijacking
+// are blocked. 'unsafe-inline'/'unsafe-eval' stay because GTM and the analytics
+// tags inject inline scripts; the allow-list is still what limits the blast
+// radius. Keep in sync with src/components/analytics/analytics.tsx.
+const csp = [
+    "default-src 'self'",
+    "base-uri 'self'",
+    "object-src 'none'",
+    "frame-ancestors 'self'",
+    "form-action 'self'",
+    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://mc.yandex.ru https://connect.facebook.net https://www.google.com https://www.gstatic.com https://www.googleadservices.com https://googleads.g.doubleclick.net",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob: https:",
+    "font-src 'self' data:",
+    "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.googletagmanager.com https://*.clarity.ms https://mc.yandex.ru https://connect.facebook.net https://www.facebook.com",
+    "frame-src 'self' https://www.google.com https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com",
+    "media-src 'self'",
+    "worker-src 'self' blob:",
+    'upgrade-insecure-requests',
+].join('; ')
+
 const nextConfig: NextConfig = {
     // Hardening headers on every app-served route. Kept in-app so they apply
     // regardless of the reverse proxy in front. HSTS is only honoured over
@@ -13,6 +34,7 @@ const nextConfig: NextConfig = {
             {
                 source: '/:path*',
                 headers: [
+                    { key: 'Content-Security-Policy', value: csp },
                     { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
                     { key: 'X-Content-Type-Options', value: 'nosniff' },
                     { key: 'X-XSS-Protection', value: '1; mode=block' },
