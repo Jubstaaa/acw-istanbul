@@ -1,3 +1,5 @@
+import { createHmac, timingSafeEqual } from 'crypto'
+
 const VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
 
 // No secret configured (local dev, CI build) means the challenge is skipped;
@@ -29,4 +31,32 @@ export async function verifyTurnstile(
     } catch {
         return false
     }
+}
+
+// A Turnstile token is single-use, so re-sending it with the next chat message
+// fails as a duplicate. The first successful verification mints a short-lived
+// HMAC-signed cookie and later messages present that instead.
+export const CHAT_COOKIE = 'acw_chat_ok'
+const SESSION_MS = 2 * 60 * 60 * 1000
+
+function sign(exp: string): string {
+    return createHmac('sha256', process.env.PAYLOAD_SECRET ?? '')
+        .update(exp)
+        .digest('hex')
+}
+
+export function mintChatSession(): { maxAge: number; value: string } {
+    const exp = String(Date.now() + SESSION_MS)
+    return { maxAge: SESSION_MS / 1000, value: `${exp}.${sign(exp)}` }
+}
+
+export function chatSessionValid(value: string | undefined): boolean {
+    if (!value) return false
+    const [exp, mac] = value.split('.')
+    if (!exp || !mac || Date.now() > Number(exp)) return false
+    const expected = sign(exp)
+    return (
+        mac.length === expected.length &&
+        timingSafeEqual(Buffer.from(mac), Buffer.from(expected))
+    )
 }

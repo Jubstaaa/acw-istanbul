@@ -18,7 +18,7 @@ import {
     withinDailyQuota,
 } from '@/lib/rate-limit'
 import { retrieveRelevantPosts } from '@/lib/semantic-search'
-import { verifyTurnstile } from '@/lib/turnstile'
+import { CHAT_COOKIE, chatSessionValid, verifyTurnstile } from '@/lib/turnstile'
 
 export const maxDuration = 30
 
@@ -77,7 +77,17 @@ export async function POST(req: Request) {
         turnstileToken,
     }: { messages: UIMessage[]; turnstileToken?: string } = await req.json()
 
-    if (!(await verifyTurnstile(turnstileToken, clientIp(req)))) {
+    const cookie = req.headers
+        .get('cookie')
+        ?.split(';')
+        .map(c => c.trim())
+        .find(c => c.startsWith(`${CHAT_COOKIE}=`))
+        ?.split('=')[1]
+
+    if (
+        !chatSessionValid(cookie) &&
+        !(await verifyTurnstile(turnstileToken, clientIp(req)))
+    ) {
         return NextResponse.json({ error: 'forbidden' }, { status: 403 })
     }
 

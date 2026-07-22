@@ -71,6 +71,16 @@ export function ChatWidget({
     )
     const [open, setOpen] = useState(false)
     const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
+
+    const startSession = (token: string | null) => {
+        setTurnstileToken(token)
+        if (!token) return
+        fetch('/api/turnstile', {
+            body: JSON.stringify({ token }),
+            headers: { 'Content-Type': 'application/json' },
+            method: 'POST',
+        }).catch(() => {})
+    }
     const [input, setInput] = useState('')
     const { error, messages, sendMessage, status } = useChat()
     const scrollRef = useRef<HTMLDivElement>(null)
@@ -136,7 +146,7 @@ export function ChatWidget({
                                 {t.welcome[locale]}
                             </Bubble>
 
-                            <Turnstile onVerify={setTurnstileToken} />
+                            <Turnstile onVerify={startSession} />
 
                             {messages.map(m => {
                                 const text = m.parts
