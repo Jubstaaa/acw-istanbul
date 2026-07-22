@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+media
+payload-data
+.playwright-mcp
+scratchpad
+*.jpeg
+.env*
+Dockerfile
+docker-compose.yml
+Caddyfile
