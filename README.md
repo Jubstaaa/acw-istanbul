@@ -79,6 +79,6 @@ Runs as a **Docker** container behind **Caddy** on a DigitalOcean Droplet. SQLit
 
 - **Local dev:** `bun dev` (no Docker needed)
 - **Local image build:** `docker build --build-arg NEXT_PUBLIC_SITE_URL=... --build-arg PAYLOAD_SECRET=... -t acw-app .`
-- **Production:** every push to `main` triggers `.github/workflows/deploy.yml`, which builds the image, pushes it to the DigitalOcean Container Registry, then SSHes into the droplet to `docker compose pull && docker compose up -d` — fully automatic, no manual FTP/upload step.
+- **Production:** every push to `main` triggers `.github/workflows/deploy.yml`, which builds the image, pushes it to GitHub Container Registry (GHCR), then SSHes into the droplet to `docker compose pull && docker compose up -d` — fully automatic.
 
-See `deploy/README.md` for the one-time droplet bootstrap (Docker install, registry login, data directories, env file) and `deploy/.env.example` for the runtime env template used on the droplet.
+See `deploy/README.md` for the one-time droplet bootstrap (Docker install, GHCR login, data directories, env file) and `deploy/.env.example` for the runtime env template used on the droplet.

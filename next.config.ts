@@ -5,12 +5,6 @@ import { withPayload } from '@payloadcms/next/withPayload'
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 
 const nextConfig: NextConfig = {
-    images: {
-        remotePatterns: [
-            { protocol: 'https', hostname: 'www.acwistanbul.com' },
-            { protocol: 'https', hostname: 'acwistanbul.com' },
-        ],
-    },
     // Hardening headers on every app-served route. Kept in-app so they apply
     // regardless of the reverse proxy in front. HSTS is only honoured over
     // HTTPS, so it is inert on the http→https redirect hop.

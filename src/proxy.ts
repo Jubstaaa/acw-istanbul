@@ -17,6 +17,6 @@ export default async function proxy(request: NextRequest) {
 
 export const config = {
     matcher: [
-        '/((?!api|admin|_next|_vercel|opengraph-image|icon|apple-icon|.*\\..*).*)',
+        '/((?!api|admin|_next|opengraph-image|icon|apple-icon|.*\\..*).*)',
     ],
 }
