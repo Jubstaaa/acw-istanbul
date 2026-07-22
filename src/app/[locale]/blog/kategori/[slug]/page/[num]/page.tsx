@@ -7,18 +7,33 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { CategoryIndex } from '@/components/category-index/category-index'
 import { JsonLd } from '@/components/json-ld/json-ld'
 import { redirect } from '@/i18n/navigation'
-import type { Locale } from '@/i18n/routing'
+import { type Locale, routing } from '@/i18n/routing'
 import {
     getAllPosts,
     getCategoriesWithCounts,
     getPostsByCategoryPage,
     getRecentPosts,
     getTagCloud,
+    POSTS_PER_PAGE,
 } from '@/lib/blog'
 import { breadcrumbSchema } from '@/lib/schema'
 import { blogAlternates } from '@/lib/seo'
 
-export const revalidate = 3600
+export async function generateStaticParams() {
+    const categories = await getCategoriesWithCounts()
+    const params: { locale: string; num: string; slug: string }[] = []
+    for (const cat of categories) {
+        const totalPages = Math.max(1, Math.ceil(cat.count / POSTS_PER_PAGE))
+        for (let i = 2; i <= totalPages; i++) {
+            params.push({
+                locale: routing.defaultLocale,
+                num: String(i),
+                slug: cat.slug,
+            })
+        }
+    }
+    return params
+}
 
 export async function generateMetadata({
     params,

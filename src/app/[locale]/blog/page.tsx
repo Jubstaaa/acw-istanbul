@@ -16,7 +16,9 @@ import {
 import { blogListSchema } from '@/lib/schema'
 import { blogAlternates } from '@/lib/seo'
 
-export const revalidate = 3600
+export function generateStaticParams() {
+    return [{ locale: routing.defaultLocale }]
+}
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations({

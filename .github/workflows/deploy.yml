@@ -16,6 +16,15 @@ jobs:
             packages: write
         steps:
             - uses: actions/checkout@v4
+            - name: Fetch production DB for SSG
+              run: |
+                  mkdir -p ~/.ssh payload-data
+                  echo "${{ secrets.DROPLET_SSH_KEY }}" > ~/.ssh/deploy_key
+                  chmod 600 ~/.ssh/deploy_key
+                  scp -o StrictHostKeyChecking=accept-new -i ~/.ssh/deploy_key \
+                    "${{ secrets.DROPLET_USER }}@${{ secrets.DROPLET_HOST }}:/opt/acw/data/payload-data/acw.db" \
+                    payload-data/acw.db
+                  ls -la payload-data/acw.db
             - name: Log in to GHCR
               uses: docker/login-action@v3
               with:
@@ -26,7 +35,7 @@ jobs:
               run: |
                   docker build \
                     --build-arg NEXT_PUBLIC_SITE_URL="${{ secrets.NEXT_PUBLIC_SITE_URL }}" \
-                    --build-arg PAYLOAD_SECRET=build-time-throwaway-0000000000000000 \
+                    --build-arg PAYLOAD_SECRET="${{ secrets.PAYLOAD_SECRET }}" \
                     -t "$IMAGE:${{ github.sha }}" \
                     -t "$IMAGE:latest" .
             - name: Push image

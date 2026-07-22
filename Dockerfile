@@ -9,14 +9,15 @@ FROM base AS build
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NODE_ENV=production
-# NEXT_PUBLIC_* are inlined at build; PAYLOAD_SECRET/DATABASE_URI needed for the
-# Payload build step. A throwaway DB path keeps the build hermetic.
+# NEXT_PUBLIC_* are inlined at build. SSG prerenders against the real acw.db
+# copied into the build context (CI fetches it from the droplet beforehand), so
+# static pages are generated with live content; the DB is not copied to runner.
 ARG NEXT_PUBLIC_SITE_URL
 ARG PAYLOAD_SECRET
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 ENV PAYLOAD_SECRET=$PAYLOAD_SECRET
-ENV DATABASE_URI=file:./payload-data/build.db
-RUN mkdir -p payload-data && bun run build
+ENV DATABASE_URI=file:./payload-data/acw.db
+RUN bun run build
 
 FROM base AS runner
 ENV NODE_ENV=production

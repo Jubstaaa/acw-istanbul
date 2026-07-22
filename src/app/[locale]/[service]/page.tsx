@@ -5,13 +5,24 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 
 import { type Locale, routing } from '@/i18n/routing'
-import { getLandingBySlug, getServiceBySlug } from '@/lib/cms'
+import { getLandingBySlug, getLandings, getServiceBySlug } from '@/lib/cms'
 import { blogAlternates, localizedAlternates, localizedPath } from '@/lib/seo'
-import { serviceBySlug } from '@/lib/site-config'
+import { serviceBySlug, services } from '@/lib/site-config'
 import { LandingView } from '@/views/landing/landing'
 import { ServiceView } from '@/views/service/service'
 
-export const revalidate = 3600
+export async function generateStaticParams() {
+    const landings = await getLandings(routing.defaultLocale)
+    return [
+        ...routing.locales.flatMap(locale =>
+            services.map(s => ({ locale, service: s.slug }))
+        ),
+        ...landings.map(l => ({
+            locale: routing.defaultLocale,
+            service: l.slug,
+        })),
+    ]
+}
 
 export async function generateMetadata({
     params,
