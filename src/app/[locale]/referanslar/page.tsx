@@ -6,6 +6,8 @@ import type { Locale } from '@/i18n/routing'
 import { localizedAlternates } from '@/lib/seo'
 import { ReferencesView } from '@/views/references/references'
 
+export const dynamic = 'force-dynamic'
+
 export async function generateMetadata({
     params,
 }: {

@@ -3,6 +3,8 @@ import { setRequestLocale } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
 import { HomeView } from '@/views/home/home'
 
+export const dynamic = 'force-dynamic'
+
 export default async function HomePage({
     params,
 }: {

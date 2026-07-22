@@ -10,12 +10,11 @@ import { JsonLd } from '@/components/json-ld/json-ld'
 import { PostBody } from '@/components/post-body/post-body'
 import { PostShare } from '@/components/post-share/post-share'
 import { RelatedCarousel } from '@/components/related-carousel/related-carousel'
-import { type Locale, routing } from '@/i18n/routing'
+import type { Locale } from '@/i18n/routing'
 import {
     getAllPosts,
     getCategoriesWithCounts,
     getPost,
-    getPostSlugs,
     getRecentPosts,
     getRelatedPosts,
     getTagCloud,
@@ -25,12 +24,7 @@ import { blogAlternates, localizedPath, metaDescription } from '@/lib/seo'
 import { siteConfig } from '@/lib/site-config'
 import { formatDate } from '@/lib/utils'
 
-export async function generateStaticParams() {
-    return (await getPostSlugs()).map(slug => ({
-        locale: routing.defaultLocale,
-        slug,
-    }))
-}
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({
     params,

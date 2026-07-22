@@ -6,6 +6,8 @@ import type { Locale } from '@/i18n/routing'
 import { localizedAlternates } from '@/lib/seo'
 import { ContactView } from '@/views/contact/contact'
 
+export const dynamic = 'force-dynamic'
+
 export async function generateMetadata({
     params,
 }: {

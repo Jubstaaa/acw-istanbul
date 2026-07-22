@@ -18,13 +18,7 @@ import {
 import { blogListSchema } from '@/lib/schema'
 import { blogAlternates } from '@/lib/seo'
 
-export async function generateStaticParams() {
-    const { totalPages } = await getPostsPage(1)
-    return Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) => ({
-        locale: routing.defaultLocale,
-        num: String(i + 2),
-    }))
-}
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({
     params,
