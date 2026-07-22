@@ -1,13 +1,13 @@
 import { unstable_cache } from 'next/cache'
 
-import { gateway } from '@ai-sdk/gateway'
 import { embed, embedMany } from 'ai'
 
 import { getSearchDocs, searchPosts } from './blog'
 import { POSTS_TAG } from './blog-cache'
 import type { PostSearchResult } from './blog.types'
+import { doInference } from './do-inference'
 
-const EMBEDDING_MODEL = 'google/text-multilingual-embedding-002'
+const EMBEDDING_MODEL = 'bge-m3'
 const MAX_EMBED_CHARS = 2000
 const TEXT_SLICE = 1800
 
@@ -24,7 +24,7 @@ const getDocVectors = unstable_cache(
         if (!docs.length) return []
 
         const { embeddings } = await embedMany({
-            model: gateway.textEmbeddingModel(EMBEDDING_MODEL),
+            model: doInference.textEmbeddingModel(EMBEDDING_MODEL),
             values: docs.map(d =>
                 `${d.title}\n${d.excerpt}\n${d.body}`.slice(0, MAX_EMBED_CHARS)
             ),
@@ -61,7 +61,7 @@ async function semanticSearch(
     if (!docs.length) return []
 
     const { embedding } = await embed({
-        model: gateway.textEmbeddingModel(EMBEDDING_MODEL),
+        model: doInference.textEmbeddingModel(EMBEDDING_MODEL),
         value: query,
     })
 
