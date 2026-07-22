@@ -9,6 +9,7 @@ import {
 } from 'ai'
 
 import { chatAvailable, resolveChatModel } from '@/lib/ai-model'
+import { injectionRefusal, isInjectionAttempt } from '@/lib/chat-guard'
 import { buildChatSystemPrompt } from '@/lib/chatbot-knowledge'
 import { rateLimit, tooMany } from '@/lib/rate-limit'
 import { retrieveRelevantPosts } from '@/lib/semantic-search'
@@ -50,6 +51,10 @@ export async function POST(req: Request) {
     const question = lastUserText(messages)
     if (question.length > MAX_INPUT_CHARS) {
         return NextResponse.json({ error: 'input_too_long' }, { status: 400 })
+    }
+
+    if (isInjectionAttempt(question)) {
+        return injectionRefusal(question)
     }
 
     const relevant = await retrieveRelevantPosts(question, 3)

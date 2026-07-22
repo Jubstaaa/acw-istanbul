@@ -12,18 +12,20 @@ import remarkGfm from 'remark-gfm'
 
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import { isSafeChatLink } from '@/lib/chat-links'
 import { cn } from '@/lib/utils'
 
 import { copy as t } from './chat-widget.constants'
 
 function MarkdownMessage({ text }: { text: string }) {
     return (
-        <div className="[&_a]:text-ink-900 space-y-2 [&_a]:font-semibold [&_a]:underline [&_li]:ml-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_strong]:font-bold [&_ul]:list-disc [&_ul]:pl-5">
+        <div className="[&_a]:text-ink-900 [&_pre]:bg-ink-900/5 space-y-2 [&_a]:font-semibold [&_a]:underline [&_li]:ml-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:p-2 [&_pre]:text-xs [&_pre]:break-words [&_pre]:whitespace-pre-wrap [&_strong]:font-bold [&_ul]:list-disc [&_ul]:pl-5">
             <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 components={{
                     a: ({ children, href }) => {
-                        const url = href ?? '#'
+                        if (!isSafeChatLink(href)) return <>{children}</>
+                        const url = href as string
                         if (url.startsWith('/')) {
                             return <Link href={url}>{children}</Link>
                         }
@@ -70,7 +72,7 @@ export function ChatWidget() {
         <>
             <button
                 aria-label={t.title[locale]}
-                className="bg-brand text-ink-900 hover:bg-brand-600 fixed right-5 bottom-20 z-40 grid size-14 place-items-center rounded-full shadow-lg transition-transform hover:scale-105"
+                className="bg-brand text-ink-900 hover:bg-brand-600 fixed right-5 bottom-[152px] z-40 grid size-14 place-items-center rounded-full shadow-lg transition-transform hover:scale-105"
                 onClick={() => setOpen(v => !v)}>
                 {open ? (
                     <X className="size-6" />
@@ -83,7 +85,7 @@ export function ChatWidget() {
                 {open && (
                     <motion.div
                         animate={{ opacity: 1, scale: 1, y: 0 }}
-                        className="border-ink-900/10 fixed right-5 bottom-[152px] z-40 flex h-[min(70vh,34rem)] w-[min(92vw,24rem)] flex-col overflow-hidden rounded-2xl border bg-white shadow-2xl"
+                        className="border-ink-900/10 fixed right-5 bottom-[224px] z-40 flex h-[min(70vh,34rem)] w-[min(92vw,24rem)] flex-col overflow-hidden rounded-2xl border bg-white shadow-2xl"
                         exit={{ opacity: 0, scale: 0.96, y: 20 }}
                         initial={{ opacity: 0, scale: 0.96, y: 20 }}
                         transition={{
@@ -204,7 +206,7 @@ function Bubble({
             )}>
             <div
                 className={cn(
-                    'max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap',
+                    'max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed [overflow-wrap:anywhere] break-words whitespace-pre-wrap',
                     role === 'user'
                         ? 'bg-ink-900 text-white'
                         : 'bg-paper-200 text-ink-800'

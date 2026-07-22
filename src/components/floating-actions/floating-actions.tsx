@@ -77,7 +77,7 @@ export function FloatingActions() {
 
             <a
                 aria-label="WhatsApp"
-                className="animate-breathe fixed right-5 bottom-[148px] z-[1111] grid size-[60px] place-items-center rounded-full bg-[#25d366] shadow-[0_2px_5px_rgba(0,0,0,0.3)]"
+                className="animate-breathe fixed right-5 bottom-20 z-[1111] grid size-[60px] place-items-center rounded-full bg-[#25d366] shadow-[0_2px_5px_rgba(0,0,0,0.3)]"
                 href={`https://wa.me/${waNumber}`}
                 rel="noopener noreferrer"
                 target="_blank">
