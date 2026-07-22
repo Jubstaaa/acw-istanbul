@@ -67,6 +67,7 @@ export function MusicToggle() {
             remove()
             audio.removeEventListener('play', sync)
             audio.removeEventListener('pause', sync)
+            audio.pause()
         }
     }, [])
 
