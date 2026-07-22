@@ -19,7 +19,7 @@ jobs:
               run: |
                   docker build \
                     --build-arg NEXT_PUBLIC_SITE_URL="${{ secrets.NEXT_PUBLIC_SITE_URL }}" \
-                    --build-arg PAYLOAD_SECRET="${{ secrets.PAYLOAD_SECRET }}" \
+                    --build-arg PAYLOAD_SECRET=build-time-throwaway-0000000000000000 \
                     -t registry.digitalocean.com/${{ secrets.DO_REGISTRY }}/acw-app:${{ github.sha }} \
                     -t registry.digitalocean.com/${{ secrets.DO_REGISTRY }}/acw-app:latest .
             - name: Push image
@@ -30,8 +30,20 @@ jobs:
                   host: ${{ secrets.DROPLET_HOST }}
                   username: ${{ secrets.DROPLET_USER }}
                   key: ${{ secrets.DROPLET_SSH_KEY }}
+                  script_stop: true
                   script: |
+                      set -e
+                      echo "${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}" | docker login registry.digitalocean.com -u "${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}" --password-stdin
                       cd /opt/acw
                       docker compose pull
                       docker compose up -d
                       docker image prune -f
+                      for i in $(seq 1 10); do
+                        if curl -fsS http://localhost/ >/dev/null; then
+                          echo "Health check passed"
+                          exit 0
+                        fi
+                        sleep 3
+                      done
+                      echo "Health check failed after retries"
+                      exit 1
