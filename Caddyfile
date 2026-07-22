@@ -1,3 +1,20 @@
-{$SITE_DOMAIN} {
-    reverse_proxy app:3000
+# Only Cloudflare may reach the origin: requests whose real source IP is not a
+# Cloudflare range (or the local/docker network, for health checks) are aborted,
+# so nobody can bypass Cloudflare's WAF/rate-limit by hitting the droplet IP.
+# Refresh the ranges from https://www.cloudflare.com/ips if CF ever changes them.
+# TLS uses the Cloudflare Origin Certificate mounted at /certs (Full (strict)).
+(cfonly) {
+	@notcf not remote_ip 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32 127.0.0.1/8 ::1 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
+	abort @notcf
+}
+
+ilkerbalcilar.xyz {
+	import cfonly
+	tls /certs/origin.pem /certs/origin.key
+	reverse_proxy 127.0.0.1:3000
+}
+
+:80 {
+	import cfonly
+	reverse_proxy 127.0.0.1:3000
 }
