@@ -19,6 +19,24 @@ export const maxDuration = 30
 const MAX_MESSAGES = 24
 const MAX_INPUT_CHARS = 2000
 
+// The widget is the only legitimate caller and browsers always send Origin on a
+// fetch POST, so anything else (another site embedding the endpoint, or a bare
+// script) is rejected before it can spend inference budget.
+function sameOrigin(req: Request): boolean {
+    const origin = req.headers.get('origin')
+    if (!origin) return false
+    const allowed = [process.env.NEXT_PUBLIC_SITE_URL, 'http://localhost:3000']
+        .filter(Boolean)
+        .map(url => {
+            try {
+                return new URL(url as string).origin
+            } catch {
+                return ''
+            }
+        })
+    return allowed.includes(origin)
+}
+
 function lastUserText(messages: UIMessage[]): string {
     for (let i = messages.length - 1; i >= 0; i--) {
         const m = messages[i]
@@ -36,7 +54,11 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: 'chat_unavailable' }, { status: 503 })
     }
 
-    const limit = rateLimit(req, 'chat', 30, 60)
+    if (!sameOrigin(req)) {
+        return NextResponse.json({ error: 'forbidden' }, { status: 403 })
+    }
+
+    const limit = rateLimit(req, 'chat', 12, 60)
     if (!limit.ok) return tooMany(limit.retryAfter)
 
     const { messages }: { messages: UIMessage[] } = await req.json()
