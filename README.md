@@ -38,13 +38,13 @@ bun run lint
 
 All optional — the app runs without them (forms log instead of sending, chatbot returns 503).
 
-| Variable                                                    | Purpose                                           |
-| ----------------------------------------------------------- | ------------------------------------------------- |
-| `SMTP_HOST`/`SMTP_PORT`/`SMTP_USER`/`SMTP_PASS`/`SMTP_FROM` | Contact / careers email delivery (Plesk SMTP)     |
-| `FORM_TO_EMAIL`                                             | Recipient for contact / careers form submissions  |
-| `DO_INFERENCE_API_KEY`                                      | AI chatbot via DigitalOcean Gradient inference     |
-| `DO_INFERENCE_BASE_URL`                                     | DigitalOcean Gradient inference endpoint          |
-| `NEXT_PUBLIC_GTM_ID` / `NEXT_PUBLIC_GA_ID`                  | Analytics (legacy GTM was `GTM-5BFN4GL`)          |
+| Variable                                                    | Purpose                                          |
+| ----------------------------------------------------------- | ------------------------------------------------ |
+| `SMTP_HOST`/`SMTP_PORT`/`SMTP_USER`/`SMTP_PASS`/`SMTP_FROM` | Contact / careers email delivery (Plesk SMTP)    |
+| `FORM_TO_EMAIL`                                             | Recipient for contact / careers form submissions |
+| `DO_INFERENCE_API_KEY`                                      | AI chatbot via DigitalOcean Gradient inference   |
+| `DO_INFERENCE_BASE_URL`                                     | DigitalOcean Gradient inference endpoint         |
+| `NEXT_PUBLIC_GTM_ID` / `NEXT_PUBLIC_GA_ID`                  | Analytics (legacy GTM was `GTM-5BFN4GL`)         |
 
 The chatbot uses DigitalOcean Gradient inference exclusively (chat model `llama3.3-70b-instruct`, embeddings `bge-m3`), no fallback provider. Mail is sent from `admin@acwistanbul.com` (`SMTP_FROM`) and delivered to `acw@acwistanbul.com` (`FORM_TO_EMAIL`).
 

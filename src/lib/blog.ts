@@ -212,8 +212,7 @@ export async function getCategoriesWithCounts(): Promise<Category[]> {
         ])
         return (cats.docs as unknown as CategoryDoc[])
             .map(c => ({
-                count: posts.filter(p => p.categories.includes(c.slug))
-                    .length,
+                count: posts.filter(p => p.categories.includes(c.slug)).length,
                 description: c.description ?? '',
                 name: c.name,
                 slug: c.slug,

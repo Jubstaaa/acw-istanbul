@@ -56,26 +56,25 @@ async function db() {
     return (cached ??= await getPayload({ config }))
 }
 
-export const getTeam = cache(
-    async (locale: Locale): Promise<TeamMemberCms[]> =>
-        safeQuery(async () => {
-            const payload = await db()
-            const res = await payload.find({
-                collection: 'team',
-                depth: 1,
-                limit: 1000,
-                locale,
-                pagination: false,
-                sort: 'order',
-            })
-            return res.docs.map(d => ({
-                bio: (d.bio as string) ?? '',
-                code: (d.code as string) ?? '',
-                name: d.name as string,
-                photo: mediaPath(d.photo as never),
-                role: (d.role as string) ?? '',
-            }))
-        }, [])
+export const getTeam = cache(async (locale: Locale): Promise<TeamMemberCms[]> =>
+    safeQuery(async () => {
+        const payload = await db()
+        const res = await payload.find({
+            collection: 'team',
+            depth: 1,
+            limit: 1000,
+            locale,
+            pagination: false,
+            sort: 'order',
+        })
+        return res.docs.map(d => ({
+            bio: (d.bio as string) ?? '',
+            code: (d.code as string) ?? '',
+            name: d.name as string,
+            photo: mediaPath(d.photo as never),
+            role: (d.role as string) ?? '',
+        }))
+    }, [])
 )
 
 export const getReferences = cache(
@@ -118,8 +117,7 @@ export const getServices = cache(
                 listIcon: (d.listIcon as string) ?? '',
                 picto: mediaPath(d.picto as never),
                 sections: (
-                    (d.sections as { body?: string; heading?: string }[]) ??
-                    []
+                    (d.sections as { body?: string; heading?: string }[]) ?? []
                 )
                     .map(s => ({
                         body: s.body ?? '',
@@ -158,8 +156,7 @@ export const getLandings = cache(
                 intro: (d.intro as string) ?? '',
                 motto: (d.motto as string) ?? '',
                 sections: (
-                    (d.sections as { body?: string; heading?: string }[]) ??
-                    []
+                    (d.sections as { body?: string; heading?: string }[]) ?? []
                 )
                     .map(s => ({
                         body: s.body ?? '',
