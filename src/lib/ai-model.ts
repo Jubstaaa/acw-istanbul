@@ -2,7 +2,7 @@ import type { LanguageModel } from 'ai'
 
 import { doInference, inferenceConfigured } from './do-inference'
 
-const CHAT_MODEL = 'llama3.3-70b-instruct'
+const CHAT_MODEL = 'openai-gpt-5-nano'
 
 export function chatAvailable(): boolean {
     return inferenceConfigured()
