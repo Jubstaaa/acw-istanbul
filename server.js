@@ -58,14 +58,26 @@ function swapPendingDb() {
     const pending = path.join(dir, 'acw.db.new')
     const live = path.join(dir, 'acw.db')
     if (!fs.existsSync(pending)) return
-    try {
-        if (fs.existsSync(live)) {
-            fs.renameSync(live, path.join(dir, `acw.db.bak-${Date.now()}`))
+    // A recycle can briefly overlap: the draining old process still holds
+    // acw.db, so the rename fails with a lock error. Retry with a synchronous
+    // wait until the old process exits (usually within a second or two).
+    const sleep = ms =>
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms)
+    for (let attempt = 1; attempt <= 20; attempt++) {
+        try {
+            if (fs.existsSync(live)) {
+                fs.renameSync(live, path.join(dir, `acw.db.bak-${Date.now()}`))
+            }
+            fs.renameSync(pending, live)
+            console.log('swapped in acw.db.new')
+            return
+        } catch (err) {
+            if (attempt === 20) {
+                console.error('db swap gave up:', err)
+                return
+            }
+            sleep(500)
         }
-        fs.renameSync(pending, live)
-        console.log('swapped in acw.db.new')
-    } catch (err) {
-        console.error('db swap failed:', err)
     }
 }
 
