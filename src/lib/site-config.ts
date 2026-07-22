@@ -6,32 +6,11 @@ const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL || 'https://www.acwistanbul.com'
 
 export const siteConfig = {
-    contact: {
-        address:
-            'Mecidiyeköy Mah. Şehit Ahmet Sk. İz Çınar Konakları No:12/14 D:1, Şişli / İstanbul',
-        email: 'acw@acwistanbul.com',
-        mapEmbedUrl:
-            'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3008.343450359669!2d28.992203815415717!3d41.061484679295404!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab703636e8f05%3A0x74257e22a962aadf!2sACW%20%C4%B0stanbul%20Reklam%20Ajans%C4%B1!5e0!3m2!1str!2str!4v1566991523484!5m2!1str!2str',
-        mapLat: 41.061484,
-        mapLng: 28.992203,
-        phones: ['+90 212 216 0119', '+90 532 645 33 80'],
-    },
     creativeDirector: 'Cüneyt Şekerci',
     domain: siteUrl,
     foundedYear: 2000,
     legalName: 'ACW İstanbul Reklam Ajansı',
     name: 'ACW İstanbul',
-    socials: {
-        behance: 'https://www.behance.net/acwistanbul',
-        facebook: 'https://www.facebook.com/acwistanbul',
-        instagram: 'https://www.instagram.com/acwistanbull/',
-        linkedin:
-            'https://www.linkedin.com/in/acw-istanbul-reklam-ajansi-5b201b123/',
-        pinterest: 'https://tr.pinterest.com/acwistanbul/',
-        presentation: '/acw-sunum.pdf',
-        twitter: 'https://twitter.com/acwistanbul',
-        youtube: 'https://www.youtube.com/channel/UCLX7uF7CBQyblR5yl9E0Wnw',
-    },
 } as const
 
 export const heroTitle: L = {

@@ -1,4 +1,4 @@
-import { services, siteConfig } from '@/lib/site-config'
+import { services } from '@/lib/site-config'
 
 const STATIC_PATHS = new Set([
     '/',
@@ -14,17 +14,28 @@ const STATIC_PATHS = new Set([
 
 const SERVICE_PATHS = new Set(services.map(s => `/${s.slug}`))
 
-const ALLOWED_EXTERNAL_HOSTS = new Set(
-    Object.values(siteConfig.socials)
-        .map(url => {
-            try {
-                return new URL(url).host
-            } catch {
-                return ''
-            }
-        })
-        .filter(Boolean)
-)
+export interface ChatLinkPolicy {
+    allowedHosts: Set<string>
+    email: string
+}
+
+export function buildChatLinkPolicy(
+    socialUrls: string[],
+    email: string
+): ChatLinkPolicy {
+    const allowedHosts = new Set(
+        socialUrls
+            .map(url => {
+                try {
+                    return new URL(url).host
+                } catch {
+                    return ''
+                }
+            })
+            .filter(Boolean)
+    )
+    return { allowedHosts, email: email.toLowerCase() }
+}
 
 function isAllowedInternalPath(path: string): boolean {
     const clean = path.split(/[?#]/)[0].replace(/\/+$/, '') || '/'
@@ -32,15 +43,18 @@ function isAllowedInternalPath(path: string): boolean {
     return /^\/blog\/[a-z0-9-]+$/.test(clean)
 }
 
-export function isSafeChatLink(href: string | undefined): boolean {
+export function isSafeChatLink(
+    href: string | undefined,
+    policy: ChatLinkPolicy
+): boolean {
     if (!href) return false
     if (href.startsWith('/')) return isAllowedInternalPath(href)
     if (href.startsWith('mailto:')) {
-        return href.toLowerCase() === `mailto:${siteConfig.contact.email}`
+        return href.toLowerCase() === `mailto:${policy.email}`
     }
     if (href.startsWith('tel:')) return true
     try {
-        return ALLOWED_EXTERNAL_HOSTS.has(new URL(href).host)
+        return policy.allowedHosts.has(new URL(href).host)
     } catch {
         return false
     }

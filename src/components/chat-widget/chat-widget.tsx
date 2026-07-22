@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 import ReactMarkdown from 'react-markdown'
 
@@ -12,19 +12,30 @@ import remarkGfm from 'remark-gfm'
 
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
-import { isSafeChatLink } from '@/lib/chat-links'
+import {
+    buildChatLinkPolicy,
+    type ChatLinkPolicy,
+    isSafeChatLink,
+} from '@/lib/chat-links'
 import { cn } from '@/lib/utils'
 
 import { copy as t } from './chat-widget.constants'
 
-function MarkdownMessage({ text }: { text: string }) {
+function MarkdownMessage({
+    policy,
+    text,
+}: {
+    policy: ChatLinkPolicy
+    text: string
+}) {
     return (
         <div className="[&_a]:text-ink-900 [&_pre]:bg-ink-900/5 space-y-2 [&_a]:font-semibold [&_a]:underline [&_li]:ml-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:p-2 [&_pre]:text-xs [&_pre]:break-words [&_pre]:whitespace-pre-wrap [&_strong]:font-bold [&_ul]:list-disc [&_ul]:pl-5">
             <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 components={{
                     a: ({ children, href }) => {
-                        if (!isSafeChatLink(href)) return <>{children}</>
+                        if (!isSafeChatLink(href, policy))
+                            return <>{children}</>
                         const url = href as string
                         if (url.startsWith('/')) {
                             return <Link href={url}>{children}</Link>
@@ -45,8 +56,18 @@ function MarkdownMessage({ text }: { text: string }) {
     )
 }
 
-export function ChatWidget() {
+export function ChatWidget({
+    contactEmail,
+    socialUrls,
+}: {
+    contactEmail: string
+    socialUrls: string[]
+}) {
     const locale = useLocale() as Locale
+    const linkPolicy = useMemo(
+        () => buildChatLinkPolicy(socialUrls, contactEmail),
+        [socialUrls, contactEmail]
+    )
     const [open, setOpen] = useState(false)
     const [input, setInput] = useState('')
     const { error, messages, sendMessage, status } = useChat()
@@ -127,7 +148,10 @@ export function ChatWidget() {
                                         {isUser ? (
                                             text
                                         ) : (
-                                            <MarkdownMessage text={text} />
+                                            <MarkdownMessage
+                                                policy={linkPolicy}
+                                                text={text}
+                                            />
                                         )}
                                     </Bubble>
                                 )

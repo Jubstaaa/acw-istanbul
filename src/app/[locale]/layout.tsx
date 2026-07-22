@@ -115,7 +115,10 @@ export default async function LocaleLayout({
                     <RouteVisible hidePrefixes={['/blog']}>
                         <FloatingActions waNumber={waNumber} />
                     </RouteVisible>
-                    <ChatWidget />
+                    <ChatWidget
+                        contactEmail={settings.contact.email}
+                        socialUrls={settings.socials.map(s => s.url)}
+                    />
                     <CareerModal />
                     <QuoteModal />
                     <CookieConsent />
