@@ -18,6 +18,7 @@ import type {
     TagCount,
 } from './blog.types'
 import { plaintext, slugifyTag, toMeta } from './blog.utils'
+import { safeQuery } from './safe-query'
 
 export { POSTS_PER_PAGE } from './blog.constants'
 export type {
@@ -37,16 +38,18 @@ async function db() {
 }
 
 async function allDocs(depth: number): Promise<PostDoc[]> {
-    const payload = await db()
-    const res = await payload.find({
-        collection: 'posts',
-        depth,
-        limit: 1000,
-        pagination: false,
-        sort: '-publishedAt',
-        where: { _status: { equals: 'published' } },
-    })
-    return res.docs as unknown as PostDoc[]
+    return safeQuery(async () => {
+        const payload = await db()
+        const res = await payload.find({
+            collection: 'posts',
+            depth,
+            limit: 1000,
+            pagination: false,
+            sort: '-publishedAt',
+            where: { _status: { equals: 'published' } },
+        })
+        return res.docs as unknown as PostDoc[]
+    }, [])
 }
 
 const loadAllMeta = unstable_cache(
@@ -62,21 +65,26 @@ export async function getAllPosts(): Promise<PostMeta[]> {
 }
 
 async function loadPostsPage(page: number): Promise<PostsPage> {
-    const payload = await db()
-    const res = await payload.find({
-        collection: 'posts',
-        depth: 1,
-        limit: POSTS_PER_PAGE,
-        page,
-        sort: '-publishedAt',
-        where: { _status: { equals: 'published' } },
-    })
-    return {
-        page: res.page ?? page,
-        posts: (res.docs as unknown as PostDoc[]).map(toMeta),
-        totalDocs: res.totalDocs,
-        totalPages: res.totalPages,
-    }
+    return safeQuery(
+        async () => {
+            const payload = await db()
+            const res = await payload.find({
+                collection: 'posts',
+                depth: 1,
+                limit: POSTS_PER_PAGE,
+                page,
+                sort: '-publishedAt',
+                where: { _status: { equals: 'published' } },
+            })
+            return {
+                page: res.page ?? page,
+                posts: (res.docs as unknown as PostDoc[]).map(toMeta),
+                totalDocs: res.totalDocs,
+                totalPages: res.totalPages,
+            }
+        },
+        { page, posts: [], totalDocs: 0, totalPages: 1 }
+    )
 }
 
 const cachedPostsPage = unstable_cache(loadPostsPage, ['blog-posts-page'], {
@@ -92,16 +100,21 @@ export async function getPostSlugs(): Promise<string[]> {
 }
 
 export async function getPost(slug: string): Promise<Post | undefined> {
-    const payload = await db()
-    const res = await payload.find({
-        collection: 'posts',
-        depth: 1,
-        limit: 1,
-        where: { _status: { equals: 'published' }, slug: { equals: slug } },
-    })
-    const doc = res.docs[0] as unknown as PostDoc | undefined
-    if (!doc) return undefined
-    return { ...toMeta(doc), content: doc.content }
+    return safeQuery(async () => {
+        const payload = await db()
+        const res = await payload.find({
+            collection: 'posts',
+            depth: 1,
+            limit: 1,
+            where: {
+                _status: { equals: 'published' },
+                slug: { equals: slug },
+            },
+        })
+        const doc = res.docs[0] as unknown as PostDoc | undefined
+        if (!doc) return undefined
+        return { ...toMeta(doc), content: doc.content }
+    }, undefined)
 }
 
 export async function getPostsByCategory(
@@ -187,24 +200,27 @@ export async function getTagCloud(limit = 40): Promise<TagCount[]> {
 }
 
 export async function getCategoriesWithCounts(): Promise<Category[]> {
-    const payload = await db()
-    const [cats, posts] = await Promise.all([
-        payload.find({
-            collection: 'categories',
-            limit: 1000,
-            pagination: false,
-        }),
-        getAllPosts(),
-    ])
-    return (cats.docs as unknown as CategoryDoc[])
-        .map(c => ({
-            count: posts.filter(p => p.categories.includes(c.slug)).length,
-            description: c.description ?? '',
-            name: c.name,
-            slug: c.slug,
-        }))
-        .filter(c => c.count > 0)
-        .sort((a, b) => a.name.localeCompare(b.name, 'tr'))
+    return safeQuery(async () => {
+        const payload = await db()
+        const [cats, posts] = await Promise.all([
+            payload.find({
+                collection: 'categories',
+                limit: 1000,
+                pagination: false,
+            }),
+            getAllPosts(),
+        ])
+        return (cats.docs as unknown as CategoryDoc[])
+            .map(c => ({
+                count: posts.filter(p => p.categories.includes(c.slug))
+                    .length,
+                description: c.description ?? '',
+                name: c.name,
+                slug: c.slug,
+            }))
+            .filter(c => c.count > 0)
+            .sort((a, b) => a.name.localeCompare(b.name, 'tr'))
+    }, [])
 }
 
 export async function getFeaturedByCategory(): Promise<PostMeta[]> {
