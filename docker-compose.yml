@@ -1,0 +1,27 @@
+services:
+    app:
+        image: registry.digitalocean.com/${DO_REGISTRY}/acw-app:latest
+        restart: unless-stopped
+        env_file: .env
+        volumes:
+            - ./data/payload-data:/app/payload-data
+            - ./data/media:/app/media
+        expose:
+            - '3000'
+    caddy:
+        image: caddy:2
+        restart: unless-stopped
+        environment:
+            SITE_DOMAIN: ${SITE_DOMAIN}
+        ports:
+            - '80:80'
+            - '443:443'
+        volumes:
+            - ./Caddyfile:/etc/caddy/Caddyfile:ro
+            - caddy_data:/data
+            - caddy_config:/config
+        depends_on:
+            - app
+volumes:
+    caddy_data:
+    caddy_config:
