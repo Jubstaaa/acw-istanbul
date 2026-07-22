@@ -9,7 +9,7 @@ The legacy PHP (CodeIgniter) marketing site **and** the separate WordPress blog,
 - **next-intl** — TR (default, no prefix) + EN (`/en`) i18n
 - **Velite** — type-safe MDX content layer for the blog (222 posts)
 - **Framer Motion** — hero slider, reveals, mobile menu, chat widget
-- **Vercel AI SDK** + Google Gemini — on-site AI chatbot with blog RAG
+- **Vercel AI SDK** + DigitalOcean Gradient — on-site AI chatbot with blog RAG (`llama3.3-70b-instruct` chat, `bge-m3` embeddings)
 - **react-hook-form + zod** — contact form; **nodemailer** (Plesk SMTP) — transactional email
 - **Bun** package manager · **ESLint + Prettier** (4-space, single quote, no semicolon)
 
@@ -42,11 +42,11 @@ All optional — the app runs without them (forms log instead of sending, chatbo
 | ----------------------------------------------------------- | ------------------------------------------------- |
 | `SMTP_HOST`/`SMTP_PORT`/`SMTP_USER`/`SMTP_PASS`/`SMTP_FROM` | Contact / careers email delivery (Plesk SMTP)     |
 | `FORM_TO_EMAIL`                                             | Recipient for contact / careers form submissions  |
-| `GOOGLE_GENERATIVE_AI_API_KEY`                              | AI chatbot via Google Gemini free tier            |
-| `AI_GATEWAY_API_KEY`                                        | AI chatbot via Vercel AI Gateway (auto on Vercel) |
+| `DO_INFERENCE_API_KEY`                                      | AI chatbot via DigitalOcean Gradient inference     |
+| `DO_INFERENCE_BASE_URL`                                     | DigitalOcean Gradient inference endpoint          |
 | `NEXT_PUBLIC_GTM_ID` / `NEXT_PUBLIC_GA_ID`                  | Analytics (legacy GTM was `GTM-5BFN4GL`)          |
 
-The chatbot auto-detects a working Gemini model at runtime (no version pinning). Mail is sent from `admin@acwistanbul.com` (`SMTP_FROM`) and delivered to `acw@acwistanbul.com` (`FORM_TO_EMAIL`).
+The chatbot uses DigitalOcean Gradient inference exclusively (chat model `llama3.3-70b-instruct`, embeddings `bge-m3`), no fallback provider. Mail is sent from `admin@acwistanbul.com` (`SMTP_FROM`) and delivered to `acw@acwistanbul.com` (`FORM_TO_EMAIL`).
 
 ## Project Structure
 
