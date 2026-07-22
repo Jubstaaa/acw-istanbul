@@ -186,6 +186,12 @@ export const getFaq = cache(async (locale: Locale): Promise<FaqItemCms[]> => {
         .filter(f => f.q && f.a)
 })
 
+export interface SocialLinkCms {
+    icon: string | null
+    label: string
+    url: string
+}
+
 export interface SiteSettings {
     contact: {
         address: string
@@ -193,25 +199,17 @@ export interface SiteSettings {
         mapEmbedUrl: string
         mapLat: number
         mapLng: number
+        mapUrl: string
         phones: string[]
         whatsapp: string
     }
-    socials: {
-        behance: string
-        facebook: string
-        instagram: string
-        linkedin: string
-        pinterest: string
-        twitter: string
-        vimeo: string
-        youtube: string
-    }
+    socials: SocialLinkCms[]
 }
 
 export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
     const payload = await db()
     const g = (await payload.findGlobal({
-        depth: 0,
+        depth: 1,
         slug: 'site-settings',
     })) as {
         contact?: {
@@ -220,13 +218,14 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
             mapEmbedUrl?: string
             mapLat?: number
             mapLng?: number
+            mapUrl?: string
             phones?: { number?: string }[]
             whatsapp?: string
         }
-        socials?: Record<string, string | undefined>
+        socials?: { icon?: unknown; label?: string; url?: string }[]
     }
-    // Fallback YOK — DB'de ne varsa o. Boş bırakılan alan (sosyal medya,
-    // WhatsApp) frontend'de hiç render edilmez; müşteri silebilsin.
+    // Fallback YOK — DB'de ne varsa o. Boş/eksik alan frontend'de render
+    // edilmez; müşteri panelden ekler/çıkarır, ikonu da kendi yükler.
     return {
         contact: {
             address: g?.contact?.address ?? '',
@@ -234,20 +233,18 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
             mapEmbedUrl: g?.contact?.mapEmbedUrl ?? '',
             mapLat: g?.contact?.mapLat ?? 0,
             mapLng: g?.contact?.mapLng ?? 0,
+            mapUrl: g?.contact?.mapUrl ?? '',
             phones: (g?.contact?.phones ?? [])
                 .map(p => p.number ?? '')
                 .filter(Boolean),
             whatsapp: g?.contact?.whatsapp ?? '',
         },
-        socials: {
-            behance: g?.socials?.behance ?? '',
-            facebook: g?.socials?.facebook ?? '',
-            instagram: g?.socials?.instagram ?? '',
-            linkedin: g?.socials?.linkedin ?? '',
-            pinterest: g?.socials?.pinterest ?? '',
-            twitter: g?.socials?.twitter ?? '',
-            vimeo: g?.socials?.vimeo ?? '',
-            youtube: g?.socials?.youtube ?? '',
-        },
+        socials: (g?.socials ?? [])
+            .map(s => ({
+                icon: mediaPath(s.icon as never),
+                label: s.label ?? '',
+                url: s.url ?? '',
+            }))
+            .filter(s => s.url && s.icon),
     }
 })

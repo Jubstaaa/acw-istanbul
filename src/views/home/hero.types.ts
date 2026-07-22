@@ -5,9 +5,3 @@ export interface HeroBottomLink extends NavItem {
     external?: boolean
     modal?: string
 }
-
-export interface HeroSocialLink {
-    href: string
-    key: string
-    src: string
-}

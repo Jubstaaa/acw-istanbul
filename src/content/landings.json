@@ -22,7 +22,10 @@
                 }
             },
             {
-                "heading": { "tr": "Şunu bilmeniz önemli:", "en": "Şunu bilmeniz önemli:" },
+                "heading": {
+                    "tr": "Şunu bilmeniz önemli:",
+                    "en": "Şunu bilmeniz önemli:"
+                },
                 "body": {
                     "tr": "Biz kurumsal çalışırız. Markanızın adının geçtiği her noktaya elimiz değiyorsa, o iş bizim işimizdir.\nKartvizitten kurumsal filme, katalogdan mobil uygulamaya kadar her detay bizim radarımızda.",
                     "en": "Biz kurumsal çalışırız. Markanızın adının geçtiği her noktaya elimiz değiyorsa, o iş bizim işimizdir.\nKartvizitten kurumsal filme, katalogdan mobil uygulamaya kadar her detay bizim radarımızda."
@@ -39,7 +42,10 @@
                 }
             },
             {
-                "heading": { "tr": "Yaratıcı ve Etkili Çözümler", "en": "Yaratıcı ve Etkili Çözümler" },
+                "heading": {
+                    "tr": "Yaratıcı ve Etkili Çözümler",
+                    "en": "Yaratıcı ve Etkili Çözümler"
+                },
                 "body": {
                     "tr": "ACW İstanbul Reklam Ajansı olarak markanıza özel yaratıcı ve etkili çözümler sunuyoruz. Tasarım, dijital pazarlama ve sosyal medya yönetimi ile dijital dünyadaki görünürlüğünüzü artırıyoruz.",
                     "en": "ACW İstanbul Reklam Ajansı olarak markanıza özel yaratıcı ve etkili çözümler sunuyoruz. Tasarım, dijital pazarlama ve sosyal medya yönetimi ile dijital dünyadaki görünürlüğünüzü artırıyoruz."
@@ -85,7 +91,10 @@
         },
         "sections": [
             {
-                "heading": { "tr": "Neler Yapıyoruz?", "en": "Neler Yapıyoruz?" },
+                "heading": {
+                    "tr": "Neler Yapıyoruz?",
+                    "en": "Neler Yapıyoruz?"
+                },
                 "body": {
                     "tr": "Sadece kampanya kurup bırakmıyoruz. Arama ağında pusuda bekliyor, görüntülü reklamlarda estetik konuşuyor, YouTube'da dikkat çekiyor ve “Remarketing” ile sitenize gelip eli boş dönenleri tatlı tatlı geri çağırıyoruz.",
                     "en": "Sadece kampanya kurup bırakmıyoruz. Arama ağında pusuda bekliyor, görüntülü reklamlarda estetik konuşuyor, YouTube'da dikkat çekiyor ve “Remarketing” ile sitenize gelip eli boş dönenleri tatlı tatlı geri çağırıyoruz."
@@ -128,7 +137,10 @@
         },
         "sections": [
             {
-                "heading": { "tr": "Neler Yapıyoruz?", "en": "Neler Yapıyoruz?" },
+                "heading": {
+                    "tr": "Neler Yapıyoruz?",
+                    "en": "Neler Yapıyoruz?"
+                },
                 "body": {
                     "tr": "Sizin için sadece bütçe yönetmiyoruz; hikaye anlatıyoruz. Kreatif tasarımlarımızla dikkat çekiyor, A/B testleriyle hangi görselin daha çok sattığını buluyor ve piksel kurulumlarıyla sitenize gelen her bir ziyaretçiyi adım adım takip ediyoruz.",
                     "en": "Sizin için sadece bütçe yönetmiyoruz; hikaye anlatıyoruz. Kreatif tasarımlarımızla dikkat çekiyor, A/B testleriyle hangi görselin daha çok sattığını buluyor ve piksel kurulumlarıyla sitenize gelen her bir ziyaretçiyi adım adım takip ediyoruz."
@@ -171,7 +183,10 @@
         },
         "sections": [
             {
-                "heading": { "tr": "Neler Yapıyoruz?", "en": "Neler Yapıyoruz?" },
+                "heading": {
+                    "tr": "Neler Yapıyoruz?",
+                    "en": "Neler Yapıyoruz?"
+                },
                 "body": {
                     "tr": "Sitenizi tepeden tırnağa analiz ediyoruz. Rakip analizleriyle onların neyi yapmadığını buluyor, teknik SEO ile hataları ayıklıyor ve stratejik içerik üretimiyle sitenizi bir otorite haline getiriyoruz. Bizde “siyah şapkalı” (hileli) yöntemlere yer yok; biz organik, kalıcı ve sağlam adımlarla ilerliyoruz.",
                     "en": "Sitenizi tepeden tırnağa analiz ediyoruz. Rakip analizleriyle onların neyi yapmadığını buluyor, teknik SEO ile hataları ayıklıyor ve stratejik içerik üretimiyle sitenizi bir otorite haline getiriyoruz. Bizde “siyah şapkalı” (hileli) yöntemlere yer yok; biz organik, kalıcı ve sağlam adımlarla ilerliyoruz."

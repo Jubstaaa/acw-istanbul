@@ -8,7 +8,6 @@ import type { SiteSettings } from '@/lib/cms'
 import { moreNav, presentationPdf } from '@/lib/site-config'
 
 import { FooterNavRow } from './footer-nav-row'
-import { footerSocials } from './site-footer.constants'
 import type { FooterNavLink } from './site-footer.types'
 
 export async function SiteFooter({ settings }: { settings: SiteSettings }) {
@@ -91,35 +90,26 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
 
                     <div className="flex flex-col items-start lg:items-end lg:pt-[60px]">
                         <ul className="flex flex-wrap items-center gap-[15px]">
-                            {footerSocials
-                                .filter(
-                                    ({ key }) =>
-                                        settings.socials[
-                                            key as keyof SiteSettings['socials']
-                                        ]
-                                )
-                                .map(({ img, key }) => (
-                                    <li key={key}>
-                                        <a
-                                            aria-label={key}
-                                            className="block transition-transform duration-200 hover:scale-125"
-                                            rel="noopener noreferrer nofollow"
-                                            target="_blank"
-                                            href={
-                                                settings.socials[
-                                                    key as keyof SiteSettings['socials']
-                                                ]
-                                            }>
+                            {settings.socials.map(social => (
+                                <li key={social.label}>
+                                    <a
+                                        aria-label={social.label}
+                                        className="block transition-transform duration-200 hover:scale-125"
+                                        href={social.url}
+                                        rel="noopener noreferrer nofollow"
+                                        target="_blank">
+                                        {social.icon && (
                                             <Image
-                                                alt=""
+                                                alt={social.label}
                                                 className="size-5"
                                                 height={20}
-                                                src={img}
+                                                src={social.icon}
                                                 width={20}
                                             />
-                                        </a>
-                                    </li>
-                                ))}
+                                        )}
+                                    </a>
+                                </li>
+                            ))}
                         </ul>
                         <p className="mt-4 w-full text-right text-base">
                             &quot;{t('followUs')}&quot;

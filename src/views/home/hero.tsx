@@ -13,15 +13,14 @@ import type { SiteSettings } from '@/lib/cms'
 import { heroQuotes, heroTitle } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
-import {
-    bottomMiddleLinks,
-    bottomSocialLinks,
-    HERO_MAP_URL,
-    HERO_POSTER,
-    welcomeLinks,
-} from './hero.constants'
+import { bottomMiddleLinks, HERO_POSTER, welcomeLinks } from './hero.constants'
 
-export function Hero({ socials }: { socials: SiteSettings['socials'] }) {
+interface HeroProps {
+    mapUrl: string
+    socials: SiteSettings['socials']
+}
+
+export function Hero({ mapUrl, socials }: HeroProps) {
     const locale = useLocale() as Locale
     const [i, setI] = useState(0)
     const [showVideo, setShowVideo] = useState(false)
@@ -117,35 +116,26 @@ export function Hero({ socials }: { socials: SiteSettings['socials'] }) {
 
                 <div className="mt-3 grid grid-cols-4 items-center gap-4 px-[15px]">
                     <ul className="col-span-1 flex items-center gap-5">
-                        {bottomSocialLinks
-                            .filter(
-                                ({ key }) =>
-                                    socials[
-                                        key as keyof SiteSettings['socials']
-                                    ]
-                            )
-                            .map(({ key, src }) => (
-                                <li key={key}>
-                                    <a
-                                        aria-label={key}
-                                        className="block"
-                                        rel="noopener noreferrer nofollow"
-                                        target="_blank"
-                                        href={
-                                            socials[
-                                                key as keyof SiteSettings['socials']
-                                            ]
-                                        }>
+                        {socials.map(social => (
+                            <li key={social.label}>
+                                <a
+                                    aria-label={social.label}
+                                    className="block"
+                                    href={social.url}
+                                    rel="noopener noreferrer nofollow"
+                                    target="_blank">
+                                    {social.icon && (
                                         <Image
-                                            alt=""
+                                            alt={social.label}
                                             className="hover:outline-brand transition-transform hover:scale-110 hover:outline hover:outline-offset-1"
                                             height={20}
-                                            src={src}
+                                            src={social.icon}
                                             width={20}
                                         />
-                                    </a>
-                                </li>
-                            ))}
+                                    )}
+                                </a>
+                            </li>
+                        ))}
                     </ul>
 
                     <ul className="col-span-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
@@ -189,7 +179,7 @@ export function Hero({ socials }: { socials: SiteSettings['socials'] }) {
                             <a
                                 aria-label="Location"
                                 className="block"
-                                href={HERO_MAP_URL}
+                                href={mapUrl}
                                 rel="noopener noreferrer nofollow"
                                 target="_blank">
                                 <Image

@@ -106,7 +106,7 @@ export default async function LocaleLayout({
                 <JsonLd data={siteGraph(locale as Locale, settings)} />
                 <NextIntlClientProvider>
                     <RouteVisible hidePrefixes={['/blog']}>
-                        <SiteHeader />
+                        <SiteHeader socials={settings.socials} />
                     </RouteVisible>
                     <main className="flex-1">{children}</main>
                     <RouteVisible hidePrefixes={['/blog']}>

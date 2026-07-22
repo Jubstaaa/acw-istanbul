@@ -10,15 +10,15 @@ import { useLocale } from 'next-intl'
 
 import { InnerHeader } from '@/components/inner-header/inner-header'
 import { MusicToggle } from '@/components/music-toggle/music-toggle'
-import { footerSocials } from '@/components/site-footer/site-footer.constants'
 import { FaIcon } from '@/components/ui/fa-icon'
 import { Link, usePathname } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import type { SiteSettings } from '@/lib/cms'
 import { cn } from '@/lib/utils'
 
 import { closeLabel, menuLabel, slideLinks } from './site-header.constants'
 
-export function SiteHeader() {
+export function SiteHeader({ socials }: { socials: SiteSettings['socials'] }) {
     const locale = useLocale() as Locale
     const [open, setOpen] = useState(false)
     const [scrolled, setScrolled] = useState(false)
@@ -231,20 +231,22 @@ export function SiteHeader() {
                         </div>
 
                         <ul className="mt-4 flex flex-wrap gap-3">
-                            {footerSocials.map(s => (
-                                <li key={s.key}>
+                            {socials.map(social => (
+                                <li key={social.label}>
                                     <a
-                                        aria-label={s.key}
-                                        href={s.href}
+                                        aria-label={social.label}
+                                        href={social.url}
                                         rel="noopener noreferrer"
                                         target="_blank">
-                                        <Image
-                                            alt=""
-                                            className="size-5"
-                                            height={20}
-                                            src={s.img}
-                                            width={20}
-                                        />
+                                        {social.icon && (
+                                            <Image
+                                                alt={social.label}
+                                                className="size-5"
+                                                height={20}
+                                                src={social.icon}
+                                                width={20}
+                                            />
+                                        )}
                                     </a>
                                 </li>
                             ))}

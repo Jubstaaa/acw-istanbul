@@ -12,10 +12,7 @@ import { getTranslations } from 'next-intl/server'
 import { ContactForm } from '@/components/contact-form/contact-form'
 import { PageHero } from '@/components/page-hero/page-hero'
 import { FaIcon } from '@/components/ui/fa-icon'
-import type { SiteSettings } from '@/lib/cms'
 import { getSiteSettings } from '@/lib/cms'
-
-import { contactSocials } from './contact.constants'
 
 interface InfoRowProps {
     children: ReactNode
@@ -106,34 +103,25 @@ export async function ContactView() {
                                 {t('socialTitle')}
                             </h4>
                             <div className="mt-4 flex flex-wrap gap-3">
-                                {contactSocials
-                                    .filter(
-                                        ({ key }) =>
-                                            settings.socials[
-                                                key as keyof SiteSettings['socials']
-                                            ]
-                                    )
-                                    .map(({ img, key }) => (
-                                        <a
-                                            key={key}
-                                            aria-label={key}
-                                            className="hover:border-brand grid size-11 place-items-center rounded-[10px] border border-white/10 bg-white/5 transition-colors"
-                                            rel="noopener noreferrer nofollow"
-                                            target="_blank"
-                                            href={
-                                                settings.socials[
-                                                    key as keyof SiteSettings['socials']
-                                                ]
-                                            }>
+                                {settings.socials.map(social => (
+                                    <a
+                                        key={social.label}
+                                        aria-label={social.label}
+                                        className="hover:border-brand grid size-11 place-items-center rounded-[10px] border border-white/10 bg-white/5 transition-colors"
+                                        href={social.url}
+                                        rel="noopener noreferrer nofollow"
+                                        target="_blank">
+                                        {social.icon && (
                                             <Image
-                                                alt=""
+                                                alt={social.label}
                                                 className="size-6"
                                                 height={24}
-                                                src={img}
+                                                src={social.icon}
                                                 width={24}
                                             />
-                                        </a>
-                                    ))}
+                                        )}
+                                    </a>
+                                ))}
                             </div>
                         </div>
                     </div>

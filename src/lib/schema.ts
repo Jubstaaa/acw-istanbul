@@ -6,7 +6,9 @@ import { siteConfig } from '@/lib/site-config'
 const LOGO = `${siteConfig.domain}/media/images/logo.png`
 
 function socialSameAs(settings: SiteSettings) {
-    return Object.values(settings.socials).filter(v => v.startsWith('http'))
+    return settings.socials
+        .map(s => s.url)
+        .filter(url => url.startsWith('http'))
 }
 
 const ORG_ID = `${siteConfig.domain}/#organization`

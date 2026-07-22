@@ -64,6 +64,15 @@ export const SiteSettings: GlobalConfig = {
                     name: 'mapEmbedUrl',
                     type: 'textarea',
                 },
+                {
+                    admin: {
+                        description:
+                            'Yol tarifi / harita bağlantısı (ör. Google Maps linki)',
+                    },
+                    label: 'Harita Bağlantısı',
+                    name: 'mapUrl',
+                    type: 'text',
+                },
                 { label: 'Harita Enlem', name: 'mapLat', type: 'number' },
                 { label: 'Harita Boylam', name: 'mapLng', type: 'number' },
             ],
@@ -72,19 +81,36 @@ export const SiteSettings: GlobalConfig = {
             type: 'group',
         },
         {
+            admin: {
+                description:
+                    'Panelden ekle/çıkar/sırala. Her hesap için ikon görselini de yükle.',
+            },
             fields: [
-                { label: 'Instagram', name: 'instagram', type: 'text' },
-                { label: 'Facebook', name: 'facebook', type: 'text' },
-                { label: 'Twitter / X', name: 'twitter', type: 'text' },
-                { label: 'LinkedIn', name: 'linkedin', type: 'text' },
-                { label: 'YouTube', name: 'youtube', type: 'text' },
-                { label: 'Behance', name: 'behance', type: 'text' },
-                { label: 'Pinterest', name: 'pinterest', type: 'text' },
-                { label: 'Vimeo', name: 'vimeo', type: 'text' },
+                {
+                    admin: { description: 'ör. Instagram, Facebook' },
+                    label: 'Ad',
+                    name: 'label',
+                    required: true,
+                    type: 'text',
+                },
+                {
+                    label: 'Bağlantı (URL)',
+                    name: 'url',
+                    required: true,
+                    type: 'text',
+                },
+                {
+                    label: 'İkon',
+                    name: 'icon',
+                    relationTo: 'media',
+                    required: true,
+                    type: 'upload',
+                },
             ],
             label: 'Sosyal Medya',
+            labels: { plural: 'Sosyal Medya Hesapları', singular: 'Hesap' },
             name: 'socials',
-            type: 'group',
+            type: 'array',
         },
     ],
     hooks: { afterChange: [afterChange] },

@@ -46,7 +46,10 @@ export async function HomeView() {
 
             <div className="flex flex-col">
                 <div className="order-1 md:order-1">
-                    <Hero socials={settings.socials} />
+                    <Hero
+                        mapUrl={settings.contact.mapUrl}
+                        socials={settings.socials}
+                    />
                 </div>
 
                 <div className="order-2 md:order-4">

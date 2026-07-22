@@ -20,9 +20,8 @@ export async function getKnowledgeBase(): Promise<string> {
         ]
     )
 
-    const socialsText = Object.entries(settings.socials)
-        .filter(([, url]) => url)
-        .map(([platform, url]) => `${platform}: ${url}`)
+    const socialsText = settings.socials
+        .map(s => `${s.label}: ${s.url}`)
         .join(' | ')
 
     const team = teamDocs
