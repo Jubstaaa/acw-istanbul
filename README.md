@@ -75,4 +75,10 @@ src/
 
 ## Deployment
 
-Deploys to **Vercel** with zero config. Add the environment variables above in the Vercel dashboard. The AI chatbot works out of the box on Vercel via the AI Gateway free tier.
+Runs as a **Docker** container behind **Caddy** on a DigitalOcean Droplet. SQLite data and media live on a host-mounted volume (`/opt/acw/data`), so the app container itself is stateless.
+
+- **Local dev:** `bun dev` (no Docker needed)
+- **Local image build:** `docker build --build-arg NEXT_PUBLIC_SITE_URL=... --build-arg PAYLOAD_SECRET=... -t acw-app .`
+- **Production:** every push to `main` triggers `.github/workflows/deploy.yml`, which builds the image, pushes it to the DigitalOcean Container Registry, then SSHes into the droplet to `docker compose pull && docker compose up -d` — fully automatic, no manual FTP/upload step.
+
+See `deploy/README.md` for the one-time droplet bootstrap (Docker install, registry login, data directories, env file) and `deploy/.env.example` for the runtime env template used on the droplet.
