@@ -10,7 +10,7 @@ The legacy PHP (CodeIgniter) marketing site **and** the separate WordPress blog,
 - **Velite** — type-safe MDX content layer for the blog (222 posts)
 - **Framer Motion** — hero slider, reveals, mobile menu, chat widget
 - **Vercel AI SDK** + Google Gemini — on-site AI chatbot with blog RAG
-- **react-hook-form + zod** — contact form; **Resend** — transactional email
+- **react-hook-form + zod** — contact form; **nodemailer** (Plesk SMTP) — transactional email
 - **Bun** package manager · **ESLint + Prettier** (4-space, single quote, no semicolon)
 
 ## Features
@@ -19,7 +19,7 @@ The legacy PHP (CodeIgniter) marketing site **and** the separate WordPress blog,
 - 9 data-driven service pages
 - Blog: list, post, category — 222 posts imported from WordPress to MDX (SSG)
 - **AI chatbot** with access to all site content + blog articles (RAG), streaming, TR/EN
-- Contact + CV application forms (Resend, file attachments)
+- Contact + CV application forms (Plesk SMTP, file attachments)
 - Cookie consent, WhatsApp button, scroll-to-top, background music toggle
 - SEO: per-page localized metadata, sitemap, robots, JSON-LD; original slugs preserved + legacy redirects
 - Analytics-ready (GTM / GA4 via env), per-IP rate limiting on all API routes
@@ -38,14 +38,15 @@ bun run lint
 
 All optional — the app runs without them (forms log instead of sending, chatbot returns 503).
 
-| Variable                                   | Purpose                                           |
-| ------------------------------------------ | ------------------------------------------------- |
-| `RESEND_API_KEY`                           | Contact / careers email delivery (Resend)         |
-| `GOOGLE_GENERATIVE_AI_API_KEY`             | AI chatbot via Google Gemini free tier            |
-| `AI_GATEWAY_API_KEY`                       | AI chatbot via Vercel AI Gateway (auto on Vercel) |
-| `NEXT_PUBLIC_GTM_ID` / `NEXT_PUBLIC_GA_ID` | Analytics (legacy GTM was `GTM-5BFN4GL`)          |
+| Variable                                                    | Purpose                                           |
+| ----------------------------------------------------------- | ------------------------------------------------- |
+| `SMTP_HOST`/`SMTP_PORT`/`SMTP_USER`/`SMTP_PASS`/`SMTP_FROM` | Contact / careers email delivery (Plesk SMTP)     |
+| `FORM_TO_EMAIL`                                             | Recipient for contact / careers form submissions  |
+| `GOOGLE_GENERATIVE_AI_API_KEY`                              | AI chatbot via Google Gemini free tier            |
+| `AI_GATEWAY_API_KEY`                                        | AI chatbot via Vercel AI Gateway (auto on Vercel) |
+| `NEXT_PUBLIC_GTM_ID` / `NEXT_PUBLIC_GA_ID`                  | Analytics (legacy GTM was `GTM-5BFN4GL`)          |
 
-The chatbot auto-detects a working Gemini model at runtime (no version pinning). Sender/recipient email addresses are constants in code (`acw@acwistanbul.com`).
+The chatbot auto-detects a working Gemini model at runtime (no version pinning). Mail is sent from `admin@acwistanbul.com` (`SMTP_FROM`) and delivered to `acw@acwistanbul.com` (`FORM_TO_EMAIL`).
 
 ## Project Structure
 

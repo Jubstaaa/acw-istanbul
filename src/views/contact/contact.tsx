@@ -12,7 +12,8 @@ import { getTranslations } from 'next-intl/server'
 import { ContactForm } from '@/components/contact-form/contact-form'
 import { PageHero } from '@/components/page-hero/page-hero'
 import { FaIcon } from '@/components/ui/fa-icon'
-import { siteConfig } from '@/lib/site-config'
+import type { SiteSettings } from '@/lib/cms'
+import { getSiteSettings } from '@/lib/cms'
 
 import { contactSocials } from './contact.constants'
 
@@ -39,6 +40,7 @@ function InfoRow({ children, icon, label }: InfoRowProps) {
 export async function ContactView() {
     const t = await getTranslations('contact')
     const tc = await getTranslations('common')
+    const settings = await getSiteSettings()
 
     return (
         <>
@@ -65,7 +67,7 @@ export async function ContactView() {
                                         icon={faLocationDot}
                                     />
                                 }>
-                                {siteConfig.contact.address}
+                                {settings.contact.address}
                             </InfoRow>
                             <InfoRow
                                 label={tc('phone')}
@@ -73,11 +75,11 @@ export async function ContactView() {
                                     <FaIcon className="size-5" icon={faPhone} />
                                 }>
                                 <div className="flex flex-col">
-                                    {siteConfig.contact.phones.map(p => (
+                                    {settings.contact.phones.map(p => (
                                         <a
                                             key={p}
                                             className="hover:text-brand transition-colors"
-                                            href={`tel:${p.replace(/\s/g, '')}`}>
+                                            href={`tel:${p.replace(/[^0-9+]/g, '')}`}>
                                             {p}
                                         </a>
                                     ))}
@@ -93,8 +95,8 @@ export async function ContactView() {
                                 }>
                                 <a
                                     className="hover:text-brand transition-colors"
-                                    href={`mailto:${siteConfig.contact.email}`}>
-                                    {siteConfig.contact.email}
+                                    href={`mailto:${settings.contact.email}`}>
+                                    {settings.contact.email}
                                 </a>
                             </InfoRow>
                         </div>
@@ -104,23 +106,34 @@ export async function ContactView() {
                                 {t('socialTitle')}
                             </h4>
                             <div className="mt-4 flex flex-wrap gap-3">
-                                {contactSocials.map(({ href, img, key }) => (
-                                    <a
-                                        key={key}
-                                        aria-label={key}
-                                        className="hover:border-brand grid size-11 place-items-center rounded-[10px] border border-white/10 bg-white/5 transition-colors"
-                                        href={href}
-                                        rel="noopener noreferrer nofollow"
-                                        target="_blank">
-                                        <Image
-                                            alt=""
-                                            className="size-6"
-                                            height={24}
-                                            src={img}
-                                            width={24}
-                                        />
-                                    </a>
-                                ))}
+                                {contactSocials
+                                    .filter(
+                                        ({ key }) =>
+                                            settings.socials[
+                                                key as keyof SiteSettings['socials']
+                                            ]
+                                    )
+                                    .map(({ img, key }) => (
+                                        <a
+                                            key={key}
+                                            aria-label={key}
+                                            className="hover:border-brand grid size-11 place-items-center rounded-[10px] border border-white/10 bg-white/5 transition-colors"
+                                            rel="noopener noreferrer nofollow"
+                                            target="_blank"
+                                            href={
+                                                settings.socials[
+                                                    key as keyof SiteSettings['socials']
+                                                ]
+                                            }>
+                                            <Image
+                                                alt=""
+                                                className="size-6"
+                                                height={24}
+                                                src={img}
+                                                width={24}
+                                            />
+                                        </a>
+                                    ))}
                             </div>
                         </div>
                     </div>

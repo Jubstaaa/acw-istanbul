@@ -9,9 +9,15 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 
 import { Categories } from './collections/categories'
+import { Faq } from './collections/faq'
+import { Landings } from './collections/landings'
 import { Media } from './collections/media'
 import { Posts } from './collections/posts'
+import { References } from './collections/references'
+import { Services } from './collections/services'
+import { Team } from './collections/team'
 import { Users } from './collections/users'
+import { SiteSettings } from './globals/site-settings'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -35,7 +41,17 @@ export default buildConfig({
         theme: 'dark',
         user: Users.slug,
     },
-    collections: [Posts, Categories, Media, Users],
+    collections: [
+        Posts,
+        Categories,
+        Team,
+        References,
+        Services,
+        Landings,
+        Faq,
+        Media,
+        Users,
+    ],
     cors: [serverURL],
     csrf: [serverURL],
     db: sqliteAdapter({
@@ -58,9 +74,18 @@ export default buildConfig({
             tls: { rejectUnauthorized: false },
         },
     }),
+    globals: [SiteSettings],
     i18n: {
         fallbackLanguage: 'tr',
         supportedLanguages: { tr },
+    },
+    localization: {
+        defaultLocale: 'tr',
+        fallback: true,
+        locales: [
+            { code: 'tr', label: 'Türkçe' },
+            { code: 'en', label: 'English' },
+        ],
     },
     secret: process.env.PAYLOAD_SECRET || '',
     serverURL,

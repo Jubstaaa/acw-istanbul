@@ -10,11 +10,11 @@ import { FaIcon } from '@/components/ui/fa-icon'
 import { MarkedText } from '@/components/ui/marked-text'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
-import { getServiceContent, pick } from '@/lib/content'
+import { getServiceBySlug } from '@/lib/cms'
 import { breadcrumbSchema, serviceSchema } from '@/lib/schema'
 import { serviceBySlug } from '@/lib/site-config'
 
-import { listIconBySlug, pictoBySlug } from './service.constants'
+import { listIconByName } from './service.constants'
 import { cleanSectionBody } from './service.utils'
 
 export async function ServiceView({ service }: { service: string }) {
@@ -23,18 +23,18 @@ export async function ServiceView({ service }: { service: string }) {
     const meta = serviceBySlug(service)
     if (!meta) notFound()
 
-    const c = getServiceContent(service)
-    const title = pick(c?.title, locale) || meta.title[locale]
-    const subtitle = pick(c?.subtitle, locale)
-    const intro = pick(c?.intro, locale)
+    const c = await getServiceBySlug(service, locale)
+    const title = c?.title || meta.title[locale]
+    const subtitle = c?.subtitle ?? ''
+    const intro = c?.intro ?? ''
     const introParagraphs = intro.split('\n\n').filter(Boolean)
-    const sections = (c?.sections ?? []).filter(s => s.body?.[locale])
-    const features = c?.features?.[locale] ?? []
-    const summary = pick(c?.summary, locale)
+    const sections = c?.sections ?? []
+    const features = c?.features ?? []
+    const summary = c?.summary ?? ''
 
     const isBt = service === 'bt-hizmetleri'
-    const picto = pictoBySlug[service]
-    const ListIcon = listIconBySlug[service]
+    const picto = c?.picto
+    const ListIcon = c?.listIcon ? listIconByName[c.listIcon] : undefined
     const bodyClass = isBt
         ? 'text-[15px] leading-[2] text-white/85 md:text-[17.6px]'
         : 'text-[15px] leading-[1.8] font-light text-white/90 md:text-[19px]'
@@ -88,11 +88,8 @@ export async function ServiceView({ service }: { service: string }) {
                 </div>
 
                 {sections.map((sec, i) => {
-                    const heading = pick(sec.heading, locale)
-                    const body = cleanSectionBody(
-                        pick(sec.body, locale),
-                        heading
-                    )
+                    const heading = sec.heading
+                    const body = cleanSectionBody(sec.body, heading)
                     const paragraphs = body.split('\n\n').filter(Boolean)
                     return (
                         <div key={i} className={isBt ? 'mt-[45px]' : 'mt-8'}>

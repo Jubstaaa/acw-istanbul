@@ -1,31 +1,33 @@
 import type { Locale } from '@/i18n/routing'
+import type { SiteSettings } from '@/lib/cms'
 import { absoluteUrl } from '@/lib/seo'
 import { siteConfig } from '@/lib/site-config'
 
 const LOGO = `${siteConfig.domain}/media/images/logo.png`
-const sameAs = Object.values(siteConfig.socials).filter(v =>
-    v.startsWith('http')
-)
+
+function socialSameAs(settings: SiteSettings) {
+    return Object.values(settings.socials).filter(v => v.startsWith('http'))
+}
 
 const ORG_ID = `${siteConfig.domain}/#organization`
 const WEBSITE_ID = `${siteConfig.domain}/#website`
 
-export function organizationSchema() {
+export function organizationSchema(settings: SiteSettings) {
     return {
         '@id': ORG_ID,
         '@type': 'Organization',
         'alternateName': siteConfig.name,
-        'email': siteConfig.contact.email,
+        'email': settings.contact.email,
         'foundingDate': String(siteConfig.foundedYear),
         'logo': { '@type': 'ImageObject', 'url': LOGO },
         'name': siteConfig.legalName,
-        sameAs,
-        'telephone': siteConfig.contact.phones[0],
+        'sameAs': socialSameAs(settings),
+        'telephone': settings.contact.phones[0],
         'url': siteConfig.domain,
     }
 }
 
-export function localBusinessSchema() {
+export function localBusinessSchema(settings: SiteSettings) {
     return {
         '@id': `${siteConfig.domain}/#localbusiness`,
         '@type': 'ProfessionalService',
@@ -34,13 +36,13 @@ export function localBusinessSchema() {
             'addressCountry': 'TR',
             'addressLocality': 'İstanbul',
             'addressRegion': 'İstanbul',
-            'streetAddress': siteConfig.contact.address,
+            'streetAddress': settings.contact.address,
         },
-        'email': siteConfig.contact.email,
+        'email': settings.contact.email,
         'geo': {
             '@type': 'GeoCoordinates',
-            'latitude': siteConfig.contact.mapLat,
-            'longitude': siteConfig.contact.mapLng,
+            'latitude': settings.contact.mapLat,
+            'longitude': settings.contact.mapLng,
         },
         'image': LOGO,
         'name': siteConfig.legalName,
@@ -57,8 +59,8 @@ export function localBusinessSchema() {
             'opens': '09:00',
         },
         'priceRange': '$$',
-        sameAs,
-        'telephone': siteConfig.contact.phones[0],
+        'sameAs': socialSameAs(settings),
+        'telephone': settings.contact.phones[0],
         'url': siteConfig.domain,
     }
 }
@@ -74,12 +76,12 @@ export function websiteSchema(locale: Locale) {
     }
 }
 
-export function siteGraph(locale: Locale) {
+export function siteGraph(locale: Locale, settings: SiteSettings) {
     return {
         '@context': 'https://schema.org',
         '@graph': [
-            organizationSchema(),
-            localBusinessSchema(),
+            organizationSchema(settings),
+            localBusinessSchema(settings),
             websiteSchema(locale),
         ],
     }
@@ -197,11 +199,11 @@ export function blogListSchema(
 
 interface TeamMember {
     name: string
-    photo: string
-    role: { en: string; tr: string }
+    photo: string | null
+    role: string
 }
 
-export function teamSchema(locale: Locale, members: TeamMember[]) {
+export function teamSchema(members: TeamMember[]) {
     return {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
@@ -209,8 +211,8 @@ export function teamSchema(locale: Locale, members: TeamMember[]) {
             '@type': 'ListItem',
             'item': {
                 '@type': 'Person',
-                'image': `${siteConfig.domain}${m.photo}`,
-                'jobTitle': m.role[locale],
+                ...(m.photo ? { image: `${siteConfig.domain}${m.photo}` } : {}),
+                'jobTitle': m.role,
                 'name': m.name,
                 'worksFor': { '@id': ORG_ID },
             },

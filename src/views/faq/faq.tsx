@@ -4,16 +4,14 @@ import { FaqAccordion } from '@/components/faq-accordion/faq-accordion'
 import { JsonLd } from '@/components/json-ld/json-ld'
 import { PageHero } from '@/components/page-hero/page-hero'
 import type { Locale } from '@/i18n/routing'
-import { content, pick } from '@/lib/content'
+import { getFaq } from '@/lib/cms'
 import { breadcrumbSchema, faqPageSchema } from '@/lib/schema'
 
 export async function FaqView() {
     const locale = (await getLocale()) as Locale
     const t = await getTranslations('faq')
 
-    const items = content.faq
-        .map(f => ({ a: pick(f.a, locale), q: pick(f.q, locale) }))
-        .filter(f => f.q && f.a)
+    const items = await getFaq(locale)
 
     return (
         <>

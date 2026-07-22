@@ -1,41 +1,49 @@
-import references from '@/content/references.json'
-import teamData from '@/content/team.json'
 import type { PostSearchResult } from '@/lib/blog'
+import {
+    getFaq,
+    getReferences,
+    getServices,
+    getSiteSettings,
+    getTeam,
+} from '@/lib/cms'
 import { content } from '@/lib/content'
 import { services, siteConfig } from '@/lib/site-config'
 
-interface TeamMember {
-    code: string
-    name: string
-    role: { en: string; tr: string }
-}
-
-let cache: string | null = null
-
 export async function getKnowledgeBase(): Promise<string> {
-    if (cache) return cache
+    const [teamDocs, cmsServices, faqItems, refs, settings] = await Promise.all(
+        [
+            getTeam('tr'),
+            getServices('tr'),
+            getFaq('tr'),
+            getReferences('tr'),
+            getSiteSettings(),
+        ]
+    )
 
-    const team = (teamData as TeamMember[])
-        .map(m => `- ${m.name} — ${m.role.tr} (${m.code})`)
+    const socialsText = Object.entries(settings.socials)
+        .filter(([, url]) => url)
+        .map(([platform, url]) => `${platform}: ${url}`)
+        .join(' | ')
+
+    const team = teamDocs
+        .map(m => `- ${m.name} — ${m.role} (${m.code})`)
         .join('\n')
 
+    const introBySlug = new Map(cmsServices.map(s => [s.slug, s.intro]))
     const serviceLines = services
         .map(s => {
-            const c = content.services.find(x => x.slug === s.slug)
-            const intro = (c?.intro?.tr || '')
+            const intro = (introBySlug.get(s.slug) || '')
                 .replace(/\s+/g, ' ')
                 .slice(0, 400)
             return `- ${s.title.tr} (URL: /${s.slug})${intro ? `: ${intro}` : ''}`
         })
         .join('\n')
 
-    const faq = content.faq
-        .map(f => `S: ${f.q.tr.replace(/^\s*\d+[.)]\s*/, '')}\nC: ${f.a.tr}`)
-        .join('\n\n')
+    const faq = faqItems.map(f => `S: ${f.q}\nC: ${f.a}`).join('\n\n')
 
-    const refs = references.map(r => r.name).join(', ')
+    const refsText = refs.map(r => r.name).join(', ')
 
-    cache = `
+    return `
 # ACW İSTANBUL REKLAM AJANSI — BİLGİ BANKASI
 
 ## Ajans
@@ -43,11 +51,11 @@ ${siteConfig.legalName}, ${siteConfig.foundedYear} yılında kurulmuş İstanbul
 Kreatif Direktör: ${siteConfig.creativeDirector}.
 
 ## İletişim
-Adres: ${siteConfig.contact.address}
-Telefon: ${siteConfig.contact.phones.join(' , ')}
-E-posta: ${siteConfig.contact.email}
+Adres: ${settings.contact.address}
+Telefon: ${settings.contact.phones.join(' , ')}
+E-posta: ${settings.contact.email}
 İletişim sayfası: /iletisim
-Sosyal medya: Instagram ${siteConfig.socials.instagram} | LinkedIn ${siteConfig.socials.linkedin} | Behance ${siteConfig.socials.behance} | Facebook ${siteConfig.socials.facebook} | Twitter ${siteConfig.socials.twitter} | YouTube ${siteConfig.socials.youtube} | Pinterest ${siteConfig.socials.pinterest}
+Sosyal medya: ${socialsText}
 
 ## Biz Kimiz
 ${content.home.whoWeAre.tr}
@@ -65,14 +73,12 @@ ${faq}
 ${team}
 
 ## Referanslar (bazı markalar)
-${refs}
+${refsText}
 
 ## Kariyer / İnsan Kaynakları
 Açık pozisyonlara başvuru: CV'yi acw@acwistanbul.com adresine gönderin veya /iletisim sayfasından ulaşın.
 Pozisyonlar: Web Yazılım, Grafiker, 3D Artist, Sosyal Medya Yönetimi, Metin Yazarı, Kreatif Direktör.
 `.trim()
-
-    return cache
 }
 
 export async function buildChatSystemPrompt(

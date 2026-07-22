@@ -66,11 +66,3 @@ export const whatWeDoLeadLines: number[][] = [
 export function whatWeDoIntroParagraphs(locale: Locale): string[] {
     return pick(content.home.whatWeDoIntro, locale).split('\n\n')
 }
-
-export function getServiceContent(slug: string) {
-    return content.services.find(s => s.slug === slug)
-}
-
-export function cleanFaqQuestion(q: string) {
-    return q.replace(/^\s*\d+[.)]\s*/, '').trim()
-}

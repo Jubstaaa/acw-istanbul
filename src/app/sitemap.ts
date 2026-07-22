@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 import { getAllPosts, getCategoriesWithCounts, getPostSlugs } from '@/lib/blog'
+import { getLandings } from '@/lib/cms'
 import { localizedPath } from '@/lib/seo'
 import { siteConfig } from '@/lib/site-config'
 import { services } from '@/lib/site-config'
@@ -21,16 +22,19 @@ function abs(locale: 'tr' | 'en', path: string) {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const [allPosts, cats, slugs] = await Promise.all([
+    const [allPosts, cats, slugs, landings] = await Promise.all([
         getAllPosts(),
         getCategoriesWithCounts(),
         getPostSlugs(),
+        getLandings('tr'),
     ])
     const postDates = new Map(allPosts.map(p => [p.slug, p.modified || p.date]))
+    const landingSlugs = new Set(landings.map(l => l.slug))
 
     const paths = [
         ...staticPaths,
         ...services.map(s => s.slug),
+        ...landings.map(l => l.slug),
         ...cats.map(c => `blog/kategori/${c.slug}`),
         ...slugs.map(slug => `blog/${slug}`),
     ]
@@ -42,9 +46,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
                 : null
         const isPost = slug !== null && postDates.has(slug)
         const isBlog = path === 'blog' || path.startsWith('blog/')
+        const isTrOnly = isBlog || landingSlugs.has(path)
         return {
             alternates: {
-                languages: isBlog
+                languages: isTrOnly
                     ? { tr: abs('tr', path) }
                     : { en: abs('en', path), tr: abs('tr', path) },
             },

@@ -49,6 +49,26 @@ function extract(zip, dest) {
     }
 }
 
+// A running Payload process holds payload-data/acw.db open, so it can't be
+// overwritten via FTP on Windows (550). New databases are uploaded out-of-band
+// as acw.db.new and swapped in here at boot — before Next/Payload opens the DB,
+// so the file is not yet locked. The old DB is kept as a timestamped backup.
+function swapPendingDb() {
+    const dir = path.join(root, 'payload-data')
+    const pending = path.join(dir, 'acw.db.new')
+    const live = path.join(dir, 'acw.db')
+    if (!fs.existsSync(pending)) return
+    try {
+        if (fs.existsSync(live)) {
+            fs.renameSync(live, path.join(dir, `acw.db.bak-${Date.now()}`))
+        }
+        fs.renameSync(pending, live)
+        console.log('swapped in acw.db.new')
+    } catch (err) {
+        console.error('db swap failed:', err)
+    }
+}
+
 // Old builds can't always be deleted while iisnode holds file locks, so
 // deletions are best-effort and retried on every deploy.
 function removeStaleBuilds(log) {
@@ -173,6 +193,11 @@ createServer((req, res) => {
     }
     handleNext(req, res)
 }).listen(process.env.PORT || 3000)
+
+// Swap in a pending DB upload before Payload opens the database (see above).
+try {
+    swapPendingDb()
+} catch {}
 
 // Best-effort cleanup on every boot: old builds and web-served iisnode logs
 // that the FTP user can't delete (owned by the app-pool identity that runs us).

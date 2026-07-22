@@ -4,7 +4,7 @@ import { FaqAccordion } from '@/components/faq-accordion/faq-accordion'
 import { JsonLd } from '@/components/json-ld/json-ld'
 import { TeamGrid } from '@/components/team-grid/team-grid'
 import type { Locale } from '@/i18n/routing'
-import { content, pick } from '@/lib/content'
+import { getFaq, getSiteSettings } from '@/lib/cms'
 import { videoSchema } from '@/lib/schema'
 
 import { Hero } from './hero'
@@ -17,9 +17,8 @@ export async function HomeView() {
     const locale = (await getLocale()) as Locale
     const t = await getTranslations('home')
 
-    const faqItems = content.faq
-        .map(f => ({ a: pick(f.a, locale), q: pick(f.q, locale) }))
-        .filter(f => f.q && f.a)
+    const faqItems = await getFaq(locale)
+    const settings = await getSiteSettings()
 
     return (
         <>
@@ -47,7 +46,7 @@ export async function HomeView() {
 
             <div className="flex flex-col">
                 <div className="order-1 md:order-1">
-                    <Hero />
+                    <Hero socials={settings.socials} />
                 </div>
 
                 <div className="order-2 md:order-4">

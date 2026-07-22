@@ -18,6 +18,7 @@ import { RouteVisible } from '@/components/route-visible/route-visible'
 import { SiteFooter } from '@/components/site-footer/site-footer'
 import { SiteHeader } from '@/components/site-header/site-header'
 import { type Locale, routing } from '@/i18n/routing'
+import { getSiteSettings } from '@/lib/cms'
 import { fontSans } from '@/lib/fonts'
 import { siteGraph } from '@/lib/schema'
 import { localizedAlternates } from '@/lib/seo'
@@ -91,6 +92,9 @@ export default async function LocaleLayout({
     if (!hasLocale(routing.locales, locale)) notFound()
     setRequestLocale(locale as Locale)
 
+    const settings = await getSiteSettings()
+    const waNumber = settings.contact.whatsapp.replace(/[^0-9]/g, '')
+
     return (
         <html
             className={fontSans.variable}
@@ -99,17 +103,17 @@ export default async function LocaleLayout({
             <body
                 suppressHydrationWarning
                 className="bg-paper text-ink-900 flex min-h-dvh flex-col">
-                <JsonLd data={siteGraph(locale as Locale)} />
+                <JsonLd data={siteGraph(locale as Locale, settings)} />
                 <NextIntlClientProvider>
                     <RouteVisible hidePrefixes={['/blog']}>
                         <SiteHeader />
                     </RouteVisible>
                     <main className="flex-1">{children}</main>
                     <RouteVisible hidePrefixes={['/blog']}>
-                        <SiteFooter />
+                        <SiteFooter settings={settings} />
                     </RouteVisible>
                     <RouteVisible hidePrefixes={['/blog']}>
-                        <FloatingActions />
+                        <FloatingActions waNumber={waNumber} />
                     </RouteVisible>
                     <ChatWidget />
                     <CareerModal />

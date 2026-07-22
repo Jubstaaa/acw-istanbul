@@ -4,11 +4,10 @@ import { getLocale, getTranslations } from 'next-intl/server'
 
 import { Reveal } from '@/components/ui/reveal'
 import type { Locale } from '@/i18n/routing'
-import { pick } from '@/lib/content'
+import { getTeam } from '@/lib/cms'
 import { findNav, mainNav } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
-import { team } from './team-grid.constants'
 import type { TeamGridProps } from './team-grid.types'
 
 export async function TeamGrid({
@@ -18,6 +17,7 @@ export async function TeamGrid({
 }: TeamGridProps) {
     const locale = (await getLocale()) as Locale
     const t = await getTranslations('team')
+    const team = await getTeam(locale)
     const heading = title ?? findNav(mainNav, '/ekip').label[locale]
     const codeLabel = t('codename')
     const cards = variant === 'cards'
@@ -106,7 +106,7 @@ export async function TeamGrid({
                                                 {m.name}
                                             </h3>
                                             <span className="text-brand mt-1 block text-sm font-bold uppercase">
-                                                {pick(m.role, locale)}
+                                                {m.role}
                                             </span>
                                         </div>
                                         {m.code && (
@@ -117,14 +117,14 @@ export async function TeamGrid({
                                             </p>
                                         )}
                                         <p className="mt-[15px] text-sm leading-[1.6] font-light text-white/80">
-                                            {pick(m.bio, locale)}
+                                            {m.bio}
                                         </p>
                                     </>
                                 ) : (
                                     <>
                                         <h3 className="mt-4 min-h-[48px] text-base leading-[26px]">
                                             <strong className="text-brand block font-bold">
-                                                {pick(m.role, locale)}
+                                                {m.role}
                                             </strong>
                                             <span className="block text-white">
                                                 {m.name}
@@ -136,7 +136,7 @@ export async function TeamGrid({
                                                     {codeLabel}: {m.code}
                                                 </strong>
                                             )}
-                                            {pick(m.bio, locale)}
+                                            {m.bio}
                                         </p>
                                     </>
                                 )}

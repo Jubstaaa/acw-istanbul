@@ -61,3 +61,6 @@ public/velite/
 deploy.zip
 .deploytoken
 server.env
+
+# session scratchpad (temp: db copies, backups)
+/scratchpad

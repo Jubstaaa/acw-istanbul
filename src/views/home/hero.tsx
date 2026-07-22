@@ -9,6 +9,7 @@ import { useLocale } from 'next-intl'
 
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import type { SiteSettings } from '@/lib/cms'
 import { heroQuotes, heroTitle } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
@@ -20,7 +21,7 @@ import {
     welcomeLinks,
 } from './hero.constants'
 
-export function Hero() {
+export function Hero({ socials }: { socials: SiteSettings['socials'] }) {
     const locale = useLocale() as Locale
     const [i, setI] = useState(0)
     const [showVideo, setShowVideo] = useState(false)
@@ -116,24 +117,35 @@ export function Hero() {
 
                 <div className="mt-3 grid grid-cols-4 items-center gap-4 px-[15px]">
                     <ul className="col-span-1 flex items-center gap-5">
-                        {bottomSocialLinks.map(({ href, key, src }) => (
-                            <li key={key}>
-                                <a
-                                    aria-label={key}
-                                    className="block"
-                                    href={href}
-                                    rel="noopener noreferrer nofollow"
-                                    target="_blank">
-                                    <Image
-                                        alt=""
-                                        className="hover:outline-brand transition-transform hover:scale-110 hover:outline hover:outline-offset-1"
-                                        height={20}
-                                        src={src}
-                                        width={20}
-                                    />
-                                </a>
-                            </li>
-                        ))}
+                        {bottomSocialLinks
+                            .filter(
+                                ({ key }) =>
+                                    socials[
+                                        key as keyof SiteSettings['socials']
+                                    ]
+                            )
+                            .map(({ key, src }) => (
+                                <li key={key}>
+                                    <a
+                                        aria-label={key}
+                                        className="block"
+                                        rel="noopener noreferrer nofollow"
+                                        target="_blank"
+                                        href={
+                                            socials[
+                                                key as keyof SiteSettings['socials']
+                                            ]
+                                        }>
+                                        <Image
+                                            alt=""
+                                            className="hover:outline-brand transition-transform hover:scale-110 hover:outline hover:outline-offset-1"
+                                            height={20}
+                                            src={src}
+                                            width={20}
+                                        />
+                                    </a>
+                                </li>
+                            ))}
                     </ul>
 
                     <ul className="col-span-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1">

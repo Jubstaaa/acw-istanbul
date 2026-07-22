@@ -4,13 +4,14 @@ import { getLocale, getTranslations } from 'next-intl/server'
 
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
-import { moreNav, presentationPdf, siteConfig } from '@/lib/site-config'
+import type { SiteSettings } from '@/lib/cms'
+import { moreNav, presentationPdf } from '@/lib/site-config'
 
 import { FooterNavRow } from './footer-nav-row'
 import { footerSocials } from './site-footer.constants'
 import type { FooterNavLink } from './site-footer.types'
 
-export async function SiteFooter() {
+export async function SiteFooter({ settings }: { settings: SiteSettings }) {
     const locale = (await getLocale()) as Locale
     const t = await getTranslations('footer')
     const tn = await getTranslations('nav')
@@ -65,27 +66,23 @@ export async function SiteFooter() {
                             &quot;{t('callUs')}&quot;
                         </h2>
                         <p className="mt-2 text-base leading-[26px]">
-                            <a
-                                className="text-brand hover:underline"
-                                href="tel:+902122160119">
-                                +90 (212) 216 0119
-                            </a>
-                            {' | '}
-                            <a
-                                className="text-brand hover:underline"
-                                href="tel:+905326453380">
-                                +90 532 645 33 80
-                            </a>
+                            {settings.contact.phones.map((phone, i) => (
+                                <span key={phone}>
+                                    {i > 0 && ' | '}
+                                    <a
+                                        className="text-brand hover:underline"
+                                        href={`tel:${phone.replace(/[^0-9+]/g, '')}`}>
+                                        {phone}
+                                    </a>
+                                </span>
+                            ))}
                             <br />
-                            Mecidiyeköy Mah. Şehit Ahmet Sk. İz Çınar Konakları
-                            No:12/14 Daire:1
-                            <br />
-                            Şişli - Mecidiyeköy/İstanbul
+                            {settings.contact.address}
                             <br />
                             <a
                                 className="text-brand hover:underline"
-                                href={`mailto:${siteConfig.contact.email}`}>
-                                {siteConfig.contact.email}
+                                href={`mailto:${settings.contact.email}`}>
+                                {settings.contact.email}
                             </a>
                         </p>
 
@@ -94,24 +91,35 @@ export async function SiteFooter() {
 
                     <div className="flex flex-col items-start lg:items-end lg:pt-[60px]">
                         <ul className="flex flex-wrap items-center gap-[15px]">
-                            {footerSocials.map(({ href, img, key }) => (
-                                <li key={key}>
-                                    <a
-                                        aria-label={key}
-                                        className="block transition-transform duration-200 hover:scale-125"
-                                        href={href}
-                                        rel="noopener noreferrer nofollow"
-                                        target="_blank">
-                                        <Image
-                                            alt=""
-                                            className="size-5"
-                                            height={20}
-                                            src={img}
-                                            width={20}
-                                        />
-                                    </a>
-                                </li>
-                            ))}
+                            {footerSocials
+                                .filter(
+                                    ({ key }) =>
+                                        settings.socials[
+                                            key as keyof SiteSettings['socials']
+                                        ]
+                                )
+                                .map(({ img, key }) => (
+                                    <li key={key}>
+                                        <a
+                                            aria-label={key}
+                                            className="block transition-transform duration-200 hover:scale-125"
+                                            rel="noopener noreferrer nofollow"
+                                            target="_blank"
+                                            href={
+                                                settings.socials[
+                                                    key as keyof SiteSettings['socials']
+                                                ]
+                                            }>
+                                            <Image
+                                                alt=""
+                                                className="size-5"
+                                                height={20}
+                                                src={img}
+                                                width={20}
+                                            />
+                                        </a>
+                                    </li>
+                                ))}
                         </ul>
                         <p className="mt-4 w-full text-right text-base">
                             &quot;{t('followUs')}&quot;
@@ -139,13 +147,15 @@ export async function SiteFooter() {
                 src="/assets/images/resim.webp"
                 width={1920}
             />
-            <iframe
-                className="block h-[450px] w-full border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                src={siteConfig.contact.mapEmbedUrl}
-                title="ACW İstanbul Reklam Ajansı Konum Haritası"
-            />
+            {settings.contact.mapEmbedUrl && (
+                <iframe
+                    className="block h-[450px] w-full border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    src={settings.contact.mapEmbedUrl}
+                    title="ACW İstanbul Reklam Ajansı Konum Haritası"
+                />
+            )}
         </footer>
     )
 }

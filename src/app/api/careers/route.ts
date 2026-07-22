@@ -6,8 +6,8 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 
 import { CareerEmail } from '@/emails/career-email'
+import { getSiteSettings } from '@/lib/cms'
 import { rateLimit, tooMany } from '@/lib/rate-limit'
-import { siteConfig } from '@/lib/site-config'
 
 const MAX_CV_BYTES = 8 * 1024 * 1024
 
@@ -58,7 +58,8 @@ export async function POST(request: Request) {
         }
     }
 
-    const to = process.env.FORM_TO_EMAIL || siteConfig.contact.email
+    const to =
+        process.env.FORM_TO_EMAIL || (await getSiteSettings()).contact.email
     const html = await render(
         CareerEmail({
             email,

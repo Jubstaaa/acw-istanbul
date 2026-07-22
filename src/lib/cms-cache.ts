@@ -1,0 +1,5 @@
+export const TEAM_TAG = 'team'
+export const REFERENCES_TAG = 'references'
+export const SERVICES_TAG = 'services'
+export const FAQ_TAG = 'faq'
+export const LANDINGS_TAG = 'landings'

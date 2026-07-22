@@ -9,11 +9,11 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useLocale } from 'next-intl'
 
-import { siteConfig } from '@/lib/site-config'
+interface FloatingActionsProps {
+    waNumber: string
+}
 
-const waNumber = siteConfig.contact.phones[1].replace(/[^0-9]/g, '')
-
-export function FloatingActions() {
+export function FloatingActions({ waNumber }: FloatingActionsProps) {
     const locale = useLocale()
     const [showTop, setShowTop] = useState(false)
 
@@ -75,18 +75,20 @@ export function FloatingActions() {
                 </span>
             </button>
 
-            <a
-                aria-label="WhatsApp"
-                className="animate-breathe fixed right-5 bottom-20 z-[1111] grid size-[60px] place-items-center rounded-full bg-[#25d366] shadow-[0_2px_5px_rgba(0,0,0,0.3)]"
-                href={`https://wa.me/${waNumber}`}
-                rel="noopener noreferrer"
-                target="_blank">
-                <FontAwesomeIcon
-                    aria-hidden="true"
-                    className="animate-beat size-6! text-white"
-                    icon={faWhatsapp}
-                />
-            </a>
+            {waNumber && (
+                <a
+                    aria-label="WhatsApp"
+                    className="animate-breathe fixed right-5 bottom-20 z-[1111] grid size-[60px] place-items-center rounded-full bg-[#25d366] shadow-[0_2px_5px_rgba(0,0,0,0.3)]"
+                    href={`https://wa.me/${waNumber}`}
+                    rel="noopener noreferrer"
+                    target="_blank">
+                    <FontAwesomeIcon
+                        aria-hidden="true"
+                        className="animate-beat size-6! text-white"
+                        icon={faWhatsapp}
+                    />
+                </a>
+            )}
         </>
     )
 }

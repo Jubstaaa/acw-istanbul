@@ -1,17 +1,27 @@
 import type { Metadata } from 'next'
 
+import { notFound } from 'next/navigation'
+
 import { setRequestLocale } from 'next-intl/server'
 
 import { type Locale, routing } from '@/i18n/routing'
-import { getServiceContent, pick } from '@/lib/content'
-import { localizedAlternates, localizedPath } from '@/lib/seo'
+import { getLandingBySlug, getLandings, getServiceBySlug } from '@/lib/cms'
+import { blogAlternates, localizedAlternates, localizedPath } from '@/lib/seo'
 import { serviceBySlug, services } from '@/lib/site-config'
+import { LandingView } from '@/views/landing/landing'
 import { ServiceView } from '@/views/service/service'
 
-export function generateStaticParams() {
-    return routing.locales.flatMap(locale =>
-        services.map(s => ({ locale, service: s.slug }))
-    )
+export async function generateStaticParams() {
+    const landings = await getLandings(routing.defaultLocale)
+    return [
+        ...routing.locales.flatMap(locale =>
+            services.map(s => ({ locale, service: s.slug }))
+        ),
+        ...landings.map(l => ({
+            locale: routing.defaultLocale,
+            service: l.slug,
+        })),
+    ]
 }
 
 export async function generateMetadata({
@@ -20,25 +30,48 @@ export async function generateMetadata({
     params: Promise<{ locale: string; service: string }>
 }): Promise<Metadata> {
     const { locale, service } = await params
-    const meta = serviceBySlug(service)
-    const c = getServiceContent(service)
-    if (!meta) return {}
     const l = locale as Locale
-    const title = pick(c?.title, l) || meta.title[l]
-    const description = (pick(c?.subtitle, l) || pick(c?.intro, l))
+
+    const meta = serviceBySlug(service)
+    if (meta) {
+        const c = await getServiceBySlug(service, l)
+        const title = c?.title || meta.title[l]
+        const description = (c?.subtitle || c?.intro || '')
+            .replace(/\s+/g, ' ')
+            .slice(0, 155)
+        return {
+            alternates: localizedAlternates(l, `/${service}`),
+            description,
+            openGraph: {
+                description,
+                locale: l === 'en' ? 'en_US' : 'tr_TR',
+                siteName: 'ACW İstanbul',
+                title,
+                url: localizedPath(l, `/${service}`),
+            },
+            title,
+        }
+    }
+
+    if (l !== routing.defaultLocale) return {}
+
+    const landing = await getLandingBySlug(service, l)
+    if (!landing) return {}
+    const description = (landing.seoDescription || landing.intro || '')
         .replace(/\s+/g, ' ')
         .slice(0, 155)
+    const title = landing.seoTitle || landing.heroTitle
     return {
-        alternates: localizedAlternates(l, `/${service}`),
+        alternates: blogAlternates(`/${service}`),
         description,
         openGraph: {
             description,
-            locale: l === 'en' ? 'en_US' : 'tr_TR',
+            locale: 'tr_TR',
             siteName: 'ACW İstanbul',
             title,
             url: localizedPath(l, `/${service}`),
         },
-        title,
+        title: { absolute: title },
     }
 }
 
@@ -50,5 +83,7 @@ export default async function ServicePage({
     const { locale, service } = await params
     setRequestLocale(locale as Locale)
 
-    return <ServiceView service={service} />
+    if (serviceBySlug(service)) return <ServiceView service={service} />
+    if (locale !== routing.defaultLocale) notFound()
+    return <LandingView slug={service} />
 }

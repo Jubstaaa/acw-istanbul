@@ -5,14 +5,15 @@ import { getLocale } from 'next-intl/server'
 import { LeadParagraphs } from '@/components/ui/lead-paragraphs'
 import { PanelBrand } from '@/components/ui/panel-brand'
 import { Reveal } from '@/components/ui/reveal'
-import references from '@/content/references.json'
 import type { Locale } from '@/i18n/routing'
+import { getReferences } from '@/lib/cms'
 import { findNav, mainNav } from '@/lib/site-config'
 
 import { INTRO, INTRO_LEAD_LINES } from './reference-marquee.constants'
 
 export async function ReferenceMarquee() {
     const locale = (await getLocale()) as Locale
+    const references = await getReferences(locale)
     const title = findNav(mainNav, '/referanslar').label[locale]
 
     return (
@@ -37,18 +38,20 @@ export async function ReferenceMarquee() {
                         <Reveal key={logo.name} delay={(i % 12) * 0.02} y={12}>
                             <a
                                 className="group block aspect-square rounded-[5px] border border-transparent bg-white p-1 transition-colors duration-300 hover:border-[#da251c] md:rounded-[18px] md:p-2.5"
-                                href={logo.href}
+                                href={logo.href ?? undefined}
                                 rel="noopener noreferrer nofollow"
                                 target="_blank"
                                 title={logo.name}>
                                 <div className="relative h-full w-full">
-                                    <Image
-                                        fill
-                                        alt={logo.name}
-                                        className="object-contain grayscale transition-all duration-300 group-hover:grayscale-0"
-                                        sizes="(max-width: 768px) 30vw, 130px"
-                                        src={logo.src}
-                                    />
+                                    {logo.src && (
+                                        <Image
+                                            fill
+                                            alt={logo.name}
+                                            className="object-contain grayscale transition-all duration-300 group-hover:grayscale-0"
+                                            sizes="(max-width: 768px) 30vw, 130px"
+                                            src={logo.src}
+                                        />
+                                    )}
                                 </div>
                             </a>
                         </Reveal>
