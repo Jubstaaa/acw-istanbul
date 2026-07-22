@@ -7,7 +7,7 @@ import { content, pickList } from '@/lib/content'
 import { localizedAlternates } from '@/lib/seo'
 import { AboutView } from '@/views/about/about'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 export async function generateMetadata({
     params,

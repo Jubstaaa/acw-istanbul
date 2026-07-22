@@ -3,7 +3,7 @@ import { Feed } from 'feed'
 import { getAllPosts } from '@/lib/blog'
 import { siteConfig } from '@/lib/site-config'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 export async function GET() {
     const posts = await getAllPosts()

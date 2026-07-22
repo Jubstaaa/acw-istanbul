@@ -6,7 +6,7 @@ import type { Locale } from '@/i18n/routing'
 import { localizedAlternates } from '@/lib/seo'
 import { FaqView } from '@/views/faq/faq'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 export async function generateMetadata({
     params,

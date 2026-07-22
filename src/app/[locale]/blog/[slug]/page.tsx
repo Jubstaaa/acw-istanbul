@@ -24,7 +24,7 @@ import { blogAlternates, localizedPath, metaDescription } from '@/lib/seo'
 import { siteConfig } from '@/lib/site-config'
 import { formatDate } from '@/lib/utils'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 export async function generateMetadata({
     params,

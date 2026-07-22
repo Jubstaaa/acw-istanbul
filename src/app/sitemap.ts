@@ -6,7 +6,7 @@ import { localizedPath } from '@/lib/seo'
 import { siteConfig } from '@/lib/site-config'
 import { services } from '@/lib/site-config'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 const staticPaths = [
     '',

@@ -11,7 +11,7 @@ import { serviceBySlug } from '@/lib/site-config'
 import { LandingView } from '@/views/landing/landing'
 import { ServiceView } from '@/views/service/service'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 export async function generateMetadata({
     params,
