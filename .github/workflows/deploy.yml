@@ -2,38 +2,49 @@ name: deploy
 on:
     push:
         branches: [main]
+    workflow_dispatch:
 concurrency:
     group: deploy-main
     cancel-in-progress: true
+env:
+    IMAGE: ghcr.io/jubstaaa/acw-istanbul
 jobs:
     build-deploy:
         runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            packages: write
         steps:
             - uses: actions/checkout@v4
-            - uses: digitalocean/action-doctl@v2
+            - name: Log in to GHCR
+              uses: docker/login-action@v3
               with:
-                  token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
-            - name: Registry login
-              run: doctl registry login --expiry-seconds 1800
+                  registry: ghcr.io
+                  username: ${{ github.actor }}
+                  password: ${{ secrets.GITHUB_TOKEN }}
             - name: Build image
               run: |
                   docker build \
                     --build-arg NEXT_PUBLIC_SITE_URL="${{ secrets.NEXT_PUBLIC_SITE_URL }}" \
                     --build-arg PAYLOAD_SECRET=build-time-throwaway-0000000000000000 \
-                    -t registry.digitalocean.com/${{ secrets.DO_REGISTRY }}/acw-app:${{ github.sha }} \
-                    -t registry.digitalocean.com/${{ secrets.DO_REGISTRY }}/acw-app:latest .
+                    -t "$IMAGE:${{ github.sha }}" \
+                    -t "$IMAGE:latest" .
             - name: Push image
-              run: docker push -a registry.digitalocean.com/${{ secrets.DO_REGISTRY }}/acw-app
+              run: docker push -a "$IMAGE"
             - name: Deploy on droplet
               uses: appleboy/ssh-action@v1
+              env:
+                  GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  GHCR_USER: ${{ github.actor }}
               with:
                   host: ${{ secrets.DROPLET_HOST }}
                   username: ${{ secrets.DROPLET_USER }}
                   key: ${{ secrets.DROPLET_SSH_KEY }}
                   script_stop: true
+                  envs: GHCR_TOKEN,GHCR_USER
                   script: |
                       set -e
-                      echo "${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}" | docker login registry.digitalocean.com -u "${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}" --password-stdin
+                      echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
                       cd /opt/acw
                       docker compose pull
                       docker compose up -d
