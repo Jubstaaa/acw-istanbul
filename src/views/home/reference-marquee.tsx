@@ -35,7 +35,11 @@ export async function ReferenceMarquee() {
 
                 <ul className="mt-[35px] grid grid-cols-6 gap-1.5 md:ml-[100px] md:w-[85%] md:grid-cols-3 md:grid-cols-6 md:gap-5">
                     {references.map((logo, i) => (
-                        <Reveal key={logo.name} delay={(i % 12) * 0.02} y={12}>
+                        <Reveal
+                            key={logo.name}
+                            as="li"
+                            delay={(i % 12) * 0.02}
+                            y={12}>
                             <a
                                 className="group block aspect-square rounded-[5px] border border-transparent bg-white p-1 transition-colors duration-300 hover:border-[#da251c] md:rounded-[18px] md:p-2.5"
                                 href={logo.href ?? undefined}
