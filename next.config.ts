@@ -23,7 +23,7 @@ const csp = [
     // Google Ads posts conversions and remarketing hits to google.com/ccm and
     // /rmkt plus ad.doubleclick.net — without these the Ads tag loads but
     // reports nothing.
-    "connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://ad.doubleclick.net https://googleads.g.doubleclick.net https://www.google.com https://www.googleadservices.com https://www.googletagmanager.com https://*.clarity.ms https://mc.yandex.ru https://mc.yandex.com https://connect.facebook.net https://www.facebook.com",
+    "connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://ad.doubleclick.net https://googleads.g.doubleclick.net https://www.google.com https://www.googleadservices.com https://www.googletagmanager.com https://*.clarity.ms https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.com https://connect.facebook.net https://www.facebook.com",
     "frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com",
     "media-src 'self'",
     "worker-src 'self' blob:",
