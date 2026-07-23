@@ -17,9 +17,9 @@ export const closeLabel = { en: 'Close menu', tr: 'Menüyü kapat' }
 
 export const slideLinks: SlideLink[] = [
     homeLink,
-    findNav(allNav, '/ekip'),
     findNav(allNav, '/hakkimizda'),
     findNav(allNav, '/neler-yapiyoruz'),
+    findNav(allNav, '/ekip'),
     findNav(allNav, '/referanslar'),
     findNav(allNav, '/iletisim'),
     { ...presentationPdf, bold: true, external: true },

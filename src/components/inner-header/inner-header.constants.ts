@@ -70,10 +70,12 @@ export const bizKimizItems: InnerNavLink[] = [
 export const mobileTopLinks: NavItem[] = [
     homeLink,
     { href: '/hakkimizda', label: bizKimizToggle },
-    ekipNav,
 ]
 
+// Ekip sits below the "Neler Yapıyoruz" block, which the mobile menu renders
+// between the two lists.
 export const mobileBottomLinks: InnerNavLink[] = [
+    ekipNav,
     referanslarNav,
     { ...presentationPdf, external: true },
     insanKaynaklariNav,
