@@ -87,7 +87,7 @@ export async function HomeView() {
                     className="bg-dots order-9 h-[281px] md:order-9"
                 />
 
-                <div className="order-10 md:order-10 fqe">
+                <div className="order-10 md:order-10">
                     <FaqAccordion items={faqItems} variant="panel" />
                 </div>
 
