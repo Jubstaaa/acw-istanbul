@@ -56,6 +56,24 @@ function detectLocale(text: string): 'tr' | 'en' {
     return 'tr'
 }
 
+// The widget is the only legitimate caller and browsers always send Origin on a
+// fetch POST, so anything else (another site embedding the endpoint, or a bare
+// script) is rejected before it can spend inference budget.
+export function sameOrigin(req: Request): boolean {
+    const origin = req.headers.get('origin')
+    if (!origin) return false
+    const allowed = [process.env.NEXT_PUBLIC_SITE_URL, 'http://localhost:3000']
+        .filter(Boolean)
+        .map(url => {
+            try {
+                return new URL(url as string).origin
+            } catch {
+                return ''
+            }
+        })
+    return allowed.includes(origin)
+}
+
 export function isInjectionAttempt(question: string): boolean {
     const normalized = normalize(question)
     return INJECTION_PATTERNS.some(pattern => pattern.test(normalized))

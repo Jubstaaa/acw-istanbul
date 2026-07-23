@@ -21,6 +21,7 @@ import {
 import { cn } from '@/lib/utils'
 
 import { copy as t } from './chat-widget.constants'
+import { useChatSuggestions } from './chat-widget.hooks'
 
 function MarkdownMessage({
     policy,
@@ -86,13 +87,15 @@ export function ChatWidget({
     const scrollRef = useRef<HTMLDivElement>(null)
 
     const busy = status === 'submitted' || status === 'streaming'
+    const followUps = useChatSuggestions(messages, busy, locale)
+    const chips = messages.length === 0 ? t.suggestions[locale] : followUps
 
     useEffect(() => {
         scrollRef.current?.scrollTo({
             behavior: 'smooth',
             top: scrollRef.current.scrollHeight,
         })
-    }, [messages, open])
+    }, [messages, chips, open])
 
     const submit = (text: string) => {
         const value = text.trim()
@@ -105,7 +108,7 @@ export function ChatWidget({
         <>
             <button
                 aria-label={t.title[locale]}
-                className="bg-brand text-ink-900 hover:bg-brand-600 fixed right-5 bottom-[152px] z-40 grid size-14 place-items-center rounded-full shadow-lg transition-transform hover:scale-105"
+                className="bg-brand text-ink-900 hover:bg-brand-600 fixed right-5 bottom-[152px] z-[1200] grid size-14 place-items-center rounded-full shadow-lg transition-transform hover:scale-105"
                 onClick={() => setOpen(v => !v)}>
                 {open ? (
                     <X className="size-6" />
@@ -118,7 +121,7 @@ export function ChatWidget({
                 {open && (
                     <motion.div
                         animate={{ opacity: 1, scale: 1, y: 0 }}
-                        className="border-ink-900/10 fixed right-5 bottom-[224px] z-40 flex h-[min(70vh,34rem)] w-[min(92vw,24rem)] flex-col overflow-hidden rounded-2xl border bg-white shadow-2xl"
+                        className="border-ink-900/10 fixed right-5 bottom-[224px] z-[1200] flex h-[min(70vh,34rem)] w-[min(92vw,24rem)] flex-col overflow-hidden rounded-2xl border bg-white shadow-2xl"
                         exit={{ opacity: 0, scale: 0.96, y: 20 }}
                         initial={{ opacity: 0, scale: 0.96, y: 20 }}
                         transition={{
@@ -188,9 +191,9 @@ export function ChatWidget({
                                 </Bubble>
                             )}
 
-                            {messages.length === 0 && (
+                            {chips.length > 0 && (
                                 <div className="flex flex-wrap gap-2 pt-2">
-                                    {t.suggestions[locale].map(s => (
+                                    {chips.map(s => (
                                         <button
                                             key={s}
                                             className="border-ink-900/15 text-ink-700 hover:border-ink-900 hover:bg-paper rounded-full border px-3 py-1.5 text-xs transition-colors"
