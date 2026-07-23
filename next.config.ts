@@ -54,6 +54,20 @@ const nextConfig: NextConfig = {
     async redirects() {
         return [
             { source: '/index.php', destination: '/', permanent: true },
+            // The old site had ~53 orphan /portfolio/<slug> case-study pages —
+            // indexed by Google but linked from nowhere. Until they are back as
+            // real content, funnel them to the references page so the indexed
+            // URLs consolidate there instead of 404ing.
+            {
+                source: '/portfolio/:slug*',
+                destination: '/referanslar',
+                permanent: true,
+            },
+            {
+                source: '/en/portfolio/:slug*',
+                destination: '/en/referanslar',
+                permanent: true,
+            },
             // Blog is Turkish-only; funnel any EN blog URL to the single canonical TR page.
             { source: '/en/blog', destination: '/blog', permanent: true },
             {
