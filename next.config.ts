@@ -14,11 +14,16 @@ const csp = [
     "object-src 'none'",
     "frame-ancestors 'self'",
     "form-action 'self'",
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://mc.yandex.ru https://connect.facebook.net https://www.google.com https://www.gstatic.com https://www.googleadservices.com https://googleads.g.doubleclick.net",
+    // *.clarity.ms, not just www: the tag bootstraps from scripts.clarity.ms.
+    // Yandex loads tag.js from mc.yandex.ru but then hands off to mc.yandex.com.
+    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com https://www.googletagmanager.com https://www.google-analytics.com https://*.clarity.ms https://mc.yandex.ru https://mc.yandex.com https://connect.facebook.net https://www.google.com https://www.gstatic.com https://www.googleadservices.com https://googleads.g.doubleclick.net",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data:",
-    "connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.googletagmanager.com https://*.clarity.ms https://mc.yandex.ru https://connect.facebook.net https://www.facebook.com",
+    // Google Ads posts conversions and remarketing hits to google.com/ccm and
+    // /rmkt plus ad.doubleclick.net — without these the Ads tag loads but
+    // reports nothing.
+    "connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://ad.doubleclick.net https://googleads.g.doubleclick.net https://www.google.com https://www.googleadservices.com https://www.googletagmanager.com https://*.clarity.ms https://mc.yandex.ru https://mc.yandex.com https://connect.facebook.net https://www.facebook.com",
     "frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com",
     "media-src 'self'",
     "worker-src 'self' blob:",
