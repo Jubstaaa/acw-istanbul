@@ -8,6 +8,7 @@ import Script from 'next/script'
 
 interface TurnstileOptions {
     'action': string
+    'appearance': string
     'callback': (_token: string) => void
     'error-callback': () => void
     'expired-callback': () => void
@@ -43,6 +44,9 @@ export function Turnstile({
             clearInterval(timer)
             api.render(ref.current, {
                 'action': 'turnstile-spin-v2',
+                // Stay invisible unless Cloudflare actually needs interaction,
+                // so the widget never takes layout space in normal use.
+                'appearance': 'interaction-only',
                 'callback': token => verify.current(token),
                 'error-callback': () => verify.current(null),
                 'expired-callback': () => verify.current(null),
