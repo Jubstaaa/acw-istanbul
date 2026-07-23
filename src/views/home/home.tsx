@@ -44,57 +44,47 @@ export async function HomeView() {
                 <source src="/media/video/istanbul.mp4" type="video/mp4" />
             </video>
 
+            {/* Source order is the display order on every breakpoint — the
+                order-* overrides are gone so mobile and desktop stay identical. */}
             <div className="flex flex-col">
-                <div className="order-1 md:order-1">
+                <div>
                     <Hero
                         mapUrl={settings.contact.mapUrl}
                         socials={settings.socials}
                     />
                 </div>
 
-                <div className="order-2 md:order-4">
+                <div>
                     <Philosophy />
                 </div>
 
-                <div className="order-3 md:order-3">
+                <div>
                     <PhilosophyQuote />
                 </div>
 
-                <div className="order-4 md:order-6">
+                <div>
                     <ServicesGrid />
                 </div>
 
-                <div
-                    aria-hidden="true"
-                    className="bg-dots order-5 h-[281px] md:order-5"
-                />
+                <div aria-hidden="true" className="bg-dots h-[281px]" />
 
-                <div className="order-6 md:order-2">
+                <div>
                     <TeamGrid subtitle={t('teamSubtitle')} />
                 </div>
 
-                <div
-                    aria-hidden="true"
-                    className="bg-dots order-7 h-[281px] md:order-7"
-                />
+                <div aria-hidden="true" className="bg-dots h-[281px]" />
 
-                <div className="order-8 md:order-8">
+                <div>
                     <ReferenceMarquee />
                 </div>
 
-                <div
-                    aria-hidden="true"
-                    className="bg-dots order-9 h-[281px] md:order-9"
-                />
+                <div aria-hidden="true" className="bg-dots h-[281px]" />
 
-                <div className="order-10 md:order-10">
+                <div>
                     <FaqAccordion items={faqItems} variant="panel" />
                 </div>
 
-                <div
-                    aria-hidden="true"
-                    className="bg-dots order-11 h-[281px] md:order-11"
-                />
+                <div aria-hidden="true" className="bg-dots h-[281px]" />
             </div>
         </>
     )
