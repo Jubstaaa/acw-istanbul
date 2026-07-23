@@ -15,9 +15,17 @@
 
 (app) {
 	log
+	# Don't advertise the stack: these only help someone matching the origin
+	# against known CVEs.
+	header {
+		-Server
+		-Via
+		-X-Powered-By
+	}
 	reverse_proxy 127.0.0.1:3000 {
 		header_up X-Forwarded-For {remote_host}
 		header_up X-Real-IP {remote_host}
+		header_down -X-Powered-By
 	}
 }
 

@@ -26,6 +26,7 @@ const csp = [
 ].join('; ')
 
 const nextConfig: NextConfig = {
+    poweredByHeader: false,
     // Hardening headers on every app-served route. Kept in-app so they apply
     // regardless of the reverse proxy in front. HSTS is only honoured over
     // HTTPS, so it is inert on the http→https redirect hop.
