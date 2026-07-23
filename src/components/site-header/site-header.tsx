@@ -100,7 +100,7 @@ export function SiteHeader({ socials }: { socials: SiteSettings['socials'] }) {
                 aria-expanded={open}
                 aria-label={open ? closeLabel[locale] : menuLabel[locale]}
                 className={cn(
-                    'fixed top-4 right-4 z-[90] h-8 w-[33px] opacity-100 transition-opacity duration-300 md:top-[50px] md:right-5',
+                    'fixed top-4 right-4 z-[1320] h-8 w-[33px] opacity-100 transition-opacity duration-300 md:top-[50px] md:right-5',
                     !(scrolled || open) && 'md:pointer-events-none md:opacity-0'
                 )}
                 onClick={() => setOpen(v => !v)}>
@@ -133,7 +133,7 @@ export function SiteHeader({ socials }: { socials: SiteSettings['socials'] }) {
                     <motion.button
                         animate={{ opacity: 1 }}
                         aria-label={closeLabel[locale]}
-                        className="fixed inset-0 z-[70] cursor-default"
+                        className="fixed inset-0 z-[1300] cursor-default"
                         exit={{ opacity: 0 }}
                         initial={{ opacity: 0 }}
                         onClick={() => setOpen(false)}
@@ -146,7 +146,7 @@ export function SiteHeader({ socials }: { socials: SiteSettings['socials'] }) {
                     <motion.nav
                         animate={{ x: 0 }}
                         aria-label={menuLabel[locale]}
-                        className="bg-ink-900 fixed inset-y-0 right-0 z-[80] flex w-[260px] flex-col gap-1 overflow-y-auto px-[50px] pt-[70px] pb-[50px]"
+                        className="bg-ink-900 fixed inset-y-0 right-0 z-[1310] flex w-[260px] flex-col gap-1 overflow-y-auto px-[50px] pt-[70px] pb-[50px]"
                         exit={{ x: '100%' }}
                         id="acw-slide-menu"
                         initial={{ x: '100%' }}
