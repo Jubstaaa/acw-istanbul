@@ -1,0 +1,33 @@
+name: close-test-site
+# One-off maintenance job. Uses the old Plesk FTP secrets to first inspect, then
+# retire the test.acwistanbul.com deployment. MODE=list only inspects (safe,
+# read-only); MODE=kill replaces the app entry points so it stops serving and
+# returns 410 Gone + noindex. Delete this file once the test site is gone.
+on:
+    workflow_dispatch:
+        inputs:
+            mode:
+                description: 'list (read-only recon) or kill (retire the site)'
+                required: true
+                default: 'list'
+                type: choice
+                options:
+                    - list
+                    - kill
+
+jobs:
+    close-test:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Inspect FTP root (read-only)
+              if: ${{ inputs.mode == 'list' }}
+              env:
+                  F: ${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}
+                  H: ${{ secrets.FTP_SERVER }}
+              run: |
+                  echo "== FTP root =="
+                  curl -sS -u "$F" "ftp://$H/" || true
+                  echo "== httpdocs/ (test site docroot) =="
+                  curl -sS -u "$F" "ftp://$H/httpdocs/" || true
+                  echo "== httpdocs/.next/ (exists = iisnode app present) =="
+                  curl -sS -u "$F" "ftp://$H/httpdocs/.next/" | head -30 || true
