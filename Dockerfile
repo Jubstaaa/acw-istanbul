@@ -18,7 +18,12 @@ ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 ENV PAYLOAD_SECRET=$PAYLOAD_SECRET
 ENV DATABASE_URI=file:./payload-data/acw.db
 # Public analytics IDs — inlined into the client bundle at build (not secrets).
-ENV NEXT_PUBLIC_GTM_ID=GTM-5BFN4GL
+# Changing these here is the only thing that works: the runtime .env on the
+# droplet cannot override an inlined NEXT_PUBLIC_* value.
+# GTM is intentionally empty: the GTM-5BFN4GL container has no tags defined
+# ("tags":[]), so it cost 109KB and ~215ms of main-thread time for nothing.
+# Put the ID back once tags are actually configured in the GTM console.
+ENV NEXT_PUBLIC_GTM_ID=
 ENV NEXT_PUBLIC_GA_ID=G-VY8MFMRP5D
 ENV NEXT_PUBLIC_GOOGLE_ADS_ID=AW-934639695
 ENV NEXT_PUBLIC_CLARITY_ID=jint5slwej
