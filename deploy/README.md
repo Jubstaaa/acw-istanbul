@@ -18,7 +18,7 @@ echo '/swapfile none swap sw 0 0' >> /etc/fstab
 ## 2. Directories
 
 ```bash
-mkdir -p /opt/acw/data/payload-data /opt/acw/data/media /opt/acw/certs
+mkdir -p /opt/acw/data/payload-data /opt/acw/data/media
 ```
 
 `data/` is bind-mounted so the SQLite DB and uploaded media survive container recreation.
@@ -31,16 +31,15 @@ From the repo into `/opt/acw/`:
 - `Caddyfile`
 - `deploy/.env.example` → `/opt/acw/.env` (fill in real secrets, never commit)
 
-## 4. Cloudflare Origin Certificate
+## 4. Firewall
 
-The image is served over HTTPS to Cloudflare (SSL mode **Full (strict)**). In Cloudflare → SSL/TLS → Origin Server → **Create Certificate**, then save the two PEM blocks on the droplet:
+There is no CDN in front of the droplet, so Caddy needs 80 and 443 open to the world — port 80 is not optional, Let's Encrypt validates over it (HTTP-01) and Caddy renews automatically.
 
+```bash
+ufw allow OpenSSH && ufw allow 80/tcp && ufw allow 443/tcp && ufw enable
 ```
-/opt/acw/certs/origin.pem   (certificate)
-/opt/acw/certs/origin.key   (private key)   chmod 600
-```
 
-`Caddyfile` references these; it also restricts the origin to Cloudflare IP ranges (nobody can bypass CF by hitting the droplet IP).
+The app itself is published on `127.0.0.1:3000` only, so it is never reachable except through Caddy.
 
 ## 5. Seed existing data (one-time)
 
@@ -62,11 +61,27 @@ docker compose pull
 docker compose up -d
 ```
 
-## 7. Cloudflare DNS
+## 7. DNS
 
-- DNS → A record `@` → droplet IP, **Proxied (orange)**
-- SSL/TLS → **Full (strict)**
-- Turn DNSSEC off during the nameserver migration; re-enable via Cloudflare afterwards.
+Nameservers stay where they are (`ns1/ns2.medyaportakal.com`); only the records change. Canonical host is **www.acwistanbul.com** — Caddy 301s the apex to it.
+
+| Type | Name | Value |
+| --- | --- | --- |
+| A | `@` | `178.128.204.198` |
+| CNAME | `www` | `acwistanbul.com` |
+
+The `www` CNAME already exists, so in practice only the apex A record has to be repointed. Do this **before** the first `docker compose up`, otherwise Caddy cannot get a certificate and will retry until DNS resolves.
+
+Verify after propagation:
+
+```bash
+dig +short acwistanbul.com A      # 178.128.204.198
+curl -sI https://www.acwistanbul.com | head -1
+```
+
+## 8. Turnstile
+
+The bot challenge is a Cloudflare product but does not require the domain to be on Cloudflare DNS. In the Turnstile dashboard, the widget's **allowed hostnames** must list `acwistanbul.com` and `www.acwistanbul.com`, otherwise the challenge fails in production and every form/chat submission is rejected.
 
 ## GitHub secrets (for the deploy workflow)
 

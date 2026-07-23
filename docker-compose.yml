@@ -1,8 +1,8 @@
 # Runtime stack on the droplet (/opt/acw). Caddy runs on the host network so it
-# sees the real client IP (Cloudflare's) for the CF-only allow-list in Caddyfile;
-# the app is published only on localhost and Caddy proxies to it. The image is
-# pulled from GHCR by the deploy workflow. Origin TLS cert lives in ./certs
-# (Cloudflare Origin Certificate, NOT committed — see deploy/README.md).
+# sees the real client IP (nothing proxies in front of us) and can answer the
+# Let's Encrypt HTTP-01 challenge on port 80; the app is published only on
+# localhost and Caddy proxies to it. The image is pulled from GHCR by the deploy
+# workflow. Issued certificates live in the caddy_data volume.
 services:
     app:
         image: ghcr.io/jubstaaa/acw-istanbul:latest
@@ -19,7 +19,6 @@ services:
         network_mode: host
         volumes:
             - ./Caddyfile:/etc/caddy/Caddyfile:ro
-            - ./certs:/certs:ro
             - caddy_data:/data
             - caddy_config:/config
         depends_on:

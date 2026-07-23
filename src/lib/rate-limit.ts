@@ -6,14 +6,15 @@ interface Bucket {
 const store = new Map<string, Bucket>()
 
 export function clientIp(req: Request): string {
-    // Behind Cloudflare the origin only accepts CF traffic, so CF-Connecting-IP
-    // is the real client IP and cannot be spoofed (CF overwrites any client
-    // value). Prefer it; fall back to forwarded headers for local dev.
-    const cf = req.headers.get('cf-connecting-ip')
-    if (cf) return cf.trim()
+    // Only Caddy can reach the app (it is published on 127.0.0.1 alone) and it
+    // overwrites both headers with the real socket IP, so these cannot be
+    // forged by the visitor. Never trust CF-Connecting-IP here — no Cloudflare
+    // proxy sits in front, so it would be pure attacker-controlled input.
+    const real = req.headers.get('x-real-ip')
+    if (real) return real.trim()
     const fwd = req.headers.get('x-forwarded-for')
     if (fwd) return fwd.split(',')[0].trim()
-    return req.headers.get('x-real-ip') ?? 'unknown'
+    return 'unknown'
 }
 
 export interface RateResult {
