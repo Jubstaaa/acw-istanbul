@@ -32,17 +32,27 @@ ENV NEXT_PUBLIC_FACEBOOK_PIXEL_ID=419110207626437
 ENV NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAAD7iv0YVe7UOXg0b
 RUN bun run build
 
-FROM base AS runner
+# Runner on Node (glibc slim) — the leanest production path for a long-running
+# Next server. `output: 'standalone'` traces only the files the server needs, so
+# node_modules is not shipped whole; this is what drops idle RSS to ~a tenth of
+# `bun run start`. node:22-slim (Debian/glibc) matches the Bun-debian build base,
+# so native modules like sharp keep their ABI.
+FROM node:22-slim AS runner
+WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
-COPY --from=build /app/node_modules ./node_modules
-COPY --from=build /app/.next ./.next
+
+RUN groupadd --system --gid 1001 nodejs \
+    && useradd --system --uid 1001 --gid nodejs nextjs
+
 COPY --from=build /app/public ./public
-COPY --from=build /app/src ./src
-COPY --from=build /app/messages ./messages
-COPY --from=build /app/package.json ./package.json
-COPY --from=build /app/next.config.ts ./next.config.ts
-COPY --from=build /app/postcss.config.mjs ./postcss.config.mjs
-COPY --from=build /app/tsconfig.json ./tsconfig.json
+COPY --from=build --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=build --chown=nextjs:nodejs /app/.next/static ./.next/static
+
+RUN mkdir -p /app/payload-data /app/media \
+    && chown -R nextjs:nodejs /app/payload-data /app/media
+
+USER nextjs
 EXPOSE 3000
-CMD ["bun", "run", "start"]
+
+CMD ["node", "server.js"]

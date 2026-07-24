@@ -1,28 +1,15 @@
-# Runtime stack on the droplet (/opt/acw). Caddy runs on the host network so it
-# sees the real client IP (nothing proxies in front of us) and can answer the
-# Let's Encrypt HTTP-01 challenge on port 80; the app is published only on
-# localhost and Caddy proxies to it. The image is pulled from GHCR by the deploy
-# workflow. Issued certificates live in the caddy_data volume.
+# Runtime stack on the droplet (/opt/acw). The app is published only on
+# localhost:3000; a shared Caddy in /opt/proxy terminates TLS and reverse-proxies
+# to it (so this droplet can also host other apps behind the same 80/443). The
+# image is pulled from GHCR by the deploy workflow.
 services:
     app:
         image: ghcr.io/jubstaaa/acw-istanbul:latest
         restart: unless-stopped
         env_file: .env
+        mem_limit: 512m
         ports:
             - '127.0.0.1:3000:3000'
         volumes:
             - ./data/payload-data:/app/payload-data
             - ./data/media:/app/media
-    caddy:
-        image: caddy:2
-        restart: unless-stopped
-        network_mode: host
-        volumes:
-            - ./Caddyfile:/etc/caddy/Caddyfile:ro
-            - caddy_data:/data
-            - caddy_config:/config
-        depends_on:
-            - app
-volumes:
-    caddy_data:
-    caddy_config:
