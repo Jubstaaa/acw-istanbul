@@ -31,6 +31,7 @@ const csp = [
 ].join('; ')
 
 const nextConfig: NextConfig = {
+    output: 'standalone',
     poweredByHeader: false,
     // Hardening headers on every app-served route. Kept in-app so they apply
     // regardless of the reverse proxy in front. HSTS is only honoured over
