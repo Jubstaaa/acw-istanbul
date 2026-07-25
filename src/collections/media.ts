@@ -14,5 +14,13 @@ export const Media: CollectionConfig = {
         singular: 'Medya',
     },
     slug: 'media',
-    upload: true,
+    upload: {
+        formatOptions: { format: 'webp', options: { quality: 78 } },
+        resizeOptions: {
+            fit: 'inside',
+            height: 2000,
+            width: 2000,
+            withoutEnlargement: true,
+        },
+    },
 }
