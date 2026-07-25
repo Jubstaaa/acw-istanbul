@@ -64,3 +64,7 @@ server.env
 
 # session scratchpad (temp: db copies, backups)
 /scratchpad
+
+# agent workflow artifacts — briefs, review diffs, logs. These belong outside
+# the repo; ignored so they can never be committed by accident.
+/.superpowers
