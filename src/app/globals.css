@@ -110,11 +110,12 @@
 
 @layer utilities {
     .bg-dots {
-        background-image: url('/assets/images/dots.png');
+        background-image: url('https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/dots.webp');
     }
 
     .divider-line {
-        background: url('/assets/images/hr-yellow.png') left bottom no-repeat;
+        background: url('https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/hr-yellow.webp')
+            left bottom no-repeat;
         background-size: 100% 4px;
     }
 

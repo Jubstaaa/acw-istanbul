@@ -169,7 +169,7 @@ export const moreNav: NavItem[] = [
 ]
 
 export const presentationPdf = {
-    href: '/acw-sunum.pdf',
+    href: 'https://acw.fra1.cdn.digitaloceanspaces.com/static/acw-sunum.pdf',
     label: { en: 'Presentation', tr: 'Sunum Kataloğu' },
 }
 

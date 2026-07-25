@@ -179,7 +179,7 @@ export default async function PostPage({
                                     alt="ACW İstanbul"
                                     className="size-[50px] rounded-full object-cover"
                                     height={50}
-                                    src="/assets/images/blog-author.jpg"
+                                    src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/blog-author.webp"
                                     width={50}
                                 />
                                 <div>

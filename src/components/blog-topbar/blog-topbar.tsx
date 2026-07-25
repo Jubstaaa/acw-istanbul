@@ -25,7 +25,7 @@ export async function BlogTopbar() {
                         alt="ACW İstanbul"
                         className="h-10 w-auto md:h-12"
                         height={56}
-                        src="/assets/images/cropped-logo-transparent-1.png"
+                        src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/cropped-logo-transparent-1.webp"
                         width={168}
                     />
                 </Link>

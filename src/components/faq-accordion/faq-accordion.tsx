@@ -22,7 +22,7 @@ export function FaqAccordion({ items, variant = 'light' }: FaqAccordionProps) {
 
     if (variant === 'standalone') {
         return (
-            <section className="panel bg-black bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-fixed bg-center py-16 text-white md:py-[80px]">
+            <section className="panel bg-black bg-[url('https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/bg-neler-yapiyoruz.webp')] bg-fixed bg-center py-16 text-white md:py-[80px]">
                 <div className="bg-ink-950/85 pointer-events-none absolute inset-0" />
                 <div className="relative mx-auto w-full max-w-[1320px] px-4 md:px-3">
                     <Reveal className="border-brand mb-10 border-l-4 pl-5 md:mb-[50px] md:border-l-[10px] md:pl-[25px]">
@@ -214,7 +214,7 @@ export function FaqAccordion({ items, variant = 'light' }: FaqAccordionProps) {
 
     return (
         <section
-            className="relative bg-black bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-cover bg-fixed bg-left bg-no-repeat py-16 text-white md:py-24"
+            className="relative bg-black bg-[url('https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/bg-neler-yapiyoruz.webp')] bg-cover bg-fixed bg-left bg-no-repeat py-16 text-white md:py-24"
             id="sss">
             <PanelBrand />
             <div className="relative z-10 w-auto max-w-[calc(100vw-2rem)] px-4 pt-[100px] md:ml-[clamp(1rem,10.5vw,150px)] md:w-[min(950px,calc(100vw-7rem))] md:max-w-none md:px-0">

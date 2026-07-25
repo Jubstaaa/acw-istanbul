@@ -41,7 +41,7 @@ export function FloatingActions({ waNumber }: FloatingActionsProps) {
                             alt=""
                             className="h-auto w-10 drop-shadow-[0_2px_5px_rgba(0,0,0,0.3)]"
                             height={53}
-                            src="/assets/images/arrow3.png"
+                            src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/arrow3.webp"
                             width={40}
                         />
                     </motion.button>

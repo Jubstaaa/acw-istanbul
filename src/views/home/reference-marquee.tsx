@@ -18,7 +18,7 @@ export async function ReferenceMarquee() {
 
     return (
         <section
-            className="relative bg-black bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-cover bg-left bg-no-repeat py-16 text-white md:py-24"
+            className="relative bg-black bg-[url('https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/bg-neler-yapiyoruz.webp')] bg-cover bg-left bg-no-repeat py-16 text-white md:py-24"
             id="referanslar">
             <PanelBrand />
             <div className="relative z-10 w-auto max-w-[calc(100vw-2rem)] px-4 pt-[120px] md:ml-[clamp(1rem,10.5vw,150px)] md:w-[min(1000px,calc(100vw-7rem))] md:max-w-none md:px-0">
