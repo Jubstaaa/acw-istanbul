@@ -16,7 +16,11 @@ export function mediaPath(
 ): string | null {
     const url = cover && typeof cover === 'object' ? cover.url : null
     if (!url) return null
-    return url.replace(/^https?:\/\/[^/]+/, '')
+    // Payload prefixes its own file route with serverURL — strip that so the URL
+    // works whichever hostname served the page. With the S3 adapter on, url is
+    // an absolute Spaces CDN URL instead, and must be left intact.
+    const samePath = url.replace(/^https?:\/\/[^/]+/, '')
+    return samePath.startsWith('/api/') ? samePath : url
 }
 
 export function toMeta(doc: PostDoc): PostMeta {
