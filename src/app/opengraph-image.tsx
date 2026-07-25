@@ -1,17 +1,13 @@
-import { readFile } from 'node:fs/promises'
-import { join } from 'node:path'
-
 import { ImageResponse } from 'next/og'
+
+import { fetchOgLogo, OG_LOGO_URL } from '@/lib/og-logo'
 
 export const alt = 'ACW İstanbul Reklam Ajansı'
 export const size = { height: 630, width: 1200 }
 export const contentType = 'image/png'
 
 export default async function OpengraphImage() {
-    const logo = await readFile(
-        join(process.cwd(), 'public/media/images/logo.png')
-    )
-    const logoSrc = `data:image/png;base64,${logo.toString('base64')}`
+    const logoSrc = await fetchOgLogo(OG_LOGO_URL)
 
     return new ImageResponse(
         <div
