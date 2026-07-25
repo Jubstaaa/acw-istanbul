@@ -1,16 +1,12 @@
-import { readFile } from 'node:fs/promises'
-import { join } from 'node:path'
-
 import { ImageResponse } from 'next/og'
+
+import { fetchOgLogo, OG_LOGO_URL } from '@/lib/og-logo'
 
 export const size = { height: 180, width: 180 }
 export const contentType = 'image/png'
 
 export default async function AppleIcon() {
-    const logo = await readFile(
-        join(process.cwd(), 'public/media/images/logo.png')
-    )
-    const src = `data:image/png;base64,${logo.toString('base64')}`
+    const src = await fetchOgLogo(OG_LOGO_URL)
     return new ImageResponse(
         <div
             style={{
