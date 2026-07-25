@@ -13,7 +13,6 @@ services:
             - '127.0.0.1:3000:3000'
         volumes:
             - /opt/acw/data/payload-data:/app/payload-data
-            - /opt/acw/data/media:/app/media
             # Persist Next's optimized-image cache so it survives redeploys
             # (otherwise every deploy resets it and images go cold again).
             - /opt/acw/cache/images:/app/.next/cache/images
