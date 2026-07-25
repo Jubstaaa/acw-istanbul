@@ -4,6 +4,10 @@ import { withPayload } from '@payloadcms/next/withPayload'
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 
+// Kept in sync with S3_BUCKET/S3_REGION in src/payload.config.ts, which this
+// file cannot import (evaluated before the tsconfig path aliases exist).
+const CDN_BASE = 'https://acw.fra1.cdn.digitaloceanspaces.com'
+
 // Defense-in-depth against XSS: unknown script hosts, framing and form hijacking
 // are blocked. 'unsafe-inline'/'unsafe-eval' stay because GTM and the analytics
 // tags inject inline scripts; the allow-list is still what limits the blast
@@ -93,6 +97,40 @@ const nextConfig: NextConfig = {
                 source: '/en/blog/:path*',
                 destination: '/blog/:path*',
                 permanent: true,
+            },
+            // Everything below now lives in the Spaces bucket. Until recently
+            // /api/media/file/<name> was the real public URL of every upload —
+            // it is what Google has indexed — and it now returns 500 rather
+            // than 404, because the S3 adapter deliberately installs no static
+            // handler when access control is disabled. That is the worst answer
+            // to give a crawler, so map the old URLs onto the CDN instead.
+            //
+            // The re-encode to webp kept every basename and changed only the
+            // extension, so one rule per old extension recovers all of them.
+            // (Spelled out rather than a single regex alternation: Next rejects
+            // the unnamed groups that would need — it fails the build, loudly.)
+            ...['png', 'jpg', 'jpeg', 'webp'].map(ext => ({
+                destination: `${CDN_BASE}/media/:name.webp`,
+                permanent: true as const,
+                source: `/api/media/file/:name.${ext}`,
+            })),
+            // Name-preserved moves: the presentation PDF is linked from the nav
+            // so it is plausibly bookmarked; the video and audio were referenced
+            // from the markup and JSON-LD.
+            {
+                destination: `${CDN_BASE}/static/acw-sunum.pdf`,
+                permanent: true,
+                source: '/acw-sunum.pdf',
+            },
+            {
+                destination: `${CDN_BASE}/static/media/acwistanbul.mp3`,
+                permanent: true,
+                source: '/media/acwistanbul.mp3',
+            },
+            {
+                destination: `${CDN_BASE}/static/media/video/:path*`,
+                permanent: true,
+                source: '/media/video/:path*',
             },
         ]
     },
