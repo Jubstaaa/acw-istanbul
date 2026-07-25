@@ -62,7 +62,10 @@ export function Hero({ mapUrl, socials }: HeroProps) {
                     playsInline
                     className="pointer-events-none absolute inset-0 h-full w-full object-cover"
                     preload="none">
-                    <source src="/media/video/istanbul.mp4" type="video/mp4" />
+                    <source
+                        src="https://acw.fra1.cdn.digitaloceanspaces.com/static/media/video/istanbul.mp4"
+                        type="video/mp4"
+                    />
                 </video>
             )}
             <div className="bg-dots pointer-events-none absolute inset-0" />
@@ -186,7 +189,7 @@ export function Hero({ mapUrl, socials }: HeroProps) {
                                     alt=""
                                     className="hover:outline-brand transition-transform hover:scale-110 hover:outline hover:outline-offset-1"
                                     height={20}
-                                    src="/assets/images/location.png"
+                                    src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/location.webp"
                                     width={20}
                                 />
                             </a>

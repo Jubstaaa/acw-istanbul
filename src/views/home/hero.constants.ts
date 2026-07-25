@@ -10,7 +10,8 @@ import type { NavItem } from '@/lib/site-config'
 
 import type { HeroBottomLink } from './hero.types'
 
-export const HERO_POSTER = '/media/video/istanbul-reklam-ajanslari.webp'
+export const HERO_POSTER =
+    'https://acw.fra1.cdn.digitaloceanspaces.com/static/media/video/istanbul-reklam-ajanslari.webp'
 
 export const welcomeLinks: NavItem[] = [
     homeLink,

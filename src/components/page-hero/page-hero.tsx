@@ -28,9 +28,12 @@ export async function PageHero({
                 muted
                 playsInline
                 className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-                poster="/media/video/istanbul-reklam-ajanslari.webp"
+                poster="https://acw.fra1.cdn.digitaloceanspaces.com/static/media/video/istanbul-reklam-ajanslari.webp"
                 preload="none">
-                <source src="/media/video/istanbul.mp4" type="video/mp4" />
+                <source
+                    src="https://acw.fra1.cdn.digitaloceanspaces.com/static/media/video/istanbul.mp4"
+                    type="video/mp4"
+                />
             </video>
             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(45deg,rgba(16,20,23,0.9)_30%,rgba(26,30,34,0.6)_100%)]" />
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-[#222]" />

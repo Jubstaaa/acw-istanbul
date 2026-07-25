@@ -57,7 +57,7 @@ export function InnerNavDesktop({
         whatWeDoItems.some(item => isActive(item.href))
 
     return (
-        <nav className="h-18 bg-[rgba(16,20,23,0.48)] bg-[url('/assets/images/hr-yellow.png')] bg-bottom bg-no-repeat backdrop-blur-[5px]">
+        <nav className="h-18 bg-[rgba(16,20,23,0.48)] bg-[url('https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/hr-yellow.webp')] bg-bottom bg-no-repeat backdrop-blur-[5px]">
             <div className="container flex h-full items-center justify-between gap-4">
                 <Link
                     aria-label={homeLink.label[locale]}
@@ -68,7 +68,7 @@ export function InnerNavDesktop({
                         alt="ACW İstanbul"
                         className="h-8 w-auto md:h-10"
                         height={40}
-                        src="/assets/images/logo-transparent.png"
+                        src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/logo-transparent.webp"
                         width={140}
                     />
                     <span className="hidden h-7 w-px bg-white/20 md:block" />

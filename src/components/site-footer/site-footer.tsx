@@ -38,7 +38,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
 
     return (
         <footer
-            className="bg-black bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] bg-cover bg-top pt-[50px] text-[#ccc]"
+            className="bg-black bg-[url('https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/bg-neler-yapiyoruz.webp')] bg-cover bg-top pt-[50px] text-[#ccc]"
             id="iletisim">
             <div className="container">
                 <div className="flex items-end">
@@ -46,7 +46,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
                         alt="ACW İstanbul"
                         className="h-auto w-[168px] shrink-0"
                         height={56}
-                        src="/assets/images/logo-transparent.png"
+                        src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/logo-transparent.webp"
                         width={168}
                     />
                     <Image
@@ -54,7 +54,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
                         aria-hidden="true"
                         className="ml-[15px] h-[60px] w-auto shrink-0"
                         height={119}
-                        src="/assets/images/logo-seperaator.png"
+                        src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/logo-seperaator.webp"
                         width={106}
                     />
                 </div>
@@ -134,7 +134,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
                 alt="ACW İstanbul Reklam Ajansı"
                 className="mt-[50px] h-auto w-full"
                 height={500}
-                src="/assets/images/resim.webp"
+                src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/resim.webp"
                 width={1920}
             />
             {settings.contact.mapEmbedUrl && (

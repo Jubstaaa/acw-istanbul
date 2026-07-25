@@ -8,7 +8,7 @@ export function PanelBrand() {
                 aria-hidden="true"
                 className="pointer-events-none absolute top-[50px] left-[15px] z-[5] h-auto w-[168px] md:top-[57px] md:left-[250px]"
                 height={56}
-                src="/assets/images/logo-transparent.png"
+                src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/logo-transparent.webp"
                 width={168}
             />
             <Image
@@ -16,7 +16,7 @@ export function PanelBrand() {
                 aria-hidden="true"
                 className="pointer-events-none absolute top-0 left-[65%] z-[5] h-auto w-[106px] md:left-[500px]"
                 height={119}
-                src="/assets/images/logo-seperaator.png"
+                src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/logo-seperaator.webp"
                 width={106}
             />
         </>

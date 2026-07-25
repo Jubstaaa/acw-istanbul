@@ -25,7 +25,9 @@ const csp = [
     // reports nothing.
     "connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://ad.doubleclick.net https://googleads.g.doubleclick.net https://www.google.com https://www.googleadservices.com https://www.googletagmanager.com https://*.clarity.ms https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.com https://connect.facebook.net https://www.facebook.com",
     "frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com",
-    "media-src 'self'",
+    // The hero video and the ambience track come from the Spaces CDN, not the
+    // app origin — without this host they are blocked outright.
+    "media-src 'self' https://acw.fra1.cdn.digitaloceanspaces.com",
     "worker-src 'self' blob:",
     'upgrade-insecure-requests',
 ].join('; ')
@@ -33,6 +35,17 @@ const csp = [
 const nextConfig: NextConfig = {
     output: 'standalone',
     poweredByHeader: false,
+    images: {
+        // Payload media and the public assets are absolute Spaces CDN URLs now,
+        // so next/image needs the host allow-listed. Keep in sync with
+        // S3_BUCKET/S3_REGION in src/payload.config.ts.
+        remotePatterns: [
+            {
+                protocol: 'https',
+                hostname: 'acw.fra1.cdn.digitaloceanspaces.com',
+            },
+        ],
+    },
     // Hardening headers on every app-served route. Kept in-app so they apply
     // regardless of the reverse proxy in front. HSTS is only honoured over
     // HTTPS, so it is inert on the http→https redirect hop.

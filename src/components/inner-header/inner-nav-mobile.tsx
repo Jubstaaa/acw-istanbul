@@ -81,7 +81,7 @@ export function InnerNavMobile({
                                     alt="ACW İstanbul"
                                     className="h-8 w-auto"
                                     height={40}
-                                    src="/assets/images/logo-transparent.png"
+                                    src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/logo-transparent.webp"
                                     width={140}
                                 />
                             </Link>

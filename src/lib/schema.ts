@@ -3,7 +3,8 @@ import type { SiteSettings } from '@/lib/cms'
 import { absoluteUrl } from '@/lib/seo'
 import { siteConfig } from '@/lib/site-config'
 
-const LOGO = `${siteConfig.domain}/media/images/logo.png`
+const LOGO =
+    'https://acw.fra1.cdn.digitaloceanspaces.com/static/media/images/logo.webp'
 
 function socialSameAs(settings: SiteSettings) {
     return settings.socials

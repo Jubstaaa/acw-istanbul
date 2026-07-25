@@ -43,7 +43,7 @@ export async function ContactView() {
         <>
             <PageHero title={t('title')} />
 
-            <section className="panel relative bg-black bg-[url('/assets/images/bg-neler-yapiyoruz.jpg')] py-16 text-white md:py-24">
+            <section className="panel relative bg-black bg-[url('https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/bg-neler-yapiyoruz.webp')] py-16 text-white md:py-24">
                 <div className="bg-ink-950/80 pointer-events-none absolute inset-0" />
 
                 <div className="relative container grid gap-8 lg:grid-cols-[1fr_2fr] lg:items-start">

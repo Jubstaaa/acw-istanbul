@@ -24,10 +24,12 @@ export async function HomeView() {
         <>
             <JsonLd
                 data={videoSchema({
-                    contentUrl: '/media/video/istanbul.mp4',
+                    contentUrl:
+                        'https://acw.fra1.cdn.digitaloceanspaces.com/static/media/video/istanbul.mp4',
                     description: t('videoDescription'),
                     name: 'ACW İstanbul — Creative Workshop',
-                    thumbnail: '/media/video/istanbul-reklam-ajanslari.webp',
+                    thumbnail:
+                        'https://acw.fra1.cdn.digitaloceanspaces.com/static/media/video/istanbul-reklam-ajanslari.webp',
                     uploadDate: '2023-01-01T00:00:00+03:00',
                 })}
             />
@@ -39,9 +41,12 @@ export async function HomeView() {
                 playsInline
                 aria-hidden="true"
                 className="pointer-events-none fixed inset-0 -z-10 h-full w-full object-cover"
-                poster="/media/video/istanbul-reklam-ajanslari.webp"
+                poster="https://acw.fra1.cdn.digitaloceanspaces.com/static/media/video/istanbul-reklam-ajanslari.webp"
                 preload="none">
-                <source src="/media/video/istanbul.mp4" type="video/mp4" />
+                <source
+                    src="https://acw.fra1.cdn.digitaloceanspaces.com/static/media/video/istanbul.mp4"
+                    type="video/mp4"
+                />
             </video>
 
             {/* Source order is the display order on every breakpoint — the

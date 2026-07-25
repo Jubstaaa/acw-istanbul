@@ -13,7 +13,9 @@ let sharedAudio: HTMLAudioElement | null = null
 function getAudio() {
     if (typeof window === 'undefined') return null
     if (!sharedAudio) {
-        sharedAudio = new Audio('/media/acwistanbul.mp3')
+        sharedAudio = new Audio(
+            'https://acw.fra1.cdn.digitaloceanspaces.com/static/media/acwistanbul.mp3'
+        )
         sharedAudio.loop = true
         sharedAudio.volume = 0.5
         sharedAudio.preload = 'none'
