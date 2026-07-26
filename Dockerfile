@@ -17,9 +17,7 @@ ENV NODE_ENV=production
 # NEXT_PUBLIC_* are inlined at build. SSG prerenders against the real acw.db
 # copied into the build context (CI fetches it from the droplet beforehand).
 ARG NEXT_PUBLIC_SITE_URL
-ARG PAYLOAD_SECRET
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
-ENV PAYLOAD_SECRET=$PAYLOAD_SECRET
 ENV DATABASE_URI=file:./payload-data/acw.db
 # Public analytics IDs — inlined into the client bundle at build (not secrets).
 # GTM is intentionally empty: the GTM-5BFN4GL container has no tags defined.
@@ -30,7 +28,18 @@ ENV NEXT_PUBLIC_CLARITY_ID=jint5slwej
 ENV NEXT_PUBLIC_YANDEX_METRICA_ID=50424679
 ENV NEXT_PUBLIC_FACEBOOK_PIXEL_ID=419110207626437
 ENV NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAAD7iv0YVe7UOXg0b
-RUN bun run build
+# PAYLOAD_SECRET arrives as a BuildKit secret rather than ARG/ENV. Payload needs
+# it to initialise while SSG prerenders against the real database, but an ARG is
+# recorded in image history and an ENV is baked into image metadata, readable by
+# anyone who can pull the image — for a Payload secret that means forging admin
+# sessions. A secret mount exists only for the lifetime of this RUN and lands in
+# no layer, which is also what silences Docker's SecretsUsedInArgOrEnv warning.
+#
+# It stays out of the final image either way: this is the build stage and only
+# the runner stage below is pushed. At runtime the value comes from
+# /opt/acw/.env on the droplet.
+RUN --mount=type=secret,id=payload_secret \
+    PAYLOAD_SECRET="$(cat /run/secrets/payload_secret)" bun run build
 
 # ─── runner ──────────────────────────────────────────────────────────────
 # Node (alpine/musl) running Next's standalone server — same base as webgooh, so

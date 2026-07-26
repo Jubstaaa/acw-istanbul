@@ -54,7 +54,12 @@ jobs:
                   cache-to: type=gha,mode=max
                   build-args: |
                       NEXT_PUBLIC_SITE_URL=${{ secrets.NEXT_PUBLIC_SITE_URL }}
-                      PAYLOAD_SECRET=${{ secrets.PAYLOAD_SECRET }}
+                  # Not a build-arg: build args are recorded in image history, and
+                  # this one would also reach the GitHub Actions layer cache that
+                  # cache-to exports. A secret mount is scoped to the single RUN
+                  # that reads it. See the matching --mount in the Dockerfile.
+                  secrets: |
+                      payload_secret=${{ secrets.PAYLOAD_SECRET }}
 
     deploy:
         needs: build
