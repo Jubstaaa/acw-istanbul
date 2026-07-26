@@ -9,6 +9,14 @@ services:
         restart: unless-stopped
         mem_limit: 512m
         env_file: .env
+        # Portainer access control, applied on every recreate. Setting this from
+        # the Portainer UI instead would tie the permission to the container ID
+        # and lose it on the next deploy. Team names come from PORTAINER_TEAMS in
+        # .env (compose interpolates at parse time) to keep them out of git.
+        # Manage it here only — Portainer ignores label updates once a resource
+        # control exists for a container (portainer#6635).
+        labels:
+            io.portainer.accesscontrol.teams: ${PORTAINER_TEAMS}
         ports:
             - '127.0.0.1:3000:3000'
         volumes:
