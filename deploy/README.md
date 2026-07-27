@@ -65,9 +65,9 @@ docker compose up -d
 
 Nameservers stay where they are (`ns1/ns2.medyaportakal.com`); only the records change. Canonical host is **www.acwistanbul.com** — Caddy 301s the apex to it.
 
-| Type | Name | Value |
-| --- | --- | --- |
-| A | `@` | `178.128.204.198` |
+| Type  | Name  | Value             |
+| ----- | ----- | ----------------- |
+| A     | `@`   | `178.128.204.198` |
 | CNAME | `www` | `acwistanbul.com` |
 
 The `www` CNAME already exists, so in practice only the apex A record has to be repointed. Do this **before** the first `docker compose up`, otherwise Caddy cannot get a certificate and will retry until DNS resolves.
