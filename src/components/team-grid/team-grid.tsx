@@ -28,7 +28,7 @@ export async function TeamGrid({
             className={cn(
                 'text-white',
                 cards
-                    ? "test relative bg-[#0d1012] bg-[url('https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/bg-neler-yapiyoruz.webp')] bg-cover bg-fixed bg-center py-16 md:pt-[80px] md:pb-[120px]"
+                    ? "testt relative bg-[#0d1012] bg-[url('https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/bg-neler-yapiyoruz.webp')] bg-cover bg-fixed bg-center py-16 md:pt-[80px] md:pb-[120px]"
                     : 'bg-ink-900 py-16 md:py-20'
             )}>
             {cards && (
