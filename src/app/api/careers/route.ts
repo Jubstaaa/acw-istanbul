@@ -6,11 +6,15 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 
 import { CareerEmail } from '@/emails/career-email'
+import {
+    careerServerSchema,
+    isAcceptedCv,
+    MAX_CV_BYTES,
+    safeCvFileName,
+} from '@/lib/career-schema'
 import { getSiteSettings } from '@/lib/cms'
 import { clientIp, rateLimit, tooMany } from '@/lib/rate-limit'
 import { verifyTurnstile } from '@/lib/turnstile'
-
-const MAX_CV_BYTES = 8 * 1024 * 1024
 
 export async function POST(request: Request) {
     const limit = rateLimit(request, 'careers', 3, 300)
@@ -34,18 +38,22 @@ export async function POST(request: Request) {
         )
     }
 
-    const name = String(form.get('ad') ?? '').trim()
-    const email = String(form.get('email') ?? '').trim()
-    const phone = String(form.get('telefon') ?? '').trim()
-    const position = String(form.get('pozisyon') ?? '').trim()
-    const cv = form.get('cv')
+    const parsed = careerServerSchema.safeParse({
+        ad: String(form.get('ad') ?? '').trim(),
+        email: String(form.get('email') ?? '').trim(),
+        pozisyon: String(form.get('pozisyon') ?? '').trim(),
+        telefon: String(form.get('telefon') ?? '').trim(),
+    })
 
-    if (!name || !email || !phone || !position) {
+    if (!parsed.success) {
         return NextResponse.json(
             { error: 'validation', ok: false },
             { status: 422 }
         )
     }
+
+    const { ad: name, email, pozisyon: position, telefon: phone } = parsed.data
+    const cv = form.get('cv')
 
     let attachment: {
         content: string
@@ -59,11 +67,17 @@ export async function POST(request: Request) {
                 { status: 413 }
             )
         }
+        if (!isAcceptedCv(cv)) {
+            return NextResponse.json(
+                { error: 'unsupported_file_type', ok: false },
+                { status: 415 }
+            )
+        }
         const buffer = Buffer.from(await cv.arrayBuffer())
         attachment = {
             content: buffer.toString('base64'),
             encoding: 'base64',
-            filename: cv.name,
+            filename: safeCvFileName(cv.name),
         }
     }
 
