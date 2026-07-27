@@ -100,7 +100,13 @@ export function SiteHeader({ socials }: { socials: SiteSettings['socials'] }) {
                 aria-expanded={open}
                 aria-label={open ? closeLabel[locale] : menuLabel[locale]}
                 className={cn(
-                    'fixed top-4 right-4 z-[1320] h-8 w-[33px] opacity-100 transition-opacity duration-300 md:top-[50px] md:right-5',
+                    'fixed top-4 right-4 h-8 w-[33px] opacity-100 transition-opacity duration-300 md:top-[50px] md:right-5',
+                    // The toggle only has to outrank the drawer while the drawer
+                    // is on screen. Parked under the chat panel otherwise: that
+                    // panel is 70vh tall and reaches this corner on a short
+                    // phone viewport, where the icon used to sit on top of the
+                    // conversation.
+                    open ? 'z-[1320]' : 'z-[1150]',
                     !(scrolled || open) && 'md:pointer-events-none md:opacity-0'
                 )}
                 onClick={() => setOpen(v => !v)}>
