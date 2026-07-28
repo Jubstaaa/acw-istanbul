@@ -13,13 +13,9 @@ import {
     safeCvFileName,
 } from '@/lib/career-schema'
 import { getSiteSettings } from '@/lib/cms'
-import { clientIp, rateLimit, tooMany } from '@/lib/rate-limit'
-import { verifyTurnstile } from '@/lib/turnstile'
+import { clientIp, verifyTurnstile } from '@/lib/turnstile'
 
 export async function POST(request: Request) {
-    const limit = rateLimit(request, 'careers', 3, 300)
-    if (!limit.ok) return tooMany(limit.retryAfter)
-
     let form: FormData
     try {
         form = await request.formData()

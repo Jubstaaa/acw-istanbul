@@ -15,20 +15,18 @@ import {
     sameOrigin,
 } from '@/lib/chat-guard'
 import { buildChatSystemPrompt } from '@/lib/chatbot-knowledge'
-import {
-    clientIp,
-    rateLimit,
-    tooMany,
-    withinDailyQuota,
-} from '@/lib/rate-limit'
 import { retrieveRelevantPosts } from '@/lib/semantic-search'
-import { CHAT_COOKIE, chatSessionValid, verifyTurnstile } from '@/lib/turnstile'
+import {
+    CHAT_COOKIE,
+    chatSessionValid,
+    clientIp,
+    verifyTurnstile,
+} from '@/lib/turnstile'
 
 export const maxDuration = 30
 
 const MAX_MESSAGES = 24
 const MAX_INPUT_CHARS = 2000
-const DAILY_MAX = 500
 
 function lastUserText(messages: UIMessage[]): string {
     for (let i = messages.length - 1; i >= 0; i--) {
@@ -49,13 +47,6 @@ export async function POST(req: Request) {
 
     if (!sameOrigin(req)) {
         return NextResponse.json({ error: 'forbidden' }, { status: 403 })
-    }
-
-    const limit = rateLimit(req, 'chat', 12, 60)
-    if (!limit.ok) return tooMany(limit.retryAfter)
-
-    if (!withinDailyQuota('chat', DAILY_MAX)) {
-        return NextResponse.json({ error: 'chat_unavailable' }, { status: 503 })
     }
 
     const {

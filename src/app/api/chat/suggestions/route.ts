@@ -4,7 +4,6 @@ import { generateText } from 'ai'
 
 import { chatAvailable, resolveChatModel } from '@/lib/ai-model'
 import { sameOrigin } from '@/lib/chat-guard'
-import { rateLimit, tooMany, withinDailyQuota } from '@/lib/rate-limit'
 import {
     CHAT_COOKIE,
     chatSessionValid,
@@ -15,7 +14,6 @@ export const maxDuration = 15
 
 const MAX_CHARS = 4000
 const MAX_CHIP_CHARS = 60
-const DAILY_MAX = 500
 
 const PROMPT = {
     en: 'Write 3 short follow-up questions the visitor is most likely to ask next, in English.',
@@ -45,13 +43,6 @@ export async function POST(req: Request) {
 
     if (!sameOrigin(req)) {
         return NextResponse.json({ error: 'forbidden' }, { status: 403 })
-    }
-
-    const limit = rateLimit(req, 'chat-suggestions', 12, 60)
-    if (!limit.ok) return tooMany(limit.retryAfter)
-
-    if (!withinDailyQuota('chat-suggestions', DAILY_MAX)) {
-        return NextResponse.json({ suggestions: [] })
     }
 
     // No Turnstile token path here: suggestions only ever follow a reply, so the

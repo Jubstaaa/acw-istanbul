@@ -8,13 +8,9 @@ import config from '@payload-config'
 import { ContactEmail } from '@/emails/contact-email'
 import { getSiteSettings } from '@/lib/cms'
 import { contactSchema } from '@/lib/contact-schema'
-import { clientIp, rateLimit, tooMany } from '@/lib/rate-limit'
-import { verifyTurnstile } from '@/lib/turnstile'
+import { clientIp, verifyTurnstile } from '@/lib/turnstile'
 
 export async function POST(request: Request) {
-    const limit = rateLimit(request, 'contact', 5, 60)
-    if (!limit.ok) return tooMany(limit.retryAfter)
-
     let body: unknown
     try {
         body = await request.json()

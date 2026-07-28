@@ -1,7 +1,11 @@
 import { NextResponse } from 'next/server'
 
-import { clientIp } from '@/lib/rate-limit'
-import { CHAT_COOKIE, mintChatSession, verifyTurnstile } from '@/lib/turnstile'
+import {
+    CHAT_COOKIE,
+    clientIp,
+    mintChatSession,
+    verifyTurnstile,
+} from '@/lib/turnstile'
 
 export async function POST(req: Request) {
     const { token }: { token?: string } = await req.json().catch(() => ({}))

@@ -8,6 +8,21 @@ export function turnstileEnabled(): boolean {
     return Boolean(process.env.TURNSTILE_SECRET)
 }
 
+// Only Caddy can reach the app (it is published on 127.0.0.1 alone) and it sets
+// both headers itself, so a visitor cannot forge them. Deliberately no
+// CF-Connecting-IP here even once the site sits behind Cloudflare: Caddy's
+// trusted_proxies resolves the real visitor address into {client_ip} and writes
+// that to X-Real-IP, so the app needs no knowledge of the CDN — and reading the
+// raw header would become attacker-controlled input the moment the proxy were
+// removed.
+export function clientIp(req: Request): string {
+    const real = req.headers.get('x-real-ip')
+    if (real) return real.trim()
+    const fwd = req.headers.get('x-forwarded-for')
+    if (fwd) return fwd.split(',')[0].trim()
+    return 'unknown'
+}
+
 export async function verifyTurnstile(
     token: string | undefined,
     remoteip: string
