@@ -51,7 +51,7 @@ Kreatif Direktör: ${siteConfig.creativeDirector}.
 
 ## İletişim
 Adres: ${settings.contact.address}
-Telefon: ${settings.contact.phones.join(' , ')}
+Telefon numaraları (iletişim bilgisi sorulduğunda hepsini eksiksiz ilet, birini seçme): ${settings.contact.phones.join(' , ')}
 E-posta: ${settings.contact.email}
 İletişim sayfası: /iletisim
 Sosyal medya: ${socialsText}
