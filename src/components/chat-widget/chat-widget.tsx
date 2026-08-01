@@ -18,10 +18,10 @@ import {
     type ChatLinkPolicy,
     isSafeChatLink,
 } from '@/lib/chat-links'
+import type { ChatUIMessage } from '@/lib/chat.types'
 import { cn } from '@/lib/utils'
 
 import { copy as t } from './chat-widget.constants'
-import { useChatSuggestions } from './chat-widget.hooks'
 
 function MarkdownMessage({
     policy,
@@ -83,11 +83,21 @@ export function ChatWidget({
         }).catch(() => {})
     }
     const [input, setInput] = useState('')
-    const { error, messages, sendMessage, status } = useChat()
+    const { error, messages, sendMessage, status } = useChat<ChatUIMessage>()
     const scrollRef = useRef<HTMLDivElement>(null)
 
     const busy = status === 'submitted' || status === 'streaming'
-    const followUps = useChatSuggestions(messages, busy, locale)
+
+    // The chips arrive inside the reply they belong to, so they need no state of
+    // their own and expire with the message as the conversation moves on.
+    const followUps = useMemo(() => {
+        const last = messages[messages.length - 1]
+        if (last?.role !== 'assistant') return []
+        return last.parts.flatMap(p =>
+            p.type === 'data-suggestions' ? p.data.items : []
+        )
+    }, [messages])
+
     const chips = messages.length === 0 ? t.suggestions[locale] : followUps
 
     useEffect(() => {
@@ -95,12 +105,12 @@ export function ChatWidget({
             behavior: 'smooth',
             top: scrollRef.current.scrollHeight,
         })
-    }, [messages, chips, open])
+    }, [messages, open])
 
     const submit = (text: string) => {
         const value = text.trim()
         if (!value || busy) return
-        sendMessage({ text: value }, { body: { turnstileToken } })
+        sendMessage({ text: value }, { body: { locale, turnstileToken } })
         setInput('')
     }
 

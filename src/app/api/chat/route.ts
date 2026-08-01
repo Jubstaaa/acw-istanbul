@@ -1,12 +1,6 @@
 import { NextResponse } from 'next/server'
 
-import {
-    convertToModelMessages,
-    createUIMessageStreamResponse,
-    streamText,
-    toUIMessageStream,
-    type UIMessage,
-} from 'ai'
+import { convertToModelMessages, generateText, type UIMessage } from 'ai'
 
 import { chatAvailable, resolveChatModel } from '@/lib/ai-model'
 import {
@@ -14,6 +8,8 @@ import {
     isInjectionAttempt,
     sameOrigin,
 } from '@/lib/chat-guard'
+import { chatReply } from '@/lib/chat-reply'
+import { suggestFollowUps } from '@/lib/chat-suggestions'
 import { buildChatSystemPrompt } from '@/lib/chatbot-knowledge'
 import {
     clientIp,
@@ -59,9 +55,11 @@ export async function POST(req: Request) {
     }
 
     const {
+        locale,
         messages,
         turnstileToken,
-    }: { messages: UIMessage[]; turnstileToken?: string } = await req.json()
+    }: { locale?: string; messages: UIMessage[]; turnstileToken?: string } =
+        await req.json()
 
     const cookie = req.headers
         .get('cookie')
@@ -95,14 +93,18 @@ export async function POST(req: Request) {
 
     const relevant = await retrieveRelevantPosts(question, 3)
 
-    const result = streamText({
+    const { text } = await generateText({
         maxOutputTokens: 1500,
         messages: await convertToModelMessages(messages),
         model: resolveChatModel(),
         system: await buildChatSystemPrompt(relevant),
     })
 
-    return createUIMessageStreamResponse({
-        stream: toUIMessageStream({ stream: result.stream }),
+    const suggestions = await suggestFollowUps({
+        answer: text,
+        locale: locale ?? 'tr',
+        question,
     })
+
+    return chatReply(text, { suggestions })
 }

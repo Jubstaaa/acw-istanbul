@@ -18,7 +18,7 @@ The legacy PHP (CodeIgniter) marketing site **and** the separate WordPress blog,
 - Home, About, What We Do, References (170 brand logos), Team (18 members with photos + bios), FAQ, Contact, Privacy, Careers (İnsan Kaynakları)
 - 9 data-driven service pages
 - Blog: list, post, category — 222 posts imported from WordPress to MDX (SSG)
-- **AI chatbot** with access to all site content + blog articles (RAG), streaming, TR/EN
+- **AI chatbot** with access to all site content + blog articles (RAG), TR/EN
 - Contact + CV application forms (Plesk SMTP, file attachments)
 - Cookie consent, WhatsApp button, scroll-to-top, background music toggle
 - SEO: per-page localized metadata, sitemap, robots, JSON-LD; original slugs preserved + legacy redirects

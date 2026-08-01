@@ -1,4 +1,4 @@
-import { createUIMessageStream, createUIMessageStreamResponse } from 'ai'
+import { chatReply } from './chat-reply'
 
 const REFUSAL: Record<'tr' | 'en', string> = {
     en: 'I can only answer questions about ACW İstanbul’s services, projects, and contact details 🙂 Feel free to reach us via our [contact page](/iletisim).',
@@ -80,14 +80,5 @@ export function isInjectionAttempt(question: string): boolean {
 }
 
 export function injectionRefusal(question: string): Response {
-    const text = REFUSAL[detectLocale(question)]
-    const stream = createUIMessageStream({
-        execute: ({ writer }) => {
-            const id = 'guard-refusal'
-            writer.write({ id, type: 'text-start' })
-            writer.write({ delta: text, id, type: 'text-delta' })
-            writer.write({ id, type: 'text-end' })
-        },
-    })
-    return createUIMessageStreamResponse({ stream })
+    return chatReply(REFUSAL[detectLocale(question)], { id: 'guard-refusal' })
 }
