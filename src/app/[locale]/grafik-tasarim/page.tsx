@@ -175,106 +175,95 @@ export default function GrafikTasarimPage() {
                 </div>
             </section>
 
-{/* 3. SECTION: MARKANIZI GELECEĞE TAŞIYORUZ! */}
-<section className="py-20 px-6 md:px-16 bg-white text-gray-900">
-    <div className="max-w-7xl mx-auto">
-        
-        {/* ===== ÜST SATIR: Sol (Başlık + Kart) | Sağ (2 Kart Alt Alta) ===== */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-8">
-            
-            {/* --- SOL SÜTUN --- */}
-            <div className="space-y-6">
-                {/* Başlık */}
-                <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 leading-tight">
-                    {tImportance('future.title')}
-                </h2>
+            {/* 3. SECTION: MARKANIZI GELECEĞE TAŞIYORUZ! */}
+            <section className="py-20 px-6 md:px-16 bg-white text-gray-900">
+                <div className="max-w-7xl mx-auto">
+                    
+                    {/* ÜST SATIR */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-8">
+                        
+                        {/* SOL SÜTUN */}
+                        <div className="space-y-6">
+                            <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 leading-tight">
+                                {tImportance('future.title')}
+                            </h2>
 
-                {/* Kart 1: Marka Kimliği ve Güven - Kalkan/Onay İkonu */}
-                <div className="flex items-start space-x-5">
-                    <div className="p-3.5 bg-[#F4F6F8] rounded-xl text-gray-900 shrink-0">
-                        <svg className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
-                        </svg>
+                            <div className="flex items-start space-x-5">
+                                <div className="p-3.5 bg-[#F4F6F8] rounded-xl text-gray-900 shrink-0">
+                                    <svg className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+                                    </svg>
+                                </div>
+                                <div className="space-y-1.5">
+                                    <h4 className="text-lg md:text-xl font-bold text-gray-900">{tImportance('future.card1Title')}</h4>
+                                    <p className="text-gray-600 text-xs md:text-sm leading-relaxed">{tImportance('future.card1Desc')}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* SAĞ SÜTUN */}
+                        <div className="flex flex-col gap-6">
+                            <div className="flex items-start space-x-5">
+                                <div className="p-3.5 bg-[#F4F6F8] rounded-xl text-gray-900 shrink-0">
+                                    <svg className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-5.007 0m5.007 0V5.25A2.25 2.25 0 0012.75 3h-1.5a2.25 2.25 0 00-2.25 2.25v10.5m5.007 0H9.497"/>
+                                    </svg>
+                                </div>
+                                <div className="space-y-1.5">
+                                    <h4 className="text-lg md:text-xl font-bold text-gray-900">{tImportance('future.card2Title')}</h4>
+                                    <p className="text-gray-600 text-xs md:text-sm leading-relaxed">{tImportance('future.card2Desc')}</p>
+                                </div>
+                            </div>
+
+                            <div className="flex items-start space-x-5">
+                                <div className="p-3.5 bg-[#F4F6F8] rounded-xl text-gray-900 shrink-0">
+                                    <svg className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/>
+                                    </svg>
+                                </div>
+                                <div className="space-y-1.5">
+                                    <h4 className="text-lg md:text-xl font-bold text-gray-900">{tImportance('future.card4Title')}</h4>
+                                    <p className="text-gray-600 text-xs md:text-sm leading-relaxed">{tImportance('future.card4Desc')}</p>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
-                    <div className="space-y-1.5">
-                        <h4 className="text-lg md:text-xl font-bold text-gray-900">{tImportance('future.card1Title')}</h4>
-                        <p className="text-gray-600 text-xs md:text-sm leading-relaxed">{tImportance('future.card1Desc')}</p>
+
+                    {/* ALT SATIR */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-6 mt-8">
+                        <div className="flex items-start space-x-5">
+                            <div className="p-3.5 bg-[#F4F6F8] rounded-xl text-gray-900 shrink-0">
+                                <svg className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.25m0 0A11.936 11.936 0 0112 15c-3.11 0-5.952-1.132-8.156-3.003m0 0A8.98 8.98 0 013 12c0-.778.099-1.533.284-2.25"/>
+                                </svg>
+                            </div>
+                            <div className="space-y-1.5">
+                                <h4 className="text-lg md:text-xl font-bold text-gray-900">{tImportance('future.card3Title')}</h4>
+                                <p className="text-gray-600 text-xs md:text-sm leading-relaxed">{tImportance('future.card3Desc')}</p>
+                            </div>
+                        </div>
+
+                        <div className="flex items-start space-x-5">
+                            <div className="p-3.5 bg-[#F4F6F8] rounded-xl text-gray-900 shrink-0">
+                                <svg className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M11.42 15.17L17.25 21A1.5 1.5 0 0019 19.25V5.25a2.25 2.25 0 00-2.25-2.25H7.25A2.25 2.25 0 005 5.25v14l5.83-5.83z"/>
+                                </svg>
+                            </div>
+                            <div className="space-y-1.5">
+                                <h4 className="text-lg md:text-xl font-bold text-gray-900">{tImportance('future.card5Title')}</h4>
+                                <p className="text-gray-600 text-xs md:text-sm leading-relaxed">{tImportance('future.card5Desc')}</p>
+                            </div>
+                        </div>
                     </div>
-                </div>
-            </div>
 
-            {/* --- SAĞ SÜTUN (2 Kart Alt Alta) --- */}
-            <div className="flex flex-col gap-6">
-                
-                {/* Kart 2: Rekabette Fark Yaratmak - Kupa İkonu */}
-                <div className="flex items-start space-x-5">
-                    <div className="p-3.5 bg-[#F4F6F8] rounded-xl text-gray-900 shrink-0">
-                        <svg className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-5.007 0m5.007 0V5.25A2.25 2.25 0 0012.75 3h-1.5a2.25 2.25 0 00-2.25 2.25v10.5m5.007 0H9.497"/>
-                        </svg>
-                    </div>
-                    <div className="space-y-1.5">
-                        <h4 className="text-lg md:text-xl font-bold text-gray-900">{tImportance('future.card2Title')}</h4>
-                        <p className="text-gray-600 text-xs md:text-sm leading-relaxed">{tImportance('future.card2Desc')}</p>
-                    </div>
                 </div>
-
-                {/* Kart 4: Satışlara ve Büyümeye Katkı - Büyüme Grafiği İkonu */}
-                <div className="flex items-start space-x-5">
-                    <div className="p-3.5 bg-[#F4F6F8] rounded-xl text-gray-900 shrink-0">
-                        <svg className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/>
-                        </svg>
-                    </div>
-                    <div className="space-y-1.5">
-                        <h4 className="text-lg md:text-xl font-bold text-gray-900">{tImportance('future.card4Title')}</h4>
-                        <p className="text-gray-600 text-xs md:text-sm leading-relaxed">{tImportance('future.card4Desc')}</p>
-                    </div>
-                </div>
-                
-            </div>
-
-        </div>
-
-        {/* ===== ALT SATIR: Dijital Görünürlük (Sol) | Sonuç (Sağ) ===== */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-6 mt-8">
-            
-            {/* Kart 3: Dijital Dünyada Görünürlük - Küre/Dünya İkonu */}
-            <div className="flex items-start space-x-5">
-                <div className="p-3.5 bg-[#F4F6F8] rounded-xl text-gray-900 shrink-0">
-                    <svg className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.25m0 0A11.936 11.936 0 0112 15c-3.11 0-5.952-1.132-8.156-3.003m0 0A8.98 8.98 0 013 12c0-.778.099-1.533.284-2.25"/>
-                    </svg>
-                </div>
-                <div className="space-y-1.5">
-                    <h4 className="text-lg md:text-xl font-bold text-gray-900">{tImportance('future.card3Title')}</h4>
-                    <p className="text-gray-600 text-xs md:text-sm leading-relaxed">{tImportance('future.card3Desc')}</p>
-                </div>
-            </div>
-
-            {/* Kart 5: Sonuç - Kitap/Defter İkonu */}
-            <div className="flex items-start space-x-5">
-                <div className="p-3.5 bg-[#F4F6F8] rounded-xl text-gray-900 shrink-0">
-                    <svg className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M11.42 15.17L17.25 21A1.5 1.5 0 0019 19.25V5.25a2.25 2.25 0 00-2.25-2.25H7.25A2.25 2.25 0 005 5.25v14l5.83-5.83z"/>
-                    </svg>
-                </div>
-                <div className="space-y-1.5">
-                    <h4 className="text-lg md:text-xl font-bold text-gray-900">{tImportance('future.card5Title')}</h4>
-                    <p className="text-gray-600 text-xs md:text-sm leading-relaxed">{tImportance('future.card5Desc')}</p>
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-</section>
+            </section>
        
-       {/* 3. SECTION: 03_01_2.png (Markanıza Nasıl Değer Katıyoruz?) */}
+            {/* 4. SECTION: MARKANIZA NASIL DEĞER KATIYORUZ? */}
             <section className="w-full bg-white text-gray-900 font-sans py-10 px-6 md:px-16">
                 <div className="max-w-7xl mx-auto space-y-16">
                     
-                    {/* Üst Başlık Alanı ("ACW İstanbul" Sarı Renkli) */}
                     <div className="text-center space-y-2">
                         <div className="text-sm font-semibold tracking-wide text-gray-500 uppercase flex items-center justify-center space-x-1.5">
                             <span>Neden</span>
@@ -285,10 +274,7 @@ export default function GrafikTasarimPage() {
                         </h2>
                     </div>
 
-                    {/* 4'lü Yatay Kart Grid Yapısı (Büyük İkonlar) */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                        
-                        {/* Kart 1: Marka Bütünlüğü (Rozet/Yıldız İkonu) */}
                         <div className="flex items-center space-x-4">
                             <div className="w-20 h-20 bg-[#F8F9FA] rounded-2xl flex items-center justify-center text-gray-900 shrink-0">
                                 <svg className="w-14 h-14" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
@@ -302,7 +288,6 @@ export default function GrafikTasarimPage() {
                             </div>
                         </div>
 
-                        {/* Kart 2: Profesyonel Görünüm (Elmas İkonu) */}
                         <div className="flex items-center space-x-4">
                             <div className="w-20 h-20 bg-[#F8F9FA] rounded-2xl flex items-center justify-center text-gray-900 shrink-0">
                                 <svg className="w-14 h-14" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
@@ -315,7 +300,6 @@ export default function GrafikTasarimPage() {
                             </div>
                         </div>
 
-                        {/* Kart 3: Hızlı Uygulama (Hız/Saat İkonu) */}
                         <div className="flex items-center space-x-4">
                             <div className="w-20 h-20 bg-[#F8F9FA] rounded-2xl flex items-center justify-center text-gray-900 shrink-0">
                                 <svg className="w-14 h-14" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
@@ -330,7 +314,6 @@ export default function GrafikTasarimPage() {
                             </div>
                         </div>
 
-                        {/* Kart 4: Çoklu Mecra Kullanımı (Sosyal Medya/İletişim İkonları) */}
                         <div className="flex items-center space-x-4">
                             <div className="w-20 h-20 bg-[#F8F9FA] rounded-2xl flex items-center justify-center text-gray-900 shrink-0">
                                 <svg className="w-14 h-14" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
@@ -345,16 +328,14 @@ export default function GrafikTasarimPage() {
                                 <p className="text-gray-600 text-xs leading-relaxed">{tImportance('whyAcw.card4Desc', { default: 'Dijital ve basılı tüm mecralarda uyumlu tasarımlar ile mesajınızı daha geniş kitlelere ulaştırınız.' })}</p>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </section>
             
-            {/* 3. SECTION - 2. KISIM: 03_02.png (Grafik Tasarım Hizmetlerimiz - 1680px üstü 6'lı, altı Slider) */}
+            {/* 5. SECTION: GRAFİK TASARIM HİZMETLERİMİZ */}
             <section className="w-full bg-[#F2F4F5] text-gray-900 font-sans py-20 px-6 md:px-16">
                 <div className="max-w-[110rem] mx-auto space-y-16">
                     
-                    {/* Üst Başlık Alanı */}
                     <div className="text-center space-y-3">
                         <span className="text-sm font-semibold tracking-wide text-gray-500 uppercase">
                             {tImportance('services.subtitle', { default: 'Hizmetlerimiz' })}
@@ -364,13 +345,9 @@ export default function GrafikTasarimPage() {
                         </h2>
                     </div>
 
-                    {/* Hizmetler Konteynerı (1680px üstü 6'lı grid, altı yatay kaydırmalı slider) */}
                     <div className="relative group">
-                        
-                        {/* Kartlar Alanı */}
                         <div id="services-scroll-container" className="flex 2xl:grid 2xl:grid-cols-6 gap-6 overflow-x-auto 2xl:overflow-visible pb-6 2xl:pb-0 scrollbar-none scroll-smooth">
                             
-                            {/* Hizmet 1: Logo Tasarımı */}
                             <div className="bg-white p-8 rounded-2xl shadow-sm flex flex-col items-center text-center space-y-5 shrink-0 w-[260px] 2xl:w-auto">
                                 <div className="text-gray-900 w-16 h-16 flex items-center justify-center">
                                     <svg className="w-18 h-18" fill="none" stroke="currentColor" strokeWidth="1.2" viewBox="0 0 24 24">
@@ -383,7 +360,6 @@ export default function GrafikTasarimPage() {
                                 </div>
                             </div>
 
-                            {/* Hizmet 2: Kurumsal Kimlik */}
                             <div className="bg-white p-8 rounded-2xl shadow-sm flex flex-col items-center text-center space-y-5 shrink-0 w-[260px] 2xl:w-auto">
                                 <div className="text-gray-900 w-16 h-16 flex items-center justify-center">
                                     <svg className="w-18 h-18" fill="none" stroke="currentColor" strokeWidth="1.2" viewBox="0 0 24 24">
@@ -396,7 +372,6 @@ export default function GrafikTasarimPage() {
                                 </div>
                             </div>
 
-                            {/* Hizmet 3: Sosyal Medya Tasarımı */}
                             <div className="bg-white p-8 rounded-2xl shadow-sm flex flex-col items-center text-center space-y-5 shrink-0 w-[260px] 2xl:w-auto">
                                 <div className="text-gray-900 w-16 h-16 flex items-center justify-center">
                                     <svg className="w-18 h-18" fill="none" stroke="currentColor" strokeWidth="1.2" viewBox="0 0 24 24">
@@ -409,7 +384,6 @@ export default function GrafikTasarimPage() {
                                 </div>
                             </div>
 
-                            {/* Hizmet 4: Katalog & Broşür */}
                             <div className="bg-white p-8 rounded-2xl shadow-sm flex flex-col items-center text-center space-y-5 shrink-0 w-[260px] 2xl:w-auto">
                                 <div className="text-gray-900 w-16 h-16 flex items-center justify-center">
                                     <svg className="w-18 h-18" fill="none" stroke="currentColor" strokeWidth="1.2" viewBox="0 0 24 24">
@@ -422,7 +396,6 @@ export default function GrafikTasarimPage() {
                                 </div>
                             </div>
 
-                            {/* Hizmet 5: Afiş & Poster */}
                             <div className="bg-white p-8 rounded-2xl shadow-sm flex flex-col items-center text-center space-y-5 shrink-0 w-[260px] 2xl:w-auto">
                                 <div className="text-gray-900 w-16 h-16 flex items-center justify-center">
                                     <svg className="w-18 h-18" fill="none" stroke="currentColor" strokeWidth="1.2" viewBox="0 0 24 24">
@@ -435,7 +408,6 @@ export default function GrafikTasarimPage() {
                                 </div>
                             </div>
 
-                            {/* Hizmet 6: Ambalaj & Etiket */}
                             <div className="bg-white p-8 rounded-2xl shadow-sm flex flex-col items-center text-center space-y-5 shrink-0 w-[260px] 2xl:w-auto">
                                 <div className="text-gray-900 w-16 h-16 flex items-center justify-center">
                                     <svg className="w-18 h-18" fill="none" stroke="currentColor" strokeWidth="1.2" viewBox="0 0 24 24">
@@ -450,7 +422,6 @@ export default function GrafikTasarimPage() {
 
                         </div>
 
-                        {/* 1680px (2xl) Altı Ekranlar İçin Sağ / Sol Kaydırma Butonları */}
                         <div className="flex 2xl:hidden justify-center items-center gap-4 mt-6">
                             <button 
                                 onClick={() => {
@@ -477,29 +448,24 @@ export default function GrafikTasarimPage() {
                 </div>
             </section>
             
-            {/* 4. SECTION: 04.png (Tasarım Sürecimiz & Portfolyo Örnekleri) */}
+            {/* 6. SECTION: TASARIM SÜRECİMİZ & PORTFOLYO */}
             <section className="w-full bg-white text-gray-900 font-sans mb-[-30px]" >
                 
-                {/* 1. Kısım: Siyah Arkaplanlı Tasarım Sürecimiz */}
+                {/* Tasarım Sürecimiz */}
                 <div className="w-full bg-[#141414] text-white py-20 px-6 md:px-16 overflow-hidden">
                     <div className="max-w-7xl mx-auto space-y-16">
                         
-                        {/* Başlık */}
                         <div className="text-center">
                             <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight">
                                 {tImportance('process.title', { default: 'Tasarım Sürecimiz' })}
                             </h2>
                         </div>
 
-                        {/* 5 Adımlı Süreç Akışı */}
                         <div className="relative">
-                            
-                            {/* Arka Bağlantı Çizgisi (Desktop) */}
                             <div className="hidden lg:block absolute top-[28px] left-[10%] right-[10%] h-[2px] bg-[#fff] z-0"></div>
 
                             <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-10 relative z-10">
                                 
-                                {/* Adım 1: Keşif */}
                                 <div className="flex flex-col items-center text-center space-y-4">
                                     <div className="w-14 h-14 rounded-full bg-[#FFDE00] text-black font-extrabold text-xl flex items-center justify-center shadow-lg relative">
                                         1
@@ -517,7 +483,6 @@ export default function GrafikTasarimPage() {
                                     </div>
                                 </div>
 
-                                {/* Adım 2: Fikir */}
                                 <div className="flex flex-col items-center text-center space-y-4">
                                     <div className="w-14 h-14 rounded-full bg-[#FFDE00] text-black font-extrabold text-xl flex items-center justify-center shadow-lg relative">
                                         2
@@ -535,7 +500,6 @@ export default function GrafikTasarimPage() {
                                     </div>
                                 </div>
 
-                                {/* Adım 3: Tasarım */}
                                 <div className="flex flex-col items-center text-center space-y-4">
                                     <div className="w-14 h-14 rounded-full bg-[#FFDE00] text-black font-extrabold text-xl flex items-center justify-center shadow-lg relative">
                                         3
@@ -553,7 +517,6 @@ export default function GrafikTasarimPage() {
                                     </div>
                                 </div>
 
-                                {/* Adım 4: Revizyon */}
                                 <div className="flex flex-col items-center text-center space-y-4">
                                     <div className="w-14 h-14 rounded-full bg-[#FFDE00] text-black font-extrabold text-xl flex items-center justify-center shadow-lg relative">
                                         4
@@ -571,7 +534,6 @@ export default function GrafikTasarimPage() {
                                     </div>
                                 </div>
 
-                                {/* Adım 5: Teslim */}
                                 <div className="flex flex-col items-center text-center space-y-4">
                                     <div className="w-14 h-14 rounded-full bg-[#FFDE00] text-black font-extrabold text-xl flex items-center justify-center shadow-lg relative">
                                         5
@@ -595,58 +557,53 @@ export default function GrafikTasarimPage() {
                     </div>
                 </div>
 
-                {/* 2. Kısım: Beyaz Arkaplanlı Portfolyo Örnekleri Grid ve Buton */}
+                {/* Portfolyo Örnekleri Grid */}
                 <div className="w-full bg-white py-14 px-6 md:px-16">
                     <div className="max-w-7xl mx-auto space-y-16">
                         
-                        {/* 4x2 Proje Kartları Grid Yapısı */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-[30px]">
                             
-                            {/* Kart 1: Logo Tasarım Örnekleri */}
-                            <Link href="/referanslar" className="group bg-white  border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col">
+                            <Link href="/referanslar" className="group bg-white border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col">
                                 <div className="w-full h-48 bg-gray-100 overflow-hidden">
                                     <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop" alt="Logo" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
                                 </div>
-                                <div className="flex items-center justify-between mt-auto" style={{ padding: 'calc(var(--spacing) * 3)' }}>
+                                <div className="flex items-center justify-between mt-auto p-3">
                                     <h4 className="font-bold text-gray-900 text-sm">{tImportance('portfolio.item1', { default: 'Logo Tasarım Örnekleri' })}</h4>
-                                   <svg className="w-5 h-5 text-gray-500 group-hover:text-black transition-colors shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+                                    <svg className="w-5 h-5 text-gray-500 group-hover:text-black transition-colors shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
                                     </svg>
                                 </div>
                             </Link>
 
-                            {/* Kart 2: Katalog Örnekleri */}
                             <Link href="/referanslar" className="group bg-white border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col">
                                 <div className="w-full h-48 bg-gray-100 overflow-hidden">
                                     <img src="https://images.unsplash.com/photo-1542744094-3a3124396d30?q=80&w=800&auto=format&fit=crop" alt="Katalog" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
                                 </div>
-                             <div className="flex items-center justify-between mt-auto" style={{ padding: 'calc(var(--spacing) * 3)' }}>
+                                <div className="flex items-center justify-between mt-auto p-3">
                                     <h4 className="font-bold text-gray-900 text-sm">{tImportance('portfolio.item2', { default: 'Katalog Örnekleri' })}</h4>
-                                      <svg className="w-5 h-5 text-gray-500 group-hover:text-black transition-colors shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
-                                    </svg>
-                                 </div>
-                            </Link>
-
-                            {/* Kart 3: Kurumsal Sayfa Tasarım Örnekleri */}
-                            <Link href="/referanslar" className="group bg-white  border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col">
-                                <div className="w-full h-48 bg-gray-100 overflow-hidden">
-                                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop" alt="Kurumsal" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
-                                </div>
-                               <div className="flex items-center justify-between mt-auto" style={{ padding: 'calc(var(--spacing) * 3)' }}>
-                                    <h4 className="font-bold text-gray-900 text-sm">{tImportance('portfolio.item3', { default: 'Kurumsal Sayfa Tasarım Örnekleri' })}</h4>
-                                   <svg className="w-5 h-5 text-gray-500 group-hover:text-black transition-colors shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+                                    <svg className="w-5 h-5 text-gray-500 group-hover:text-black transition-colors shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
                                     </svg>
                                 </div>
                             </Link>
 
-                            {/* Kart 4: Kartvizit Örnekleri */}
-                            <Link href="/referanslar" className="group bg-white  border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col">
+                            <Link href="/referanslar" className="group bg-white border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col">
+                                <div className="w-full h-48 bg-gray-100 overflow-hidden">
+                                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop" alt="Kurumsal" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+                                </div>
+                                <div className="flex items-center justify-between mt-auto p-3">
+                                    <h4 className="font-bold text-gray-900 text-sm">{tImportance('portfolio.item3', { default: 'Kurumsal Sayfa Tasarım Örnekleri' })}</h4>
+                                    <svg className="w-5 h-5 text-gray-500 group-hover:text-black transition-colors shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+                                    </svg>
+                                </div>
+                            </Link>
+
+                            <Link href="/referanslar" className="group bg-white border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col">
                                 <div className="w-full h-48 bg-gray-100 overflow-hidden">
                                     <img src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?q=80&w=800&auto=format&fit=crop" alt="Kartvizit" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
                                 </div>
-                             <div className="flex items-center justify-between mt-auto" style={{ padding: 'calc(var(--spacing) * 3)' }}>
+                                <div className="flex items-center justify-between mt-auto p-3">
                                     <h4 className="font-bold text-gray-900 text-sm">{tImportance('portfolio.item4', { default: 'Kartvizit Örnekleri' })}</h4>
                                     <svg className="w-5 h-5 text-gray-500 group-hover:text-black transition-colors shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
@@ -654,12 +611,11 @@ export default function GrafikTasarimPage() {
                                 </div>
                             </Link>
 
-                            {/* Kart 5: Afiş Örnekleri */}
-                            <Link href="/referanslar" className="group bg-white  border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col">
+                            <Link href="/referanslar" className="group bg-white border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col">
                                 <div className="w-full h-48 bg-gray-100 overflow-hidden">
                                     <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop" alt="Afiş" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
                                 </div>
-                                <div className="flex items-center justify-between mt-auto" style={{ padding: 'calc(var(--spacing) * 3)' }}>
+                                <div className="flex items-center justify-between mt-auto p-3">
                                     <h4 className="font-bold text-gray-900 text-sm">{tImportance('portfolio.item5', { default: 'Afiş Örnekleri' })}</h4>
                                     <svg className="w-5 h-5 text-gray-500 group-hover:text-black transition-colors shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
@@ -667,12 +623,11 @@ export default function GrafikTasarimPage() {
                                 </div>
                             </Link>
 
-                            {/* Kart 6: Banner Örnekleri */}
-                            <Link href="/referanslar" className="group bg-white  border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col">
+                            <Link href="/referanslar" className="group bg-white border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col">
                                 <div className="w-full h-48 bg-gray-100 overflow-hidden">
                                     <img src="https://images.unsplash.com/photo-1542744094-3a3124396d30?q=80&w=800&auto=format&fit=crop" alt="Banner" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
                                 </div>
-                             <div className="flex items-center justify-between mt-auto" style={{ padding: 'calc(var(--spacing) * 3)' }}>
+                                <div className="flex items-center justify-between mt-auto p-3">
                                     <h4 className="font-bold text-gray-900 text-sm">{tImportance('portfolio.item6', { default: 'Banner Örnekleri' })}</h4>
                                     <svg className="w-5 h-5 text-gray-500 group-hover:text-black transition-colors shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
@@ -680,12 +635,11 @@ export default function GrafikTasarimPage() {
                                 </div>
                             </Link>
 
-                            {/* Kart 7: Sosyal Medya Tasarım Örnekleri */}
-                            <Link href="/referanslar" className="group bg-white  border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col">
+                            <Link href="/referanslar" className="group bg-white border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col">
                                 <div className="w-full h-48 bg-gray-100 overflow-hidden">
                                     <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop" alt="Sosyal Medya" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
                                 </div>
-                                <div className="flex items-center justify-between mt-auto" style={{ padding: 'calc(var(--spacing) * 3)' }}>
+                                <div className="flex items-center justify-between mt-auto p-3">
                                     <h4 className="font-bold text-gray-900 text-sm">{tImportance('portfolio.item7', { default: 'Sosyal Medya Tasarım Örnekleri' })}</h4>
                                     <svg className="w-5 h-5 text-gray-500 group-hover:text-black transition-colors shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
@@ -693,12 +647,11 @@ export default function GrafikTasarimPage() {
                                 </div>
                             </Link>
 
-                            {/* Kart 8: Ambalaj Tasarım Örnekleri */}
-                            <Link href="/referanslar" className="group bg-white  border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col">
+                            <Link href="/referanslar" className="group bg-white border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col">
                                 <div className="w-full h-48 bg-gray-100 overflow-hidden">
                                     <img src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?q=80&w=800&auto=format&fit=crop" alt="Ambalaj" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
                                 </div>
-                                <div className="flex items-center justify-between mt-auto" style={{ padding: 'calc(var(--spacing) * 3)' }}>
+                                <div className="flex items-center justify-between mt-auto p-3">
                                     <h4 className="font-bold text-gray-900 text-sm">{tImportance('portfolio.item8', { default: 'Ambalaj Tasarım Örnekleri' })}</h4>
                                     <svg className="w-5 h-5 text-gray-500 group-hover:text-black transition-colors shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
@@ -708,7 +661,6 @@ export default function GrafikTasarimPage() {
 
                         </div>
 
-                        {/* En Alttaki Buton */}
                         <div className="flex justify-center pt-2">
                             <Link href="/referanslar">
                                 <Button 
@@ -725,17 +677,11 @@ export default function GrafikTasarimPage() {
 
             </section>
             
-            
-            
-            
-            {/* 5. SECTION: Global CTA / İletişim ve Teklif Banner Alanı */}
+            {/* 7. SECTION: GLOBAL CTA / İLETİŞİM BANNER */}
             <section className="w-full bg-white text-gray-900 font-sans py-6 px-6 md:px-16 border-t border-gray-100">
                 <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-10">
                     
-                    {/* Sol Bölüm: Sarı Çizgi, Kalın Başlık ve Dikey Çizgili Açıklama */}
                     <div className="flex flex-col md:flex-row items-start md:items-center gap-6 w-full lg:w-auto">
-                        
-                        {/* Sol Sarı Dikine Çizgi + İki Satır Başlık */}
                         <div className="flex items-center space-x-5">
                             <div className="w-1.5 h-16 bg-[#FFDE00] shrink-0"></div>
                             <h3 className="text-2xl md:text-3xl font-extrabold text-gray-900 leading-tight tracking-tight">
@@ -744,20 +690,14 @@ export default function GrafikTasarimPage() {
                             </h3>
                         </div>
 
-                        {/* İnce Dikey Ayırıcı Çizgi (Desktop) */}
                         <div className="hidden xl:block w-[1px] h-14 bg-gray-200 mx-4"></div>
 
-                        {/* Açıklama Metni */}
                         <p className="text-gray-600 text-xs md:text-sm max-w-xs leading-relaxed">
                             {tCommon('ctaSection.description', { default: 'Yaratıcı ve etkili tasarımlar ile markanızı en iyi şekilde yansıtmanıza yardımcı olalım.' })}
                         </p>
-
                     </div>
 
-                    {/* Sağ Bölüm: Sarı Buton, Telefon ve E-posta */}
                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-8 w-full lg:w-auto justify-end">
-                        
-                        {/* Teklif Al Butonu */}
                         <Button 
                             data-modal="teklif-al"
                             className="bg-[#FFDE00] text-black hover:bg-[#e6c800] px-8 py-4 rounded-none font-bold transition-all text-sm cursor-pointer shadow-sm w-full sm:w-auto text-center"
@@ -765,10 +705,7 @@ export default function GrafikTasarimPage() {
                             {tCommon('ctaSection.btnText', { default: 'Teklif Al' })}
                         </Button>
 
-                        {/* İletişim Bilgileri (T. ve M.) */}
                         <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start sm:items-center gap-4 sm:gap-6 text-sm text-gray-900">
-                            
-                            {/* Telefon */}
                             <div className="flex items-center space-x-2">
                                 <span className="font-bold text-black">T.</span>
                                 <a href="tel:+902122160119" className="hover:underline text-gray-700 font-medium">
@@ -776,16 +713,13 @@ export default function GrafikTasarimPage() {
                                 </a>
                             </div>
 
-                            {/* E-posta */}
                             <div className="flex items-center space-x-2">
                                 <span className="font-bold text-black">M.</span>
                                 <a href="mailto:acw@acwistanbul.com" className="hover:underline text-gray-700 font-medium">
                                     {tCommon('ctaSection.email', { default: 'acw@acwistanbul.com' })}
                                 </a>
                             </div>
-
                         </div>
-
                     </div>
 
                 </div>
