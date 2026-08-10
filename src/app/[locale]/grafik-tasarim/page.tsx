@@ -1,52 +1,54 @@
-'use client';
+'use client'
 
-import React, { useState } from 'react';
-import { useTranslations } from 'next-intl';
-import { Button } from '@/components/ui/button';
-import { Link } from '@/i18n/navigation';
+import React, { useState } from 'react'
+
+import { useTranslations } from 'next-intl'
+
+import { Button } from '@/components/ui/button'
+import { Link } from '@/i18n/navigation'
 
 export default function GrafikTasarimPage() {
-    const t = useTranslations('GraphicDesign.hero');
-    const tImportance = useTranslations('GraphicDesign');
-    const tCommon = useTranslations('Common');
-    const [activeTab, setActiveTab] = useState(0);
+    const t = useTranslations('GraphicDesign.hero')
+    const tImportance = useTranslations('GraphicDesign')
+    const tCommon = useTranslations('Common')
+    const [activeTab, setActiveTab] = useState(0)
 
     const heroSlides = [
         {
+            bgImage: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1920&auto=format&fit=crop',
+            description: t('description1'),
             id: '01',
-            title: t('slide1Title'),
             subtitleLine1: t('slide1Sub1'),
             subtitleLine2: t('slide1Sub2'),
-            description: t('description1'),
-            bgImage: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1920&auto=format&fit=crop',
+            title: t('slide1Title'),
         },
         {
+            bgImage: 'https://images.unsplash.com/photo-1542744094-3a3124396d30?q=80&w=1920&auto=format&fit=crop',
+            description: t('description2'),
             id: '02',
-            title: t('slide2Title'),
             subtitleLine1: t('slide2Sub1'),
             subtitleLine2: t('slide2Sub2'),
-            description: t('description2'),
-            bgImage: 'https://images.unsplash.com/photo-1542744094-3a3124396d30?q=80&w=1920&auto=format&fit=crop',
+            title: t('slide2Title'),
         },
         {
+            bgImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1920&auto=format&fit=crop',
+            description: t('description3'),
             id: '03',
-            title: t('slide3Title'),
             subtitleLine1: t('slide3Sub1'),
             subtitleLine2: t('slide3Sub2'),
-            description: t('description3'),
-            bgImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1920&auto=format&fit=crop',
+            title: t('slide3Title'),
         },
         {
+            bgImage: 'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?q=80&w=1920&auto=format&fit=crop',
+            description: t('description4'),
             id: '04',
-            title: t('slide4Title'),
             subtitleLine1: t('slide4Sub1'),
             subtitleLine2: t('slide4Sub2'),
-            description: t('description4'),
-            bgImage: 'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?q=80&w=1920&auto=format&fit=crop',
-        }
-    ];
+            title: t('slide4Title'),
+        },
+    ]
 
-    const currentSlide = heroSlides[activeTab];
+    const currentSlide = heroSlides[activeTab]
 
     return (
         <main className="w-full bg-white text-gray-900 font-sans">
@@ -65,7 +67,7 @@ export default function GrafikTasarimPage() {
                     
                     <div className="hidden md:flex md:col-span-1 flex-col space-y-6 text-sm font-semibold select-none">
                         {heroSlides.map((slide, index) => {
-                            const isActive = activeTab === index;
+                            const isActive = activeTab === index
                             return (
                                 <div 
                                     key={slide.id} 
@@ -83,7 +85,7 @@ export default function GrafikTasarimPage() {
                                         </span>
                                     )}
                                 </div>
-                            );
+                            )
                         })}
                     </div>
 
@@ -425,8 +427,8 @@ export default function GrafikTasarimPage() {
                         <div className="flex 2xl:hidden justify-center items-center gap-4 mt-6">
                             <button 
                                 onClick={() => {
-                                    const container = document.getElementById('services-scroll-container');
-                                    if (container) container.scrollBy({ left: -280, behavior: 'smooth' });
+                                    const container = document.getElementById('services-scroll-container')
+                                    if (container) container.scrollBy({ behavior: 'smooth', left: -280 })
                                 }}
                                 className="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center text-gray-800 hover:bg-gray-100 transition-all cursor-pointer"
                             >
@@ -434,8 +436,8 @@ export default function GrafikTasarimPage() {
                             </button>
                             <button 
                                 onClick={() => {
-                                    const container = document.getElementById('services-scroll-container');
-                                    if (container) container.scrollBy({ left: 280, behavior: 'smooth' });
+                                    const container = document.getElementById('services-scroll-container')
+                                    if (container) container.scrollBy({ behavior: 'smooth', left: 280 })
                                 }}
                                 className="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center text-gray-800 hover:bg-gray-100 transition-all cursor-pointer"
                             >
@@ -449,7 +451,7 @@ export default function GrafikTasarimPage() {
             </section>
             
             {/* 6. SECTION: TASARIM SÜRECİMİZ & PORTFOLYO */}
-            <section className="w-full bg-white text-gray-900 font-sans mb-[-30px]" >
+            <section className="w-full bg-white text-gray-900 font-sans mb-[-30px]">
                 
                 {/* Tasarım Sürecimiz */}
                 <div className="w-full bg-[#141414] text-white py-20 px-6 md:px-16 overflow-hidden">
@@ -726,5 +728,5 @@ export default function GrafikTasarimPage() {
             </section>
        
         </main>
-    );
+    )
 }
