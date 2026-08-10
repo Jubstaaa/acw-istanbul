@@ -60,8 +60,8 @@ export default function GrafikTasarimPage() {
             <section className="relative flex min-h-screen items-center overflow-hidden px-6 pt-32 pb-20 md:px-16">
                 <div className="absolute inset-0 z-0">
                     <img
-                        alt="Background" 
-                        className="w-full h-full object-cover object-center transition-all duration-700 ease-in-out brightness-75" 
+                        alt="Background"
+                        className="h-full w-full object-cover object-center brightness-75 transition-all duration-700 ease-in-out"
                         src={currentSlide.bgImage}
                     />
                 </div>
@@ -72,10 +72,9 @@ export default function GrafikTasarimPage() {
                             const isActive = activeTab === index
                             return (
                                 <div
-                                    key={slide.id} 
-                                    className="flex items-center space-x-3 cursor-pointer group"
-                                    onClick={() => setActiveTab(index)}
-                                >
+                                    key={slide.id}
+                                    className="group flex cursor-pointer items-center space-x-3"
+                                    onClick={() => setActiveTab(index)}>
                                     {isActive ? (
                                         <div className="flex items-center space-x-2">
                                             <span className="h-[1.5px] w-6 bg-white"></span>
@@ -112,16 +111,15 @@ export default function GrafikTasarimPage() {
                         </p>
                         <div className="flex flex-wrap gap-4 pt-3">
                             <Button
-                                className="bg-[#FFDE00] text-black hover:bg-[#e6c800] px-8 py-3.5 rounded font-bold transition-all shadow-md text-sm cursor-pointer"
-                                data-modal="teklif-al"
-                            >
+                                className="cursor-pointer rounded bg-[#FFDE00] px-8 py-3.5 text-sm font-bold text-black shadow-md transition-all hover:bg-[#e6c800]"
+                                data-modal="teklif-al">
                                 {t('btnQuote')}
                             </Button>
 
                             <Link href="/referanslar">
                                 <Button
-                                    variant="outline"
-                                    className="cursor-pointer rounded border-white/40 bg-transparent px-8 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-all hover:bg-white hover:text-black">
+                                    className="cursor-pointer rounded border-white/40 bg-transparent px-8 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-all hover:bg-white hover:text-black"
+                                    variant="outline">
                                     {t('btnPortfolio')}
                                 </Button>
                             </Link>
@@ -129,10 +127,10 @@ export default function GrafikTasarimPage() {
 
                         <div className="flex items-center space-x-6 pt-10 text-gray-400">
                             <a
+                                className="transition-colors hover:text-white"
                                 href="https://facebook.com"
-                                target="_blank"
                                 rel="noopener noreferrer"
-                                className="transition-colors hover:text-white">
+                                target="_blank">
                                 <svg
                                     className="h-4 w-4 fill-current"
                                     viewBox="0 0 24 24">
@@ -140,10 +138,10 @@ export default function GrafikTasarimPage() {
                                 </svg>
                             </a>
                             <a
+                                className="transition-colors hover:text-white"
                                 href="https://twitter.com"
-                                target="_blank"
                                 rel="noopener noreferrer"
-                                className="transition-colors hover:text-white">
+                                target="_blank">
                                 <svg
                                     className="h-4 w-4 fill-current"
                                     viewBox="0 0 24 24">
@@ -151,10 +149,10 @@ export default function GrafikTasarimPage() {
                                 </svg>
                             </a>
                             <a
+                                className="transition-colors hover:text-white"
                                 href="https://youtube.com"
-                                target="_blank"
                                 rel="noopener noreferrer"
-                                className="transition-colors hover:text-white">
+                                target="_blank">
                                 <svg
                                     className="h-4 w-4 fill-current"
                                     viewBox="0 0 24 24">
@@ -162,10 +160,10 @@ export default function GrafikTasarimPage() {
                                 </svg>
                             </a>
                             <a
+                                className="transition-colors hover:text-white"
                                 href="https://instagram.com"
-                                target="_blank"
                                 rel="noopener noreferrer"
-                                className="transition-colors hover:text-white">
+                                target="_blank">
                                 <svg
                                     className="h-4 w-4 fill-current"
                                     viewBox="0 0 24 24">
@@ -173,10 +171,10 @@ export default function GrafikTasarimPage() {
                                 </svg>
                             </a>
                             <a
+                                className="transition-colors hover:text-white"
                                 href="https://linkedin.com"
-                                target="_blank"
                                 rel="noopener noreferrer"
-                                className="transition-colors hover:text-white">
+                                target="_blank">
                                 <svg
                                     className="h-4 w-4 fill-current"
                                     viewBox="0 0 24 24">
@@ -184,10 +182,10 @@ export default function GrafikTasarimPage() {
                                 </svg>
                             </a>
                             <a
+                                className="transition-colors hover:text-white"
                                 href="https://whatsapp.com"
-                                target="_blank"
                                 rel="noopener noreferrer"
-                                className="transition-colors hover:text-white">
+                                target="_blank">
                                 <svg
                                     className="h-4 w-4 fill-current"
                                     viewBox="0 0 24 24">
@@ -254,9 +252,9 @@ export default function GrafikTasarimPage() {
                                         strokeWidth="2"
                                         viewBox="0 0 24 24">
                                         <path
+                                            d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"
                                             strokeLinecap="round"
                                             strokeLinejoin="round"
-                                            d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"
                                         />
                                     </svg>
                                 </div>
@@ -282,9 +280,9 @@ export default function GrafikTasarimPage() {
                                         strokeWidth="2"
                                         viewBox="0 0 24 24">
                                         <path
+                                            d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-5.007 0m5.007 0V5.25A2.25 2.25 0 0012.75 3h-1.5a2.25 2.25 0 00-2.25 2.25v10.5m5.007 0H9.497"
                                             strokeLinecap="round"
                                             strokeLinejoin="round"
-                                            d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-5.007 0m5.007 0V5.25A2.25 2.25 0 0012.75 3h-1.5a2.25 2.25 0 00-2.25 2.25v10.5m5.007 0H9.497"
                                         />
                                     </svg>
                                 </div>
@@ -307,9 +305,9 @@ export default function GrafikTasarimPage() {
                                         strokeWidth="2"
                                         viewBox="0 0 24 24">
                                         <path
+                                            d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"
                                             strokeLinecap="round"
                                             strokeLinejoin="round"
-                                            d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"
                                         />
                                     </svg>
                                 </div>
@@ -336,9 +334,9 @@ export default function GrafikTasarimPage() {
                                     strokeWidth="2"
                                     viewBox="0 0 24 24">
                                     <path
+                                        d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.25m0 0A11.936 11.936 0 0112 15c-3.11 0-5.952-1.132-8.156-3.003m0 0A8.98 8.98 0 013 12c0-.778.099-1.533.284-2.25"
                                         strokeLinecap="round"
                                         strokeLinejoin="round"
-                                        d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.25m0 0A11.936 11.936 0 0112 15c-3.11 0-5.952-1.132-8.156-3.003m0 0A8.98 8.98 0 013 12c0-.778.099-1.533.284-2.25"
                                     />
                                 </svg>
                             </div>
@@ -361,9 +359,9 @@ export default function GrafikTasarimPage() {
                                     strokeWidth="2"
                                     viewBox="0 0 24 24">
                                     <path
+                                        d="M11.42 15.17L17.25 21A1.5 1.5 0 0019 19.25V5.25a2.25 2.25 0 00-2.25-2.25H7.25A2.25 2.25 0 005 5.25v14l5.83-5.83z"
                                         strokeLinecap="round"
                                         strokeLinejoin="round"
-                                        d="M11.42 15.17L17.25 21A1.5 1.5 0 0019 19.25V5.25a2.25 2.25 0 00-2.25-2.25H7.25A2.25 2.25 0 005 5.25v14l5.83-5.83z"
                                     />
                                 </svg>
                             </div>
@@ -407,9 +405,9 @@ export default function GrafikTasarimPage() {
                                     strokeWidth="1.5"
                                     viewBox="0 0 24 24">
                                     <path
+                                        d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-5.007 0m5.007 0V5.25A2.25 2.25 0 0012.75 3h-1.5a2.25 2.25 0 00-2.25 2.25v10.5m5.007 0H9.497"
                                         strokeLinecap="round"
                                         strokeLinejoin="round"
-                                        d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-5.007 0m5.007 0V5.25A2.25 2.25 0 0012.75 3h-1.5a2.25 2.25 0 00-2.25 2.25v10.5m5.007 0H9.497"
                                     />
                                     <circle cx="12" cy="8" r="3" />
                                 </svg>
@@ -438,9 +436,9 @@ export default function GrafikTasarimPage() {
                                     strokeWidth="1.5"
                                     viewBox="0 0 24 24">
                                     <path
+                                        d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"
                                         strokeLinecap="round"
                                         strokeLinejoin="round"
-                                        d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"
                                     />
                                 </svg>
                             </div>
@@ -468,15 +466,15 @@ export default function GrafikTasarimPage() {
                                     strokeWidth="1.5"
                                     viewBox="0 0 24 24">
                                     <path
+                                        d="M3 8.25h18M3 15.75h12M12 4.5l4.5 3.75L12 12"
                                         strokeLinecap="round"
                                         strokeLinejoin="round"
-                                        d="M3 8.25h18M3 15.75h12M12 4.5l4.5 3.75L12 12"
                                     />
                                     <circle cx="17.5" cy="15.5" r="3.5" />
                                     <path
+                                        d="M17.5 13.5v2l1.5 1"
                                         strokeLinecap="round"
                                         strokeLinejoin="round"
-                                        d="M17.5 13.5v2l1.5 1"
                                     />
                                 </svg>
                             </div>
@@ -504,32 +502,32 @@ export default function GrafikTasarimPage() {
                                     strokeWidth="1.5"
                                     viewBox="0 0 24 24">
                                     <rect
+                                        height="7"
+                                        rx="1"
+                                        width="7"
                                         x="3"
                                         y="3"
-                                        width="7"
-                                        height="7"
-                                        rx="1"
                                     />
                                     <rect
+                                        height="7"
+                                        rx="1"
+                                        width="7"
                                         x="14"
                                         y="3"
-                                        width="7"
-                                        height="7"
-                                        rx="1"
                                     />
                                     <rect
+                                        height="7"
+                                        rx="1"
+                                        width="7"
                                         x="3"
                                         y="14"
-                                        width="7"
-                                        height="7"
-                                        rx="1"
                                     />
                                     <rect
-                                        x="14"
-                                        y="14"
-                                        width="7"
                                         height="7"
                                         rx="1"
+                                        width="7"
+                                        x="14"
+                                        y="14"
                                     />
                                 </svg>
                             </div>
@@ -569,8 +567,8 @@ export default function GrafikTasarimPage() {
 
                     <div className="group relative">
                         <div
-                            id="services-scroll-container"
-                            className="flex scrollbar-none gap-6 overflow-x-auto scroll-smooth pb-6 2xl:grid 2xl:grid-cols-6 2xl:overflow-visible 2xl:pb-0">
+                            className="flex scrollbar-none gap-6 overflow-x-auto scroll-smooth pb-6 2xl:grid 2xl:grid-cols-6 2xl:overflow-visible 2xl:pb-0"
+                            id="services-scroll-container">
                             <div className="flex w-[260px] shrink-0 flex-col items-center space-y-5 rounded-2xl bg-white p-8 text-center shadow-sm 2xl:w-auto">
                                 <div className="flex h-16 w-16 items-center justify-center text-gray-900">
                                     <svg
@@ -580,9 +578,9 @@ export default function GrafikTasarimPage() {
                                         strokeWidth="1.2"
                                         viewBox="0 0 24 24">
                                         <path
+                                            d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"
                                             strokeLinecap="round"
                                             strokeLinejoin="round"
-                                            d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"
                                         />
                                     </svg>
                                 </div>
@@ -610,9 +608,9 @@ export default function GrafikTasarimPage() {
                                         strokeWidth="1.2"
                                         viewBox="0 0 24 24">
                                         <path
+                                            d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"
                                             strokeLinecap="round"
                                             strokeLinejoin="round"
-                                            d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"
                                         />
                                     </svg>
                                 </div>
@@ -640,9 +638,9 @@ export default function GrafikTasarimPage() {
                                         strokeWidth="1.2"
                                         viewBox="0 0 24 24">
                                         <path
+                                            d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"
                                             strokeLinecap="round"
                                             strokeLinejoin="round"
-                                            d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"
                                         />
                                     </svg>
                                 </div>
@@ -670,9 +668,9 @@ export default function GrafikTasarimPage() {
                                         strokeWidth="1.2"
                                         viewBox="0 0 24 24">
                                         <path
+                                            d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"
                                             strokeLinecap="round"
                                             strokeLinejoin="round"
-                                            d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"
                                         />
                                     </svg>
                                 </div>
@@ -700,9 +698,9 @@ export default function GrafikTasarimPage() {
                                         strokeWidth="1.2"
                                         viewBox="0 0 24 24">
                                         <path
+                                            d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.657 0 1.208.53 1.119 1.243z"
                                             strokeLinecap="round"
                                             strokeLinejoin="round"
-                                            d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.657 0 1.208.53 1.119 1.243z"
                                         />
                                     </svg>
                                 </div>
@@ -730,9 +728,9 @@ export default function GrafikTasarimPage() {
                                         strokeWidth="1.2"
                                         viewBox="0 0 24 24">
                                         <path
+                                            d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"
                                             strokeLinecap="round"
                                             strokeLinejoin="round"
-                                            d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"
                                         />
                                     </svg>
                                 </div>
@@ -754,12 +752,17 @@ export default function GrafikTasarimPage() {
 
                         <div className="mt-6 flex items-center justify-center gap-4 2xl:hidden">
                             <button
-                                className="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center text-gray-800 hover:bg-gray-100 transition-all cursor-pointer"
+                                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-gray-800 shadow-md transition-all hover:bg-gray-100"
                                 onClick={() => {
-                                    const container = document.getElementById('services-scroll-container')
-                                    if (container) container.scrollBy({ behavior: 'smooth', left: -280 })
-                                }}
-                                >
+                                    const container = document.getElementById(
+                                        'services-scroll-container'
+                                    )
+                                    if (container)
+                                        container.scrollBy({
+                                            behavior: 'smooth',
+                                            left: -280,
+                                        })
+                                }}>
                                 <svg
                                     className="h-5 w-5"
                                     fill="none"
@@ -767,19 +770,24 @@ export default function GrafikTasarimPage() {
                                     strokeWidth="2"
                                     viewBox="0 0 24 24">
                                     <path
+                                        d="M15.75 19.5L8.25 12l7.5-7.5"
                                         strokeLinecap="round"
                                         strokeLinejoin="round"
-                                        d="M15.75 19.5L8.25 12l7.5-7.5"
                                     />
                                 </svg>
                             </button>
                             <button
-                                className="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center text-gray-800 hover:bg-gray-100 transition-all cursor-pointer"
+                                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-gray-800 shadow-md transition-all hover:bg-gray-100"
                                 onClick={() => {
-                                    const container = document.getElementById('services-scroll-container')
-                                    if (container) container.scrollBy({ behavior: 'smooth', left: 280 })
-                                }}
-                            >
+                                    const container = document.getElementById(
+                                        'services-scroll-container'
+                                    )
+                                    if (container)
+                                        container.scrollBy({
+                                            behavior: 'smooth',
+                                            left: 280,
+                                        })
+                                }}>
                                 <svg
                                     className="h-5 w-5"
                                     fill="none"
@@ -787,9 +795,9 @@ export default function GrafikTasarimPage() {
                                     strokeWidth="2"
                                     viewBox="0 0 24 24">
                                     <path
+                                        d="M8.25 4.5l7.5 7.5-7.5 7.5"
                                         strokeLinecap="round"
                                         strokeLinejoin="round"
-                                        d="M8.25 4.5l7.5 7.5-7.5 7.5"
                                     />
                                 </svg>
                             </button>
@@ -827,9 +835,9 @@ export default function GrafikTasarimPage() {
                                             strokeWidth="1.5"
                                             viewBox="0 0 24 24">
                                             <path
+                                                d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
                                                 strokeLinecap="round"
                                                 strokeLinejoin="round"
-                                                d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
                                             />
                                         </svg>
                                     </div>
@@ -860,9 +868,9 @@ export default function GrafikTasarimPage() {
                                             strokeWidth="1.5"
                                             viewBox="0 0 24 24">
                                             <path
+                                                d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"
                                                 strokeLinecap="round"
                                                 strokeLinejoin="round"
-                                                d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"
                                             />
                                         </svg>
                                     </div>
@@ -893,9 +901,9 @@ export default function GrafikTasarimPage() {
                                             strokeWidth="1.5"
                                             viewBox="0 0 24 24">
                                             <path
+                                                d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-5.043a15.994 15.994 0 011.622-3.395m0 0a3 3 0 015.78-1.128 2.25 2.25 0 012.4-2.245 4.5 4.5 0 01-8.4 2.245c0 .399.078.78.22 1.128m0 0a15.999 15.999 0 01-3.388 1.62m7.5-7.5l-3.75 3.75M16.5 10.5l3.75-3.75"
                                                 strokeLinecap="round"
                                                 strokeLinejoin="round"
-                                                d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-5.043a15.994 15.994 0 011.622-3.395m0 0a3 3 0 015.78-1.128 2.25 2.25 0 012.4-2.245 4.5 4.5 0 01-8.4 2.245c0 .399.078.78.22 1.128m0 0a15.999 15.999 0 01-3.388 1.62m7.5-7.5l-3.75 3.75M16.5 10.5l3.75-3.75"
                                             />
                                         </svg>
                                     </div>
@@ -926,9 +934,9 @@ export default function GrafikTasarimPage() {
                                             strokeWidth="1.5"
                                             viewBox="0 0 24 24">
                                             <path
+                                                d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12l-3-3m0 0l-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"
                                                 strokeLinecap="round"
                                                 strokeLinejoin="round"
-                                                d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12l-3-3m0 0l-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"
                                             />
                                         </svg>
                                     </div>
@@ -959,9 +967,9 @@ export default function GrafikTasarimPage() {
                                             strokeWidth="1.5"
                                             viewBox="0 0 24 24">
                                             <path
+                                                d="M9 17.25v1.007a3 3 0 01-.875 2.122L7.5 21h9l-.625-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"
                                                 strokeLinecap="round"
                                                 strokeLinejoin="round"
-                                                d="M9 17.25v1.007a3 3 0 01-.875 2.122L7.5 21h9l-.625-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"
                                             />
                                         </svg>
                                     </div>
@@ -989,13 +997,13 @@ export default function GrafikTasarimPage() {
                     <div className="mx-auto max-w-7xl space-y-16">
                         <div className="mb-[30px] grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
                             <Link
-                                href="/referanslar"
-                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md">
+                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
+                                href="/referanslar">
                                 <div className="h-48 w-full overflow-hidden bg-gray-100">
                                     <img
-                                        src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop"
                                         alt="Logo"
                                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                        src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop"
                                     />
                                 </div>
                                 <div className="mt-auto flex items-center justify-between p-3">
@@ -1011,22 +1019,22 @@ export default function GrafikTasarimPage() {
                                         strokeWidth="2.2"
                                         viewBox="0 0 24 24">
                                         <path
+                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
                                             strokeLinecap="round"
                                             strokeLinejoin="round"
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
                                         />
                                     </svg>
                                 </div>
                             </Link>
 
                             <Link
-                                href="/referanslar"
-                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md">
+                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
+                                href="/referanslar">
                                 <div className="h-48 w-full overflow-hidden bg-gray-100">
                                     <img
-                                        src="https://images.unsplash.com/photo-1542744094-3a3124396d30?q=80&w=800&auto=format&fit=crop"
                                         alt="Katalog"
                                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                        src="https://images.unsplash.com/photo-1542744094-3a3124396d30?q=80&w=800&auto=format&fit=crop"
                                     />
                                 </div>
                                 <div className="mt-auto flex items-center justify-between p-3">
@@ -1042,22 +1050,22 @@ export default function GrafikTasarimPage() {
                                         strokeWidth="2.2"
                                         viewBox="0 0 24 24">
                                         <path
+                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
                                             strokeLinecap="round"
                                             strokeLinejoin="round"
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
                                         />
                                     </svg>
                                 </div>
                             </Link>
 
                             <Link
-                                href="/referanslar"
-                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md">
+                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
+                                href="/referanslar">
                                 <div className="h-48 w-full overflow-hidden bg-gray-100">
                                     <img
-                                        src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop"
                                         alt="Kurumsal"
                                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                        src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop"
                                     />
                                 </div>
                                 <div className="mt-auto flex items-center justify-between p-3">
@@ -1074,22 +1082,22 @@ export default function GrafikTasarimPage() {
                                         strokeWidth="2.2"
                                         viewBox="0 0 24 24">
                                         <path
+                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
                                             strokeLinecap="round"
                                             strokeLinejoin="round"
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
                                         />
                                     </svg>
                                 </div>
                             </Link>
 
                             <Link
-                                href="/referanslar"
-                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md">
+                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
+                                href="/referanslar">
                                 <div className="h-48 w-full overflow-hidden bg-gray-100">
                                     <img
-                                        src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?q=80&w=800&auto=format&fit=crop"
                                         alt="Kartvizit"
                                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                        src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?q=80&w=800&auto=format&fit=crop"
                                     />
                                 </div>
                                 <div className="mt-auto flex items-center justify-between p-3">
@@ -1105,22 +1113,22 @@ export default function GrafikTasarimPage() {
                                         strokeWidth="2.2"
                                         viewBox="0 0 24 24">
                                         <path
+                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
                                             strokeLinecap="round"
                                             strokeLinejoin="round"
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
                                         />
                                     </svg>
                                 </div>
                             </Link>
 
                             <Link
-                                href="/referanslar"
-                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md">
+                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
+                                href="/referanslar">
                                 <div className="h-48 w-full overflow-hidden bg-gray-100">
                                     <img
-                                        src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop"
                                         alt="Afiş"
                                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                        src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop"
                                     />
                                 </div>
                                 <div className="mt-auto flex items-center justify-between p-3">
@@ -1136,22 +1144,22 @@ export default function GrafikTasarimPage() {
                                         strokeWidth="2.2"
                                         viewBox="0 0 24 24">
                                         <path
+                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
                                             strokeLinecap="round"
                                             strokeLinejoin="round"
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
                                         />
                                     </svg>
                                 </div>
                             </Link>
 
                             <Link
-                                href="/referanslar"
-                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md">
+                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
+                                href="/referanslar">
                                 <div className="h-48 w-full overflow-hidden bg-gray-100">
                                     <img
-                                        src="https://images.unsplash.com/photo-1542744094-3a3124396d30?q=80&w=800&auto=format&fit=crop"
                                         alt="Banner"
                                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                        src="https://images.unsplash.com/photo-1542744094-3a3124396d30?q=80&w=800&auto=format&fit=crop"
                                     />
                                 </div>
                                 <div className="mt-auto flex items-center justify-between p-3">
@@ -1167,22 +1175,22 @@ export default function GrafikTasarimPage() {
                                         strokeWidth="2.2"
                                         viewBox="0 0 24 24">
                                         <path
+                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
                                             strokeLinecap="round"
                                             strokeLinejoin="round"
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
                                         />
                                     </svg>
                                 </div>
                             </Link>
 
                             <Link
-                                href="/referanslar"
-                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md">
+                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
+                                href="/referanslar">
                                 <div className="h-48 w-full overflow-hidden bg-gray-100">
                                     <img
-                                        src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop"
                                         alt="Sosyal Medya"
                                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                        src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop"
                                     />
                                 </div>
                                 <div className="mt-auto flex items-center justify-between p-3">
@@ -1199,22 +1207,22 @@ export default function GrafikTasarimPage() {
                                         strokeWidth="2.2"
                                         viewBox="0 0 24 24">
                                         <path
+                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
                                             strokeLinecap="round"
                                             strokeLinejoin="round"
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
                                         />
                                     </svg>
                                 </div>
                             </Link>
 
                             <Link
-                                href="/referanslar"
-                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md">
+                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
+                                href="/referanslar">
                                 <div className="h-48 w-full overflow-hidden bg-gray-100">
                                     <img
-                                        src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?q=80&w=800&auto=format&fit=crop"
                                         alt="Ambalaj"
                                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                        src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?q=80&w=800&auto=format&fit=crop"
                                     />
                                 </div>
                                 <div className="mt-auto flex items-center justify-between p-3">
@@ -1231,9 +1239,9 @@ export default function GrafikTasarimPage() {
                                         strokeWidth="2.2"
                                         viewBox="0 0 24 24">
                                         <path
+                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
                                             strokeLinecap="round"
                                             strokeLinejoin="round"
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
                                         />
                                     </svg>
                                 </div>
@@ -1243,12 +1251,12 @@ export default function GrafikTasarimPage() {
                         <div className="flex justify-center pt-2">
                             <Link href="/referanslar">
                                 <Button
-                                    className="border-gray-300 text-gray-900 hover:bg-black hover:text-white px-10 py-4 rounded-lg font-bold transition-all text-sm cursor-pointer shadow-sm"
-                                    variant="outline"
-                                >
-                                   {tCommon('ctaSection.btnAll', {
-        default: 'Tüm Çalışmalarımızı İnceleyin',
-    })}
+                                    className="cursor-pointer rounded-lg border-gray-300 px-10 py-4 text-sm font-bold text-gray-900 shadow-sm transition-all hover:bg-black hover:text-white"
+                                    variant="outline">
+                                    {tCommon('ctaSection.btnAll', {
+                                        default:
+                                            'Tüm Çalışmalarımızı İnceleyin',
+                                    })}
                                 </Button>
                             </Link>
                         </div>
@@ -1285,9 +1293,8 @@ export default function GrafikTasarimPage() {
 
                     <div className="flex w-full flex-col items-start justify-end gap-8 sm:flex-row sm:items-center lg:w-auto">
                         <Button
-                            className="bg-[#FFDE00] text-black hover:bg-[#e6c800] px-8 py-4 rounded-none font-bold transition-all text-sm cursor-pointer shadow-sm w-full sm:w-auto text-center"
-                            data-modal="teklif-al"
-                        >
+                            className="w-full cursor-pointer rounded-none bg-[#FFDE00] px-8 py-4 text-center text-sm font-bold text-black shadow-sm transition-all hover:bg-[#e6c800] sm:w-auto"
+                            data-modal="teklif-al">
                             {tCommon('ctaSection.btnText', {
                                 default: 'Teklif Al',
                             })}
@@ -1297,8 +1304,8 @@ export default function GrafikTasarimPage() {
                             <div className="flex items-center space-x-2">
                                 <span className="font-bold text-black">T.</span>
                                 <a
-                                    href="tel:+902122160119"
-                                    className="font-medium text-gray-700 hover:underline">
+                                    className="font-medium text-gray-700 hover:underline"
+                                    href="tel:+902122160119">
                                     {tCommon('ctaSection.phone', {
                                         default: '+90 212 216 0119',
                                     })}
@@ -1308,8 +1315,8 @@ export default function GrafikTasarimPage() {
                             <div className="flex items-center space-x-2">
                                 <span className="font-bold text-black">M.</span>
                                 <a
-                                    href="mailto:acw@acwistanbul.com"
-                                    className="font-medium text-gray-700 hover:underline">
+                                    className="font-medium text-gray-700 hover:underline"
+                                    href="mailto:acw@acwistanbul.com">
                                     {tCommon('ctaSection.email', {
                                         default: 'acw@acwistanbul.com',
                                     })}
