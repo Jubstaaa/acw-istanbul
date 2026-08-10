@@ -758,9 +758,9 @@ export default function GrafikTasarimPage() {
                                 onClick={() => {
                                     const container = document.getElementById('services-scroll-container')
                                     if (container) container.scrollBy({ behavior: 'smooth', left: -280 })
-                                   }}
->
-    <svg
+                                }}
+                                >
+                                <svg
                                     className="h-5 w-5"
                                     fill="none"
                                     stroke="currentColor"
