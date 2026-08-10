@@ -1246,8 +1246,9 @@ export default function GrafikTasarimPage() {
                                     className="border-gray-300 text-gray-900 hover:bg-black hover:text-white px-10 py-4 rounded-lg font-bold transition-all text-sm cursor-pointer shadow-sm"
                                     variant="outline"
                                 >
-                                            'Tüm Çalışmalarımızı İnceleyin',
-                                    })}
+                                   {tCommon('ctaSection.viewAllProjects', {
+        default: 'Tüm Çalışmalarımızı İnceleyin',
+    })}
                                 </Button>
                             </Link>
                         </div>
