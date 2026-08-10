@@ -137,7 +137,7 @@ export default function SosyalMedyaYonetimiPage() {
                                     <path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.37 14.5 5 15.5 5H18V0h-3.808C10.59 0 9 1.581 9 4.615V8z" />
                                 </svg>
                             </a>
-                          <a
+                            <a
                                 className="transition-colors hover:text-white"
                                 href="https://x.com/acwistanbul"
                                 rel="noopener noreferrer"
