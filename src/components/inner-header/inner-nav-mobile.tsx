@@ -1,8 +1,11 @@
 'use client'
 
+import { useState } from 'react'
+
 import Image from 'next/image'
 
 import {
+    faArrowRight,
     faChevronDown,
     faChevronRight,
     faXmark,
@@ -17,12 +20,13 @@ import { cn } from '@/lib/utils'
 
 import {
     allServicesLink,
+    blogNav,
     closeLabel,
+    ekipNav,
+    iletisimNav,
     menuLabel,
-    mobileBottomLinks,
-    mobileTopLinks,
     nelerYapiyoruzNav,
-    toggleServicesLabel,
+    referanslarNav,
     whatWeDoItems,
 } from './inner-header.constants'
 
@@ -41,11 +45,20 @@ export function InnerNavMobile({
 }: InnerNavMobileProps) {
     const locale = useLocale() as Locale
     const pathname = usePathname()
+    const [corporateOpen, setCorporateOpen] = useState(false)
 
     const isActive = (href: string) => pathname === href
     const whatWeDoActive =
         isActive(nelerYapiyoruzNav.href) ||
         whatWeDoItems.some(item => isActive(item.href))
+
+    const kurumsalActive =
+        isActive('/hakkimizda') ||
+        isActive(ekipNav.href) ||
+        isActive('/sunum-kataloğu') ||
+        isActive('/insan-kaynaklari') ||
+        isActive('/bt-hizmetleri') ||
+        isActive('/sikca-sorulan-sorular')
 
     return (
         <>
@@ -131,40 +144,38 @@ export function InnerNavMobile({
                         </div>
 
                         <ul className="flex flex-col gap-1 px-5 py-4">
-                            {mobileTopLinks.map(item => (
-                                <li key={item.href}>
-                                    <Link
-                                        href={item.href}
-                                        className={cn(
-                                            'block py-2 text-sm font-bold uppercase',
-                                            isActive(item.href)
-                                                ? 'text-brand'
-                                                : 'text-white'
-                                        )}
-                                        onClick={onClose}>
-                                        {item.label[locale]}
-                                    </Link>
-                                </li>
-                            ))}
+                            {/* Anasayfa */}
+                            <li>
+                                <Link
+                                    href="/"
+                                    className={cn(
+                                        'block py-2 text-sm font-bold uppercase',
+                                        isActive('/')
+                                            ? 'text-brand'
+                                            : 'text-white'
+                                    )}
+                                    onClick={onClose}>
+                                    {locale === 'tr' ? 'Anasayfa' : 'Home'}
+                                </Link>
+                            </li>
 
+                            {/* Hizmetlerimiz (Açılır Menü) */}
                             <li>
                                 <div className="flex items-center justify-between">
-                                    <Link
-                                        href={nelerYapiyoruzNav.href}
+                                    <span
                                         className={cn(
                                             'block py-2 text-sm font-bold uppercase',
                                             whatWeDoActive
                                                 ? 'text-brand'
                                                 : 'text-white'
-                                        )}
-                                        onClick={onClose}>
-                                        {nelerYapiyoruzNav.label[locale]}
-                                    </Link>
+                                        )}>
+                                        {locale === 'tr'
+                                            ? 'Hizmetlerimiz'
+                                            : 'Services'}
+                                    </span>
                                     <button
-                                        aria-controls="acw-inner-mobile-services"
-                                        aria-expanded={servicesOpen}
-                                        aria-label={toggleServicesLabel[locale]}
-                                        className="text-brand p-2"
+                                        aria-label="Toggle services"
+                                        className="text-brand cursor-pointer p-2"
                                         type="button"
                                         onClick={onToggleServices}>
                                         <FaIcon
@@ -181,7 +192,6 @@ export function InnerNavMobile({
                                         <motion.ul
                                             className="border-brand/20 ml-3 flex flex-col gap-1 overflow-hidden border-l pl-4"
                                             exit={{ height: 0, opacity: 0 }}
-                                            id="acw-inner-mobile-services"
                                             initial={{ height: 0, opacity: 0 }}
                                             animate={{
                                                 height: 'auto',
@@ -190,7 +200,7 @@ export function InnerNavMobile({
                                             {whatWeDoItems.map(item => (
                                                 <li key={item.href}>
                                                     <Link
-                                                        className="block py-1.5 text-xs font-semibold text-white/80 uppercase"
+                                                        className="hover:text-brand block py-1.5 text-xs font-semibold text-white/80 uppercase"
                                                         href={item.href}
                                                         onClick={onClose}>
                                                         {item.label[locale]}
@@ -216,44 +226,188 @@ export function InnerNavMobile({
                                 </AnimatePresence>
                             </li>
 
-                            {mobileBottomLinks.map(item =>
-                                item.modal ? (
-                                    <li key={item.href}>
-                                        <button
-                                            className="block w-full py-2 text-left text-sm font-bold text-white uppercase"
-                                            data-modal={item.modal}
-                                            type="button"
-                                            onClick={onClose}>
-                                            {item.label[locale]}
-                                        </button>
-                                    </li>
-                                ) : item.external ? (
-                                    <li key={item.href}>
-                                        <a
-                                            className="block py-2 text-sm font-bold text-white uppercase"
-                                            href={item.href}
-                                            rel="noopener noreferrer"
-                                            target="_blank"
-                                            onClick={onClose}>
-                                            {item.label[locale]}
-                                        </a>
-                                    </li>
-                                ) : (
-                                    <li key={item.href}>
-                                        <Link
-                                            href={item.href}
+                            {/* Kurumsal (Açılır Menü) */}
+                            <li>
+                                <div className="flex items-center justify-between">
+                                    <span
+                                        className={cn(
+                                            'block py-2 text-sm font-bold uppercase',
+                                            kurumsalActive
+                                                ? 'text-brand'
+                                                : 'text-white'
+                                        )}>
+                                        {locale === 'tr'
+                                            ? 'Kurumsal'
+                                            : 'Corporate'}
+                                    </span>
+                                    <button
+                                        aria-label="Toggle corporate"
+                                        className="text-brand cursor-pointer p-2"
+                                        type="button"
+                                        onClick={() =>
+                                            setCorporateOpen(v => !v)
+                                        }>
+                                        <FaIcon
+                                            icon={faChevronDown}
                                             className={cn(
-                                                'block py-2 text-sm font-bold uppercase',
-                                                isActive(item.href)
-                                                    ? 'text-brand'
-                                                    : 'text-white'
+                                                'h-4 w-4 transition-transform duration-300',
+                                                corporateOpen && 'rotate-180'
                                             )}
-                                            onClick={onClose}>
-                                            {item.label[locale]}
-                                        </Link>
-                                    </li>
-                                )
-                            )}
+                                        />
+                                    </button>
+                                </div>
+                                <AnimatePresence initial={false}>
+                                    {corporateOpen && (
+                                        <motion.ul
+                                            className="border-brand/20 ml-3 flex flex-col gap-1 overflow-hidden border-l pl-4"
+                                            exit={{ height: 0, opacity: 0 }}
+                                            initial={{ height: 0, opacity: 0 }}
+                                            animate={{
+                                                height: 'auto',
+                                                opacity: 1,
+                                            }}>
+                                            <li>
+                                                <Link
+                                                    className="hover:text-brand block py-1.5 text-xs font-semibold text-white/80 uppercase"
+                                                    href="/hakkimizda"
+                                                    onClick={onClose}>
+                                                    {locale === 'tr'
+                                                        ? 'Hakkımızda'
+                                                        : 'About Us'}
+                                                </Link>
+                                            </li>
+                                            <li>
+                                                <Link
+                                                    className="hover:text-brand block py-1.5 text-xs font-semibold text-white/80 uppercase"
+                                                    href={ekipNav.href}
+                                                    onClick={onClose}>
+                                                    {ekipNav.label[locale]}
+                                                </Link>
+                                            </li>
+                                            <li>
+                                                <Link
+                                                    className="hover:text-brand block py-1.5 text-xs font-semibold text-white/80 uppercase"
+                                                    href="/sunum-kataloğu"
+                                                    onClick={onClose}>
+                                                    {locale === 'tr'
+                                                        ? 'Sunum Kataloğu'
+                                                        : 'Presentation Catalog'}
+                                                </Link>
+                                            </li>
+                                            <li>
+                                                <button
+                                                    className="hover:text-brand block w-full cursor-pointer py-1.5 text-left text-xs font-semibold text-white/80 uppercase"
+                                                    data-modal="insan-kaynaklari"
+                                                    type="button"
+                                                    onClick={onClose}>
+                                                    {locale === 'tr'
+                                                        ? 'İnsan Kaynakları'
+                                                        : 'Human Resources'}
+                                                </button>
+                                            </li>
+                                            <li>
+                                                <Link
+                                                    className="hover:text-brand block py-1.5 text-xs font-semibold text-white/80 uppercase"
+                                                    href="/bt-hizmetleri"
+                                                    onClick={onClose}>
+                                                    {locale === 'tr'
+                                                        ? 'BT Hizmetleri'
+                                                        : 'IT Services'}
+                                                </Link>
+                                            </li>
+                                            <li>
+                                                <Link
+                                                    className="hover:text-brand block py-1.5 text-xs font-semibold text-white/80 uppercase"
+                                                    href="/sikca-sorulan-sorular"
+                                                    onClick={onClose}>
+                                                    {locale === 'tr'
+                                                        ? 'S.S.S.'
+                                                        : 'F.A.Q.'}
+                                                </Link>
+                                            </li>
+                                        </motion.ul>
+                                    )}
+                                </AnimatePresence>
+                            </li>
+
+                            {/* Çalışmalarımız (Gelecekte açılmak üzere gizlendi) */}
+                            {/* 
+                            <li>
+                                <Link
+                                    href="/calismalarimiz"
+                                    title={locale === 'tr' ? 'Çalışmalarımız' : 'Works'}
+                                    className={cn(
+                                        'block py-2 text-sm font-bold uppercase',
+                                        isActive('/calismalarimiz') ? 'text-brand' : 'text-white'
+                                    )}
+                                    onClick={onClose}>
+                                    {locale === 'tr' ? 'Çalışmalarımız' : 'Works'}
+                                </Link>
+                            </li> 
+                            */}
+
+                            {/* Referanslar */}
+                            <li>
+                                <Link
+                                    href={referanslarNav.href}
+                                    className={cn(
+                                        'block py-2 text-sm font-bold uppercase',
+                                        isActive(referanslarNav.href)
+                                            ? 'text-brand'
+                                            : 'text-white'
+                                    )}
+                                    onClick={onClose}>
+                                    {referanslarNav.label[locale]}
+                                </Link>
+                            </li>
+
+                            {/* Blog */}
+                            <li>
+                                <Link
+                                    href={blogNav.href}
+                                    className={cn(
+                                        'block py-2 text-sm font-bold uppercase',
+                                        isActive(blogNav.href)
+                                            ? 'text-brand'
+                                            : 'text-white'
+                                    )}
+                                    onClick={onClose}>
+                                    {blogNav.label[locale]}
+                                </Link>
+                            </li>
+
+                            {/* İletişim */}
+                            <li>
+                                <Link
+                                    href={iletisimNav.href}
+                                    className={cn(
+                                        'block py-2 text-sm font-bold uppercase',
+                                        isActive(iletisimNav.href)
+                                            ? 'text-brand'
+                                            : 'text-white'
+                                    )}
+                                    onClick={onClose}>
+                                    {iletisimNav.label[locale]}
+                                </Link>
+                            </li>
+
+                            {/* Teklif Al Butonu */}
+                            <li className="pt-4">
+                                <button
+                                    className="flex w-full cursor-pointer items-center justify-center gap-2 bg-[#FFDE00] px-4 py-3 text-xs font-bold tracking-wider text-black uppercase transition-all hover:bg-[#e6c800]"
+                                    data-modal="teklif-al"
+                                    onClick={onClose}>
+                                    <span>
+                                        {locale === 'tr'
+                                            ? 'TEKLİF AL'
+                                            : 'GET A QUOTE'}
+                                    </span>
+                                    <FaIcon
+                                        className="size-3.5"
+                                        icon={faArrowRight}
+                                    />
+                                </button>
+                            </li>
                         </ul>
                     </motion.nav>
                 )}
