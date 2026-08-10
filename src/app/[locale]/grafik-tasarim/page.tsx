@@ -1253,7 +1253,7 @@ export default function GrafikTasarimPage() {
                                 <Button
                                     className="cursor-pointer rounded-lg border-gray-300 px-10 py-4 text-sm font-bold text-gray-900 shadow-sm transition-all hover:bg-black hover:text-white"
                                     variant="outline">
-                                    {tCommon('ctaSection.btnAll', {
+                                      {tImportance('portfolio.btnAll', {
                                         default:
                                             'Tüm Çalışmalarımızı İnceleyin',
                                     })}
