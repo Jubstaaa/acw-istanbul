@@ -57,7 +57,7 @@ export async function WhatWeDoView() {
                     <p>{copy.p4}</p>
                 </div>
 
-                <div className="testb border-brand/40 bg-brand/[0.07] mt-6 rounded-2xl border-l-4 p-5 md:p-6">
+                <div className="border-brand/40 bg-brand/[0.07] mt-6 rounded-2xl border-l-4 p-5 md:p-6">
                     <p className={bodyClass}>
                         <span className="block">
                             <MarkedText text={copy.calloutLead} />

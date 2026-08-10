@@ -154,5 +154,222 @@
         "title": "Page Not Found",
         "text": "The page you’re looking for may have been moved or removed.",
         "home": "Back to Home"
+    },
+
+"GraphicDesign": {
+        "hero": {
+            "slide1Title": "Graphic Design",
+            "slide1Sub1": "Making your brand more memorable,",
+            "slide1Sub2": "stronger and more impactful.",
+            "description1": "As ACW Istanbul, we visualize your brand story in the most accurate way with our creative perspective and professional design approach.\n\nFrom logo design to corporate identity, social media designs to print materials, we are by your side for all your graphic design needs.",
+            
+            "slide2Title": "Corporate Identity",
+            "slide2Sub1": "Crown your brand's image with professional",
+            "slide2Sub2": "and original lines.",
+            "description2": "Corporate identity is the face of your brand in the market. We meticulously craft every detail, from business cards to letterheads, title designs to brand guidelines.",
+            
+            "slide3Title": "Digital Media",
+            "slide3Sub1": "We build visual languages that make a difference",
+            "slide3Sub2": "in digital worlds and social media.",
+            "description3": "We produce dynamic post, story, and advertising designs that will catch the attention of your target audience and increase engagement across digital channels.",
+            
+            "slide4Title": "Print Materials",
+            "slide4Sub1": "Leave a physical mark with catalogs,",
+            "slide4Sub2": "brochures and posters.",
+            "description4": "We enable you to showcase your products and services in the most striking way with our tangible, high-quality print design solutions.",
+
+            "btnQuote": "Get a Quote",
+            "btnPortfolio": "View Our Portfolio"
+        },
+    "importance": {
+            "mainTitle": "The Importance of Graphic Design",
+            "mainDesc": "Today, the success of brands is directly related not only to the products or services they offer, but also to how they express them. The importance of graphic design is one of the strongest elements determining brand perception, reliability, and growth potential.",
+            "subTitle": "Why is Graphic Design Important?",
+            "subDesc": "First impressions are formed within seconds. Professional graphic design ensures that your brand captures attention from the very first moment and creates the right perception. Consistent, aesthetic, and strategic designs clarify your message, build a strong connection with your target audience, and help your brand remain memorable.",
+            "quote": "Good design is not just about looking good; it delivers the right message to the right person, in the right way."
+        },
+        "future": {
+            "title": "Taking Your Brand Into the Future!",
+            "card1Title": "Brand Identity and Trust",
+            "card1Desc": "A strong brand starts with a strong identity. Our corporate identity works bring together logo, color, typography, and all visual language to form a cohesive whole. Professional graphic design ensures your brand projects a consistent and reliable image.",
+            "card2Title": "Standing Out in Competition",
+            "card2Desc": "Visual communication plays a major role in standing out among many brands offering the same product. Creative and original designs distinguish your brand from competitors, capture your audience's interest, and strengthen your value proposition.",
+            "card3Title": "Visibility in the Digital World",
+            "card3Desc": "Standing out on digital channels is harder than ever. Well-designed visuals strengthen your brand everywhere, from your website and social media posts to banners and presentations, increasing your digital visibility.",
+            "card4Title": "Contribution to Sales and Growth",
+            "card4Desc": "Good design is not just aesthetic, but a strategic investment. Effective visual communication boosts campaign performance, increases conversion rates, and directly contributes to your sales.",
+            "card5Title": "Conclusion",
+            "card5Desc": "At the end of the day, what matters is reaching the right people with the right message. Graphic design is a powerful communication tool that builds trust, increases visibility, provides competitive advantage, and supports sales."
+        },
+    "whyAcw": {
+      "subtitle": "Why ACW Istanbul",
+      "title": "How Do We Add Value to Your Brand?",
+      "card1Title": "Brand Integrity",
+      "card1Desc": "We create a strong brand with a consistent visual language across all your designs.",
+      "card2Title": "Professional Appearance",
+      "card2Desc": "We enhance your brand's reliability with high-quality and original designs, making you stand out.",
+      "card3Title": "Fast Implementation",
+      "card3Desc": "We support your business processes with on-time delivery, flexible workflow, and quick feedback.",
+      "card4Title": "Multi-Platform Usage",
+      "card4Desc": "We deliver your message to wider audiences with designs compatible across all digital and printed media."
+    },
+    "services": {
+      "subtitle": "Our Services",
+      "title": "Our Graphic Design Services",
+      "item1Title": "Logo Design",
+      "item1Desc": "We design memorable and unique logos that reflect your brand identity.",
+      "item2Title": "Corporate Identity",
+      "item2Desc": "We create a professional corporate identity with business cards, letterheads, envelopes, and more.",
+      "item3Title": "Social Media Design",
+      "item3Desc": "We prepare impressive social media content that ensures you get noticed in the digital world.",
+      "item4Title": "Catalog & Brochure",
+      "item4Desc": "We design professional catalogs and brochures that promote your products and services in the best way.",
+      "item5Title": "Billboard & Poster",
+      "item5Desc": "We design striking billboards and posters that convey your events and campaigns to wide audiences.",
+      "item6Title": "Packaging & Label",
+      "item6Desc": "We create aesthetic packaging and label designs that make your product attract attention on the shelf."
+    },
+    
+    "process": {
+      "title": "Our Design Process",
+      "step1Title": "Discovery",
+      "step1Desc": "We create a strong brand with a consistent visual language across all your designs.",
+      "step2Title": "Idea",
+      "step2Desc": "We create a strong brand with a consistent visual language across all your designs.",
+      "step3Title": "Design",
+      "step3Desc": "We create a strong brand with a consistent visual language across all your designs.",
+      "step4Title": "Revision",
+      "step4Desc": "We create a strong brand with a consistent visual language across all your designs.",
+      "step5Title": "Delivery",
+      "step5Desc": "We create a strong brand with a consistent visual language across all your designs."
+    },
+    "portfolio": {
+      "item1": "Logo Design Examples",
+      "item2": "Catalog Examples",
+      "item3": "Corporate Page Design Examples",
+      "item4": "Business Card Examples",
+      "item5": "Poster Examples",
+      "item6": "Banner Examples",
+      "item7": "Social Media Design Examples",
+      "item8": "Packaging Design Examples",
+      "btnAll": "Explore All Our Works"
+    },
+    "ctaSection": {
+      "titleLine1": "Let's take your brand",
+      "titleLine2": "further together.",
+      "description": "Let us help you reflect your brand in the best way possible with creative and effective designs.",
+      "btnText": "Get a Quote",
+        "phone": "+90 212 216 0119",
+      "email": "acw@acwistanbul.com"
     }
+    
+    },
+    "SocialMedia": {
+    "hero": {
+      "slide1Title": "Social Media Management",
+      "slide1Sub1": "Growing your brand",
+      "slide1Sub2": "on social media.",
+      "description1": "We connect your brand with the right audiences through strategic planning, creative content production, and regular management, continuously increasing your engagement and sales.",
+      "slide2Title": "Content Strategy",
+      "slide2Sub1": "Creative solutions tailored",
+      "slide2Sub2": "to your target audience.",
+      "description2": "We create impressive and original content plans that will make your brand's voice heard accurately.",
+      "slide3Title": "Engagement & Growth",
+      "slide3Sub1": "Loyal customers through",
+      "slide3Sub2": "community management.",
+      "description3": "We increase loyalty and trust in your brand by building strong bonds with your followers.",
+      "slide4Title": "Reporting & Analysis",
+      "slide4Sub1": "Optimizing your performance",
+      "slide4Sub2": "regularly.",
+      "description4": "We maximize your campaign conversion rates with data-driven analytics.",
+      "btnQuote": "Get a Quote",
+      "btnPortfolio": "Explore Our Portfolio"
+    },
+  
+    "importanceSection": {
+      "mainTitle": "The Importance of Social Media",
+      "mainDesc": "Social media is one of the most powerful communication and growth channels for brands. When managed correctly, it increases brand awareness, builds trust, creates a loyal community, and directly contributes to your sales.",
+      "subTitle": "Why is Social Media Important?",
+      "subDesc": "Proper social media management ensures brands reach the right audience, build brand loyalty, maintain regular communication, and establish a strong presence in the digital world.",
+      "quote": "Good social media management is not just about posting; it's about delivering the right message to the right audience at the right time.",
+      
+      "card1Title": "Brand Awareness & Trust",
+      "card1Desc": "We increase your brand awareness with regular and professional content and build trust in your target audience.",
+      "card2Title": "Reaching Target Audience",
+      "card2Desc": "We connect you with audiences interested in your brand and with high purchasing potential through the right strategy.",
+      "card3Title": "Engagement & Community",
+      "card3Desc": "We build a strong community and connection through comments, messages, and engagement-focused content.",
+      "card4Title": "Contribution to Sales",
+      "card4Desc": "Social media increases your conversions, generates demand, and directly contributes to your sales.",
+      "card5Title": "Result",
+      "card5Desc": "Strategic social media management is not just a service; it is an investment in your growth journey."
+    },
+        "whyAcw": {
+      "title": "How We Add Value to Your Brand",
+      "card1Title": "Brand Integrity",
+      "card1Desc": "We create a strong brand with a consistent visual language across all your designs.",
+      "card2Title": "Professional Look",
+      "card2Desc": "We increase your brand's reliability and make it stand out with quality and original designs.",
+      "card3Title": "Fast Execution",
+      "card3Desc": "We support your business processes with on-time delivery, flexible work, and fast feedback.",
+      "card4Title": "Multi-Channel Use",
+      "card4Desc": "Reach wider audiences with designs compatible across all digital and printed channels."
+    },
+    "services": {
+      "subtitle": "Our Services",
+      "title": "Our Social Media Services",
+      "item1Title": "Social Media Strategy",
+      "item1Desc": "We create goal-oriented strategy plans and content roadmaps tailored for your brand.",
+      "item2Title": "Content Production",
+      "item2Desc": "We highlight your brand by producing creative, original, and value-adding content.",
+      "item3Title": "Social Media Design",
+      "item3Desc": "We design all posts, stories, and ad visuals exclusively for your brand.",
+      "item4Title": "Ad Management",
+      "item4Desc": "We create, manage, and optimize target-oriented advertising campaigns.",
+      "item5Title": "Community Management",
+      "item5Desc": "We build loyalty by managing comments, messages, and community interactions.",
+      "item6Title": "Reporting & Analysis",
+      "item6Desc": "We regularly analyze performance, report results, and continuously improve strategies."
+    },
+        "process": {
+      "title": "Our Design Process",
+      "step1Title": "Analysis",
+      "step1Desc": "We analyze your brand, industry, and target audience to determine needs.",
+      "step2Title": "Strategy",
+      "step2Desc": "We create goal-oriented content and ad strategies and set our roadmap.",
+      "step3Title": "Content Production",
+      "step3Desc": "We bring the plan to life by producing creative content, visuals, and copy.",
+      "step4Title": "Publishing",
+      "step4Desc": "We publish content at the right time and manage community engagement.",
+      "step5Title": "Reporting",
+      "step5Desc": "We measure performance, report results, and continuously optimize the process."
+    },
+    "portfolio": {
+      "item1": "Instagram Post Examples",
+      "item2": "Carousel Examples",
+      "item3": "Story Design Examples",
+      "item4": "Ad Visual Examples",
+      "item5": "Reels Cover Examples",
+      "item6": "LinkedIn Content Examples",
+      "item7": "Campaign Announcement Examples",
+      "item8": "Social Media Design Sets",
+      "btnAll": "Explore All Our Works"
+    }
+        
+        
+  },
+    "Common": {
+    "ctaSection": {
+      "titleLine1": "Let's take your brand",
+      "titleLine2": "further together.",
+      "description": "Let us help you reflect your brand in the best way possible with creative and effective designs.",
+      "btnText": "Get a Quote",
+      "phone": "+90 212 216 0119",
+      "email": "acw@acwistanbul.com"
+    }
+    
+
+}
+    
+    
 }
