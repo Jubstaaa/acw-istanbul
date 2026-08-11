@@ -16,7 +16,7 @@ export default function GrafikTasarimPage() {
     const heroSlides = [
         {
             bgImage:
-                'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1920&auto=format&fit=crop',
+                'https://fra1.digitaloceanspaces.com/acw/media/grafik-tasarim-slider.png',
             description: t('description1'),
             id: '01',
             subtitleLine1: t('slide1Sub1'),
@@ -25,7 +25,7 @@ export default function GrafikTasarimPage() {
         },
         {
             bgImage:
-                'https://images.unsplash.com/photo-1542744094-3a3124396d30?q=80&w=1920&auto=format&fit=crop',
+                'https://fra1.digitaloceanspaces.com/acw/media/grafik-tasarim-slider.png',
             description: t('description2'),
             id: '02',
             subtitleLine1: t('slide2Sub1'),
@@ -34,7 +34,7 @@ export default function GrafikTasarimPage() {
         },
         {
             bgImage:
-                'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1920&auto=format&fit=crop',
+                'https://fra1.digitaloceanspaces.com/acw/media/grafik-tasarim-slider.png',
             description: t('description3'),
             id: '03',
             subtitleLine1: t('slide3Sub1'),
@@ -43,7 +43,7 @@ export default function GrafikTasarimPage() {
         },
         {
             bgImage:
-                'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?q=80&w=1920&auto=format&fit=crop',
+                'https://fra1.digitaloceanspaces.com/acw/media/grafik-tasarim-slider.png',
             description: t('description4'),
             id: '04',
             subtitleLine1: t('slide4Sub1'),
@@ -57,7 +57,7 @@ export default function GrafikTasarimPage() {
     return (
         <main className="w-full bg-white font-sans text-gray-900">
             {/* 1. SECTION: HERO */}
-            <section className="relative flex min-h-screen items-center overflow-hidden px-6 pt-32 pb-20 md:px-16">
+            <section className="relative mt-[70px] flex h-[calc(100vh-70px)] min-h-[600px] items-center overflow-hidden px-6 pt-20 pb-20 md:px-16">
                 <div className="absolute inset-0 z-0">
                     <img
                         alt="Background"
