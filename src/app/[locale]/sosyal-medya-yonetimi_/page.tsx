@@ -16,7 +16,7 @@ export default function SosyalMedyaYonetimiPage() {
     const heroSlides = [
         {
             bgImage:
-                'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1920&auto=format&fit=crop',
+                'https://fra1.digitaloceanspaces.com/acw/media/sosyal-medya-tasarimi-slider.png',
             description: t('description1'),
             id: '01',
             subtitleLine1: t('slide1Sub1'),
@@ -25,7 +25,7 @@ export default function SosyalMedyaYonetimiPage() {
         },
         {
             bgImage:
-                'https://images.unsplash.com/photo-1542744094-3a3124396d30?q=80&w=1920&auto=format&fit=crop',
+                'https://fra1.digitaloceanspaces.com/acw/media/sosyal-medya-tasarimi-slider.png',
             description: t('description2'),
             id: '02',
             subtitleLine1: t('slide2Sub1'),
@@ -34,7 +34,7 @@ export default function SosyalMedyaYonetimiPage() {
         },
         {
             bgImage:
-                'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1920&auto=format&fit=crop',
+                'https://fra1.digitaloceanspaces.com/acw/media/sosyal-medya-tasarimi-slider.png',
             description: t('description3'),
             id: '03',
             subtitleLine1: t('slide3Sub1'),
@@ -43,7 +43,7 @@ export default function SosyalMedyaYonetimiPage() {
         },
         {
             bgImage:
-                'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?q=80&w=1920&auto=format&fit=crop',
+                'https://fra1.digitaloceanspaces.com/acw/media/sosyal-medya-tasarimi-slider.png',
             description: t('description4'),
             id: '04',
             subtitleLine1: t('slide4Sub1'),
@@ -61,7 +61,7 @@ export default function SosyalMedyaYonetimiPage() {
                 <div className="absolute inset-0 z-0">
                     <img
                         alt="Background"
-                        className="h-full w-full object-cover object-center brightness-75 transition-all duration-700 ease-in-out"
+                        className="h-full w-full object-cover object-center brightness-[20%] transition-all duration-700 ease-in-out md:brightness-[40%]"
                         src={currentSlide.bgImage}
                     />
                 </div>
@@ -397,9 +397,9 @@ export default function SosyalMedyaYonetimiPage() {
             </section>
 
             {/* 3. SECTION: 03.png (Neden ACW İstanbul & Sosyal Medya Hizmetlerimiz) */}
-            <section className="mb-[20px] w-full bg-white px-6 py-7 font-sans text-gray-900 md:px-16">
+
+            <section className="w-full bg-white px-6 py-10 font-sans text-gray-900 md:px-16">
                 <div className="mx-auto max-w-7xl space-y-16">
-                    {/* Üst Başlık Alanı */}
                     <div className="space-y-2 text-center">
                         <div className="flex items-center justify-center space-x-1.5 text-sm font-semibold tracking-wide text-gray-500 uppercase">
                             <span>Neden</span>
@@ -414,25 +414,16 @@ export default function SosyalMedyaYonetimiPage() {
                         </h2>
                     </div>
 
-                    {/* 4'lü Yatay Kart Grid Yapısı */}
                     <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-                        {/* Kart 1 */}
                         <div className="flex items-center space-x-4">
-                            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#F8F9FA] text-gray-900">
-                                <svg
-                                    className="h-14 w-14"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="1.5"
-                                    viewBox="0 0 24 24">
-                                    <path
-                                        d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-5.007 0m5.007 0V5.25A2.25 2.25 0 0012.75 3h-1.5a2.25 2.25 0 00-2.25 2.25v10.5m5.007 0H9.497"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                    <circle cx="12" cy="8" r="3" />
-                                </svg>
+                            <div className="flex h-20 w-20 shrink-0 items-center justify-center bg-[#F4F6F8] p-[5px] text-gray-900 sm:h-[65px] sm:w-[65px]">
+                                <img
+                                    alt=""
+                                    className="h-full w-full object-contain"
+                                    src="https://fra1.digitaloceanspaces.com/acw/media/section3-icon-1.png"
+                                />
                             </div>
+
                             <div className="space-y-1">
                                 <h4 className="text-sm font-bold text-gray-900 md:text-base">
                                     {tImportance('whyAcw.card1Title', {
@@ -448,21 +439,13 @@ export default function SosyalMedyaYonetimiPage() {
                             </div>
                         </div>
 
-                        {/* Kart 2 */}
                         <div className="flex items-center space-x-4">
-                            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#F8F9FA] text-gray-900">
-                                <svg
-                                    className="h-14 w-14"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="1.5"
-                                    viewBox="0 0 24 24">
-                                    <path
-                                        d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
+                            <div className="flex h-20 w-20 shrink-0 items-center justify-center bg-[#F4F6F8] p-[5px] text-gray-900 sm:h-[65px] sm:w-[65px]">
+                                <img
+                                    alt=""
+                                    className="h-full w-full object-contain"
+                                    src="https://fra1.digitaloceanspaces.com/acw/media/section3-icon-2.png"
+                                />
                             </div>
                             <div className="space-y-1">
                                 <h4 className="text-sm font-bold text-gray-900 md:text-base">
@@ -479,27 +462,13 @@ export default function SosyalMedyaYonetimiPage() {
                             </div>
                         </div>
 
-                        {/* Kart 3 */}
                         <div className="flex items-center space-x-4">
-                            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#F8F9FA] text-gray-900">
-                                <svg
-                                    className="h-14 w-14"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="1.5"
-                                    viewBox="0 0 24 24">
-                                    <path
-                                        d="M3 8.25h18M3 15.75h12M12 4.5l4.5 3.75L12 12"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                    <circle cx="17.5" cy="15.5" r="3.5" />
-                                    <path
-                                        d="M17.5 13.5v2l1.5 1"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
+                            <div className="flex h-20 w-20 shrink-0 items-center justify-center bg-[#F4F6F8] p-[5px] text-gray-900 sm:h-[65px] sm:w-[65px]">
+                                <img
+                                    alt=""
+                                    className="h-full w-full object-contain"
+                                    src="https://fra1.digitaloceanspaces.com/acw/media/section3-icon-3.png"
+                                />
                             </div>
                             <div className="space-y-1">
                                 <h4 className="text-sm font-bold text-gray-900 md:text-base">
@@ -516,44 +485,13 @@ export default function SosyalMedyaYonetimiPage() {
                             </div>
                         </div>
 
-                        {/* Kart 4 */}
                         <div className="flex items-center space-x-4">
-                            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#F8F9FA] text-gray-900">
-                                <svg
-                                    className="h-14 w-14"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="1.5"
-                                    viewBox="0 0 24 24">
-                                    <rect
-                                        height="7"
-                                        rx="1"
-                                        width="7"
-                                        x="3"
-                                        y="3"
-                                    />
-                                    <rect
-                                        height="7"
-                                        rx="1"
-                                        width="7"
-                                        x="14"
-                                        y="3"
-                                    />
-                                    <rect
-                                        height="7"
-                                        rx="1"
-                                        width="7"
-                                        x="3"
-                                        y="14"
-                                    />
-                                    <rect
-                                        height="7"
-                                        rx="1"
-                                        width="7"
-                                        x="14"
-                                        y="14"
-                                    />
-                                </svg>
+                            <div className="flex h-20 w-20 shrink-0 items-center justify-center bg-[#F4F6F8] p-[5px] text-gray-900 sm:h-[65px] sm:w-[65px]">
+                                <img
+                                    alt=""
+                                    className="h-full w-full object-contain"
+                                    src="https://fra1.digitaloceanspaces.com/acw/media/section3-icon-4.png"
+                                />
                             </div>
                             <div className="space-y-1">
                                 <h4 className="text-sm font-bold text-gray-900 md:text-base">
@@ -597,19 +535,12 @@ export default function SosyalMedyaYonetimiPage() {
                             id="services-scroll-container">
                             {/* Hizmet 1: Sosyal Medya Stratejisi */}
                             <div className="flex w-[260px] shrink-0 flex-col items-center space-y-5 rounded-2xl bg-white p-8 text-center shadow-sm 2xl:w-auto">
-                                <div className="flex h-16 w-16 items-center justify-center text-gray-900">
-                                    <svg
-                                        className="h-18 w-18"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="1.2"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
+                                <div className="flex h-16 w-16 items-center justify-center text-gray-900 sm:h-[70px] sm:w-[70px]">
+                                    <img
+                                        alt=""
+                                        className="h-full w-full object-contain"
+                                        src="https://fra1.digitaloceanspaces.com/acw/media/section3-icon-5.png"
+                                    />
                                 </div>
                                 <div className="space-y-2">
                                     <h4 className="text-lg font-bold text-gray-900 md:text-xl">
@@ -628,19 +559,12 @@ export default function SosyalMedyaYonetimiPage() {
 
                             {/* Hizmet 2: İçerik Üretimi */}
                             <div className="flex w-[260px] shrink-0 flex-col items-center space-y-5 rounded-2xl bg-white p-8 text-center shadow-sm 2xl:w-auto">
-                                <div className="flex h-16 w-16 items-center justify-center text-gray-900">
-                                    <svg
-                                        className="h-18 w-18"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="1.2"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
+                                <div className="flex h-16 w-16 items-center justify-center text-gray-900 sm:h-[70px] sm:w-[70px]">
+                                    <img
+                                        alt=""
+                                        className="h-full w-full object-contain"
+                                        src="https://fra1.digitaloceanspaces.com/acw/media/section3-icon-6.png"
+                                    />
                                 </div>
                                 <div className="space-y-2">
                                     <h4 className="text-lg font-bold text-gray-900 md:text-xl">
@@ -659,19 +583,12 @@ export default function SosyalMedyaYonetimiPage() {
 
                             {/* Hizmet 3: Sosyal Medya Tasarımı */}
                             <div className="flex w-[260px] shrink-0 flex-col items-center space-y-5 rounded-2xl bg-white p-8 text-center shadow-sm 2xl:w-auto">
-                                <div className="flex h-16 w-16 items-center justify-center text-gray-900">
-                                    <svg
-                                        className="h-18 w-18"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="1.2"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
+                                <div className="flex h-16 w-16 items-center justify-center text-gray-900 sm:h-[70px] sm:w-[70px]">
+                                    <img
+                                        alt=""
+                                        className="h-full w-full object-contain"
+                                        src="https://fra1.digitaloceanspaces.com/acw/media/section3-icon-7.png"
+                                    />
                                 </div>
                                 <div className="space-y-2">
                                     <h4 className="text-lg font-bold text-gray-900 md:text-xl">
@@ -690,19 +607,12 @@ export default function SosyalMedyaYonetimiPage() {
 
                             {/* Hizmet 4: Reklam Yönetimi */}
                             <div className="flex w-[260px] shrink-0 flex-col items-center space-y-5 rounded-2xl bg-white p-8 text-center shadow-sm 2xl:w-auto">
-                                <div className="flex h-16 w-16 items-center justify-center text-gray-900">
-                                    <svg
-                                        className="h-18 w-18"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="1.2"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
+                                <div className="flex h-16 w-16 items-center justify-center text-gray-900 sm:h-[70px] sm:w-[70px]">
+                                    <img
+                                        alt=""
+                                        className="h-full w-full object-contain"
+                                        src="https://fra1.digitaloceanspaces.com/acw/media/section3-icon-8.png"
+                                    />
                                 </div>
                                 <div className="space-y-2">
                                     <h4 className="text-lg font-bold text-gray-900 md:text-xl">
@@ -721,19 +631,12 @@ export default function SosyalMedyaYonetimiPage() {
 
                             {/* Hizmet 5: Topluluk Yönetimi */}
                             <div className="flex w-[260px] shrink-0 flex-col items-center space-y-5 rounded-2xl bg-white p-8 text-center shadow-sm 2xl:w-auto">
-                                <div className="flex h-16 w-16 items-center justify-center text-gray-900">
-                                    <svg
-                                        className="h-18 w-18"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="1.2"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.657 0 1.208.53 1.119 1.243z"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
+                                <div className="flex h-16 w-16 items-center justify-center text-gray-900 sm:h-[70px] sm:w-[70px]">
+                                    <img
+                                        alt=""
+                                        className="h-full w-full object-contain"
+                                        src="https://fra1.digitaloceanspaces.com/acw/media/section3-icon-9.png"
+                                    />
                                 </div>
                                 <div className="space-y-2">
                                     <h4 className="text-lg font-bold text-gray-900 md:text-xl">
@@ -752,19 +655,12 @@ export default function SosyalMedyaYonetimiPage() {
 
                             {/* Hizmet 6: Raporlama & Analiz */}
                             <div className="flex w-[260px] shrink-0 flex-col items-center space-y-5 rounded-2xl bg-white p-8 text-center shadow-sm 2xl:w-auto">
-                                <div className="flex h-16 w-16 items-center justify-center text-gray-900">
-                                    <svg
-                                        className="h-18 w-18"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="1.2"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
+                                <div className="flex h-16 w-16 items-center justify-center text-gray-900 sm:h-[70px] sm:w-[70px]">
+                                    <img
+                                        alt=""
+                                        className="h-full w-full object-contain"
+                                        src="https://fra1.digitaloceanspaces.com/acw/media/section3-icon-10.png"
+                                    />
                                 </div>
                                 <div className="space-y-2">
                                     <h4 className="text-lg font-bold text-gray-900 md:text-xl">
@@ -864,19 +760,12 @@ export default function SosyalMedyaYonetimiPage() {
                                     <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#FFDE00] text-xl font-extrabold text-black shadow-lg">
                                         1
                                     </div>
-                                    <div className="flex h-12 w-12 items-center justify-center text-white">
-                                        <svg
-                                            className="h-20 w-20"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            strokeWidth="1.5"
-                                            viewBox="0 0 24 24">
-                                            <path
-                                                d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                            />
-                                        </svg>
+                                    <div className="flex h-14 w-14 items-center justify-center text-white sm:h-[70px] sm:w-[70px]">
+                                        <img
+                                            alt=""
+                                            className="h-full w-full object-contain"
+                                            src="https://fra1.digitaloceanspaces.com/acw/media/section4-icon-1.png"
+                                        />
                                     </div>
                                     <div className="space-y-1">
                                         <h4 className="text-xl font-bold">
@@ -884,7 +773,7 @@ export default function SosyalMedyaYonetimiPage() {
                                                 default: 'Keşif',
                                             })}
                                         </h4>
-                                        <p className="max-w-[200px] text-xs leading-relaxed text-gray-400">
+                                        <p className="max-w-[200px] text-xs leading-relaxed text-gray-300">
                                             {tImportance('process.step1Desc', {
                                                 default:
                                                     'Tüm tasarımlarınızda tutarlı görsel dili ile güçlü bir marka oluşturuyoruz.',
@@ -898,19 +787,12 @@ export default function SosyalMedyaYonetimiPage() {
                                     <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#FFDE00] text-xl font-extrabold text-black shadow-lg">
                                         2
                                     </div>
-                                    <div className="flex h-12 w-12 items-center justify-center text-white">
-                                        <svg
-                                            className="h-20 w-20"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            strokeWidth="1.5"
-                                            viewBox="0 0 24 24">
-                                            <path
-                                                d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                            />
-                                        </svg>
+                                    <div className="flex h-14 w-14 items-center justify-center text-white sm:h-[70px] sm:w-[70px]">
+                                        <img
+                                            alt=""
+                                            className="h-full w-full object-contain"
+                                            src="https://fra1.digitaloceanspaces.com/acw/media/section4-icon-2.png"
+                                        />
                                     </div>
                                     <div className="space-y-1">
                                         <h4 className="text-xl font-bold">
@@ -918,7 +800,7 @@ export default function SosyalMedyaYonetimiPage() {
                                                 default: 'Fikir',
                                             })}
                                         </h4>
-                                        <p className="max-w-[200px] text-xs leading-relaxed text-gray-400">
+                                        <p className="max-w-[200px] text-xs leading-relaxed text-gray-300">
                                             {tImportance('process.step2Desc', {
                                                 default:
                                                     'Tüm tasarımlarınızda tutarlı görsel dili ile güçlü bir marka oluşturuyoruz.',
@@ -932,19 +814,12 @@ export default function SosyalMedyaYonetimiPage() {
                                     <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#FFDE00] text-xl font-extrabold text-black shadow-lg">
                                         3
                                     </div>
-                                    <div className="flex h-12 w-12 items-center justify-center text-white">
-                                        <svg
-                                            className="h-20 w-20"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            strokeWidth="1.5"
-                                            viewBox="0 0 24 24">
-                                            <path
-                                                d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-5.043a15.994 15.994 0 011.622-3.395m0 0a3 3 0 015.78-1.128 2.25 2.25 0 012.4-2.245 4.5 4.5 0 01-8.4 2.245c0 .399.078.78.22 1.128m0 0a15.999 15.999 0 01-3.388 1.62m7.5-7.5l-3.75 3.75M16.5 10.5l3.75-3.75"
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                            />
-                                        </svg>
+                                    <div className="flex h-14 w-14 items-center justify-center text-white sm:h-[70px] sm:w-[70px]">
+                                        <img
+                                            alt=""
+                                            className="h-full w-full object-contain"
+                                            src="https://fra1.digitaloceanspaces.com/acw/media/section4-icon-3.png"
+                                        />
                                     </div>
                                     <div className="space-y-1">
                                         <h4 className="text-xl font-bold">
@@ -952,7 +827,7 @@ export default function SosyalMedyaYonetimiPage() {
                                                 default: 'Tasarım',
                                             })}
                                         </h4>
-                                        <p className="max-w-[200px] text-xs leading-relaxed text-gray-400">
+                                        <p className="max-w-[200px] text-xs leading-relaxed text-gray-300">
                                             {tImportance('process.step3Desc', {
                                                 default:
                                                     'Tüm tasarımlarınızda tutarlı görsel dili ile güçlü bir marka oluşturuyoruz.',
@@ -966,19 +841,12 @@ export default function SosyalMedyaYonetimiPage() {
                                     <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#FFDE00] text-xl font-extrabold text-black shadow-lg">
                                         4
                                     </div>
-                                    <div className="flex h-12 w-12 items-center justify-center text-white">
-                                        <svg
-                                            className="h-20 w-20"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            strokeWidth="1.5"
-                                            viewBox="0 0 24 24">
-                                            <path
-                                                d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12l-3-3m0 0l-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                            />
-                                        </svg>
+                                    <div className="flex h-14 w-14 items-center justify-center text-white sm:h-[70px] sm:w-[70px]">
+                                        <img
+                                            alt=""
+                                            className="h-full w-full object-contain"
+                                            src="https://fra1.digitaloceanspaces.com/acw/media/section4-icon-4.png"
+                                        />
                                     </div>
                                     <div className="space-y-1">
                                         <h4 className="text-xl font-bold">
@@ -986,7 +854,7 @@ export default function SosyalMedyaYonetimiPage() {
                                                 default: 'Revizyon',
                                             })}
                                         </h4>
-                                        <p className="max-w-[200px] text-xs leading-relaxed text-gray-400">
+                                        <p className="max-w-[200px] text-xs leading-relaxed text-gray-300">
                                             {tImportance('process.step4Desc', {
                                                 default:
                                                     'Tüm tasarımlarınızda tutarlı görsel dili ile güçlü bir marka oluşturuyoruz.',
@@ -1000,19 +868,12 @@ export default function SosyalMedyaYonetimiPage() {
                                     <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#FFDE00] text-xl font-extrabold text-black shadow-lg">
                                         5
                                     </div>
-                                    <div className="flex h-12 w-12 items-center justify-center text-white">
-                                        <svg
-                                            className="h-20 w-20"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            strokeWidth="1.5"
-                                            viewBox="0 0 24 24">
-                                            <path
-                                                d="M9 17.25v1.007a3 3 0 01-.875 2.122L7.5 21h9l-.625-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                            />
-                                        </svg>
+                                    <div className="flex h-14 w-14 items-center justify-center text-white sm:h-[70px] sm:w-[70px]">
+                                        <img
+                                            alt=""
+                                            className="h-full w-full object-contain"
+                                            src="https://fra1.digitaloceanspaces.com/acw/media/section4-icon-5.png"
+                                        />
                                     </div>
                                     <div className="space-y-1">
                                         <h4 className="text-xl font-bold">
@@ -1020,7 +881,7 @@ export default function SosyalMedyaYonetimiPage() {
                                                 default: 'Teslim',
                                             })}
                                         </h4>
-                                        <p className="max-w-[200px] text-xs leading-relaxed text-gray-400">
+                                        <p className="max-w-[200px] text-xs leading-relaxed text-gray-300">
                                             {tImportance('process.step5Desc', {
                                                 default:
                                                     'Tüm tasarımlarınızda tutarlı görsel dili ile güçlü bir marka oluşturuyoruz.',
@@ -1045,7 +906,7 @@ export default function SosyalMedyaYonetimiPage() {
                                     <img
                                         alt="Instagram Post"
                                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop"
+                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-1.png"
                                     />
                                 </div>
                                 <div
@@ -1081,7 +942,7 @@ export default function SosyalMedyaYonetimiPage() {
                                     <img
                                         alt="Carousel"
                                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://images.unsplash.com/photo-1542744094-3a3124396d30?q=80&w=800&auto=format&fit=crop"
+                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-2.png"
                                     />
                                 </div>
                                 <div
@@ -1117,7 +978,7 @@ export default function SosyalMedyaYonetimiPage() {
                                     <img
                                         alt="Story"
                                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop"
+                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-3.png"
                                     />
                                 </div>
                                 <div
@@ -1153,7 +1014,7 @@ export default function SosyalMedyaYonetimiPage() {
                                     <img
                                         alt="Reklam Görseli"
                                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?q=80&w=800&auto=format&fit=crop"
+                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-4.png"
                                     />
                                 </div>
                                 <div
@@ -1189,7 +1050,7 @@ export default function SosyalMedyaYonetimiPage() {
                                     <img
                                         alt="Reels Kapak"
                                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop"
+                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-5.png"
                                     />
                                 </div>
                                 <div
@@ -1225,7 +1086,7 @@ export default function SosyalMedyaYonetimiPage() {
                                     <img
                                         alt="LinkedIn"
                                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://images.unsplash.com/photo-1542744094-3a3124396d30?q=80&w=800&auto=format&fit=crop"
+                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-6.png"
                                     />
                                 </div>
                                 <div
@@ -1262,7 +1123,7 @@ export default function SosyalMedyaYonetimiPage() {
                                     <img
                                         alt="Kampanya Duyuru"
                                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop"
+                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-7.png"
                                     />
                                 </div>
                                 <div
@@ -1299,7 +1160,7 @@ export default function SosyalMedyaYonetimiPage() {
                                     <img
                                         alt="Sosyal Medya Tasarım Setleri"
                                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?q=80&w=800&auto=format&fit=crop"
+                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-8.png"
                                     />
                                 </div>
                                 <div
