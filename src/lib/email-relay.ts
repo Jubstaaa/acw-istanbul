@@ -66,7 +66,10 @@ export function emailRelayAdapter(args: EmailRelayArgs): PayloadEmailAdapter {
                     'Content-Type': 'application/json',
                 },
                 method: 'POST',
-                signal: AbortSignal.timeout(30000),
+                // Büyük CV ekleri SMTP'ye yavaş aktarılıyor (worker,
+                // sunucunun burst korumasına takılmamak için 16KB/50ms
+                // parçalarla yazar; 8MB ≈ 45sn) — timeout buna göre geniş.
+                signal: AbortSignal.timeout(120000),
             })
             if (!res.ok) {
                 throw new Error(`email relay failed with status ${res.status}`)
