@@ -272,7 +272,7 @@ export function ContactForm() {
                     )}
                 </div>
 
-                {/* Öncelikli Hedefiniz (Sağ Kolon - Dropdown İkonlu) */}
+                {/* Öncelikli Hedefiniz (Sağ Kolon - Yeni Liste) */}
                 <div className="flex flex-col gap-2">
                     <span className="text-sm font-bold text-gray-800">
                         {isTr ? 'Öncelikli Hedefiniz' : 'Primary Goal'}{' '}
@@ -288,25 +288,38 @@ export function ContactForm() {
                                     ? 'Öncelikli hedefinizi seçiniz'
                                     : 'Select your primary goal'}
                             </option>
-                            <option value="Marka Bilinirliği ve İmaj">
+                            <option value="Satışlarımı artırmak">
                                 {isTr
-                                    ? 'Marka Bilinirliği ve İmaj'
-                                    : 'Brand Awareness & Image'}
+                                    ? 'Satışlarımı artırmak'
+                                    : 'Increase my sales'}
                             </option>
-                            <option value="Satış ve Müşteri Kazanımı">
+                            <option value="Yeni müşteriler / lead elde etmek">
                                 {isTr
-                                    ? 'Satış ve Müşteri Kazanımı'
-                                    : 'Sales & Customer Acquisition'}
+                                    ? 'Yeni müşteriler / lead elde etmek'
+                                    : 'Acquire new customers / leads'}
                             </option>
-                            <option value="Sosyal Medya ve Etkileşim">
+                            <option value="Marka bilinirliğini artırmak">
                                 {isTr
-                                    ? 'Sosyal Medya ve Etkileşim'
-                                    : 'Social Media & Engagement'}
+                                    ? 'Marka bilinirliğini artırmak'
+                                    : 'Increase brand awareness'}
                             </option>
-                            <option value="Web ve Dijital Dönüşüm">
+                            <option value="Sosyal medyayı büyütmek">
                                 {isTr
-                                    ? 'Web ve Dijital Dönüşüm'
-                                    : 'Web & Digital Transformation'}
+                                    ? 'Sosyal medyayı büyütmek'
+                                    : 'Grow social media'}
+                            </option>
+                            <option value="Web sitesi / e-ticaret performansını geliştirmek">
+                                {isTr
+                                    ? 'Web sitesi / e-ticaret performansını geliştirmek'
+                                    : 'Improve website / e-commerce performance'}
+                            </option>
+                            <option value="Markamı yeniden konumlandırmak">
+                                {isTr
+                                    ? 'Markamı yeniden konumlandırmak'
+                                    : 'Reposition my brand'}
+                            </option>
+                            <option value="Diğer">
+                                {isTr ? 'Diğer' : 'Other'}
                             </option>
                         </select>
                         <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-gray-500">
