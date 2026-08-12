@@ -29,5 +29,5 @@ export default async function ContactPage({
     const { locale } = await params
     setRequestLocale(locale as Locale)
 
-    return <ContactView />
+    return <ContactView locale={locale as Locale} />
 }

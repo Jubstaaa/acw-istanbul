@@ -1,53 +1,36 @@
-import { Heading, Hr, Text } from '@react-email/components'
+import { Heading } from '@react-email/components'
 
 import { EmailLayout, Field } from './layout'
 
 export interface ContactEmailProps {
-    budget?: string
+    businessModel: string
+    company: string
     email: string
-    message: string
+    goal: string
     name: string
-    phone?: string
-    preference?: 'phone' | 'email'
-    service?: string
-}
-
-const preferenceLabel: Record<'phone' | 'email', string> = {
-    email: 'E-Posta ile ulaşılmak istiyor',
-    phone: 'Telefon ile aranmak istiyor',
+    phone: string
+    sector: string
 }
 
 export function ContactEmail(props: ContactEmailProps) {
     return (
-        <EmailLayout preview={`Yeni iletişim talebi: ${props.name}`}>
+        <EmailLayout
+            preview={`Yeni ön görüşme talebi: ${props.name} — ${props.company}`}>
             <Heading
                 style={{
                     color: '#101417',
                     fontSize: '18px',
                     margin: '0 0 18px',
                 }}>
-                Yeni İletişim Talebi
+                Yeni Ücretsiz Ön Görüşme Talebi
             </Heading>
             <Field label="Ad Soyad" value={props.name} />
+            <Field label="Firma Adı" value={props.company} />
+            <Field label="Telefon / WhatsApp" value={props.phone} />
             <Field label="E-posta" value={props.email} />
-            <Field label="Telefon" value={props.phone} />
-            <Field label="Hizmet" value={props.service} />
-            <Field label="Bütçe" value={props.budget} />
-            <Field
-                label="Tercih"
-                value={props.preference && preferenceLabel[props.preference]}
-            />
-            <Hr style={{ borderColor: '#eee', margin: '18px 0' }} />
-            <Text
-                style={{
-                    color: '#101417',
-                    fontSize: '14px',
-                    lineHeight: 1.6,
-                    margin: 0,
-                    whiteSpace: 'pre-line',
-                }}>
-                {props.message}
-            </Text>
+            <Field label="Sektör" value={props.sector} />
+            <Field label="İş Modeli" value={props.businessModel} />
+            <Field label="Öncelikli Hedef" value={props.goal} />
         </EmailLayout>
     )
 }

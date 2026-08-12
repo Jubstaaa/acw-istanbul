@@ -36,7 +36,7 @@ export async function POST(request: Request) {
     const parsed = contactSchema.safeParse(body)
     if (!parsed.success) {
         return NextResponse.json(
-            { error: 'validation', ok: false },
+            { details: parsed.error.format(), error: 'validation', ok: false },
             { status: 422 }
         )
     }
@@ -48,15 +48,16 @@ export async function POST(request: Request) {
 
     const to =
         process.env.FORM_TO_EMAIL || (await getSiteSettings()).contact.email
+
     const html = await render(
         ContactEmail({
-            budget: data.budget,
+            businessModel: data.businessModel,
+            company: data.company,
             email: data.email,
-            message: data.message,
+            goal: data.goal,
             name: data.name,
             phone: data.phone,
-            preference: data.preference,
-            service: data.service,
+            sector: data.sector,
         })
     )
 
@@ -65,7 +66,7 @@ export async function POST(request: Request) {
         await payload.sendEmail({
             html,
             replyTo: data.email,
-            subject: `Yeni talep: ${data.name} — ${data.service}`,
+            subject: `Yeni Ön Görüşme Talebi: ${data.name} — ${data.company}`,
             to,
         })
         return NextResponse.json({ delivered: true, ok: true })
