@@ -1,0 +1,14 @@
+{
+    "name": "acw-email-relay",
+    "account_id": "f8e58a6a13594843f2e92f3ba77e3539",
+    "main": "src/index.ts",
+    "compatibility_date": "2026-08-01",
+    "vars": {
+        "SMTP_HOST": "mail.acwistanbul.com",
+        "SMTP_PORT": "587",
+        "SMTP_STARTTLS": "false",
+        "SMTP_USER": "noreply@acwistanbul.com",
+        "FROM_EMAIL": "noreply@acwistanbul.com",
+        "FROM_NAME": "ACW İstanbul"
+    }
+}
