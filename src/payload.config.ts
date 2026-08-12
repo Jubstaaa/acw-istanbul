@@ -19,6 +19,7 @@ import { Services } from './collections/services'
 import { Team } from './collections/team'
 import { Users } from './collections/users'
 import { SiteSettings } from './globals/site-settings'
+import { emailRelayAdapter } from './lib/email-relay'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -78,20 +79,29 @@ export default buildConfig({
         },
     }),
     editor: lexicalEditor(),
-    email: nodemailerAdapter({
-        defaultFromAddress: process.env.SMTP_FROM || 'noreply@acwistanbul.com',
-        defaultFromName: 'ACW İstanbul',
-        transportOptions: {
-            auth: {
-                pass: process.env.SMTP_PASS,
-                user: process.env.SMTP_USER,
-            },
-            host: process.env.SMTP_HOST,
-            port: Number(process.env.SMTP_PORT || 587),
-            secure: process.env.SMTP_PORT === '465',
-            tls: { rejectUnauthorized: false },
-        },
-    }),
+    email: process.env.EMAIL_RELAY_URL
+        ? emailRelayAdapter({
+              defaultFromAddress:
+                  process.env.SMTP_FROM || 'noreply@acwistanbul.com',
+              defaultFromName: 'ACW İstanbul',
+              token: process.env.EMAIL_RELAY_TOKEN || '',
+              url: process.env.EMAIL_RELAY_URL,
+          })
+        : nodemailerAdapter({
+              defaultFromAddress:
+                  process.env.SMTP_FROM || 'noreply@acwistanbul.com',
+              defaultFromName: 'ACW İstanbul',
+              transportOptions: {
+                  auth: {
+                      pass: process.env.SMTP_PASS,
+                      user: process.env.SMTP_USER,
+                  },
+                  host: process.env.SMTP_HOST,
+                  port: Number(process.env.SMTP_PORT || 587),
+                  secure: process.env.SMTP_PORT === '465',
+                  tls: { rejectUnauthorized: false },
+              },
+          }),
     globals: [SiteSettings],
     // Nothing consumes it: the admin panel talks to the REST API and the site
     // reads through the Local API, so this only ever exposed a second query

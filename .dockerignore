@@ -11,3 +11,4 @@ scratchpad
 Dockerfile
 docker-compose.yml
 Caddyfile
+**/node_modules
