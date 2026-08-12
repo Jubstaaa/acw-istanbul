@@ -136,7 +136,7 @@
         "sending": "Gönderiliyor...",
         "success": "Mesajınız alındı. En kısa sürede size döneceğiz.",
         "error": "Bir hata oluştu. Lütfen tekrar deneyin.",
-        "privacyNote": "Bilgileriniz %100 güvende tutulur.",
+        "privacyNote": "Bilgileriniz %100 güvende tutulur. Üçüncü kişilerle paylaşılmaz.",
         "phName": "Adınız Soyadınız",
         "phEmail": "E-posta adresiniz",
         "phPhone": "05XX XXX XX XX",

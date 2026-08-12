@@ -136,7 +136,7 @@
         "sending": "Sending...",
         "success": "Your message has been received. We’ll get back to you shortly.",
         "error": "Something went wrong. Please try again.",
-        "privacyNote": "Your information is kept 100% secure.",
+        "privacyNote": "Your information is kept 100% secure. It will not be shared with third parties.",
         "phName": "Your full name",
         "phEmail": "Your e-mail address",
         "phPhone": "Your phone number",
