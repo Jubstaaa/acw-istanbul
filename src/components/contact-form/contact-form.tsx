@@ -229,7 +229,11 @@ export function ContactForm() {
                                     )}
                                     onClick={() => {
                                         setSelectedModel(rawValue)
-                                        setValue('businessModel', rawValue)
+                                        setValue(
+                                            'businessModel',
+                                            rawValue as
+                                                'B2B' | 'B2C' | 'Her İkisi'
+                                        )
                                     }}>
                                     <div className="flex items-center gap-1">
                                         <FaIcon
