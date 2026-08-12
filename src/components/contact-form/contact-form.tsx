@@ -34,7 +34,9 @@ export function ContactForm() {
     const isTr = locale === 'tr'
     const t = useTranslations('contact')
     const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
-    const [selectedModel, setSelectedModel] = useState<string>('B2B')
+    const [selectedModel, setSelectedModel] = useState<
+        'B2B' | 'B2C' | 'Her İkisi'
+    >('B2B')
 
     const {
         formState: { errors, isSubmitSuccessful, isSubmitting },
@@ -207,16 +209,23 @@ export function ContactForm() {
                     </span>
                     <div className="grid grid-cols-3 gap-2">
                         {[
-                            { icon: faBriefcaseIcon, name: 'B2B' },
-                            { icon: faUser, name: 'B2C' },
+                            {
+                                icon: faBriefcaseIcon,
+                                name: 'B2B',
+                                value: 'B2B' as const,
+                            },
+                            {
+                                icon: faUser,
+                                name: 'B2C',
+                                value: 'B2C' as const,
+                            },
                             {
                                 icon: faUserGroup,
                                 name: isTr ? 'Her İkisi' : 'Both',
-                                raw: 'Her İkisi',
+                                value: 'Her İkisi' as const,
                             },
                         ].map(item => {
-                            const rawValue = item.raw || item.name
-                            const isSelected = selectedModel === rawValue
+                            const isSelected = selectedModel === item.value
                             return (
                                 <button
                                     key={item.name}
@@ -228,12 +237,8 @@ export function ContactForm() {
                                             : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300'
                                     )}
                                     onClick={() => {
-                                        setSelectedModel(rawValue)
-                                        setValue(
-                                            'businessModel',
-                                            rawValue as
-                                                'B2B' | 'B2C' | 'Her İkisi'
-                                        )
+                                        setSelectedModel(item.value)
+                                        setValue('businessModel', item.value)
                                     }}>
                                     <div className="flex items-center gap-1">
                                         <FaIcon
