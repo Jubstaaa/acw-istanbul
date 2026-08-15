@@ -64,7 +64,7 @@ export function FloatingActions({ waNumber }: FloatingActionsProps) {
                 }
             }
             // Server-side Conversions API event
-            await fetch('/api/meta-event', {
+            await fetch('/api/meta/event', {
                 body: JSON.stringify({
                     eventId,
                     eventName,
