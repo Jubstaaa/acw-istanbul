@@ -5,10 +5,7 @@ import { sendMetaEvent } from '@/lib/meta-conversions-api'
 
 const ALLOWED_EVENTS = new Set(['PageView', 'Contact', 'Lead'])
 
-const ALLOWED_HOSTNAMES = new Set([
-    'acwistanbul.com',
-    'www.acwistanbul.com',
-])
+const ALLOWED_HOSTNAMES = new Set(['acwistanbul.com', 'www.acwistanbul.com'])
 
 function getClientIp(request: Request) {
     const forwarded = request.headers.get('x-forwarded-for')
@@ -31,8 +28,7 @@ function isValidEventId(value: unknown): value is string {
 
 function getSafeEventUrl(value: unknown, request: Request) {
     const fallback =
-        request.headers.get('referer') ??
-        'https://www.acwistanbul.com/'
+        request.headers.get('referer') ?? 'https://www.acwistanbul.com/'
 
     if (typeof value !== 'string') {
         return fallback
@@ -100,19 +96,12 @@ export async function POST(request: Request) {
     const sent = await sendMetaEvent({
         eventId: data.eventId,
         eventName: data.eventName,
-        eventSourceUrl: getSafeEventUrl(
-            data.eventSourceUrl,
-            request
-        ),
+        eventSourceUrl: getSafeEventUrl(data.eventSourceUrl, request),
         userData: {
             ...(fbp ? { fbp } : {}),
             ...(fbc ? { fbc } : {}),
-            ...(clientIp
-                ? { client_ip_address: clientIp }
-                : {}),
-            ...(userAgent
-                ? { client_user_agent: userAgent }
-                : {}),
+            ...(clientIp ? { client_ip_address: clientIp } : {}),
+            ...(userAgent ? { client_user_agent: userAgent } : {}),
         },
     })
 
