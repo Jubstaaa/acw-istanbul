@@ -1,13 +1,6 @@
 import { createHash } from 'node:crypto'
 
-const META_PIXEL_ID = '419110207626437'
-
-const META_ACCESS_TOKEN =
-    process.env.META_ACCESS_TOKEN ?? ''
-
 const META_API_VERSION = 'v25.0'
-
-const META_TEST_EVENT_CODE = ''
 
 type MetaUserData = {
     client_ip_address?: string
@@ -55,7 +48,12 @@ export async function sendMetaEvent({
     testEventCode,
     userData = {},
 }: SendMetaEventOptions) {
-    if (!META_PIXEL_ID || !META_ACCESS_TOKEN) {
+    // Read inside the call, not at module scope: the container gets its env from
+    // /opt/acw/.env at runtime, while this module can be imported during build.
+    const pixelId = process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID
+    const accessToken = process.env.META_ACCESS_TOKEN
+
+    if (!pixelId || !accessToken) {
         console.error('[Meta CAPI] Pixel ID veya Access Token eksik.')
         return false
     }
@@ -77,7 +75,7 @@ export async function sendMetaEvent({
         ],
     }
 
-    const resolvedTestEventCode = testEventCode || META_TEST_EVENT_CODE
+    const resolvedTestEventCode = testEventCode
 
     if (resolvedTestEventCode) {
         payload.test_event_code = resolvedTestEventCode
@@ -85,8 +83,8 @@ export async function sendMetaEvent({
 
     try {
         const response = await fetch(
-            `https://graph.facebook.com/${META_API_VERSION}/${META_PIXEL_ID}/events?access_token=${encodeURIComponent(
-                META_ACCESS_TOKEN
+            `https://graph.facebook.com/${META_API_VERSION}/${pixelId}/events?access_token=${encodeURIComponent(
+                accessToken
             )}`,
             {
                 body: JSON.stringify(payload),
