@@ -1,26 +1,27 @@
 import { createHash } from 'node:crypto'
 
 const META_PIXEL_ID = '419110207626437'
-const META_ACCESS_TOKEN = process.env.META_ACCESS_TOKEN ?? ''
+const META_ACCESS_TOKEN =
+    process.env.META_ACCESS_TOKEN ?? ''
 const META_API_VERSION = 'v20.0' // Güncel ve kararlı API sürümü
 const META_TEST_EVENT_CODE = ''
 
 type MetaUserData = {
-    em?: string[]
-    ph?: string[]
     client_ip_address?: string
     client_user_agent?: string
-    fbp?: string
+    em?: string[]
     fbc?: string
+    fbp?: string
+    ph?: string[]
 }
 
 type SendMetaEventOptions = {
-    eventName: string
-    eventId: string
-    eventSourceUrl: string
-    userData?: MetaUserData
     customData?: Record<string, unknown>
+    eventId: string
+    eventName: string
+    eventSourceUrl: string
     testEventCode?: string
+    userData?: MetaUserData
 }
 
 function sha256(value: string) {
@@ -44,12 +45,12 @@ export function hashPhone(phone: string) {
 }
 
 export async function sendMetaEvent({
-    eventName,
-    eventId,
-    eventSourceUrl,
-    userData = {},
     customData,
+    eventId,
+    eventName,
+    eventSourceUrl,
     testEventCode,
+    userData = {},
 }: SendMetaEventOptions) {
     if (!META_PIXEL_ID || !META_ACCESS_TOKEN) {
         console.error('[Meta CAPI] Pixel ID veya Access Token eksik.')
@@ -62,11 +63,11 @@ export async function sendMetaEvent({
     } = {
         data: [
             {
-                event_name: eventName,
-                event_time: Math.floor(Date.now() / 1000),
-                event_id: eventId,
                 action_source: 'website',
+                event_id: eventId,
+                event_name: eventName,
                 event_source_url: eventSourceUrl,
+                event_time: Math.floor(Date.now() / 1000),
                 user_data: userData,
                 ...(customData ? { custom_data: customData } : {}),
             },
@@ -83,12 +84,12 @@ export async function sendMetaEvent({
         const response = await fetch(
             `https://graph.facebook.com/${META_API_VERSION}/${META_PIXEL_ID}/events?access_token=${encodeURIComponent(META_ACCESS_TOKEN)}`,
             {
-                method: 'POST',
+                body: JSON.stringify(payload),
+                cache: 'no-store',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify(payload),
-                cache: 'no-store',
+                method: 'POST',
             }
         )
 
@@ -99,7 +100,11 @@ export async function sendMetaEvent({
             return false
         }
 
-        console.log('[Meta CAPI] Etkinlik başarıyla gönderildi:', eventName, result)
+        console.log(
+            '[Meta CAPI] Etkinlik başarıyla gönderildi:',
+            eventName,
+            result
+        )
         return true
     } catch (error) {
         console.error('[Meta CAPI] İstek başarısız:', error)

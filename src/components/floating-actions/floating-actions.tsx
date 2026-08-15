@@ -42,30 +42,39 @@ export function FloatingActions({ waNumber }: FloatingActionsProps) {
                 `${Math.random().toString(36).substring(2, 10)}`
 
             // Browser Pixel event
+            // Browser Pixel event
+            // Browser Pixel event
             if (typeof window !== 'undefined') {
-                const fbq = (window as Window & {
-                    fbq?: (...args: unknown[]) => void
-                }).fbq
+                const fbq = (
+                    window as Window & {
+                        // eslint-disable-next-line no-unused-vars
+                        fbq?: (...args: unknown[]) => void
+                    }
+                ).fbq
 
                 if (fbq) {
-                    fbq('track', eventName, {}, {
-                        eventID: eventId,
-                    })
+                    fbq(
+                        'track',
+                        eventName,
+                        {},
+                        {
+                            eventID: eventId,
+                        }
+                    )
                 }
             }
-
             // Server-side Conversions API event
             await fetch('/api/meta-event', {
-                method: 'POST',
+                body: JSON.stringify({
+                    eventId,
+                    eventName,
+                    eventSourceUrl: window.location.href,
+                }),
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({
-                    eventName,
-                    eventId,
-                    eventSourceUrl: window.location.href,
-                }),
                 keepalive: true,
+                method: 'POST',
             })
         } catch (error) {
             console.error('Meta event gönderilemedi:', error)
