@@ -1,9 +1,12 @@
 import { createHash } from 'node:crypto'
 
 const META_PIXEL_ID = '419110207626437'
+
 const META_ACCESS_TOKEN =
     process.env.META_ACCESS_TOKEN ?? ''
-const META_API_VERSION = 'v20.0' // Güncel ve kararlı API sürümü
+
+const META_API_VERSION = 'v25.0'
+
 const META_TEST_EVENT_CODE = ''
 
 type MetaUserData = {
@@ -33,14 +36,14 @@ export function hashEmail(email: string) {
 }
 
 export function hashPhone(phone: string) {
-    // Sadece rakamları al
     let digits = phone.replace(/\D/g, '')
-    // Türkiye numaraları için başında 0 varsa kaldır ve 90 ekle
+
     if (digits.startsWith('0')) {
         digits = '90' + digits.slice(1)
     } else if (!digits.startsWith('90') && digits.length === 10) {
         digits = '90' + digits
     }
+
     return sha256(digits)
 }
 
@@ -82,7 +85,9 @@ export async function sendMetaEvent({
 
     try {
         const response = await fetch(
-            `https://graph.facebook.com/${META_API_VERSION}/${META_PIXEL_ID}/events?access_token=${encodeURIComponent(META_ACCESS_TOKEN)}`,
+            `https://graph.facebook.com/${META_API_VERSION}/${META_PIXEL_ID}/events?access_token=${encodeURIComponent(
+                META_ACCESS_TOKEN
+            )}`,
             {
                 body: JSON.stringify(payload),
                 cache: 'no-store',
@@ -93,21 +98,32 @@ export async function sendMetaEvent({
             }
         )
 
-        const result = await response.json()
+        const responseText = await response.text()
+
+        let result: unknown
+
+        try {
+            result = JSON.parse(responseText)
+        } catch {
+            result = responseText
+        }
 
         if (!response.ok) {
-            console.error('[Meta CAPI] API hatası:', result)
+            console.error('[Meta CAPI] API HATASI:', response.status, result)
+
             return false
         }
 
         console.log(
-            '[Meta CAPI] Etkinlik başarıyla gönderildi:',
+            '[Meta CAPI] Event başarıyla gönderildi:',
             eventName,
             result
         )
+
         return true
     } catch (error) {
         console.error('[Meta CAPI] İstek başarısız:', error)
+
         return false
     }
 }
