@@ -287,7 +287,7 @@ export function InnerNavMobile({
                                             <li>
                                                 <Link
                                                     className="hover:text-brand block py-1.5 text-xs font-semibold text-white/80 uppercase"
-                                                    href="/acw-sunum.pdf"
+                                                    href="https://acw.fra1.cdn.digitaloceanspaces.com/static/acw-sunum.pdf"
                                                     target="_blank"
                                                     onClick={onClose}>
                                                     {locale === 'tr'

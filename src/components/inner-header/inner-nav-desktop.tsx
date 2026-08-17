@@ -161,7 +161,7 @@ export function InnerNavDesktop({
                             </Link>
                             <Link
                                 className={dropdownItemClass}
-                                href="/acw-sunum.pdf"
+                                href="https://acw.fra1.cdn.digitaloceanspaces.com/static/acw-sunum.pdf"
                                 target="_blank"
                                 title={
                                     locale === 'tr'
