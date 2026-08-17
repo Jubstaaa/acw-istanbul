@@ -55,7 +55,7 @@ export function InnerNavMobile({
     const kurumsalActive =
         isActive('/hakkimizda') ||
         isActive(ekipNav.href) ||
-        isActive('/sunum-kataloğu') ||
+        isActive('/acw-sunum.pdf') ||
         isActive('/insan-kaynaklari') ||
         isActive('/bt-hizmetleri') ||
         isActive('/sikca-sorulan-sorular')
@@ -287,7 +287,8 @@ export function InnerNavMobile({
                                             <li>
                                                 <Link
                                                     className="hover:text-brand block py-1.5 text-xs font-semibold text-white/80 uppercase"
-                                                    href="/sunum-kataloğu"
+                                                    href="/acw-sunum.pdf"
+                                                    target="_blank"
                                                     onClick={onClose}>
                                                     {locale === 'tr'
                                                         ? 'Sunum Kataloğu'

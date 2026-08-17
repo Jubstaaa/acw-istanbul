@@ -50,7 +50,7 @@ export function InnerNavDesktop({
     const kurumsalActive =
         isActive('/hakkimizda') ||
         isActive(ekipNav.href) ||
-        isActive('/sunum-kataloğu') ||
+        isActive('/acw-sunum.pdf') ||
         isActive('/insan-kaynaklari') ||
         isActive('/bt-hizmetleri') ||
         isActive('/sikca-sorulan-sorular')
@@ -161,7 +161,8 @@ export function InnerNavDesktop({
                             </Link>
                             <Link
                                 className={dropdownItemClass}
-                                href="/sunum-kataloğu"
+                                href="/acw-sunum.pdf"
+                                target="_blank"
                                 title={
                                     locale === 'tr'
                                         ? 'Sunum Kataloğu'
