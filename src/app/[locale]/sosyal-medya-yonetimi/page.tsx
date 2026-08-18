@@ -13,6 +13,62 @@ export default function SosyalMedyaYonetimiPage() {
     const tCommon = useTranslations('Common')
     const [activeTab, setActiveTab] = useState(0)
 
+    const [activeImage, setActiveImage] = useState<{
+        src: string
+        title: string
+    } | null>(null)
+
+    const portfolioItems = [
+        {
+            alt: 'Instagram Post',
+            default: 'Instagram Post Örnekleri',
+            key: 'portfolio.item1',
+            src: 'https://fra1.digitaloceanspaces.com/acw/media/sections-img-1.png',
+        },
+        {
+            alt: 'Carousel',
+            default: 'Carousel Örnekleri',
+            key: 'portfolio.item2',
+            src: 'https://fra1.digitaloceanspaces.com/acw/media/sections-img-2.png',
+        },
+        {
+            alt: 'Story',
+            default: 'Story Tasarım Örnekleri',
+            key: 'portfolio.item3',
+            src: 'https://fra1.digitaloceanspaces.com/acw/media/sections-img-3.png',
+        },
+        {
+            alt: 'Reklam Görseli',
+            default: 'Reklam Görseli Örnekleri',
+            key: 'portfolio.item4',
+            src: 'https://fra1.digitaloceanspaces.com/acw/media/sections-img-4.png',
+        },
+        {
+            alt: 'Reels Kapak',
+            default: 'Reels Kapak Örnekleri',
+            key: 'portfolio.item5',
+            src: 'https://fra1.digitaloceanspaces.com/acw/media/sections-img-5.png',
+        },
+        {
+            alt: 'LinkedIn',
+            default: 'LinkedIn İçerik Örnekleri',
+            key: 'portfolio.item6',
+            src: 'https://fra1.digitaloceanspaces.com/acw/media/sections-img-6.png',
+        },
+        {
+            alt: 'Kampanya Duyuru',
+            default: 'Kampanya Duyuru Örnekleri',
+            key: 'portfolio.item7',
+            src: 'https://fra1.digitaloceanspaces.com/acw/media/sections-img-7.png',
+        },
+        {
+            alt: 'Sosyal Medya Tasarım Setleri',
+            default: 'Sosyal Medya Tasarım Setleri',
+            key: 'portfolio.item8',
+            src: 'https://fra1.digitaloceanspaces.com/acw/media/sections-img-8.png',
+        },
+    ]
+
     const heroSlides = [
         {
             bgImage:
@@ -895,302 +951,55 @@ export default function SosyalMedyaYonetimiPage() {
                 </div>
 
                 {/* 2. Kısım: Beyaz Arkaplanlı Portfolyo Örnekleri (Keskin Köşeli Kartlar ve Büyük Ok İkonu) */}
-                <div className="w-full bg-white px-6 py-14 md:px-16">
+                <div className="w-full bg-white px-6 py-14 font-sans text-gray-900 md:px-16">
                     <div className="mx-auto max-w-7xl space-y-16">
                         <div className="mb-[30px] grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-                            {/* Kart 1: Instagram Post Örnekleri */}
-                            <Link
-                                className="group flex flex-col overflow-hidden rounded-none border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
-                                href="/referanslar">
-                                <div className="h-48 w-full overflow-hidden bg-gray-100">
-                                    <img
-                                        alt="Instagram Post"
-                                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-1.png"
-                                    />
-                                </div>
+                            {portfolioItems.map((item, index) => (
                                 <div
-                                    className="mt-auto flex items-center justify-between"
-                                    style={{
-                                        padding: 'calc(var(--spacing) * 3)',
-                                    }}>
-                                    <h4 className="text-sm font-bold text-gray-900">
-                                        {tImportance('portfolio.item1', {
-                                            default: 'Instagram Post Örnekleri',
-                                        })}
-                                    </h4>
-                                    <svg
-                                        className="h-5 w-5 shrink-0 text-gray-500 transition-colors group-hover:text-black"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2.2"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
+                                    key={index}
+                                    className="group flex cursor-pointer flex-col overflow-hidden rounded-none border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
+                                    onClick={() =>
+                                        setActiveImage({
+                                            src: item.src,
+                                            title: tImportance(item.key, {
+                                                default: item.default,
+                                            }),
+                                        })
+                                    }>
+                                    <div className="h-48 w-full overflow-hidden bg-gray-100">
+                                        <img
+                                            alt={item.alt}
+                                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                            src={item.src}
                                         />
-                                    </svg>
+                                    </div>
+                                    <div
+                                        className="mt-auto flex items-center justify-between"
+                                        style={{
+                                            padding: 'calc(var(--spacing) * 3)',
+                                        }}>
+                                        <h4 className="text-sm font-bold text-gray-900">
+                                            {tImportance(item.key, {
+                                                default: item.default,
+                                            })}
+                                        </h4>
+                                        <svg
+                                            className="h-5 w-5 shrink-0 text-gray-500 transition-colors group-hover:text-black"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2.2"
+                                            viewBox="0 0 24 24">
+                                            <path
+                                                d="M13 5l7 7-7 7M5 5l7 7-7 7"
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                            />
+                                        </svg>
+                                    </div>
                                 </div>
-                            </Link>
-
-                            {/* Kart 2: Carousel Örnekleri */}
-                            <Link
-                                className="group flex flex-col overflow-hidden rounded-none border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
-                                href="/referanslar">
-                                <div className="h-48 w-full overflow-hidden bg-gray-100">
-                                    <img
-                                        alt="Carousel"
-                                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-2.png"
-                                    />
-                                </div>
-                                <div
-                                    className="mt-auto flex items-center justify-between"
-                                    style={{
-                                        padding: 'calc(var(--spacing) * 3)',
-                                    }}>
-                                    <h4 className="text-sm font-bold text-gray-900">
-                                        {tImportance('portfolio.item2', {
-                                            default: 'Carousel Örnekleri',
-                                        })}
-                                    </h4>
-                                    <svg
-                                        className="h-5 w-5 shrink-0 text-gray-500 transition-colors group-hover:text-black"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2.2"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
-                                </div>
-                            </Link>
-
-                            {/* Kart 3: Story Tasarım Örnekleri */}
-                            <Link
-                                className="group flex flex-col overflow-hidden rounded-none border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
-                                href="/referanslar">
-                                <div className="h-48 w-full overflow-hidden bg-gray-100">
-                                    <img
-                                        alt="Story"
-                                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-3.png"
-                                    />
-                                </div>
-                                <div
-                                    className="mt-auto flex items-center justify-between"
-                                    style={{
-                                        padding: 'calc(var(--spacing) * 3)',
-                                    }}>
-                                    <h4 className="text-sm font-bold text-gray-900">
-                                        {tImportance('portfolio.item3', {
-                                            default: 'Story Tasarım Örnekleri',
-                                        })}
-                                    </h4>
-                                    <svg
-                                        className="h-5 w-5 shrink-0 text-gray-500 transition-colors group-hover:text-black"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2.2"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
-                                </div>
-                            </Link>
-
-                            {/* Kart 4: Reklam Görseli Örnekleri */}
-                            <Link
-                                className="group flex flex-col overflow-hidden rounded-none border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
-                                href="/referanslar">
-                                <div className="h-48 w-full overflow-hidden bg-gray-100">
-                                    <img
-                                        alt="Reklam Görseli"
-                                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-4.png"
-                                    />
-                                </div>
-                                <div
-                                    className="mt-auto flex items-center justify-between"
-                                    style={{
-                                        padding: 'calc(var(--spacing) * 3)',
-                                    }}>
-                                    <h4 className="text-sm font-bold text-gray-900">
-                                        {tImportance('portfolio.item4', {
-                                            default: 'Reklam Görseli Örnekleri',
-                                        })}
-                                    </h4>
-                                    <svg
-                                        className="h-5 w-5 shrink-0 text-gray-500 transition-colors group-hover:text-black"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2.2"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
-                                </div>
-                            </Link>
-
-                            {/* Kart 5: Reels Kapak Örnekleri */}
-                            <Link
-                                className="group flex flex-col overflow-hidden rounded-none border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
-                                href="/referanslar">
-                                <div className="h-48 w-full overflow-hidden bg-gray-100">
-                                    <img
-                                        alt="Reels Kapak"
-                                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-5.png"
-                                    />
-                                </div>
-                                <div
-                                    className="mt-auto flex items-center justify-between"
-                                    style={{
-                                        padding: 'calc(var(--spacing) * 3)',
-                                    }}>
-                                    <h4 className="text-sm font-bold text-gray-900">
-                                        {tImportance('portfolio.item5', {
-                                            default: 'Reels Kapak Örnekleri',
-                                        })}
-                                    </h4>
-                                    <svg
-                                        className="h-5 w-5 shrink-0 text-gray-500 transition-colors group-hover:text-black"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2.2"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
-                                </div>
-                            </Link>
-
-                            {/* Kart 6: LinkedIn İçerik Örnekleri */}
-                            <Link
-                                className="group flex flex-col overflow-hidden rounded-none border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
-                                href="/referanslar">
-                                <div className="h-48 w-full overflow-hidden bg-gray-100">
-                                    <img
-                                        alt="LinkedIn"
-                                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-6.png"
-                                    />
-                                </div>
-                                <div
-                                    className="mt-auto flex items-center justify-between"
-                                    style={{
-                                        padding: 'calc(var(--spacing) * 3)',
-                                    }}>
-                                    <h4 className="text-sm font-bold text-gray-900">
-                                        {tImportance('portfolio.item6', {
-                                            default:
-                                                'LinkedIn İçerik Örnekleri',
-                                        })}
-                                    </h4>
-                                    <svg
-                                        className="h-5 w-5 shrink-0 text-gray-500 transition-colors group-hover:text-black"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2.2"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
-                                </div>
-                            </Link>
-
-                            {/* Kart 7: Kampanya Duyuru Örnekleri */}
-                            <Link
-                                className="group flex flex-col overflow-hidden rounded-none border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
-                                href="/referanslar">
-                                <div className="h-48 w-full overflow-hidden bg-gray-100">
-                                    <img
-                                        alt="Kampanya Duyuru"
-                                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-7.png"
-                                    />
-                                </div>
-                                <div
-                                    className="mt-auto flex items-center justify-between"
-                                    style={{
-                                        padding: 'calc(var(--spacing) * 3)',
-                                    }}>
-                                    <h4 className="text-sm font-bold text-gray-900">
-                                        {tImportance('portfolio.item7', {
-                                            default:
-                                                'Kampanya Duyuru Örnekleri',
-                                        })}
-                                    </h4>
-                                    <svg
-                                        className="h-5 w-5 shrink-0 text-gray-500 transition-colors group-hover:text-black"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2.2"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
-                                </div>
-                            </Link>
-
-                            {/* Kart 8: Sosyal Medya Tasarım Setleri */}
-                            <Link
-                                className="group flex flex-col overflow-hidden rounded-none border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
-                                href="/referanslar">
-                                <div className="h-48 w-full overflow-hidden bg-gray-100">
-                                    <img
-                                        alt="Sosyal Medya Tasarım Setleri"
-                                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-8.png"
-                                    />
-                                </div>
-                                <div
-                                    className="mt-auto flex items-center justify-between"
-                                    style={{
-                                        padding: 'calc(var(--spacing) * 3)',
-                                    }}>
-                                    <h4 className="text-sm font-bold text-gray-900">
-                                        {tImportance('portfolio.item8', {
-                                            default:
-                                                'Sosyal Medya Tasarım Setleri',
-                                        })}
-                                    </h4>
-                                    <svg
-                                        className="h-5 w-5 shrink-0 text-gray-500 transition-colors group-hover:text-black"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2.2"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
-                                </div>
-                            </Link>
+                            ))}
                         </div>
 
-                        {/* En Alttaki Buton */}
                         <div className="flex justify-center pt-2">
                             <Link href="/referanslar">
                                 <Button
@@ -1204,6 +1013,30 @@ export default function SosyalMedyaYonetimiPage() {
                             </Link>
                         </div>
                     </div>
+
+                    {activeImage && (
+                        <div
+                            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+                            onClick={() => setActiveImage(null)}>
+                            <div
+                                className="relative flex max-h-[90vh] max-w-5xl flex-col items-center overflow-hidden rounded-2xl bg-white p-4 shadow-2xl"
+                                onClick={e => e.stopPropagation()}>
+                                <button
+                                    className="absolute top-4 right-4 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white transition-all hover:bg-black"
+                                    onClick={() => setActiveImage(null)}>
+                                    ✕
+                                </button>
+                                <img
+                                    alt="Büyük Görsel"
+                                    className="mb-4 max-h-[75vh] w-auto max-w-full rounded-xl object-contain"
+                                    src={activeImage.src}
+                                />
+                                <h3 className="text-center text-lg font-bold text-gray-900">
+                                    {activeImage.title}
+                                </h3>
+                            </div>
+                        </div>
+                    )}
                 </div>
             </section>
 
