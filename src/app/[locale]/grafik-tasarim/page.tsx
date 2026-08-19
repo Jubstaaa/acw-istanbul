@@ -13,6 +13,54 @@ export default function GrafikTasarimPage() {
     const tCommon = useTranslations('Common')
     const [activeTab, setActiveTab] = useState(0)
 
+    const [activeImage, setActiveImage] = useState<{
+        src: string
+        title: string
+    } | null>(null)
+
+    const portfolioItems = [
+        {
+            default: 'Logo Tasarım Örnekleri',
+            key: 'portfolio.item1',
+            src: 'https://fra1.digitaloceanspaces.com/acw/media/section5-img-1.png',
+        },
+        {
+            default: 'Katalog Örnekleri',
+            key: 'portfolio.item2',
+            src: 'https://fra1.digitaloceanspaces.com/acw/media/section5-img-2.png',
+        },
+        {
+            default: 'Kurumsal Sayfa Tasarım Örnekleri',
+            key: 'portfolio.item3',
+            src: 'https://fra1.digitaloceanspaces.com/acw/media/section5-img-3.png',
+        },
+        {
+            default: 'Kartvizit Örnekleri',
+            key: 'portfolio.item4',
+            src: 'https://fra1.digitaloceanspaces.com/acw/media/section5-img-4.png',
+        },
+        {
+            default: 'Afiş Örnekleri',
+            key: 'portfolio.item5',
+            src: 'https://fra1.digitaloceanspaces.com/acw/media/section5-img-5.png',
+        },
+        {
+            default: 'Banner Örnekleri',
+            key: 'portfolio.item6',
+            src: 'https://fra1.digitaloceanspaces.com/acw/media/section5-img-6.png',
+        },
+        {
+            default: 'Sosyal Medya Tasarım Örnekleri',
+            key: 'portfolio.item7',
+            src: 'https://fra1.digitaloceanspaces.com/acw/media/section5-img-7.png',
+        },
+        {
+            default: 'Ambalaj Tasarım Örnekleri',
+            key: 'portfolio.item8',
+            src: 'https://fra1.digitaloceanspaces.com/acw/media/section5-img-8.png',
+        },
+    ]
+
     const heroSlides = [
         {
             bgImage:
@@ -827,260 +875,50 @@ export default function GrafikTasarimPage() {
                     </div>
                 </div>
 
-                {/* Portfolyo Örnekleri Grid */}
+                {/* PORTFOLYO BÖLÜMÜNÜ AŞAĞIDAKİ GİBİ GÜNCELLE */}
                 <div className="w-full bg-white px-6 py-14 md:px-16">
                     <div className="mx-auto max-w-7xl space-y-16">
                         <div className="mb-[30px] grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-                            <Link
-                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
-                                href="/referanslar">
-                                <div className="h-48 w-full overflow-hidden bg-gray-100">
-                                    <img
-                                        alt="Logo"
-                                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-1.png"
-                                    />
-                                </div>
-                                <div className="mt-auto flex items-center justify-between p-3">
-                                    <h4 className="text-sm font-bold text-gray-900">
-                                        {tImportance('portfolio.item1', {
-                                            default: 'Logo Tasarım Örnekleri',
-                                        })}
-                                    </h4>
-                                    <svg
-                                        className="h-5 w-5 shrink-0 text-gray-500 transition-colors group-hover:text-black"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2.2"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
+                            {portfolioItems.map((item, idx) => (
+                                <div
+                                    key={idx}
+                                    className="group flex cursor-pointer flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
+                                    onClick={() =>
+                                        setActiveImage({
+                                            src: item.src,
+                                            title: tImportance(item.key, {
+                                                default: item.default,
+                                            }),
+                                        })
+                                    }>
+                                    <div className="h-48 w-full overflow-hidden bg-gray-100">
+                                        <img
+                                            alt="Portfolio"
+                                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                            src={item.src}
                                         />
-                                    </svg>
+                                    </div>
+                                    <div className="mt-auto flex items-center justify-between p-3">
+                                        <h4 className="text-sm font-bold text-gray-900">
+                                            {tImportance(item.key, {
+                                                default: item.default,
+                                            })}
+                                        </h4>
+                                        <svg
+                                            className="h-5 w-5 shrink-0 text-gray-500 transition-colors group-hover:text-black"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2.2"
+                                            viewBox="0 0 24 24">
+                                            <path
+                                                d="M13 5l7 7-7 7M5 5l7 7-7 7"
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                            />
+                                        </svg>
+                                    </div>
                                 </div>
-                            </Link>
-
-                            <Link
-                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
-                                href="/referanslar">
-                                <div className="h-48 w-full overflow-hidden bg-gray-100">
-                                    <img
-                                        alt="Katalog"
-                                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-2.png"
-                                    />
-                                </div>
-                                <div className="mt-auto flex items-center justify-between p-3">
-                                    <h4 className="text-sm font-bold text-gray-900">
-                                        {tImportance('portfolio.item2', {
-                                            default: 'Katalog Örnekleri',
-                                        })}
-                                    </h4>
-                                    <svg
-                                        className="h-5 w-5 shrink-0 text-gray-500 transition-colors group-hover:text-black"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2.2"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
-                                </div>
-                            </Link>
-
-                            <Link
-                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
-                                href="/referanslar">
-                                <div className="h-48 w-full overflow-hidden bg-gray-100">
-                                    <img
-                                        alt="Kurumsal"
-                                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-3.png"
-                                    />
-                                </div>
-                                <div className="mt-auto flex items-center justify-between p-3">
-                                    <h4 className="text-sm font-bold text-gray-900">
-                                        {tImportance('portfolio.item3', {
-                                            default:
-                                                'Kurumsal Sayfa Tasarım Örnekleri',
-                                        })}
-                                    </h4>
-                                    <svg
-                                        className="h-5 w-5 shrink-0 text-gray-500 transition-colors group-hover:text-black"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2.2"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
-                                </div>
-                            </Link>
-
-                            <Link
-                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
-                                href="/referanslar">
-                                <div className="h-48 w-full overflow-hidden bg-gray-100">
-                                    <img
-                                        alt="Kartvizit"
-                                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-4.png"
-                                    />
-                                </div>
-                                <div className="mt-auto flex items-center justify-between p-3">
-                                    <h4 className="text-sm font-bold text-gray-900">
-                                        {tImportance('portfolio.item4', {
-                                            default: 'Kartvizit Örnekleri',
-                                        })}
-                                    </h4>
-                                    <svg
-                                        className="h-5 w-5 shrink-0 text-gray-500 transition-colors group-hover:text-black"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2.2"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
-                                </div>
-                            </Link>
-
-                            <Link
-                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
-                                href="/referanslar">
-                                <div className="h-48 w-full overflow-hidden bg-gray-100">
-                                    <img
-                                        alt="Afiş"
-                                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-5.png"
-                                    />
-                                </div>
-                                <div className="mt-auto flex items-center justify-between p-3">
-                                    <h4 className="text-sm font-bold text-gray-900">
-                                        {tImportance('portfolio.item5', {
-                                            default: 'Afiş Örnekleri',
-                                        })}
-                                    </h4>
-                                    <svg
-                                        className="h-5 w-5 shrink-0 text-gray-500 transition-colors group-hover:text-black"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2.2"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
-                                </div>
-                            </Link>
-
-                            <Link
-                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
-                                href="/referanslar">
-                                <div className="h-48 w-full overflow-hidden bg-gray-100">
-                                    <img
-                                        alt="Banner"
-                                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-6.png"
-                                    />
-                                </div>
-                                <div className="mt-auto flex items-center justify-between p-3">
-                                    <h4 className="text-sm font-bold text-gray-900">
-                                        {tImportance('portfolio.item6', {
-                                            default: 'Banner Örnekleri',
-                                        })}
-                                    </h4>
-                                    <svg
-                                        className="h-5 w-5 shrink-0 text-gray-500 transition-colors group-hover:text-black"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2.2"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
-                                </div>
-                            </Link>
-
-                            <Link
-                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
-                                href="/referanslar">
-                                <div className="h-48 w-full overflow-hidden bg-gray-100">
-                                    <img
-                                        alt="Sosyal Medya"
-                                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-7.png"
-                                    />
-                                </div>
-                                <div className="mt-auto flex items-center justify-between p-3">
-                                    <h4 className="text-sm font-bold text-gray-900">
-                                        {tImportance('portfolio.item7', {
-                                            default:
-                                                'Sosyal Medya Tasarım Örnekleri',
-                                        })}
-                                    </h4>
-                                    <svg
-                                        className="h-5 w-5 shrink-0 text-gray-500 transition-colors group-hover:text-black"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2.2"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
-                                </div>
-                            </Link>
-
-                            <Link
-                                className="group flex flex-col overflow-hidden border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
-                                href="/referanslar">
-                                <div className="h-48 w-full overflow-hidden bg-gray-100">
-                                    <img
-                                        alt="Ambalaj"
-                                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        src="https://fra1.digitaloceanspaces.com/acw/media/section5-img-8.png"
-                                    />
-                                </div>
-                                <div className="mt-auto flex items-center justify-between p-3">
-                                    <h4 className="text-sm font-bold text-gray-900">
-                                        {tImportance('portfolio.item8', {
-                                            default:
-                                                'Ambalaj Tasarım Örnekleri',
-                                        })}
-                                    </h4>
-                                    <svg
-                                        className="h-5 w-5 shrink-0 text-gray-500 transition-colors group-hover:text-black"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2.2"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M13 5l7 7-7 7M5 5l7 7-7 7"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
-                                </div>
-                            </Link>
+                            ))}
                         </div>
 
                         <div className="flex justify-center pt-2">
@@ -1097,6 +935,31 @@ export default function GrafikTasarimPage() {
                         </div>
                     </div>
                 </div>
+
+                {/* Lightbox Modal Yapısı */}
+                {activeImage && (
+                    <div
+                        className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+                        onClick={() => setActiveImage(null)}>
+                        <div
+                            className="relative flex max-h-[90vh] max-w-5xl flex-col items-center overflow-hidden rounded-2xl bg-white p-4 shadow-2xl"
+                            onClick={e => e.stopPropagation()}>
+                            <button
+                                className="absolute top-4 right-4 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white transition-all hover:bg-black"
+                                onClick={() => setActiveImage(null)}>
+                                ✕
+                            </button>
+                            <img
+                                alt="Büyük Görsel"
+                                className="mb-4 max-h-[75vh] w-auto max-w-full rounded-xl object-contain"
+                                src={activeImage.src}
+                            />
+                            <h3 className="text-center text-lg font-bold text-gray-900">
+                                {activeImage.title}
+                            </h3>
+                        </div>
+                    </div>
+                )}
             </section>
 
             {/* 7. SECTION: GLOBAL CTA / İLETİŞİM BANNER */}
