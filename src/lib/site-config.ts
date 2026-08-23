@@ -94,7 +94,7 @@ export const services: ServiceMeta[] = [
     },
     {
         icon: 'Search',
-        slug: 'meta-google-ads-reklam-yönetimi-ve-seo-calismalari',
+        slug: 'meta-google-ads-reklam-yonetimi-ve-seo-calismalari',
         title: {
             en: 'Meta & Google Ads Management and SEO',
             tr: 'Meta, Google ADS Reklam Yönetimi ve SEO Çalışmaları',

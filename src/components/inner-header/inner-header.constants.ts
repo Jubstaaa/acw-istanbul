@@ -48,7 +48,7 @@ const whatWeDoSlugs = [
     'sosyal-medya-yonetimi',
     'web-tasarim-ve-e-ticaret-yazilim',
     'tanitim-ve-reklam-filmi',
-    'meta-google-ads-reklam-yönetimi-ve-seo-calismalari',
+    'meta-google-ads-reklam-yonetimi-ve-seo-calismalari',
     'yapay-zeka',
     'reklam-fotografciligi',
     'pr-ve-organizasyon',
