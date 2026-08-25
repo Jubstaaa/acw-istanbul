@@ -84,7 +84,7 @@ export async function ContactView({ locale }: { locale?: Locale }) {
                         {/* SOL TARAF */}
                         <div className="flex w-full flex-col justify-center space-y-8 lg:col-span-5">
                             <div className="space-y-6">
-                                <h1 className="text-3xl leading-tight font-extrabold tracking-tight text-white uppercase md:text-3xl">
+                                <h1 className="text-2xl leading-tight font-extrabold tracking-tight text-white uppercase md:text-3xl">
                                     {isTr ? 'MARKANIZ İÇİN' : 'FOR YOUR BRAND'}
                                     <br />
                                     <span className="text-[#FFDE00]">
@@ -252,7 +252,7 @@ export async function ContactView({ locale }: { locale?: Locale }) {
                                         <a
                                             key={social.label}
                                             aria-label={social.label}
-                                            className="grid size-9 shrink-0 place-items-center rounded-none border border-white/45 bg-[#141414] text-white transition-colors hover:border-[#FFDE00] hover:text-[#FFDE00]"
+                                            className="grid size-9 shrink-0 place-items-center rounded-none border border-white/65 bg-[#141414] text-white transition-colors hover:border-[#FFDE00] hover:text-[#FFDE00]"
                                             href={social.url}
                                             rel="noopener noreferrer nofollow"
                                             target="_blank">
