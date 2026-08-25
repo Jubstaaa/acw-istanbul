@@ -98,8 +98,8 @@ export const AREA_CARDS: AreaCard[] = [
     },
     {
         label: {
-            en: 'Meta & Google Ads\nManagement and SEO',
-            tr: 'Meta, Google ADS Reklam Yönetimi\nve SEO Çalışmaları',
+            en: 'Meta and Google Ads\nSEO and GEO Management',
+            tr: 'Meta ve Google Reklamları\nSEO ve GEO Yönetimi',
         },
         slug: 'meta-google-ads-reklam-yonetimi-ve-seo-calismalari',
     },
