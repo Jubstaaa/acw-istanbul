@@ -9,6 +9,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useLocale } from 'next-intl'
 
+import { trackMetaEvent } from '@/lib/tracking'
+
 interface FloatingActionsProps {
     waNumber: string
 }
@@ -27,66 +29,12 @@ export function FloatingActions({ waNumber }: FloatingActionsProps) {
         return () => window.removeEventListener('scroll', onScroll)
     }, [])
 
-    /**
-     * Meta Conversions API + Browser Pixel
-     *
-     * Aynı event_id kullanıldığı için Meta,
-     * browser Pixel event'i ile server event'ini
-     * birbirinin kopyası olarak değerlendirebilir.
-     */
-    const sendMetaEvent = async (eventName: string) => {
-        try {
-            const eventId =
-                `${eventName.toLowerCase()}_` +
-                `${Date.now()}_` +
-                `${Math.random().toString(36).substring(2, 10)}`
-
-            // Browser Pixel event
-            // Browser Pixel event
-            // Browser Pixel event
-            if (typeof window !== 'undefined') {
-                const fbq = (
-                    window as Window & {
-                        // eslint-disable-next-line no-unused-vars
-                        fbq?: (...args: unknown[]) => void
-                    }
-                ).fbq
-
-                if (fbq) {
-                    fbq(
-                        'track',
-                        eventName,
-                        {},
-                        {
-                            eventID: eventId,
-                        }
-                    )
-                }
-            }
-            // Server-side Conversions API event
-            await fetch('/api/meta/event', {
-                body: JSON.stringify({
-                    eventId,
-                    eventName,
-                    eventSourceUrl: window.location.href,
-                }),
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                keepalive: true,
-                method: 'POST',
-            })
-        } catch (error) {
-            console.error('Meta event gönderilemedi:', error)
-        }
-    }
-
     const handleWhatsAppClick = () => {
-        sendMetaEvent('Contact')
+        trackMetaEvent('Contact')
     }
 
     const handleQuoteClick = () => {
-        sendMetaEvent('Lead')
+        trackMetaEvent('Lead')
     }
 
     return (
