@@ -109,7 +109,7 @@ export function ChatWidget({
             <div className="fixed right-5 bottom-[152px] z-[1200] flex flex-col items-center">
                 {/* Sohbet kapalıysa label görünür, açıldığında (open === true) gizlenir */}
                 {!open && (
-                    <span className="animate-fade-in mb-1 rounded-md bg-black/25  py-1 text-[11px] font-semibold whitespace-nowrap text-[#FFDE00] shadow-md backdrop-blur-sm transition-all duration-300 select-none">
+                    <span className="animate-fade-in mb-1 rounded-md bg-black/25 py-1 text-[11px] font-semibold whitespace-nowrap text-[#FFDE00] shadow-md backdrop-blur-sm transition-all duration-300 select-none">
                         {assistantLabel}
                     </span>
                 )}
