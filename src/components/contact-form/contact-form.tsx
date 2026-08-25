@@ -84,19 +84,23 @@ export function ContactForm() {
         <div className="rounded-[30px] bg-white p-8 text-gray-900 shadow-[0_30px_60px_rgba(0,0,0,0.5)] md:p-12">
             {/* Form Üst Bilgi Kartı */}
             <div className="mb-8 flex items-center gap-4 border-b border-gray-100 pb-6">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#FFDE00]/15 text-gray-900">
-                    <FaIcon className="size-7" icon={faUser} />
+                <div className="flex h-15 w-15 shrink-0 items-center justify-center">
+                    <img
+                        alt="Form Icon"
+                        className="h-full w-full rounded-full object-cover"
+                        src="https://fra1.digitaloceanspaces.com/acw/media/form-icon.png"
+                    />
                 </div>
                 <div>
                     <h3 className="text-xl font-extrabold text-gray-900 md:text-2xl">
                         {isTr
-                            ? 'Ücretsiz Ön Görüşme Formu'
-                            : 'Free Consultation Form'}
+                            ? 'Marka & Proje Değerlendirme Formu'
+                            : 'Brand & Project Evaluation Form'}
                     </h3>
                     <p className="mt-0.5 text-xs text-gray-500 md:text-sm">
                         {isTr
-                            ? 'Kısaca sizi tanıyalım, en doğru şekilde size ulaşalım.'
-                            : 'Briefly introduce yourself so we can reach you best.'}
+                            ? 'Markanızı, hedeflerinizi ve ihtiyaçlarınızı kısaca paylaşın. Ekibimiz başvurunuzu inceleyerek uygun çalışma modeli için sizinle iletişime geçsin.'
+                            : 'Briefly share your brand, goals, and needs. Our team will review your application.'}
                     </p>
                 </div>
             </div>
@@ -339,11 +343,11 @@ export function ContactForm() {
                         <div className="mt-0.5 text-[#D4AF37]">
                             <FaIcon className="size-5" icon={faStar} />
                         </div>
-                        <p className="text-xs leading-relaxed font-medium text-gray-700">
+                        <span className="text-sm font-extrabold whitespace-nowrap text-gray-900">
                             {isTr
-                                ? 'Bu formu doldurarak ücretsiz ön görüşme talebinde bulunmuş olursunuz.'
-                                : 'By filling out this form, you request a free consultation.'}
-                        </p>
+                                ? 'Başvurunuz sonrasında:'
+                                : 'After your application:'}
+                        </span>
                     </div>
                     <div className="space-y-1.5 text-xs font-semibold text-gray-700">
                         <div className="flex items-center gap-2">
