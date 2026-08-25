@@ -20,8 +20,7 @@ ARG NEXT_PUBLIC_SITE_URL
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 ENV DATABASE_URI=file:./payload-data/acw.db
 # Public analytics IDs — inlined into the client bundle at build (not secrets).
-# GTM is intentionally empty: the GTM-5BFN4GL container has no tags defined.
-ENV NEXT_PUBLIC_GTM_ID=
+ENV NEXT_PUBLIC_GTM_ID=GTM-5BFN4GL
 ENV NEXT_PUBLIC_GA_ID=G-VY8MFMRP5D
 ENV NEXT_PUBLIC_GOOGLE_ADS_ID=AW-934639695
 ENV NEXT_PUBLIC_CLARITY_ID=jint5slwej
