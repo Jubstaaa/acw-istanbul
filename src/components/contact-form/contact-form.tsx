@@ -56,6 +56,20 @@ export function ContactForm() {
             method: 'POST',
         })
         if (!res.ok) throw new Error('request_failed')
+
+        // BAŞARILI FORM GÖNDERİMİ (Success Callback / Event Tetikleme)
+        if (typeof window !== 'undefined') {
+            const w = window as Window & {
+                // eslint-disable-next-line no-unused-vars
+                gtag?: (...args: unknown[]) => void
+            }
+            if (typeof w.gtag === 'function') {
+                w.gtag('event', 'conversion', {
+                    send_to: 'AW-934639695/smA8CNDczuccEM_w1b0D',
+                })
+            }
+        }
+
         reset()
     }
 

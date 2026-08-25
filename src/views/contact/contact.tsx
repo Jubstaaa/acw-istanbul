@@ -252,7 +252,7 @@ export async function ContactView({ locale }: { locale?: Locale }) {
                                         <a
                                             key={social.label}
                                             aria-label={social.label}
-                                            className="grid size-9 shrink-0 place-items-center rounded-none border border-white/40 bg-[#141414] text-white transition-colors hover:border-[#FFDE00] hover:text-[#FFDE00]"
+                                            className="grid size-9 shrink-0 place-items-center rounded-none border border-white/45 bg-[#141414] text-white transition-colors hover:border-[#FFDE00] hover:text-[#FFDE00]"
                                             href={social.url}
                                             rel="noopener noreferrer nofollow"
                                             target="_blank">
