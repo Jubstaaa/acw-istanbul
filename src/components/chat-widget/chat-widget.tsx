@@ -115,7 +115,7 @@ export function ChatWidget({
                 )}
                 <button
                     aria-label={t.title[locale]}
-                    className="grid size-15 place-items-center rounded-full border border-black/10 bg-[#FFDE00] text-gray-900 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.3)] transition-transform hover:scale-105 hover:bg-[#e6c800]"
+                    className="grid size-15 place-items-center rounded-full border border-black/90 bg-[#FFDE00] text-gray-900 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.3)] transition-transform hover:scale-105 hover:bg-[#e6c800]"
                     onClick={() => setOpen(v => !v)}>
                     {open ? (
                         <X className="size-6" />
