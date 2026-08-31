@@ -109,13 +109,13 @@ export function ChatWidget({
             <div className="fixed right-5 bottom-[152px] z-[1200] flex flex-col items-center">
                 {/* Sohbet kapalıysa label görünür, açıldığında (open === true) gizlenir */}
                 {!open && (
-                    <span className="animate-fade-in mb-1 rounded-md bg-black/25 py-1 text-[11px] font-semibold whitespace-nowrap text-[#FFDE00] shadow-md backdrop-blur-sm transition-all duration-300 select-none">
+                    <span className="animate-fade-in mb-1 rounded-md bg-black py-1 text-[11px] font-semibold whitespace-nowrap text-[#FFDE00] shadow-md backdrop-blur-sm transition-all duration-300 select-none">
                         {assistantLabel}
                     </span>
                 )}
                 <button
                     aria-label={t.title[locale]}
-                    className="grid size-15 place-items-center rounded-full border border-black/90 bg-[#FFDE00] text-gray-900 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.3)] transition-transform hover:scale-105 hover:bg-[#e6c800]"
+                    className="grid size-15 place-items-center rounded-full border border-black/10 bg-[#FFDE00] text-gray-900 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.3)] transition-transform hover:scale-105 hover:bg-[#e6c800]"
                     onClick={() => setOpen(v => !v)}>
                     {open ? (
                         <X className="size-6" />
