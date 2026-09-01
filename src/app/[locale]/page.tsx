@@ -14,7 +14,7 @@ export default async function HomePage({
 
     return (
         <>
-            <WelcomePopup />
+            {false && <WelcomePopup />}
             <HomeView />
         </>
     )
