@@ -36,10 +36,11 @@ export default async function WhatWeDoPage({
 
     const rawReferences = await getReferences(l)
 
-    // href alanındaki olası null değerlerini undefined'a çeviriyoruz
+    // Hem href hem de src alanlarındaki null değerlerini undefined'a çeviriyoruz
     const references = rawReferences.map(ref => ({
         ...ref,
         href: ref.href ?? undefined,
+        src: ref.src ?? undefined,
     }))
 
     return <WhatWeDoView references={references} />
