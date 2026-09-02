@@ -34,7 +34,13 @@ export default async function WhatWeDoPage({
     const l = locale as Locale
     setRequestLocale(l)
 
-    const references = await getReferences(l)
+    const rawReferences = await getReferences(l)
+
+    // href alanındaki olası null değerlerini undefined'a çeviriyoruz
+    const references = rawReferences.map(ref => ({
+        ...ref,
+        href: ref.href ?? undefined,
+    }))
 
     return <WhatWeDoView references={references} />
 }
