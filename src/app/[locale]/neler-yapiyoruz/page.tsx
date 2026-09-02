@@ -3,9 +3,10 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import type { Locale } from '@/i18n/routing'
+import { getReferences } from '@/lib/cms'
 import { content, pick } from '@/lib/content'
 import { localizedAlternates } from '@/lib/seo'
-import { WhatWeDoView } from '@/views/what-we-do/what-we-do'
+import WhatWeDoView from '@/views/what-we-do/what-we-do'
 
 export async function generateMetadata({
     params,
@@ -30,7 +31,10 @@ export default async function WhatWeDoPage({
     params: Promise<{ locale: string }>
 }) {
     const { locale } = await params
-    setRequestLocale(locale as Locale)
+    const l = locale as Locale
+    setRequestLocale(l)
 
-    return <WhatWeDoView />
+    const references = await getReferences(l)
+
+    return <WhatWeDoView references={references} />
 }
