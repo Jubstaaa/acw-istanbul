@@ -623,7 +623,7 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                 onMouseLeave={() => setIsBrandsPaused(false)}>
                 <div className="mx-auto max-w-7xl px-6 md:px-16">
                     <div className="mb-5">
-                        <p className="text-xs font-bold tracking-[0.1em] text-[#666666] uppercase md:text-lg">
+                        <p className="text-2xl font-bold tracking-[0em] text-[#111111] uppercase md:text-2xl">
                             {isTr
                                 ? 'BİZE GÜVENEN MARKALAR'
                                 : 'BRANDS TRUSTING US'}
@@ -638,7 +638,7 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                             <ChevronLeft size={20} />
                         </button>
 
-                        <div className="w-full overflow-hidden">
+                        <div className="w-full overflow-hidden py-[5px]">
                             <div
                                 className="flex items-center gap-8 transition-transform duration-700 ease-out md:gap-16"
                                 style={{
