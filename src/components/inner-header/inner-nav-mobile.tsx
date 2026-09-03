@@ -170,8 +170,8 @@ export function InnerNavMobile({
                                                 : 'text-white'
                                         )}>
                                         {locale === 'tr'
-                                            ? 'Hizmetlerimiz'
-                                            : 'Services'}
+                                            ? 'Neler Yapıyoruz'
+                                            : 'Our Services'}
                                     </span>
                                     <button
                                         aria-label="Toggle services"
