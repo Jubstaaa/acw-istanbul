@@ -44,13 +44,14 @@ const btHizmetleriNav: NavItem = {
 }
 
 const whatWeDoSlugs = [
-    'grafik-tasarim',
+    'neler-yapiyoruz',
     'sosyal-medya-yonetimi',
+    'meta-google-ads-reklam-yonetimi-ve-seo-calismalari',
     'web-tasarim-ve-e-ticaret-yazilim',
     'tanitim-ve-reklam-filmi',
-    'meta-google-ads-reklam-yonetimi-ve-seo-calismalari',
     'yapay-zeka',
     'reklam-fotografciligi',
+    'grafik-tasarim',
     'pr-ve-organizasyon',
 ]
 

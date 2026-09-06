@@ -6,7 +6,6 @@ import {
     faArrowRight,
     faBars,
     faChevronDown,
-    faChevronRight,
 } from '@fortawesome/free-solid-svg-icons'
 import { useLocale } from 'next-intl'
 
@@ -17,7 +16,6 @@ import { homeLink } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
 import {
-    allServicesLink,
     blogNav,
     ekipNav,
     iletisimNav,
@@ -108,7 +106,7 @@ export function InnerNavDesktop({
                                 : 'Our Services'}
                             <FaIcon className="text-xs" icon={faChevronDown} />
                         </button>
-                        <div className="invisible absolute top-full left-0 z-10 mt-2 min-w-[260px] translate-y-2 rounded-b-lg border border-t-[3px] border-[#9b950a] bg-[#1a1e22] py-3 opacity-0 shadow-2xl transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 before:absolute before:-top-2 before:left-0 before:h-2 before:w-full before:content-['']">
+                        <div className="invisible absolute top-full left-0 z-10 mt-2 min-w-[320px] translate-y-2 rounded-b-lg border border-t-[3px] border-[#9b950a] bg-[#1a1e22] py-3 opacity-0 shadow-2xl transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 before:absolute before:-top-2 before:left-0 before:h-2 before:w-full before:content-['']">
                             {whatWeDoItems.map(item => (
                                 <Link
                                     key={item.href}
@@ -118,20 +116,6 @@ export function InnerNavDesktop({
                                     {item.label[locale]}
                                 </Link>
                             ))}
-                            <hr className="border-brand/10 my-2" />
-                            <Link
-                                href={nelerYapiyoruzNav.href}
-                                title={allServicesLink[locale]}
-                                className={cn(
-                                    dropdownItemClass,
-                                    'flex items-center justify-between'
-                                )}>
-                                {allServicesLink[locale]}
-                                <FaIcon
-                                    className="h-3.5 w-3.5"
-                                    icon={faChevronRight}
-                                />
-                            </Link>
                         </div>
                     </li>
 

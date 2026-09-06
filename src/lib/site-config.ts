@@ -14,8 +14,8 @@ export const siteConfig = {
 } as const
 
 export const heroTitle: L = {
-    en: 'ACW ♥ ISTANBUL CREATIVE WORKSHOP ADVERTISING AGENCY',
-    tr: 'ACW ♥ İSTANBUL CREATIVE WORKSHOP REKLAM AJANSI',
+    en: 'Istanbul Advertising Agency | 360° Brand and Digital Marketing',
+    tr: 'İstanbul Reklam Ajansı | 360° Marka ve Dijital Pazarlama',
 }
 
 export const heroQuotes: { author: L; text: L }[] = [
@@ -75,29 +75,35 @@ export interface ServiceMeta {
 
 export const services: ServiceMeta[] = [
     {
-        icon: 'Code2',
-        slug: 'web-tasarim-ve-e-ticaret-yazilim',
+        icon: 'Rocket', // Veya mevcut 360° simgen
+        slug: 'neler-yapiyoruz',
         title: {
-            en: 'Web Design and E-Commerce Solutions',
-            tr: 'Web Sitesi Yazılım',
+            en: '360° Advertising and Brand Management',
+            tr: '360° Reklam ve Marka Yönetimi',
         },
-    },
-    {
-        icon: 'PenTool',
-        slug: 'grafik-tasarim',
-        title: { en: 'Brand Identity and Design', tr: 'Grafik Tasarım' },
     },
     {
         icon: 'Share2',
         slug: 'sosyal-medya-yonetimi',
-        title: { en: 'Social Media Management', tr: 'Sosyal Medya Yönetimi' },
+        title: {
+            en: 'Social Media Management',
+            tr: 'Sosyal Medya Yönetimi',
+        },
     },
     {
         icon: 'Search',
         slug: 'meta-google-ads-reklam-yonetimi-ve-seo-calismalari',
         title: {
-            en: 'Meta & Google Ads Management and SEO',
-            tr: 'Meta, Google ADS Reklam Yönetimi ve SEO Çalışmaları',
+            en: 'Digital Marketing & SEO',
+            tr: 'Dijital Pazarlama',
+        },
+    },
+    {
+        icon: 'Code2',
+        slug: 'web-tasarim-ve-e-ticaret-yazilim',
+        title: {
+            en: 'Web Design and E-Commerce Solutions',
+            tr: 'Web Sitesi & Yazılım',
         },
     },
     {
@@ -109,24 +115,44 @@ export const services: ServiceMeta[] = [
         },
     },
     {
+        icon: 'Sparkles',
+        slug: 'yapay-zeka',
+        title: {
+            en: 'AI-Powered Solutions',
+            tr: 'Yapay Zeka',
+        },
+    },
+    {
         icon: 'Camera',
         slug: 'reklam-fotografciligi',
-        title: { en: 'Commercial Photography', tr: 'Reklam Fotoğrafçılığı' },
+        title: {
+            en: 'Commercial Photography',
+            tr: 'Reklam Fotoğrafçılığı',
+        },
+    },
+    {
+        icon: 'PenTool',
+        slug: 'grafik-tasarim',
+        title: {
+            en: 'Brand Identity and Design',
+            tr: 'Grafik Tasarım',
+        },
     },
     {
         icon: 'Megaphone',
         slug: 'pr-ve-organizasyon',
-        title: { en: 'Public Relations and Events', tr: 'PR ve Organizasyon' },
+        title: {
+            en: 'Public Relations and Events',
+            tr: 'PR ve Organizasyon',
+        },
     },
     {
         icon: 'Server',
         slug: 'bt-hizmetleri',
-        title: { en: 'IT Services', tr: 'BT Hizmetleri' },
-    },
-    {
-        icon: 'Sparkles',
-        slug: 'yapay-zeka',
-        title: { en: 'AI-Powered Solutions', tr: 'Yapay Zeka' },
+        title: {
+            en: 'IT Services',
+            tr: 'BT Hizmetleri',
+        },
     },
 ]
 

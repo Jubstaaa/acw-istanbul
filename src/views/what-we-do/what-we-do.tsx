@@ -158,16 +158,16 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
             bgImage:
                 'https://fra1.digitaloceanspaces.com/acw/media/bg-neler-yapiyoruz.png',
             descriptionEn:
-                'We manage all the communication, design, digital marketing, social media, web, production, and advertising work your brand needs from a single center.',
+                "We manage all your brand's needs—from advertising, design, social media, and digital marketing to Google & Meta Ads, SEO, web development, production, and brand communication—all from a single source.",
             descriptionTr:
-                'Markanızın ihtiyaç duyduğu tüm iletişim, tasarım, dijital pazarlama, sosyal medya, web, prodüksiyon ve reklam çalışmalarını tek merkezden yönetiyoruz.',
+                'Markanızın ihtiyaç duyduğu reklam, tasarım, sosyal medya, dijital pazarlama, Google & Meta Ads, SEO, web, prodüksiyon ve marka iletişimini tek merkezden yönetiyoruz.',
             id: '01',
-            titleLine1En: 'From Strategy to Results',
-            titleLine1Tr: 'Stratejiden Sonuca',
-            titleLine2En: 'Single Team.',
-            titleLine2Tr: 'Tek Ekip.',
-            topTagEn: '360° ADVERTISING & BRAND MANAGEMENT',
-            topTagTr: '360° REKLAM VE MARKA YÖNETİMİ',
+            titleLine1En: '360° Advertising and Brand Management',
+            titleLine1Tr: '360° Reklam ve Marka Yönetimi',
+            titleLine2En: 'From Strategy to Results Single Team.',
+            titleLine2Tr: 'Stratejiden Sonuca Tek Ekip.',
+            topTagEn: 'Istanbul Advertising Agency',
+            topTagTr: 'İstanbul Reklam Ajansı',
         },
         {
             bgImage:
@@ -301,17 +301,6 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
 
     const servicesList = [
         {
-            descEn: 'Logo, corporate identity, catalog, brochure, packaging, and all visual design needs.',
-            descTr: 'Logo, kurumsal kimlik, katalog, broşür, ambalaj ve tüm görsel tasarım ihtiyaçlarınız.',
-            link: 'grafik-tasarim',
-            svgPaths: [
-                'M132.86,334h-2.94s-1.68-1.35-1.68-1.35l-19.34-19.34c-1.57-1.81-1.78-4.46-.03-6.21l7.54-7.56c-28.19-37.54-34.06-87.08-15.35-130.52l-25.29,25.08c3.48,7.72-.12,16.26-8,18.93-7.46,2.52-15.5-1.91-17.76-9.73v-6.29c1.06-3.74,3.86-7.12,6.95-8.76,4.43-2.35,8.55-1.98,12.63-.4l43.05-42.98c-6.21-9.34-4.73-21.36,2.93-28.88s19.37-8.76,28.6-2.66l43.06-43.12c-3.05-6.36-.84-13.45,4.43-17.13,5.47-3.81,12.76-3.05,17.34,1.55,4.7,4.72,5.26,12.08,1.46,17.42-3.86,5.41-10.73,7.15-17.01,4.44l-25.14,25.23c43.45-18.71,93.02-12.83,130.54,15.4l7.58-7.54c1.63-1.62,4.51-1.62,6.18.05l19.32,19.32c1.97,1.97,1.69,4.77-.12,6.58l-19.1,19.09c-1.4,1.4-4.26,2.12-5.85.55l-19.46-19.23c-2.06-2.03-2.65-4.82-.35-7.05l5.46-5.31c-41.5-30.74-98.49-31.65-141.04-2.2,4.91,9.19,3.01,20.11-4.05,27-7.03,6.86-17.91,8.66-26.82,3.69-29.3,42.34-28.71,99.18,2.16,141.03l5.5-5.39c1.49-1.46,4.4-2.13,6.12-.4l20.08,20.23c1.76,1.77.67,4.7-.81,6.18l-20.77,20.3ZM197.71,59.89c-2.81,1.06-3.69,4.22-2.4,6.67,1.02,1.93,3.49,3.08,6.05,1.99,2.09-.89,3.37-3.53,2.46-5.93-.84-2.22-3.34-3.77-6.11-2.73ZM129.64,118.5c-8.07,1.1-12.96,8.55-11.84,15.83,1.15,7.55,8.1,12.59,15.5,11.63,7.64-.99,13.05-8.03,11.88-15.77-1.07-7.15-7.57-12.78-15.54-11.69ZM309.5,145.24l13.1-13.12-13.11-13.1-13.11,13.1,13.11,13.12ZM67.1,203.13c1.87-2.03,1.28-4.98-.27-6.38-1.66-1.52-4.32-1.8-6.14-.3-2.07,1.71-1.92,4.8-.19,6.65,1.52,1.62,4.67,2.14,6.6.03ZM131.53,323.18l13.12-13.16-13.1-13.09-13.2,13.22,13.18,13.03Z',
-                'M261.2,334h-2.62s-2.33-2.08-2.33-2.08l-14.75-29.45-48.39-18.6c-.74-.29-1.68-1.58-2.18-2.45l-45.76-114.47c-.66-1.64-.24-3.59.84-4.68l15.52-15.52c1.08-1.08,3.04-1.5,4.68-.84l114.09,45.59c1.55.75,2.58,1.66,3.16,3.15l18.28,47.59,29.07,14.57c1.21.61,2.4,2.36,2.5,3.43s-.51,2.83-1.5,3.81l-68.51,68.5-2.11,1.46ZM154.51,166.51l43.97,109.93,45.22,17.4,49.42-49.42-17.4-45.23-109.9-43.95c-1.18.77-2.01,1.64-2.35,2.63l56.81,56.81c11.43-7.98,26.68-5.55,35.16,4.85,8.48,10.39,7.64,25.59-1.92,35.01-9.57,9.42-24.8,10.01-35.03,1.37-10.15-8.57-12.45-23.58-4.53-34.92l-56.96-56.99-2.49,2.52ZM231.45,219.22c-9.84,2.2-15.24,11.87-12.86,21.09,2.29,8.88,11.37,14.43,20.37,12.43,9.22-2.05,15.05-11.21,13.05-20.36-2-9.13-10.85-15.33-20.56-13.16ZM261.3,322.14l59.96-59.98-22.05-11.15-49.01,49.03,11.09,22.1Z',
-            ],
-            titleEn: 'Graphic Design',
-            titleTr: 'Grafik Tasarım',
-        },
-        {
             descEn: 'We grow your brand with strategy, content creation, community management, and ad management.',
             descTr: 'Strateji, içerik üretimi, topluluk yönetimi ve reklam yönetimi ile markanızı büyütüyoruz.',
             link: 'sosyal-medya-yonetimi',
@@ -334,6 +323,16 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
             ],
             titleEn: 'Social Media Management',
             titleTr: 'Sosyal Medya Yönetimi',
+        },
+        {
+            descEn: 'We increase your visibility and reach potential customers with search engine and social media ads.',
+            descTr: 'Arama motorları ve sosyal medya reklamları ile görünürlüğünüzü artırıyor, potansiyel müşteriye ulaştırıyoruz.',
+            link: 'meta-google-ads-reklam-yonetimi-ve-seo-calismalari',
+            svgPaths: [
+                'M56.4,254.6l72.12-130.03c1.47-2.66,4.26-3.2,6.42-2.18s3.59,3.89,2.13,6.52l-58.1,104.63c14.22-5.96,29.51-5.35,43.18,2.77,11.33,6.74,20.07,18.76,22.44,33.55l42.03-75.31-36.69-66.68c-12.46-22.65-1.63-50.92,20.51-62.34,22.68-11.69,50.43-3.2,62.94,19.39l94.56,170.7c12.42,22.41,2.04,50.69-19.54,62.32-22.17,11.95-50.49,4.5-62.97-17.9l-53.43-95.93-7.82,14.2-45.51,81.81c-12.59,22.63-41.28,29.89-63.45,17.7-21.95-12.07-31.45-40.45-18.81-63.24ZM318.83,258.11l-92.89-167.46c-10.42-18.79-32.5-26.71-51.67-16.54-18.23,9.67-25.44,32.93-15.14,51.5l92.98,167.65c10.42,18.78,32.5,26.67,51.65,16.52,18.24-9.67,25.47-32.91,15.06-51.68ZM92.68,239.36c-21.12,2.99-34.86,22.64-31.8,42.85,3.08,20.34,22.03,34.38,42.24,31.55,20.48-2.86,35.05-22.05,32.09-42.46-2.93-20.2-21.58-34.92-42.53-31.95Z',
+            ],
+            titleEn: 'Digital Marketing',
+            titleTr: 'Dijital Pazarlama',
         },
         {
             descEn: 'Corporate websites, e-commerce solutions, and custom software development services.',
@@ -362,18 +361,8 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                 'M197.83,325.09h-2.58c-2.19-1.21-3.86-3.24-3.43-5.98.39-2.5,2.6-4.46,5.35-4.33,2.45.12,4.66,2.02,4.86,4.85.17,2.42-1.5,4.53-4.19,5.46Z',
                 'M230.35,274.02l-45.62,26.29c-1.7.98-3.8.98-5.34.09s-2.66-2.76-2.66-4.95v-51.92c0-2,.93-3.75,2.38-4.67,1.29-.83,3.56-1.26,5.2-.31l45.83,26.39c1.64.95,2.69,2.79,2.75,4.32.06,1.63-.67,3.69-2.54,4.77ZM217.27,269.55l-30.14-17.37.06,34.68,30.08-17.31Z',
             ],
-            titleEn: 'Promo & Commercial Film',
-            titleTr: 'Tanıtım & Reklam Filmi',
-        },
-        {
-            descEn: 'We increase your visibility and reach potential customers with search engine and social media ads.',
-            descTr: 'Arama motorları ve sosyal medya reklamları ile görünürlüğünüzü artırıyor, potansiyel müşteriye ulaştırıyoruz.',
-            link: 'meta-google-ads-reklam-yonetimi-ve-seo-calismalari',
-            svgPaths: [
-                'M56.4,254.6l72.12-130.03c1.47-2.66,4.26-3.2,6.42-2.18s3.59,3.89,2.13,6.52l-58.1,104.63c14.22-5.96,29.51-5.35,43.18,2.77,11.33,6.74,20.07,18.76,22.44,33.55l42.03-75.31-36.69-66.68c-12.46-22.65-1.63-50.92,20.51-62.34,22.68-11.69,50.43-3.2,62.94,19.39l94.56,170.7c12.42,22.41,2.04,50.69-19.54,62.32-22.17,11.95-50.49,4.5-62.97-17.9l-53.43-95.93-7.82,14.2-45.51,81.81c-12.59,22.63-41.28,29.89-63.45,17.7-21.95-12.07-31.45-40.45-18.81-63.24ZM318.83,258.11l-92.89-167.46c-10.42-18.79-32.5-26.71-51.67-16.54-18.23,9.67-25.44,32.93-15.14,51.5l92.98,167.65c10.42,18.78,32.5,26.67,51.65,16.52,18.24-9.67,25.47-32.91,15.06-51.68ZM92.68,239.36c-21.12,2.99-34.86,22.64-31.8,42.85,3.08,20.34,22.03,34.38,42.24,31.55,20.48-2.86,35.05-22.05,32.09-42.46-2.93-20.2-21.58-34.92-42.53-31.95Z',
-            ],
-            titleEn: 'Google Ads, Meta Ads & SEO',
-            titleTr: 'Google Ads, Meta Ads & SEO',
+            titleEn: 'Promotional and Commercial Film',
+            titleTr: 'Tanıtım ve Reklam Filmi',
         },
         {
             descEn: 'We carry your brand into the future with AI-powered content generation, visual, video, and automation solutions.',
@@ -384,8 +373,8 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                 'M175.81,203.75h-14.56s-4.63,20.69-4.63,20.69c-.46,2.06-2.9,3.03-4.5,2.66-2.1-.49-3.56-2.36-3.03-4.73l13.48-60.61c.67-3.03,3.06-4.87,5.85-4.91s5.34,1.68,6.01,4.69l13.51,60.65c.53,2.37-.67,4.23-2.79,4.86-1.82.54-4.25-.49-4.77-2.81l-4.57-20.49ZM174.07,195.85l-5.55-24.35-5.55,24.45,11.1-.1Z',
                 'M223.1,227.21h-23.28c-2.33-.01-3.85-1.91-3.9-3.83-.05-2.07,1.51-3.96,3.85-3.97l7.86-.04v-54.71s-7.86-.04-7.86-.04c-2.33-.01-3.89-1.9-3.84-3.97.04-1.93,1.56-3.81,3.9-3.81h23.29c2.38-.01,4.02,1.73,4.05,3.84s-1.63,3.96-3.98,3.96h-7.73s0,54.73,0,54.73h7.73c2.35.02,4.01,1.84,3.98,3.98s-1.67,3.86-4.05,3.86Z',
             ],
-            titleEn: 'AI Solutions',
-            titleTr: 'Yapay Zekâ Çözümleri',
+            titleEn: 'AI-Powered Solutions',
+            titleTr: 'Yapay Zekâ',
         },
         {
             descEn: 'We reflect your brand in the best way possible with product, fashion, corporate, and space photography.',
@@ -404,6 +393,17 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
             ],
             titleEn: 'Commercial Photography',
             titleTr: 'Reklam Fotoğrafçılığı',
+        },
+        {
+            descEn: 'Logo, corporate identity, catalog, brochure, packaging, and all visual design needs.',
+            descTr: 'Logo, kurumsal kimlik, katalog, broşür, ambalaj ve tüm görsel tasarım ihtiyaçlarınız.',
+            link: 'grafik-tasarim',
+            svgPaths: [
+                'M132.86,334h-2.94s-1.68-1.35-1.68-1.35l-19.34-19.34c-1.57-1.81-1.78-4.46-.03-6.21l7.54-7.56c-28.19-37.54-34.06-87.08-15.35-130.52l-25.29,25.08c3.48,7.72-.12,16.26-8,18.93-7.46,2.52-15.5-1.91-17.76-9.73v-6.29c1.06-3.74,3.86-7.12,6.95-8.76,4.43-2.35,8.55-1.98,12.63-.4l43.05-42.98c-6.21-9.34-4.73-21.36,2.93-28.88s19.37-8.76,28.6-2.66l43.06-43.12c-3.05-6.36-.84-13.45,4.43-17.13,5.47-3.81,12.76-3.05,17.34,1.55,4.7,4.72,5.26,12.08,1.46,17.42-3.86,5.41-10.73,7.15-17.01,4.44l-25.14,25.23c43.45-18.71,93.02-12.83,130.54,15.4l7.58-7.54c1.63-1.62,4.51-1.62,6.18.05l19.32,19.32c1.97,1.97,1.69,4.77-.12,6.58l-19.1,19.09c-1.4,1.4-4.26,2.12-5.85.55l-19.46-19.23c-2.06-2.03-2.65-4.82-.35-7.05l5.46-5.31c-41.5-30.74-98.49-31.65-141.04-2.2,4.91,9.19,3.01,20.11-4.05,27-7.03,6.86-17.91,8.66-26.82,3.69-29.3,42.34-28.71,99.18,2.16,141.03l5.5-5.39c1.49-1.46,4.4-2.13,6.12-.4l20.08,20.23c1.76,1.77.67,4.7-.81,6.18l-20.77,20.3ZM197.71,59.89c-2.81,1.06-3.69,4.22-2.4,6.67,1.02,1.93,3.49,3.08,6.05,1.99,2.09-.89,3.37-3.53,2.46-5.93-.84-2.22-3.34-3.77-6.11-2.73ZM129.64,118.5c-8.07,1.1-12.96,8.55-11.84,15.83,1.15,7.55,8.1,12.59,15.5,11.63,7.64-.99,13.05-8.03,11.88-15.77-1.07-7.15-7.57-12.78-15.54-11.69ZM309.5,145.24l13.1-13.12-13.11-13.1-13.11,13.1,13.11,13.12ZM67.1,203.13c1.87-2.03,1.28-4.98-.27-6.38-1.66-1.52-4.32-1.8-6.14-.3-2.07,1.71-1.92,4.8-.19,6.65,1.52,1.62,4.67,2.14,6.6.03ZM131.53,323.18l13.12-13.16-13.1-13.09-13.2,13.22,13.18,13.03Z',
+                'M261.2,334h-2.62s-2.33-2.08-2.33-2.08l-14.75-29.45-48.39-18.6c-.74-.29-1.68-1.58-2.18-2.45l-45.76-114.47c-.66-1.64-.24-3.59.84-4.68l15.52-15.52c1.08-1.08,3.04-1.5,4.68-.84l114.09,45.59c1.55.75,2.58,1.66,3.16,3.15l18.28,47.59,29.07,14.57c1.21.61,2.4,2.36,2.5,3.43s-.51,2.83-1.5,3.81l-68.51,68.5-2.11,1.46ZM154.51,166.51l43.97,109.93,45.22,17.4,49.42-49.42-17.4-45.23-109.9-43.95c-1.18.77-2.01,1.64-2.35,2.63l56.81,56.81c11.43-7.98,26.68-5.55,35.16,4.85,8.48,10.39,7.64,25.59-1.92,35.01-9.57,9.42-24.8,10.01-35.03,1.37-10.15-8.57-12.45-23.58-4.53-34.92l-56.96-56.99-2.49,2.52ZM231.45,219.22c-9.84,2.2-15.24,11.87-12.86,21.09,2.29,8.88,11.37,14.43,20.37,12.43,9.22-2.05,15.05-11.21,13.05-20.36-2-9.13-10.85-15.33-20.56-13.16ZM261.3,322.14l59.96-59.98-22.05-11.15-49.01,49.03,11.09,22.1Z',
+            ],
+            titleEn: 'Graphic Design',
+            titleTr: 'Grafik Tasarım',
         },
         {
             descEn: 'We provide public relations and event solutions that take your brand beyond the digital world.',
@@ -425,11 +425,10 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                 'M183.7,179.28h-21.62c-1.94-.01-3.35-1.52-3.35-3.42v-18.55c0-1.88,1.4-3.43,3.36-3.43h21.38c1.97,0,3.44,1.48,3.44,3.43v18.54c0,1.78-1.23,3.22-3.2,3.42ZM180.27,172.59l-.02-12.06h-14.87s0,12.1,0,12.1l14.89-.04Z',
                 'M222.17,179.28h-21.63c-1.96,0-3.44-1.44-3.44-3.42v-18.54c0-1.96,1.47-3.44,3.44-3.44h21.38c1.95,0,3.36,1.55,3.36,3.43v18.55c0,1.73-1.17,3.17-3.11,3.42ZM218.64,172.61v-12.07s-14.89,0-14.89,0v12.09s14.89-.02,14.89-.02Z',
             ],
-            titleEn: 'PR & Organization',
-            titleTr: 'PR & Organizasyon',
+            titleEn: 'Public Relations and Events',
+            titleTr: 'PR ve Organizasyon',
         },
     ]
-
     return (
         <main className="w-full bg-[#0d0d0d] font-sans text-white">
             {/* 1. SECTION: HERO SLIDER */}
@@ -481,7 +480,7 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                                     ? currentSlide.titleLine1Tr
                                     : currentSlide.titleLine1En}
                             </h1>
-                            <div className="text-4xl leading-tight font-extrabold tracking-tight text-[#FFDE00] uppercase drop-shadow-md md:text-5xl lg:text-6xl">
+                            <div className="text-4xl leading-tight font-extrabold tracking-tight text-[#FFDE00] uppercase drop-shadow-md md:text-5xl lg:text-5xl">
                                 {isTr
                                     ? currentSlide.titleLine2Tr
                                     : currentSlide.titleLine2En}

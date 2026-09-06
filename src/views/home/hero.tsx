@@ -78,10 +78,26 @@ export function Hero({ mapUrl, socials }: HeroProps) {
                     initial={{ opacity: 0, y: 20 }}
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
                     {brand}
-                    <span>♥</span>
+
                     {rest}
                 </motion.h1>
-
+                <p className="pt-[10px] text-sm leading-relaxed text-gray-300 md:text-base">
+                    {locale === 'tr' ? (
+                        <>
+                            Sosyal medya, Google & Meta Ads, SEO, web, kreatif
+                            tasarım ve prodüksiyonu
+                            <br />
+                            tek strateji, tek ekip altında yönetiyoruz.
+                        </>
+                    ) : (
+                        <>
+                            We manage social media, Google & Meta Ads, SEO, web,
+                            creative design and production
+                            <br />
+                            under a single strategy and team.
+                        </>
+                    )}
+                </p>
                 <div className="mt-8 flex min-h-[7rem] max-w-4xl flex-col items-center justify-center md:mt-10 md:min-h-[11rem]">
                     <AnimatePresence mode="wait">
                         <motion.div

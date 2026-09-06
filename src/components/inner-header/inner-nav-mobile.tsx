@@ -7,7 +7,6 @@ import Image from 'next/image'
 import {
     faArrowRight,
     faChevronDown,
-    faChevronRight,
     faXmark,
 } from '@fortawesome/free-solid-svg-icons'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -19,7 +18,6 @@ import type { Locale } from '@/i18n/routing'
 import { cn } from '@/lib/utils'
 
 import {
-    allServicesLink,
     blogNav,
     closeLabel,
     ekipNav,
@@ -207,20 +205,6 @@ export function InnerNavMobile({
                                                     </Link>
                                                 </li>
                                             ))}
-                                            <li>
-                                                <Link
-                                                    className="text-brand flex items-center gap-1 py-1.5 text-xs font-bold uppercase"
-                                                    href={
-                                                        nelerYapiyoruzNav.href
-                                                    }
-                                                    onClick={onClose}>
-                                                    {allServicesLink[locale]}
-                                                    <FaIcon
-                                                        className="h-3 w-3"
-                                                        icon={faChevronRight}
-                                                    />
-                                                </Link>
-                                            </li>
                                         </motion.ul>
                                     )}
                                 </AnimatePresence>
