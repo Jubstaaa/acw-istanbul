@@ -8,10 +8,10 @@ export interface WorkListItem {
 export const WORK_LIST: WorkListItem[] = [
     {
         label: {
-            en: ['Brand Identity', 'and Design'],
-            tr: ['Grafik', 'Tasarım'],
+            en: ['360° Advertising', 'and Management'],
+            tr: ['360° Reklam ve', 'Marka Yönetimi'],
         },
-        slug: 'grafik-tasarim',
+        slug: 'neler-yapiyoruz',
     },
     {
         label: {
@@ -22,8 +22,15 @@ export const WORK_LIST: WorkListItem[] = [
     },
     {
         label: {
+            en: ['Digital Marketing', '& SEO'],
+            tr: ['Dijital', 'Pazarlama'],
+        },
+        slug: 'meta-google-ads-reklam-yonetimi-ve-seo-calismalari',
+    },
+    {
+        label: {
             en: ['Web Design and', 'E-Commerce'],
-            tr: ['Web Sitesi', 'Yazılım'],
+            tr: ['Web Sitesi', '& Yazılım'],
         },
         slug: 'web-tasarim-ve-e-ticaret-yazilim',
     },
@@ -36,13 +43,9 @@ export const WORK_LIST: WorkListItem[] = [
     },
     {
         label: {
-            en: ['Content Strategy', 'and SEO'],
-            tr: ['İçerik Yönetimi ve', 'SEO Çalışmaları'],
+            en: ['AI-Powered', 'Solutions'],
+            tr: ['Yapay', 'Zeka'],
         },
-        slug: 'icerik-yonetimi-ve-seo-calismalari',
-    },
-    {
-        label: { en: ['AI-Powered', 'Solutions'], tr: ['Yapay', 'Zeka'] },
         slug: 'yapay-zeka',
     },
     {
@@ -51,6 +54,13 @@ export const WORK_LIST: WorkListItem[] = [
             tr: ['Reklam', 'Fotoğrafçılığı'],
         },
         slug: 'reklam-fotografciligi',
+    },
+    {
+        label: {
+            en: ['Brand Identity', 'and Design'],
+            tr: ['Grafik', 'Tasarım'],
+        },
+        slug: 'grafik-tasarim',
     },
     {
         label: {
