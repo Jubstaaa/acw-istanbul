@@ -26,6 +26,9 @@ import { siteConfig } from '@/lib/site-config'
 
 import '../globals.css'
 
+// Build aşamasında statik prerender ve DB bağlantı sorunlarını önlemek için dinamik yapıyoruz
+export const dynamic = 'force-dynamic'
+
 export function generateStaticParams() {
     return routing.locales.map(locale => ({ locale }))
 }

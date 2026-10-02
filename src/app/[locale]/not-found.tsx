@@ -3,6 +3,9 @@ import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/i18n/navigation'
 
+// Build aşamasında statik prerender ve useSearchParams hatalarını önlemek için dinamik yapıyoruz
+export const dynamic = 'force-dynamic'
+
 export default function NotFound() {
     const t = useTranslations('notFound')
     return (
