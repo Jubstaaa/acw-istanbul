@@ -4,6 +4,7 @@ import { useState } from 'react'
 
 import { useForm } from 'react-hook-form'
 
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
 import {
     faBriefcase,
     faChevronDown,
@@ -528,7 +529,7 @@ interface FieldProps {
     children: React.ReactNode
     className?: string
     error?: { message?: string }
-    icon?: unknown
+    icon?: IconDefinition
     label: string
 }
 
