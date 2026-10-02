@@ -14,6 +14,7 @@ const staticPaths = [
     'ekip',
     'iletisim',
     'sikca-sorulan-sorular',
+    'insan-kaynaklari',
     'blog',
 ]
 

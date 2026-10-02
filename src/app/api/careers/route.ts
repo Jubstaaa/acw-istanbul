@@ -8,13 +8,55 @@ import config from '@payload-config'
 import { CareerEmail } from '@/emails/career-email'
 import {
     careerServerSchema,
-    isAcceptedCv,
-    MAX_CV_BYTES,
-    safeCvFileName,
+    CV_TYPES,
+    isAcceptedFile,
+    MAX_FILE_BYTES,
+    PORTFOLIO_TYPES,
+    safeFileName,
 } from '@/lib/career-schema'
 import { getSiteSettings } from '@/lib/cms'
 import { clientIp, rateLimit, tooMany } from '@/lib/rate-limit'
 import { verifyTurnstile } from '@/lib/turnstile'
+
+interface Attachment {
+    content: string
+    encoding: string
+    filename: string
+}
+
+type AttachmentResult =
+    | { attachment: Attachment | null; ok: true }
+    | { error: NextResponse; ok: false }
+
+const reject = (error: string, status: number) => ({
+    error: NextResponse.json({ error, ok: false }, { status }),
+    ok: false as const,
+})
+
+const text = (form: FormData, key: string) => String(form.get(key) ?? '').trim()
+
+async function readAttachment(
+    entry: FormDataEntryValue | null,
+    types: Record<string, string[]>,
+    fallbackName: string
+): Promise<AttachmentResult> {
+    if (!(entry instanceof File) || entry.size === 0) {
+        return { attachment: null, ok: true }
+    }
+    if (entry.size > MAX_FILE_BYTES) return reject('file_too_large', 413)
+    if (!isAcceptedFile(entry, types)) {
+        return reject('unsupported_file_type', 415)
+    }
+    const buffer = Buffer.from(await entry.arrayBuffer())
+    return {
+        attachment: {
+            content: buffer.toString('base64'),
+            encoding: 'base64',
+            filename: safeFileName(entry.name, fallbackName),
+        },
+        ok: true,
+    }
+}
 
 export async function POST(request: Request) {
     const limit = rateLimit(request, 'careers', 3, 300)
@@ -30,7 +72,7 @@ export async function POST(request: Request) {
         )
     }
 
-    const token = String(form.get('turnstileToken') ?? '')
+    const token = text(form, 'turnstileToken')
     if (!(await verifyTurnstile(token, clientIp(request)))) {
         return NextResponse.json(
             { error: 'forbidden', ok: false },
@@ -39,10 +81,14 @@ export async function POST(request: Request) {
     }
 
     const parsed = careerServerSchema.safeParse({
-        ad: String(form.get('ad') ?? '').trim(),
-        email: String(form.get('email') ?? '').trim(),
-        pozisyon: String(form.get('pozisyon') ?? '').trim(),
-        telefon: String(form.get('telefon') ?? '').trim(),
+        ad: text(form, 'ad'),
+        email: text(form, 'email'),
+        maas: text(form, 'maas'),
+        not: text(form, 'not'),
+        portfolioLink: text(form, 'portfolioLink'),
+        pozisyon: text(form, 'pozisyon'),
+        sehir: text(form, 'sehir'),
+        telefon: text(form, 'telefon'),
     })
 
     if (!parsed.success) {
@@ -52,51 +98,50 @@ export async function POST(request: Request) {
         )
     }
 
-    const { ad: name, email, pozisyon: position, telefon: phone } = parsed.data
-    const cv = form.get('cv')
+    const cv = await readAttachment(form.get('cv'), CV_TYPES, 'cv')
+    if (!cv.ok) return cv.error
+    const portfolio = await readAttachment(
+        form.get('portfolioFile'),
+        PORTFOLIO_TYPES,
+        'portfolyo'
+    )
+    if (!portfolio.ok) return portfolio.error
 
-    let attachment: {
-        content: string
-        encoding: string
-        filename: string
-    } | null = null
-    if (cv && cv instanceof File && cv.size > 0) {
-        if (cv.size > MAX_CV_BYTES) {
-            return NextResponse.json(
-                { error: 'file_too_large', ok: false },
-                { status: 413 }
-            )
-        }
-        if (!isAcceptedCv(cv)) {
-            return NextResponse.json(
-                { error: 'unsupported_file_type', ok: false },
-                { status: 415 }
-            )
-        }
-        const buffer = Buffer.from(await cv.arrayBuffer())
-        attachment = {
-            content: buffer.toString('base64'),
-            encoding: 'base64',
-            filename: safeCvFileName(cv.name),
-        }
-    }
+    const attachments = [cv.attachment, portfolio.attachment].filter(
+        (a): a is Attachment => a !== null
+    )
+    const {
+        ad: name,
+        email,
+        maas: salary,
+        not: note,
+        portfolioLink,
+        pozisyon: position,
+        sehir: city,
+        telefon: phone,
+    } = parsed.data
 
     const to =
         process.env.FORM_TO_EMAIL || (await getSiteSettings()).contact.email
     const html = await render(
         CareerEmail({
+            city,
             email,
-            hasCv: Boolean(attachment),
+            hasCv: Boolean(cv.attachment),
+            hasPortfolioFile: Boolean(portfolio.attachment),
             name,
+            note,
             phone,
+            portfolioLink,
             position,
+            salary,
         })
     )
 
     try {
         const payload = await getPayload({ config })
         await payload.sendEmail({
-            attachments: attachment ? [attachment] : undefined,
+            attachments: attachments.length > 0 ? attachments : undefined,
             html,
             replyTo: email,
             subject: `ACW İSTANBUL web sitesi - Başvuru Formu: ${name} (${position})`,

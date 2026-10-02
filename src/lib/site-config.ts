@@ -200,16 +200,42 @@ export const presentationPdf = {
 }
 
 export const hrPositions: { label: L; value: string }[] = [
-    { label: { en: 'Web Developer', tr: 'Web Yazılım' }, value: 'Web Yazılım' },
     { label: { en: 'Graphic Designer', tr: 'Grafiker' }, value: 'Grafiker' },
-    { label: { en: '3D Artist', tr: '3D Artist' }, value: '3D Artist' },
     {
-        label: { en: 'Social Media Management', tr: 'Sosyal Medya Yönetimi' },
-        value: 'Sosyal Medya Yönetimi',
+        label: { en: 'Art Director', tr: 'Art Director' },
+        value: 'Art Director',
     },
     { label: { en: 'Copywriter', tr: 'Metin Yazarı' }, value: 'Metin Yazarı' },
     {
-        label: { en: 'Creative Director', tr: 'Kreatif Direktör' },
-        value: 'Kreatif Direktör',
+        label: { en: 'AI Specialist', tr: 'Yapay Zeka Uzmanı' },
+        value: 'Yapay Zeka Uzmanı',
+    },
+    {
+        label: { en: 'Creative Director', tr: 'Creative Director' },
+        value: 'Creative Director',
+    },
+    {
+        label: { en: 'Social Media Specialist', tr: 'Sosyal Medya Uzmanı' },
+        value: 'Sosyal Medya Uzmanı',
+    },
+    {
+        label: { en: 'Video Editor', tr: 'Video Editör' },
+        value: 'Video Editör',
+    },
+    {
+        label: { en: 'Motion Designer', tr: 'Motion Designer' },
+        value: 'Motion Designer',
+    },
+    {
+        label: { en: 'Web Designer', tr: 'Web Tasarımcı' },
+        value: 'Web Tasarımcı',
+    },
+    {
+        label: { en: 'Google Ads Specialist', tr: 'Google Ads Uzmanı' },
+        value: 'Google Ads Uzmanı',
+    },
+    {
+        label: { en: 'Meta Ads Specialist', tr: 'Meta Ads Uzmanı' },
+        value: 'Meta Ads Uzmanı',
     },
 ]

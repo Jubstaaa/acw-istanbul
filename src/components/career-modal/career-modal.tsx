@@ -54,7 +54,7 @@ export function CareerModal() {
                     onClick={e => e.target === e.currentTarget && close()}>
                     <motion.div
                         animate={{ scale: 1, y: 0 }}
-                        className="relative w-full max-w-2xl rounded-[20px] bg-white p-6 md:p-10"
+                        className="relative w-full max-w-4xl rounded-[20px] bg-white p-6 md:p-10"
                         exit={{ scale: 0.95, y: 20 }}
                         initial={{ scale: 0.95, y: 20 }}
                         transition={{

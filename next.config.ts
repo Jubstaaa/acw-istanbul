@@ -77,6 +77,16 @@ const nextConfig: NextConfig = {
     async redirects() {
         return [
             { source: '/index.php', destination: '/', permanent: true },
+            {
+                source: '/insankaynaklari',
+                destination: '/insan-kaynaklari',
+                permanent: true,
+            },
+            {
+                source: '/en/insankaynaklari',
+                destination: '/en/insan-kaynaklari',
+                permanent: true,
+            },
             // The old site had ~53 orphan /portfolio/<slug> case-study pages —
             // indexed by Google but linked from nowhere. Until they are back as
             // real content, funnel them to the references page so the indexed
