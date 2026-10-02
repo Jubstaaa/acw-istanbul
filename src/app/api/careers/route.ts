@@ -6,15 +6,11 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 
 import { CareerEmail } from '@/emails/career-email'
-import {
-    careerServerSchema,
-    isAcceptedCv,
-    MAX_CV_BYTES,
-    safeCvFileName,
-} from '@/lib/career-schema'
 import { getSiteSettings } from '@/lib/cms'
 import { clientIp, rateLimit, tooMany } from '@/lib/rate-limit'
 import { verifyTurnstile } from '@/lib/turnstile'
+
+const MAX_FILE_BYTES = 8 * 1024 * 1024
 
 export async function POST(request: Request) {
     const limit = rateLimit(request, 'careers', 3, 300)
@@ -38,47 +34,65 @@ export async function POST(request: Request) {
         )
     }
 
-    const parsed = careerServerSchema.safeParse({
-        ad: String(form.get('ad') ?? '').trim(),
-        email: String(form.get('email') ?? '').trim(),
-        pozisyon: String(form.get('pozisyon') ?? '').trim(),
-        telefon: String(form.get('telefon') ?? '').trim(),
-    })
+    const name = String(form.get('ad') ?? '').trim()
+    const email = String(form.get('email') ?? '').trim()
+    const phone = String(form.get('telefon') ?? '').trim()
+    const position = String(form.get('pozisyon') ?? '').trim()
+    const city = String(form.get('sehir') ?? '').trim()
+    const salary = String(form.get('maas') ?? '').trim()
+    const note = String(form.get('not') ?? '').trim()
+    const portfolioLink = String(form.get('portfolioLink') ?? '').trim()
 
-    if (!parsed.success) {
+    const cv = form.get('cv')
+    const portfolioFile = form.get('portfolioFile')
+
+    if (!name || !email || !phone || !position) {
         return NextResponse.json(
             { error: 'validation', ok: false },
             { status: 422 }
         )
     }
 
-    const { ad: name, email, pozisyon: position, telefon: phone } = parsed.data
-    const cv = form.get('cv')
-
-    let attachment: {
+    const attachments: Array<{
         content: string
         encoding: string
         filename: string
-    } | null = null
+    }> = []
+
+    // CV İşleme
     if (cv && cv instanceof File && cv.size > 0) {
-        if (cv.size > MAX_CV_BYTES) {
+        if (cv.size > MAX_FILE_BYTES) {
             return NextResponse.json(
                 { error: 'file_too_large', ok: false },
                 { status: 413 }
             )
         }
-        if (!isAcceptedCv(cv)) {
-            return NextResponse.json(
-                { error: 'unsupported_file_type', ok: false },
-                { status: 415 }
-            )
-        }
         const buffer = Buffer.from(await cv.arrayBuffer())
-        attachment = {
+        attachments.push({
             content: buffer.toString('base64'),
             encoding: 'base64',
-            filename: safeCvFileName(cv.name),
+            filename: `CV_${cv.name}`,
+        })
+    }
+
+    // Portfolyo Dosyası İşleme
+    if (
+        portfolioFile &&
+        portfolioFile instanceof File &&
+        portfolioFile.size > 0
+    ) {
+        if (portfolioFile.size > MAX_FILE_BYTES) {
+            return NextResponse.json(
+                { error: 'file_too_large', ok: false },
+                { status: 413 }
+            )
         }
+        const buffer = Buffer.from(await portfolioFile.arrayBuffer())
+        attachments.push({
+            content: buffer.toString('base64'),
+            encoding: 'base64',
+            filename: `Portfolio_${portfolioFile.name}`,
+        })
     }
 
     const to =
@@ -86,7 +100,7 @@ export async function POST(request: Request) {
     const html = await render(
         CareerEmail({
             email,
-            hasCv: Boolean(attachment),
+            hasCv: attachments.length > 0,
             name,
             phone,
             position,
@@ -96,10 +110,10 @@ export async function POST(request: Request) {
     try {
         const payload = await getPayload({ config })
         await payload.sendEmail({
-            attachments: attachment ? [attachment] : undefined,
+            attachments: attachments.length > 0 ? attachments : undefined,
             html,
             replyTo: email,
-            subject: `ACW İSTANBUL web sitesi - Başvuru Formu: ${name} (${position})`,
+            subject: `ACW İSTANBUL Başvuru: ${name} (${position}) - İl: ${city || 'Belirtilmedi'}${salary ? ` - Maaş: ${salary}` : ''}${note ? ` - Not: ${note}` : ''} ${portfolioLink ? `- Link: ${portfolioLink}` : ''}`,
             to,
         })
         return NextResponse.json({ delivered: true, ok: true })
