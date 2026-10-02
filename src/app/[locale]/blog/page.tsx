@@ -16,9 +16,8 @@ import {
 import { blogListSchema } from '@/lib/schema'
 import { blogAlternates } from '@/lib/seo'
 
-export function generateStaticParams() {
-    return [{ locale: routing.defaultLocale }]
-}
+// Build aşamasında statik prerender ve DB bağlantı sorunlarını önlemek için dinamik yapıyoruz
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations({
