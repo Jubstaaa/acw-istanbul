@@ -7,9 +7,6 @@ import { localizedAlternates } from '@/lib/seo'
 
 import SosyalMedyaYonetimiView from './sosyal-medya-yonetimi-view'
 
-// Build aşamasında statik prerender hatasını önlemek için dinamik yapıyoruz
-export const dynamic = 'force-dynamic'
-
 export async function generateMetadata({
     params,
 }: {

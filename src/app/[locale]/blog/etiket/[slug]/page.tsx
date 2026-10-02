@@ -6,9 +6,10 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { CategoryIndex } from '@/components/category-index/category-index'
 import { JsonLd } from '@/components/json-ld/json-ld'
-import { type Locale } from '@/i18n/routing'
+import { type Locale, routing } from '@/i18n/routing'
 import {
     getAllPosts,
+    getAllTagSlugs,
     getCategoriesWithCounts,
     getPostsByTagPage,
     getRecentPosts,
@@ -18,8 +19,12 @@ import {
 import { breadcrumbSchema } from '@/lib/schema'
 import { blogAlternates } from '@/lib/seo'
 
-// Build aşamasında statik prerender ve DB bağlantı sorunlarını önlemek için dinamik yapıyoruz
-export const dynamic = 'force-dynamic'
+export async function generateStaticParams() {
+    return (await getAllTagSlugs()).map(slug => ({
+        locale: routing.defaultLocale,
+        slug,
+    }))
+}
 
 export async function generateMetadata({
     params,

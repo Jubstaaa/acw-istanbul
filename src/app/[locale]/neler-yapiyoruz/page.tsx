@@ -7,9 +7,6 @@ import { getReferences } from '@/lib/cms'
 import { localizedAlternates } from '@/lib/seo'
 import WhatWeDoView from '@/views/what-we-do/what-we-do'
 
-// Build aşamasında veritabanı bağlantı zorunluluğunu aşmak için dinamik yapıyoruz
-export const dynamic = 'force-dynamic'
-
 export async function generateMetadata({
     params,
 }: {

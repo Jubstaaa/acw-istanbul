@@ -1,34 +1,18 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
-import { useSearchParams } from 'next/navigation'
-
+import { faXmark } from '@fortawesome/free-solid-svg-icons'
 import { AnimatePresence, motion } from 'framer-motion'
+import { useTranslations } from 'next-intl'
 
 import { CareerForm } from '@/components/career-form/career-form'
+import { FaIcon } from '@/components/ui/fa-icon'
 
-interface CareerModalProps {
-    defaultOpen?: boolean
-}
+export function CareerModal() {
+    const t = useTranslations('careers')
+    const [open, setOpen] = useState(false)
 
-export function CareerModal({ defaultOpen = false }: CareerModalProps) {
-    const searchParams = useSearchParams()
-
-    const modalParam = searchParams.get('modal')
-    const careerParam = searchParams.get('insankaynaklari')
-
-    // State yerine doğrudan URL parametresine göre açık/kapalı durumunu hesaplıyoruz (Linter hatası sıfırlanır)
-    const open =
-        defaultOpen || modalParam === 'career' || careerParam === 'true'
-
-    const handleOpen = () => {
-        window.history.pushState({}, '', '?modal=career')
-        // URL değiştiği an Next.js re-render tetikler ve modal açılır
-        window.dispatchEvent(new PopStateEvent('popstate'))
-    }
-
-    // Menüdeki butonlara tıklandığında modalı aç
     useEffect(() => {
         const onClick = (e: MouseEvent) => {
             const trigger = (e.target as HTMLElement)?.closest?.(
@@ -36,14 +20,13 @@ export function CareerModal({ defaultOpen = false }: CareerModalProps) {
             )
             if (trigger) {
                 e.preventDefault()
-                handleOpen()
+                setOpen(true)
             }
         }
         document.addEventListener('click', onClick)
         return () => document.removeEventListener('click', onClick)
     }, [])
 
-    // Scroll kilidi
     useEffect(() => {
         document.body.style.overflow = open ? 'hidden' : ''
         return () => {
@@ -51,27 +34,14 @@ export function CareerModal({ defaultOpen = false }: CareerModalProps) {
         }
     }, [open])
 
-    const close = () => {
-        const params = new URLSearchParams(searchParams.toString())
-        params.delete('modal')
-        params.delete('insankaynaklari')
-        const query = params.toString()
-        const currentPath = window.location.pathname
-        window.history.replaceState(
-            {},
-            '',
-            query ? `${currentPath}?${query}` : currentPath
-        )
-        window.dispatchEvent(new PopStateEvent('popstate'))
-    }
+    const close = () => setOpen(false)
 
-    // ESC tuşu ile kapatma
     useEffect(() => {
         if (!open) return
         const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
         window.addEventListener('keydown', onKey)
         return () => window.removeEventListener('keydown', onKey)
-    }, [open, searchParams])
+    }, [open])
 
     return (
         <AnimatePresence>
@@ -84,14 +54,29 @@ export function CareerModal({ defaultOpen = false }: CareerModalProps) {
                     onClick={e => e.target === e.currentTarget && close()}>
                     <motion.div
                         animate={{ scale: 1, y: 0 }}
-                        className="relative my-auto w-full max-w-7xl overflow-hidden border border-[#dbdcdc] bg-white shadow-2xl"
+                        className="relative w-full max-w-2xl rounded-[20px] bg-white p-6 md:p-10"
                         exit={{ scale: 0.95, y: 20 }}
                         initial={{ scale: 0.95, y: 20 }}
                         transition={{
                             duration: 0.25,
                             ease: [0.16, 1, 0.3, 1],
                         }}>
-                        <CareerForm onClose={close} />
+                        <div className="mb-4 flex items-start justify-between gap-4">
+                            <h2 className="text-2xl font-extrabold text-[#444]">
+                                {t('title')}
+                            </h2>
+                            <button
+                                aria-label={t('close')}
+                                className="text-ink-500 hover:text-ink-900 -mt-1 shrink-0 transition-colors"
+                                type="button"
+                                onClick={close}>
+                                <FaIcon className="size-6" icon={faXmark} />
+                            </button>
+                        </div>
+                        <p className="mb-6 text-[#444] md:text-lg">
+                            {t('intro')}
+                        </p>
+                        <CareerForm />
                     </motion.div>
                 </motion.div>
             )}

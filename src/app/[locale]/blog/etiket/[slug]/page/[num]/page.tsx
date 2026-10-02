@@ -19,9 +19,6 @@ import {
 import { breadcrumbSchema } from '@/lib/schema'
 import { blogAlternates } from '@/lib/seo'
 
-// Build aşamasında statik prerender ve DB bağlantı sorunlarını önlemek için dinamik yapıyoruz
-export const dynamic = 'force-dynamic'
-
 export async function generateMetadata({
     params,
 }: {
