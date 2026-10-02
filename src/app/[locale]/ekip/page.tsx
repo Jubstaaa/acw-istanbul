@@ -6,6 +6,9 @@ import type { Locale } from '@/i18n/routing'
 import { localizedAlternates } from '@/lib/seo'
 import { TeamView } from '@/views/team/team'
 
+// Build aşamasında statik prerender sorunlarını önlemek için dinamik yapıyoruz
+export const dynamic = 'force-dynamic'
+
 export async function generateMetadata({
     params,
 }: {

@@ -7,6 +7,9 @@ import { content, pickList } from '@/lib/content'
 import { localizedAlternates } from '@/lib/seo'
 import { AboutView } from '@/views/about/about'
 
+// Build aşamasında statik prerender sorunlarını önlemek için dinamik yapıyoruz
+export const dynamic = 'force-dynamic'
+
 export async function generateMetadata({
     params,
 }: {

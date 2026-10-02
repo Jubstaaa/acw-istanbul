@@ -7,6 +7,9 @@ import { content, pick } from '@/lib/content'
 import { localizedAlternates } from '@/lib/seo'
 import { PrivacyView } from '@/views/privacy/privacy'
 
+// Build aşamasında statik prerender sorunlarını önlemek için dinamik yapıyoruz
+export const dynamic = 'force-dynamic'
+
 export async function generateMetadata({
     params,
 }: {
