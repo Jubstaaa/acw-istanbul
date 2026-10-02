@@ -15,7 +15,14 @@ export async function BlogTopbar() {
                 <Link
                     className="text-ink-900 border-ink-900/60 hover:bg-ink-900 hover:text-brand absolute left-4 inline-flex items-center gap-1 rounded-lg border-2 px-2.5 py-[5px] text-sm font-semibold transition-colors sm:px-3"
                     href="/">
-                    <FaIcon className="size-4" icon={faChevronLeft} />
+                    <FaIcon
+                        className="size-4"
+                        icon={
+                            faChevronLeft as Parameters<
+                                typeof FaIcon
+                            >[0]['icon']
+                        }
+                    />
                     <span className="hidden sm:inline">{t('home')}</span>
                 </Link>
 
