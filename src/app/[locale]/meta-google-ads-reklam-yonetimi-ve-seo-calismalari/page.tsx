@@ -7,6 +7,9 @@ import { localizedAlternates } from '@/lib/seo'
 
 import AdsSeoView from './ads-seo-view'
 
+// Build aşamasında statik prerender hatasını önlemek için dinamik yapıyoruz
+export const dynamic = 'force-dynamic'
+
 export async function generateMetadata({
     params,
 }: {
