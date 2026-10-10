@@ -23,7 +23,7 @@ export const slideLinks: SlideLink[] = [
     findNav(allNav, '/referanslar'),
     findNav(allNav, '/iletisim'),
     { ...presentationPdf, bold: true, external: true },
-    { ...findNav(allNav, '/insan-kaynaklari'), modal: 'insan-kaynaklari' },
+    findNav(allNav, '/insan-kaynaklari'),
     { href: `/${btHizmetleri.slug}`, label: btHizmetleri.title },
     findNav(allNav, '/sikca-sorulan-sorular'),
     findNav(allNav, '/blog'),

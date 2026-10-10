@@ -280,15 +280,14 @@ export function InnerNavMobile({
                                                 </Link>
                                             </li>
                                             <li>
-                                                <button
-                                                    className="hover:text-brand block w-full cursor-pointer py-1.5 text-left text-xs font-semibold text-white/80 uppercase"
-                                                    data-modal="insan-kaynaklari"
-                                                    type="button"
+                                                <Link
+                                                    className="hover:text-brand block py-1.5 text-xs font-semibold text-white/80 uppercase"
+                                                    href="/insan-kaynaklari"
                                                     onClick={onClose}>
                                                     {locale === 'tr'
                                                         ? 'İnsan Kaynakları'
                                                         : 'Human Resources'}
-                                                </button>
+                                                </Link>
                                             </li>
                                             <li>
                                                 <Link

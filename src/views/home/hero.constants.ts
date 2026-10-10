@@ -26,7 +26,7 @@ const btHizmetleri = services.find(s => s.slug === 'bt-hizmetleri')!
 
 export const bottomMiddleLinks: HeroBottomLink[] = [
     { ...presentationPdf, bold: true, external: true },
-    { ...findNav(moreNav, '/insan-kaynaklari'), modal: 'insan-kaynaklari' },
+    findNav(moreNav, '/insan-kaynaklari'),
     { href: `/${btHizmetleri.slug}`, label: btHizmetleri.title },
     findNav(moreNav, '/sikca-sorulan-sorular'),
     findNav(mainNav, '/blog'),
