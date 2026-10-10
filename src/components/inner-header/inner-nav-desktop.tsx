@@ -158,14 +158,10 @@ export function InnerNavDesktop({
                                     ? 'Sunum Kataloğu'
                                     : 'Presentation Catalog'}
                             </Link>
-                            <button
-                                data-modal="insan-kaynaklari"
-                                type="button"
-                                className={cn(
-                                    dropdownItemClass,
-                                    'w-full cursor-pointer text-left'
-                                )}
-                                title={
+                                  <Link
+                                className={dropdownItemClass}
+                                href="/insan-kaynaklari"
+                                   title={
                                     locale === 'tr'
                                         ? 'İnsan Kaynakları'
                                         : 'Human Resources'
@@ -173,7 +169,7 @@ export function InnerNavDesktop({
                                 {locale === 'tr'
                                     ? 'İnsan Kaynakları'
                                     : 'Human Resources'}
-                            </button>
+                            </Link>
                             <Link
                                 className={dropdownItemClass}
                                 href="/bt-hizmetleri"
@@ -297,3 +293,4 @@ export function InnerNavDesktop({
         </nav>
     )
 }
+
