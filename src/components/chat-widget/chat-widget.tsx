@@ -103,19 +103,45 @@ export function ChatWidget({
         sendMessage({ text: value }, { body: { turnstileToken } })
         setInput('')
     }
-    const assistantLabel = locale === 'tr' ? 'ACW Asistan' : 'ACW Assistant'
+    const assistantLabel = locale === 'tr' ? 'ACW Asistan' : 'ACW Asistant'
+    const assistantSubtitle =
+        locale === 'tr' ? 'Sorunuz mu var?' : 'Have a question?'
     return (
         <>
-            <div className="fixed right-5 bottom-[152px] z-[1200] flex flex-col items-center">
-                {/* Sohbet kapalıysa label görünür, açıldığında (open === true) gizlenir */}
+            <style global jsx>{`
+                @keyframes chatWidgetFloat {
+                    0%,
+                    100% {
+                        transform: translateY(0);
+                    }
+                    50% {
+                        transform: translateY(-7px);
+                    }
+                }
+            `}</style>
+            <div className="fixed right-5 bottom-[152px] z-[1200] flex flex-col items-end">
+                {/* Sohbet kapalıyken balon biçimli tanıtım etiketi */}
                 {!open && (
-                    <span className="animate-fade-in mb-1 rounded-md bg-black py-1 text-[11px] font-semibold whitespace-nowrap text-[#FFDE00] shadow-md backdrop-blur-sm transition-all duration-300 select-none">
-                        {assistantLabel}
-                    </span>
+                    <div className="animate-fade-in relative mr-1 mb-4 rounded-2xl border border-black/5 bg-white px-4 py-1.5 text-center shadow-[0_8px_24px_-6px_rgba(0,0,0,0.24)] transition-all duration-300 select-none">
+                        <div className="text-[12px] font-extrabold tracking-wide text-gray-900">
+                            {assistantLabel}
+                        </div>
+                        <div className="mt-0.5 text-[11px] font-medium text-gray-600">
+                            {assistantSubtitle}
+                        </div>
+                        <span
+                            aria-hidden="true"
+                            className="absolute right-6 -bottom-[6px] size-3 translate-x-1/2 rotate-45 border-r border-b border-black/5 bg-white"
+                        />
+                    </div>
                 )}
                 <button
                     aria-label={t.title[locale]}
-                    className="grid size-15 place-items-center rounded-full border border-black/10 bg-[#FFDE00] text-gray-900 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.3)] transition-transform hover:scale-105 hover:bg-[#e6c800]"
+                    className={cn(
+                        'grid size-15 place-items-center rounded-full border border-black/10 bg-[#FFDE00] text-gray-900 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.3)] transition-transform hover:scale-105 hover:bg-[#e6c800]',
+                        !open &&
+                            'animate-[chatWidgetFloat_2.4s_ease-in-out_infinite]'
+                    )}
                     onClick={() => setOpen(v => !v)}>
                     {open ? (
                         <X className="size-6" />
@@ -130,7 +156,6 @@ export function ChatWidget({
                     )}
                 </button>
             </div>
-
             <AnimatePresence>
                 {open && (
                     <motion.div
