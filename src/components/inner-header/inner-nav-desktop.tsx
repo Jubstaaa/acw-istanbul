@@ -158,10 +158,10 @@ export function InnerNavDesktop({
                                     ? 'Sunum Kataloğu'
                                     : 'Presentation Catalog'}
                             </Link>
-                                  <Link
+                            <Link
                                 className={dropdownItemClass}
                                 href="/insan-kaynaklari"
-                                   title={
+                                title={
                                     locale === 'tr'
                                         ? 'İnsan Kaynakları'
                                         : 'Human Resources'
@@ -293,4 +293,3 @@ export function InnerNavDesktop({
         </nav>
     )
 }
-
