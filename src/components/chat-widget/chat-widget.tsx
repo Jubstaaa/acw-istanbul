@@ -18,10 +18,10 @@ import {
     type ChatLinkPolicy,
     isSafeChatLink,
 } from '@/lib/chat-links'
+import type { ChatUIMessage } from '@/lib/chat.types'
 import { cn } from '@/lib/utils'
 
 import { copy as t } from './chat-widget.constants'
-import { useChatSuggestions } from './chat-widget.hooks'
 
 function MarkdownMessage({
     policy,
@@ -71,23 +71,34 @@ export function ChatWidget({
         [socialUrls, contactEmail]
     )
     const [open, setOpen] = useState(false)
-    const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
+    const [verified, setVerified] = useState(
+        !process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
+    )
 
     const startSession = (token: string | null) => {
-        setTurnstileToken(token)
         if (!token) return
         fetch('/api/turnstile', {
             body: JSON.stringify({ token }),
             headers: { 'Content-Type': 'application/json' },
             method: 'POST',
-        }).catch(() => {})
+        })
+            .then(res => {
+                if (res.ok) setVerified(true)
+            })
+            .catch(() => {})
     }
     const [input, setInput] = useState('')
-    const { error, messages, sendMessage, status } = useChat()
+    const { error, messages, sendMessage, status } = useChat<ChatUIMessage>()
     const scrollRef = useRef<HTMLDivElement>(null)
 
     const busy = status === 'submitted' || status === 'streaming'
-    const followUps = useChatSuggestions(messages, busy, locale)
+    const followUps = useMemo(() => {
+        const last = messages[messages.length - 1]
+        if (last?.role !== 'assistant') return []
+        return last.parts.flatMap(p =>
+            p.type === 'data-suggestions' ? p.data.items : []
+        )
+    }, [messages])
     const chips = messages.length === 0 ? t.suggestions[locale] : followUps
 
     useEffect(() => {
@@ -99,8 +110,8 @@ export function ChatWidget({
 
     const submit = (text: string) => {
         const value = text.trim()
-        if (!value || busy) return
-        sendMessage({ text: value }, { body: { turnstileToken } })
+        if (!value || busy || !verified) return
+        sendMessage({ text: value }, { body: { locale } })
         setInput('')
     }
     const assistantLabel = locale === 'tr' ? 'ACW Asistan' : 'ACW Asistant'
@@ -257,14 +268,18 @@ export function ChatWidget({
                             }}>
                             <input
                                 className="text-ink-900 placeholder:text-ink-400 flex-1 bg-transparent px-2 text-sm outline-none"
-                                placeholder={t.placeholder[locale]}
                                 value={input}
+                                placeholder={
+                                    (verified ? t.placeholder : t.verifying)[
+                                        locale
+                                    ]
+                                }
                                 onChange={e => setInput(e.target.value)}
                             />
                             <button
                                 aria-label="Send"
                                 className="bg-ink-900 hover:bg-ink-800 grid size-9 shrink-0 place-items-center rounded-full text-white transition-colors disabled:opacity-40"
-                                disabled={!input.trim() || busy}
+                                disabled={!input.trim() || busy || !verified}
                                 type="submit">
                                 <Send className="size-4" />
                             </button>

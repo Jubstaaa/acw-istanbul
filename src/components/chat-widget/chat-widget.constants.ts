@@ -21,6 +21,7 @@ export const copy = {
         ],
     },
     title: { en: 'ACW Assistant', tr: 'ACW Asistan' },
+    verifying: { en: 'Connecting…', tr: 'Bağlanıyor…' },
     welcome: {
         en: 'Hi! 👋 I’m the ACW İstanbul assistant. Ask me anything about our services, team, references or blog.',
         tr: 'Merhaba! 👋 ACW İstanbul asistanıyım. Hizmetlerimiz, ekibimiz, referanslarımız ya da blog içeriklerimiz hakkında dilediğinizi sorabilirsiniz.',

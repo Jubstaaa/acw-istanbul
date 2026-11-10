@@ -47,6 +47,12 @@ async function getDocVectors(): Promise<DocVector[]> {
     return vectors
 }
 
+export async function warmDocVectors(): Promise<void> {
+    try {
+        await getDocVectors()
+    } catch {}
+}
+
 function cosine(a: number[], b: number[]): number {
     let dot = 0
     let na = 0

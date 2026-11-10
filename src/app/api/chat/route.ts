@@ -17,7 +17,7 @@ import {
     tooMany,
     withinDailyQuota,
 } from '@/lib/rate-limit'
-import { retrieveRelevantPosts } from '@/lib/semantic-search'
+import { retrieveRelevantPosts, warmDocVectors } from '@/lib/semantic-search'
 import { CHAT_COOKIE, chatSessionValid, verifyTurnstile } from '@/lib/turnstile'
 
 export const maxDuration = 30
@@ -36,6 +36,13 @@ function lastUserText(messages: UIMessage[]): string {
             .join(' ')
     }
     return ''
+}
+
+// Embedding every post takes several seconds, so instrumentation calls this
+// at boot to keep the first visitor after a deploy from paying for it.
+export async function GET() {
+    if (chatAvailable()) await warmDocVectors()
+    return new Response(null, { status: 204 })
 }
 
 export async function POST(req: Request) {
