@@ -20,12 +20,41 @@ import {
     buildChatLinkPolicy,
     type ChatLinkPolicy,
     isSafeChatLink,
-} from '@/lib/chat-links'
-import type { ChatUIMessage } from '@/lib/chat.types'
+} from '@/lib/chat/chat-links'
+import type { ChatUIMessage } from '@/lib/chat/chat.types'
 import { cn } from '@/lib/utils'
 
 import assistantRobot from './assistant-robot.webp'
-import { copy as t } from './chat-widget.constants'
+
+const copy = {
+    error: {
+        en: 'The assistant is unavailable right now. Please try again later.',
+        tr: 'Asistan şu an yanıt veremiyor. Lütfen daha sonra tekrar deneyin.',
+    },
+    placeholder: { en: 'Ask something…', tr: 'Bir şey sorun…' },
+    subtitle: {
+        en: 'Usually replies in seconds',
+        tr: 'Genellikle birkaç saniyede yanıtlar',
+    },
+    suggestions: {
+        en: [
+            'What services do you offer?',
+            'How can I get a quote?',
+            'How do I contact you?',
+        ],
+        tr: [
+            'Hangi hizmetleri sunuyorsunuz?',
+            'Nasıl teklif alabilirim?',
+            'Sizinle nasıl iletişime geçerim?',
+        ],
+    },
+    title: { en: 'ACW Assistant', tr: 'ACW Asistan' },
+    verifying: { en: 'Connecting…', tr: 'Bağlanıyor…' },
+    welcome: {
+        en: 'Hi! 👋 I’m the ACW İstanbul assistant. Ask me anything about our services, team, references or blog.',
+        tr: 'Merhaba! 👋 ACW İstanbul asistanıyım. Hizmetlerimiz, ekibimiz, referanslarımız ya da blog içeriklerimiz hakkında dilediğinizi sorabilirsiniz.',
+    },
+}
 
 function MarkdownMessage({
     policy,
@@ -122,7 +151,7 @@ export function ChatWidget({
             p.type === 'data-suggestions' ? p.data.items : []
         )
     }, [messages])
-    const chips = messages.length === 0 ? t.suggestions[locale] : followUps
+    const chips = messages.length === 0 ? copy.suggestions[locale] : followUps
 
     useEffect(() => {
         scrollRef.current?.scrollTo({
@@ -170,7 +199,7 @@ export function ChatWidget({
                     </div>
                 )}
                 <button
-                    aria-label={t.title[locale]}
+                    aria-label={copy.title[locale]}
                     className={cn(
                         'grid size-15 place-items-center rounded-full border border-black/10 bg-[#FFDE00] text-gray-900 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.3)] transition-transform hover:scale-105 hover:bg-[#e6c800]',
                         !open &&
@@ -214,10 +243,10 @@ export function ChatWidget({
 
                             <div>
                                 <div className="font-display text-sm font-bold">
-                                    {t.title[locale]}
+                                    {copy.title[locale]}
                                 </div>
                                 <div className="text-ink-400 text-xs">
-                                    {t.subtitle[locale]}
+                                    {copy.subtitle[locale]}
                                 </div>
                             </div>
                         </div>
@@ -226,7 +255,7 @@ export function ChatWidget({
                             ref={scrollRef}
                             className="flex-1 space-y-4 overflow-y-auto p-4">
                             <Bubble role="assistant">
-                                {t.welcome[locale]}
+                                {copy.welcome[locale]}
                             </Bubble>
 
                             <Turnstile
@@ -270,7 +299,7 @@ export function ChatWidget({
 
                             {error && (
                                 <Bubble role="assistant">
-                                    {t.error[locale]}
+                                    {copy.error[locale]}
                                 </Bubble>
                             )}
 
@@ -298,9 +327,9 @@ export function ChatWidget({
                                 className="text-ink-900 placeholder:text-ink-400 flex-1 bg-transparent px-2 text-sm outline-none"
                                 value={input}
                                 placeholder={
-                                    (verified ? t.placeholder : t.verifying)[
-                                        locale
-                                    ]
+                                    (verified
+                                        ? copy.placeholder
+                                        : copy.verifying)[locale]
                                 }
                                 onChange={e => setInput(e.target.value)}
                             />

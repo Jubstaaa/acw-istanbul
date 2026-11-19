@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
+import { ReferencesView } from '@/app/[locale]/referanslar/_components/references'
 import type { Locale } from '@/i18n/routing'
 import { localizedAlternates } from '@/lib/seo'
-import { ReferencesView } from '@/views/references/references'
 
 export async function generateMetadata({
     params,

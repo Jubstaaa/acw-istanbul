@@ -1,4 +1,11 @@
-import type { LeadParagraphsProps } from './lead-paragraphs.types'
+type LeadLine = number | number[]
+
+interface LeadParagraphsProps {
+    className?: string
+    leadClassName?: string
+    leadLine?: LeadLine | ((lines: string[], index: number) => LeadLine)
+    paragraphs: string[]
+}
 
 export function LeadParagraphs({
     className,

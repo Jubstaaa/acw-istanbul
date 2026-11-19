@@ -1,6 +1,6 @@
 import { Feed } from 'feed'
 
-import { getAllPosts } from '@/lib/blog'
+import { getAllPosts } from '@/lib/blog/blog'
 import { siteConfig } from '@/lib/site-config'
 
 export const dynamic = 'force-static'

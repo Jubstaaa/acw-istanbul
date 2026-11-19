@@ -1,15 +1,12 @@
+import { z } from 'zod'
+
 import data from '@/content/site-content.json'
 import type { Locale } from '@/i18n/routing'
 
-interface L {
-    en: string
-    tr: string
-}
-
-interface LList {
-    en: string[]
-    tr: string[]
-}
+const l = z.object({ en: z.string(), tr: z.string() })
+const lList = z.object({ en: z.array(z.string()), tr: z.array(z.string()) })
+type L = z.infer<typeof l>
+type LList = z.infer<typeof lList>
 
 export function pick(value: L | undefined, locale: Locale): string {
     if (!value) return ''
@@ -23,34 +20,20 @@ export function pickList(value: LList | undefined, locale: Locale): string[] {
     return value.tr?.length ? value.tr : value.en || []
 }
 
-export interface ServiceContent {
-    enSlug?: string
-    features: LList
-    intro: L
-    sections: { body: L; heading: L }[]
-    slug: string
-    subtitle: L
-    summary?: L
-    title: L
-}
-
-export const content = data as unknown as {
-    about: { badge: L; paragraphs: LList; title: L }
-    faq: { a: L; q: L }[]
-    home: {
-        heroSubtitle: L
-        heroTitle: L
-        philosophyAuthor: string
-        philosophyQuote: L
-        whatWeDoIntro: L
-        whoWeAre: L
-    }
-    privacy: { html: L; title: L }
-    references: string[]
-    services: ServiceContent[]
-    team: { code: string; name: string; role: L }[]
-    whatWeDo: { desc: L; title: L }[]
-}
+// Validated at build time, so a malformed edit to the JSON fails the build
+// instead of rendering empty sections.
+export const content = z
+    .object({
+        about: z.object({ badge: l, paragraphs: lList, title: l }),
+        home: z.object({
+            philosophyAuthor: z.string(),
+            philosophyQuote: l,
+            whatWeDoIntro: l,
+            whoWeAre: l,
+        }),
+        privacy: z.object({ html: l, title: l }),
+    })
+    .parse(data)
 
 export const whatWeDoLeadLines: number[][] = [
     [],

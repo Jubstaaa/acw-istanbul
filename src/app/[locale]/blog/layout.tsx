@@ -2,8 +2,8 @@ import type { ReactNode } from 'react'
 
 import { setRequestLocale } from 'next-intl/server'
 
-import { BlogFooter } from '@/components/blog-footer/blog-footer'
-import { BlogTopbar } from '@/components/blog-topbar/blog-topbar'
+import { BlogFooter } from '@/app/[locale]/blog/_components/blog-footer'
+import { BlogTopbar } from '@/app/[locale]/blog/_components/blog-topbar'
 import type { Locale } from '@/i18n/routing'
 
 export default async function BlogLayout({

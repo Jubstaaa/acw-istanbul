@@ -30,7 +30,7 @@ const csp = [
     // /rmkt plus ad.doubleclick.net — without these the Ads tag loads but
     // reports nothing.
     "connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://ad.doubleclick.net https://googleads.g.doubleclick.net https://www.google.com https://www.googleadservices.com https://www.googletagmanager.com https://*.clarity.ms https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.com https://connect.facebook.net https://www.facebook.com https://*.conversionsapigateway.com",
-    "frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com",
+    "frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com https://mc.yandex.com",
     // The hero video and the ambience track come from the Spaces CDN, not the
     // app origin — without this host they are blocked outright.
     "media-src 'self' https://acw.fra1.cdn.digitaloceanspaces.com",

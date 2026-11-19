@@ -6,7 +6,7 @@ import type {
     CollectionConfig,
 } from 'payload'
 
-import { POSTS_TAG } from '@/lib/blog-cache'
+import { POSTS_TAG } from '@/lib/blog/blog-cache'
 
 function revalidateBlog(slug?: string) {
     if (process.env.DISABLE_REVALIDATE) return

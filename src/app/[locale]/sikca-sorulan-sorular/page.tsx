@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
+import { FaqView } from '@/app/[locale]/sikca-sorulan-sorular/_components/faq'
 import type { Locale } from '@/i18n/routing'
 import { localizedAlternates } from '@/lib/seo'
-import { FaqView } from '@/views/faq/faq'
 
 export async function generateMetadata({
     params,

@@ -81,8 +81,6 @@ const chatRequestSchema = z
         { message: 'The conversation must end with a user question' }
     )
 
-export type ChatRequest = z.output<typeof chatRequestSchema>
-
 export function parseChatRequest(body: unknown) {
     return chatRequestSchema.safeParse(body)
 }

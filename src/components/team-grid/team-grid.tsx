@@ -8,7 +8,11 @@ import { getTeam } from '@/lib/cms'
 import { findNav, mainNav } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
-import type { TeamGridProps } from './team-grid.types'
+interface TeamGridProps {
+    subtitle?: string
+    title?: string
+    variant?: 'grid' | 'cards'
+}
 
 export async function TeamGrid({
     subtitle,

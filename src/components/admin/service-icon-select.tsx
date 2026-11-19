@@ -3,8 +3,8 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { FieldLabel, useField } from '@payloadcms/ui'
 
+import { listIconByName } from '@/lib/service-icon-map'
 import { SERVICE_ICON_OPTIONS } from '@/lib/service-icons'
-import { listIconByName } from '@/views/service/service.constants'
 
 interface ServiceIconSelectProps {
     field?: { label?: string }

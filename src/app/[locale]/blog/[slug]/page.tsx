@@ -5,11 +5,11 @@ import { notFound } from 'next/navigation'
 
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
-import { BlogSidebar } from '@/components/blog-sidebar/blog-sidebar'
+import { BlogSidebar } from '@/app/[locale]/blog/_components/blog-sidebar'
+import { PostBody } from '@/app/[locale]/blog/_components/post-body'
+import { PostShare } from '@/app/[locale]/blog/_components/post-share'
+import { RelatedCarousel } from '@/app/[locale]/blog/_components/related-carousel'
 import { JsonLd } from '@/components/json-ld/json-ld'
-import { PostBody } from '@/components/post-body/post-body'
-import { PostShare } from '@/components/post-share/post-share'
-import { RelatedCarousel } from '@/components/related-carousel/related-carousel'
 import { type Locale, routing } from '@/i18n/routing'
 import {
     getAllPosts,
@@ -19,7 +19,7 @@ import {
     getRecentPosts,
     getRelatedPosts,
     getTagCloud,
-} from '@/lib/blog'
+} from '@/lib/blog/blog'
 import { blogPostingSchema, breadcrumbSchema } from '@/lib/schema'
 import { blogAlternates, localizedPath, metaDescription } from '@/lib/seo'
 import { siteConfig } from '@/lib/site-config'

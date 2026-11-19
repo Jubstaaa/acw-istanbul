@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
+import { CareersView } from '@/app/[locale]/insan-kaynaklari/_components/careers'
 import type { Locale } from '@/i18n/routing'
 import { localizedAlternates } from '@/lib/seo'
-import { CareersView } from '@/views/careers/careers'
 
 export async function generateMetadata({
     params,

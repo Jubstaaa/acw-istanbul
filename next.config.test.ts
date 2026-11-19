@@ -23,4 +23,9 @@ describe('security headers', () => {
         const connect = csp.split('; ').find(d => d.startsWith('connect-src'))
         expect(connect).toContain('https://*.conversionsapigateway.com')
     })
+    test('lets Yandex Metrica open its webvisor frame', async () => {
+        const csp = (await headerMap()).get('content-security-policy') ?? ''
+        const frame = csp.split('; ').find(d => d.startsWith('frame-src'))
+        expect(frame).toContain('https://mc.yandex.com')
+    })
 })

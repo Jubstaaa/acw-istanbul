@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
+import { TeamView } from '@/app/[locale]/ekip/_components/team'
 import type { Locale } from '@/i18n/routing'
 import { localizedAlternates } from '@/lib/seo'
-import { TeamView } from '@/views/team/team'
 
 export async function generateMetadata({
     params,

@@ -30,9 +30,11 @@ const eslintConfig = defineConfig([
         },
         rules: {
             'prettier/prettier': 'error',
-            '@typescript-eslint/no-unused-vars': 'off',
+            // The core rule misreads parameter names in type signatures as
+            // unused variables; the typescript-eslint rule understands them.
+            'no-unused-vars': 'off',
+            '@typescript-eslint/no-unused-vars': 'error',
             'no-console': ['warn', { allow: ['error'] }],
-            'no-unused-vars': 'error',
             '@typescript-eslint/consistent-type-imports': 'error',
             '@typescript-eslint/no-empty-object-type': 'off',
             '@typescript-eslint/no-unused-expressions': 'off',
@@ -145,12 +147,6 @@ const eslintConfig = defineConfig([
                     shorthandLast: false,
                 },
             ],
-        },
-    },
-    {
-        files: ['**/*.types.ts', '**/*.types.tsx', '**/*.d.ts'],
-        rules: {
-            'no-unused-vars': 'off',
         },
     },
 ])

@@ -2,18 +2,21 @@ import { type NextRequest, NextResponse } from 'next/server'
 
 import { convertToModelMessages, generateText } from 'ai'
 
-import { chatAvailable, resolveChatModel } from '@/lib/ai-model'
-import { injectionRefusal, isInjectionAttempt } from '@/lib/chat-guard'
-import { chatReply } from '@/lib/chat-reply'
-import { suggestFollowUps } from '@/lib/chat-suggestions'
-import { buildChatSystemPrompt } from '@/lib/chatbot-knowledge'
+import { chatAvailable, resolveChatModel } from '@/lib/chat/ai-model'
+import { injectionRefusal, isInjectionAttempt } from '@/lib/chat/chat-guard'
+import { chatReply } from '@/lib/chat/chat-reply'
+import { suggestFollowUps } from '@/lib/chat/chat-suggestions'
+import { buildChatSystemPrompt } from '@/lib/chat/chatbot-knowledge'
+import {
+    retrieveRelevantPosts,
+    warmDocVectors,
+} from '@/lib/chat/semantic-search'
 import { CHAT_COOKIE, chatSessionValid } from '@/lib/security/chat-session'
 import { clientIp } from '@/lib/security/client-ip'
 import { consume, createLimiter, tooMany } from '@/lib/security/rate-limit'
 import { readJson } from '@/lib/security/read-json'
 import { sameOrigin } from '@/lib/security/same-origin'
 import { verifyTurnstile } from '@/lib/security/turnstile'
-import { retrieveRelevantPosts, warmDocVectors } from '@/lib/semantic-search'
 
 import { parseChatRequest } from './chat-request'
 

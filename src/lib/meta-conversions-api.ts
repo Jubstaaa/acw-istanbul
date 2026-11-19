@@ -1,5 +1,3 @@
-import { createHash } from 'node:crypto'
-
 const META_API_VERSION = 'v25.0'
 
 type MetaUserData = {
@@ -18,26 +16,6 @@ type SendMetaEventOptions = {
     eventSourceUrl: string
     testEventCode?: string
     userData?: MetaUserData
-}
-
-function sha256(value: string) {
-    return createHash('sha256').update(value).digest('hex')
-}
-
-export function hashEmail(email: string) {
-    return sha256(email.trim().toLowerCase())
-}
-
-export function hashPhone(phone: string) {
-    let digits = phone.replace(/\D/g, '')
-
-    if (digits.startsWith('0')) {
-        digits = '90' + digits.slice(1)
-    } else if (!digits.startsWith('90') && digits.length === 10) {
-        digits = '90' + digits
-    }
-
-    return sha256(digits)
 }
 
 export async function sendMetaEvent({
@@ -111,12 +89,6 @@ export async function sendMetaEvent({
 
             return false
         }
-
-        console.log(
-            '[Meta CAPI] Event başarıyla gönderildi:',
-            eventName,
-            result
-        )
 
         return true
     } catch (error) {

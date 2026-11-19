@@ -7,18 +7,18 @@ const generateText = mock(async () => ({ text: 'Answer' }))
 const warmDocVectors = mock(async () => {})
 
 mock.module('ai', () => ({ ...actualAi, generateText }))
-mock.module('@/lib/ai-model', () => ({
+mock.module('@/lib/chat/ai-model', () => ({
     chatAvailable: () => true,
     resolveChatModel: () => ({}),
 }))
-mock.module('@/lib/semantic-search', () => ({
+mock.module('@/lib/chat/semantic-search', () => ({
     retrieveRelevantPosts: async () => [],
     warmDocVectors,
 }))
-mock.module('@/lib/chatbot-knowledge', () => ({
+mock.module('@/lib/chat/chatbot-knowledge', () => ({
     buildChatSystemPrompt: async () => 'system',
 }))
-mock.module('@/lib/chat-suggestions', () => ({
+mock.module('@/lib/chat/chat-suggestions', () => ({
     suggestFollowUps: async () => [],
 }))
 

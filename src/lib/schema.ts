@@ -15,7 +15,7 @@ function socialSameAs(settings: SiteSettings) {
 const ORG_ID = `${siteConfig.domain}/#organization`
 const WEBSITE_ID = `${siteConfig.domain}/#website`
 
-export function organizationSchema(settings: SiteSettings) {
+function organizationSchema(settings: SiteSettings) {
     return {
         '@id': ORG_ID,
         '@type': 'Organization',
@@ -30,7 +30,7 @@ export function organizationSchema(settings: SiteSettings) {
     }
 }
 
-export function localBusinessSchema(settings: SiteSettings) {
+function localBusinessSchema(settings: SiteSettings) {
     return {
         '@id': `${siteConfig.domain}/#localbusiness`,
         '@type': 'ProfessionalService',
@@ -68,7 +68,7 @@ export function localBusinessSchema(settings: SiteSettings) {
     }
 }
 
-export function websiteSchema(locale: Locale) {
+function websiteSchema(locale: Locale) {
     return {
         '@id': WEBSITE_ID,
         '@type': 'WebSite',
