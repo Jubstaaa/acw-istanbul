@@ -23,7 +23,8 @@
         "address": "Adres",
         "home": "Ana Sayfa",
         "playMusic": "Müziği çal",
-        "pauseMusic": "Müziği durdur"
+        "pauseMusic": "Müziği durdur",
+        "skipToContent": "İçeriğe geç"
     },
     "home": {
         "philosophyKicker": "Felsefemiz",
@@ -95,7 +96,8 @@
         "bannerBrand": "ACW İstanbul'dan",
         "bannerAction": "Hizmet Almak İçin",
         "bannerBody": "Ana Sayfamızı Ziyaret Edebilir Ve Teklif Alabilirsiniz.",
-        "homepage": "Ana Sayfa"
+        "homepage": "Ana Sayfa",
+        "slideOf": "{total} yazıdan {n}. yazı"
     },
     "careers": {
         "title": "İnsan Kaynakları",
@@ -168,29 +170,24 @@
         "text": "Aradığınız sayfa taşınmış veya kaldırılmış olabilir.",
         "home": "Anasayfaya Dön"
     },
-
     "GraphicDesign": {
         "hero": {
             "slide1Title": "Grafik Tasarım",
             "slide1Sub1": "Markanızı daha akılda kalıcı,",
             "slide1Sub2": "daha güçlü ve daha etkili kılıyoruz.",
             "description1": "ACW Istanbul olarak, yaratıcı bakış açımız ve profesyonel tasarım anlayışımızla markanızın hikayesini en doğru şekilde görselleştiriyoruz.\n\nLogo tasarımından kurumsal kimliğe, sosyal medya tasarımlarından baskı materyallerine kadar tüm grafik tasarım ihtiyaçlarınızda yanınızdayız.",
-
             "slide2Title": "Kurumsal Kimlik",
             "slide2Sub1": "Markanızın imajını profesyonel",
             "slide2Sub2": "ve özgün çizgilerle taçlandırıyoruz.",
             "description2": "Kurumsal kimlik, markanızın pazardaki yüzüdür. Kartvizitten antetli kağıda, unvan tasarımlarından marka kılavuzuna kadar her detayı titizlikle işliyoruz.",
-
             "slide3Title": "Dijital Medya",
             "slide3Sub1": "Sosyal medyada ve dijital dünyada",
             "slide3Sub2": "fark yaratan görsel diller kuruyoruz.",
             "description3": "Dijital mecralarda hedef kitlenizin dikkatini çekecek, etkileşimi artıracak dinamik gönderi, hikaye ve reklam tasarımları üretiyoruz.",
-
             "slide4Title": "Basılı Materyaller",
             "slide4Sub1": "Katalog, broşür ve afişlerle",
             "slide4Sub2": "fiziki dünyada iz bırakın.",
             "description4": "Dokunulabilir kaliteli baskı tasarımlarımızla ürün ve hizmetlerinizi en çarpıcı şekilde sergilemenizi sağlıyoruz.",
-
             "btnQuote": "Teklif Al",
             "btnPortfolio": "Referanslarımız"
         },
@@ -214,7 +211,6 @@
             "card5Title": "Sonuç",
             "card5Desc": "Günün sonunda önemli olan, markanızın doğru insanlara, doğru mesajla ulaşmasıdır. Grafik tasarım; güven oluşturan, görünürlüğü artıran, rekabet avantajı sağlayan ve satışları destekleyen güçlü bir iletişim aracıdır. Güçlü bir tasarım, markanıza değer katar."
         },
-
         "whyAcw": {
             "subtitle": "Neden ACW İstanbul",
             "title": "Markanıza Nasıl Değer Katıyoruz?",
@@ -243,7 +239,6 @@
             "item6Title": "Ambalaj & Etiket",
             "item6Desc": "Ürününüzün rafta dikkat çekmesini sağlayan estetik ambalaj ve etiket tasarımları yapıyoruz."
         },
-
         "process": {
             "title": "Tasarım Sürecimiz",
             "step1Title": "Keşif",
@@ -304,7 +299,6 @@
             "subTitle": "Sosyal Medya Neden Önemlidir?",
             "subDesc": "Doğru bir sosyal medya yönetimi; markaların doğru kitleye ulaşmasını, marka sadakati oluşturmasını, düzenli iletişim kurmasını ve dijital dünyada güçlü bir varlık göstermesini sağlar. İçerik stratejisi, topluluk yönetimi ve reklam çalışmalarıyla ölçülebilir sonuçlar üretir.",
             "quote": "İyi sosyal medya yönetimi, sadece paylaşım yapmak değil; doğru mesajı, doğru kitleye, doğru zamanda ulaştırmaktır.",
-
             "card1Title": "Marka Bilinirliği ve Güven",
             "card1Desc": "Düzenli ve profesyonel içeriklerle markanızın bilinirliğini artırır, hedef kitlenizde güven oluştururuz.",
             "card2Title": "Hedef Kitleye Ulaşım",
@@ -316,7 +310,6 @@
             "card5Title": "Sonuç",
             "card5Desc": "Stratejik sosyal medya yönetimi, sadece bir hizmet değil; büyüme yolculuğuna yapılan yatırımdır."
         },
-
         "whyAcw": {
             "title": "Markanıza Nasıl Değer Katıyoruz?",
             "card1Title": "Marka Bütünlüğü",
@@ -662,7 +655,6 @@
             "btnAll": "TÜM ÇALIŞMALARIMIZI İNCELEYİN"
         }
     },
-
     "Common": {
         "ctaSection": {
             "why": "Neden",

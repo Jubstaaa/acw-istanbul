@@ -103,7 +103,7 @@ export default function GrafikTasarimPage() {
     const currentSlide = heroSlides[activeTab]
 
     return (
-        <main className="w-full bg-white font-sans text-gray-900">
+        <div className="w-full bg-white font-sans text-gray-900">
             {/* 1. SECTION: HERO */}
             <section className="relative mt-[70px] flex h-[calc(100vh-70px)] min-h-[600px] items-center overflow-hidden px-6 pt-20 pb-20 md:px-16">
                 <div className="absolute inset-0 z-0">
@@ -1028,6 +1028,6 @@ export default function GrafikTasarimPage() {
                     </div>
                 </div>
             </section>
-        </main>
+        </div>
     )
 }

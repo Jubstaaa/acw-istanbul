@@ -70,21 +70,28 @@ export function FeaturedCarousel({ posts }: FeaturedCarouselProps) {
             </AnimatePresence>
 
             {posts.length > 1 && (
-                <div className="absolute top-[25%] right-10 z-10 flex flex-col gap-2.5">
+                <div className="absolute top-[25%] right-10 z-10 flex flex-col gap-0.5">
                     {posts.map((p, idx) => (
                         <button
                             key={p.slug}
                             aria-current={idx === i}
-                            aria-label={`${idx + 1}`}
+                            className="group/dot grid size-6 place-items-center rounded-full"
                             type="button"
-                            className={cn(
-                                'size-2.5 rounded-full transition-colors',
-                                idx === i
-                                    ? 'bg-brand'
-                                    : 'bg-white/70 hover:bg-white'
-                            )}
-                            onClick={() => setI(idx)}
-                        />
+                            aria-label={t('slideOf', {
+                                n: idx + 1,
+                                total: posts.length,
+                            })}
+                            onClick={() => setI(idx)}>
+                            <span
+                                aria-hidden="true"
+                                className={cn(
+                                    'size-2.5 rounded-full transition-colors',
+                                    idx === i
+                                        ? 'bg-brand'
+                                        : 'bg-white/70 group-hover/dot:bg-white'
+                                )}
+                            />
+                        </button>
                     ))}
                 </div>
             )}

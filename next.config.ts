@@ -24,10 +24,12 @@ const csp = [
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data:",
+    // The Meta Pixel forwards events to its Conversions API Gateway host;
+    // without it every page logs a CSP violation.
     // Google Ads posts conversions and remarketing hits to google.com/ccm and
     // /rmkt plus ad.doubleclick.net — without these the Ads tag loads but
     // reports nothing.
-    "connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://ad.doubleclick.net https://googleads.g.doubleclick.net https://www.google.com https://www.googleadservices.com https://www.googletagmanager.com https://*.clarity.ms https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.com https://connect.facebook.net https://www.facebook.com",
+    "connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://ad.doubleclick.net https://googleads.g.doubleclick.net https://www.google.com https://www.googleadservices.com https://www.googletagmanager.com https://*.clarity.ms https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.com https://connect.facebook.net https://www.facebook.com https://*.conversionsapigateway.com",
     "frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com",
     // The hero video and the ambience track come from the Spaces CDN, not the
     // app origin — without this host they are blocked outright.
@@ -61,7 +63,15 @@ const nextConfig: NextConfig = {
                     { key: 'Content-Security-Policy', value: csp },
                     { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
                     { key: 'X-Content-Type-Options', value: 'nosniff' },
-                    { key: 'X-XSS-Protection', value: '1; mode=block' },
+                    {
+                        key: 'Permissions-Policy',
+                        value: 'camera=(), microphone=(), geolocation=()',
+                    },
+                    // allow-popups keeps the share buttons' windows working.
+                    {
+                        key: 'Cross-Origin-Opener-Policy',
+                        value: 'same-origin-allow-popups',
+                    },
                     {
                         key: 'Referrer-Policy',
                         value: 'strict-origin-when-cross-origin',
