@@ -2,6 +2,7 @@ import Image from 'next/image'
 
 import { getLocale, getTranslations } from 'next-intl/server'
 
+import { CookieSettingsButton } from '@/components/cookie-consent/cookie-settings-button'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import type { SiteSettings } from '@/lib/cms'
@@ -122,11 +123,14 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
                         Copyright © {new Date().getFullYear()} ACW İstanbul
                         Reklam Ajansı {t('rights')}
                     </p>
-                    <Link
-                        className="text-brand hover:underline"
-                        href="/gizlilik-politikasi">
-                        {t('privacy')}
-                    </Link>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                        <Link
+                            className="text-brand hover:underline"
+                            href="/gizlilik-politikasi">
+                            {t('privacy')}
+                        </Link>
+                        <CookieSettingsButton label={t('cookieSettings')} />
+                    </div>
                 </div>
             </div>
 

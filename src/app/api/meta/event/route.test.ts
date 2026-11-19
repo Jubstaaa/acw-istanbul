@@ -10,6 +10,11 @@ process.env.NEXT_PUBLIC_SITE_URL = 'https://www.acwistanbul.com'
 const { POST } = await import('./route')
 
 const SITE = 'https://www.acwistanbul.com'
+
+function consentCookie(categories: string[]) {
+    const value = encodeURIComponent(JSON.stringify({ categories }))
+    return `acw_consent=${value}`
+}
 let ipCounter = 0
 
 function nextIp() {
@@ -28,6 +33,7 @@ function post(
         body: typeof body === 'string' ? body : JSON.stringify(body),
         headers: {
             'content-type': 'application/json',
+            'cookie': consentCookie(['necessary', 'analytics', 'marketing']),
             'origin': SITE,
             'user-agent': 'test-agent',
             'x-real-ip': ip,
@@ -83,6 +89,26 @@ describe('POST /api/meta/event', () => {
         req.headers.delete('origin')
         expect((await POST(req)).status).toBe(403)
 
+        expect(sendMetaEvent).not.toHaveBeenCalled()
+    })
+
+    test('forwards nothing without marketing consent', async () => {
+        const noChoice = post(validEvent(), { headers: { cookie: '' } })
+        const rejected = post(validEvent(), {
+            headers: { cookie: consentCookie(['necessary']) },
+        })
+        const analyticsOnly = post(validEvent(), {
+            headers: { cookie: consentCookie(['necessary', 'analytics']) },
+        })
+
+        for (const req of [noChoice, rejected, analyticsOnly]) {
+            const res = await POST(req)
+            expect(res.status).toBe(403)
+            expect(await res.json()).toEqual({
+                error: 'consent_required',
+                ok: false,
+            })
+        }
         expect(sendMetaEvent).not.toHaveBeenCalled()
     })
 

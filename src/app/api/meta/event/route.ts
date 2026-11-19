@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from 'next/server'
 
 import { z } from 'zod'
 
+import { acceptedCategories, CONSENT_COOKIE } from '@/lib/consent'
 import { sendMetaEvent } from '@/lib/meta-conversions-api'
 import { clientIp } from '@/lib/security/client-ip'
 import { consume, createLimiter, tooMany } from '@/lib/security/rate-limit'
@@ -43,6 +44,18 @@ export async function POST(request: NextRequest) {
     if (!sameOrigin(request)) {
         return NextResponse.json(
             { error: 'forbidden', ok: false },
+            { status: 403 }
+        )
+    }
+
+    // The pixel only runs after marketing consent, but the endpoint is public:
+    // check the visitor's stored choice before forwarding IP, UA and _fbp.
+    const consent = acceptedCategories(
+        request.cookies.get(CONSENT_COOKIE)?.value
+    )
+    if (!consent.includes('marketing')) {
+        return NextResponse.json(
+            { error: 'consent_required', ok: false },
             { status: 403 }
         )
     }
