@@ -4,7 +4,9 @@
 # pulled from GHCR by the deploy workflow.
 services:
     app:
-        image: ghcr.io/jubstaaa/acw-istanbul:latest
+        # The deploy job sets IMAGE_TAG to the commit SHA it releases; :latest moves
+        # only after a healthy deploy, so the fallback is the last good release.
+        image: ghcr.io/jubstaaa/acw-istanbul:${IMAGE_TAG:-latest}
         container_name: acw
         restart: unless-stopped
         mem_limit: 512m
@@ -14,10 +16,11 @@ services:
         # shell inside the container instead of substituting the host's value. wget
         # here is BusyBox — -T is the timeout, the GNU long options do not exist.
         #
-        # Reports only. Docker does not restart an unhealthy container, and Beszel
+        # Docker does not restart an unhealthy container, and Beszel
         # cannot alert per container, so this fills the Health column and nothing
         # more: it surfaces "process alive but application wedged", which the
-        # restart policy alone never catches.
+        # restart policy alone never catches. Deploys also wait on it
+        # (`compose up --wait`) and roll back when it never passes.
         healthcheck:
             test:
                 [
@@ -28,6 +31,9 @@ services:
             timeout: 5s
             retries: 3
             start_period: 40s
+            # Probe quickly while starting so a deploy's `compose up --wait` returns as
+            # soon as the app answers instead of after the first 30s interval.
+            start_interval: 2s
         env_file: .env
         # Portainer access control, applied on every recreate. Setting this from
         # the Portainer UI instead would tie the permission to the container ID
