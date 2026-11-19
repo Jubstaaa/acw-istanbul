@@ -1,6 +1,6 @@
 # Droplet Bootstrap
 
-One-time setup for the DigitalOcean droplet that runs `docker-compose.yml`. After this, every push to `main` triggers `.github/workflows/deploy.yml`, which builds the image, pushes it to GHCR, and SSHes in to `docker compose pull && docker compose up -d`.
+One-time setup for the DigitalOcean droplet that runs `docker-compose.yml`. After this, every push to `main` triggers `.github/workflows/deploy.yml`, which builds a SHA-tagged image, pushes it to GHCR, and releases it with `Jubstaaa/deploy-actions/compose` (`docker compose up --wait`, automatic rollback to the previous tag if the container never turns healthy).
 
 ## 1. Install Docker
 
@@ -18,18 +18,19 @@ echo '/swapfile none swap sw 0 0' >> /etc/fstab
 ## 2. Directories
 
 ```bash
-mkdir -p /opt/acw/data/payload-data /opt/acw/data/media
+mkdir -p /opt/acw/data/payload-data /opt/acw/cache
+chown -R 1001:1001 /opt/acw/data /opt/acw/cache
 ```
 
-`data/` is bind-mounted so the SQLite DB and uploaded media survive container recreation.
+The SQLite DB and Next's cache are bind-mounted so they survive container recreation. Uploaded media lives in the Spaces bucket, not on the droplet.
 
 ## 3. Copy config onto the droplet
 
 From the repo into `/opt/acw/`:
 
-- `docker-compose.yml`
-- `Caddyfile`
-- `deploy/.env.example` → `/opt/acw/.env` (fill in real secrets, never commit)
+- `.env.example` → `/opt/acw/.env` (fill in real secrets, never commit)
+
+The deploy job copies `docker-compose.yml` itself on every release. TLS and the reverse proxy are the shared Caddy in `/opt/proxy` (not part of this repo); its `www.acwistanbul.com` block must keep setting `X-Real-IP` and `X-Forwarded-For` to `{remote_host}`, which the app's rate limiting relies on.
 
 ## 4. Firewall
 
@@ -43,23 +44,11 @@ The app itself is published on `127.0.0.1:3000` only, so it is never reachable e
 
 ## 5. Seed existing data (one-time)
 
-Copy the current `acw.db` and `media/` into:
-
-```
-/opt/acw/data/payload-data/acw.db
-/opt/acw/data/media/
-```
+Copy the current `acw.db` to `/opt/acw/data/payload-data/acw.db` (owned by uid 1001).
 
 ## 6. First run
 
-The deploy workflow logs in to GHCR automatically each run. For a manual first pull, authenticate once with a GitHub token that has `read:packages`:
-
-```bash
-echo "$GH_TOKEN" | docker login ghcr.io -u <github-user> --password-stdin
-cd /opt/acw
-docker compose pull
-docker compose up -d
-```
+Run the Deploy workflow (push to `main` or a manual dispatch). It logs in to GHCR with a job-scoped token, so the droplet needs no stored registry credentials.
 
 ## 7. DNS
 
@@ -85,4 +74,4 @@ The bot challenge is a Cloudflare product but does not require the domain to be 
 
 ## GitHub secrets (for the deploy workflow)
 
-`DROPLET_HOST`, `DROPLET_USER`, `DROPLET_SSH_KEY` (a dedicated deploy keypair whose public key is in the droplet's `~/.ssh/authorized_keys`), `PAYLOAD_SECRET`, `NEXT_PUBLIC_SITE_URL`. GHCR push/pull uses the built-in `GITHUB_TOKEN` — no registry secret needed.
+`DROPLET_HOST`, `DROPLET_USER`, `DROPLET_SSH_KEY` (a dedicated deploy keypair whose public key is in the droplet's `~/.ssh/authorized_keys`), `DROPLET_KNOWN_HOSTS` (the pinned host key), `PAYLOAD_SECRET`, `NEXT_PUBLIC_SITE_URL`. GHCR push/pull uses the built-in `GITHUB_TOKEN` — no registry secret needed.

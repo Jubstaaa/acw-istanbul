@@ -2,10 +2,10 @@ import type { Metadata } from 'next'
 
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
+import { AboutView } from '@/app/[locale]/hakkimizda/_components/about'
 import type { Locale } from '@/i18n/routing'
 import { content, pickList } from '@/lib/content'
 import { localizedAlternates } from '@/lib/seo'
-import { AboutView } from '@/views/about/about'
 
 export async function generateMetadata({
     params,

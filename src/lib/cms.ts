@@ -4,8 +4,7 @@ import config from '@payload-config'
 import { getPayload } from 'payload'
 
 import type { Locale } from '@/i18n/routing'
-
-import { mediaPath } from './blog.utils'
+import { mediaPath } from '@/lib/blog/blog.utils'
 
 export interface TeamMemberCms {
     bio: string
@@ -185,7 +184,7 @@ export const getFaq = cache(async (locale: Locale): Promise<FaqItemCms[]> => {
         .filter(f => f.q && f.a)
 })
 
-export interface SocialLinkCms {
+interface SocialLinkCms {
     icon: string | null
     label: string
     url: string

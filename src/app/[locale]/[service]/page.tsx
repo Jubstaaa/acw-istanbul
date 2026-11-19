@@ -4,12 +4,12 @@ import { notFound } from 'next/navigation'
 
 import { setRequestLocale } from 'next-intl/server'
 
+import { LandingView } from '@/app/[locale]/[service]/_components/landing'
+import { ServiceView } from '@/app/[locale]/[service]/_components/service'
 import { type Locale, routing } from '@/i18n/routing'
 import { getLandingBySlug, getLandings, getServiceBySlug } from '@/lib/cms'
 import { blogAlternates, localizedAlternates, localizedPath } from '@/lib/seo'
 import { serviceBySlug, services } from '@/lib/site-config'
-import { LandingView } from '@/views/landing/landing'
-import { ServiceView } from '@/views/service/service'
 
 export async function generateStaticParams() {
     const landings = await getLandings(routing.defaultLocale)

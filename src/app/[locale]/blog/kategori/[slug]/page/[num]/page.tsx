@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
-import { CategoryIndex } from '@/components/category-index/category-index'
+import { CategoryIndex } from '@/app/[locale]/blog/_components/category-index'
 import { JsonLd } from '@/components/json-ld/json-ld'
 import { redirect } from '@/i18n/navigation'
 import { type Locale, routing } from '@/i18n/routing'
@@ -15,7 +15,7 @@ import {
     getRecentPosts,
     getTagCloud,
     POSTS_PER_PAGE,
-} from '@/lib/blog'
+} from '@/lib/blog/blog'
 import { breadcrumbSchema } from '@/lib/schema'
 import { blogAlternates } from '@/lib/seo'
 

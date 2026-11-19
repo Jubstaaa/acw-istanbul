@@ -2,10 +2,10 @@ import type { Metadata } from 'next'
 
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
+import { PrivacyView } from '@/app/[locale]/gizlilik-politikasi/_components/privacy'
 import type { Locale } from '@/i18n/routing'
 import { content, pick } from '@/lib/content'
 import { localizedAlternates } from '@/lib/seo'
-import { PrivacyView } from '@/views/privacy/privacy'
 
 export async function generateMetadata({
     params,

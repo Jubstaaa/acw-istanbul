@@ -14,9 +14,42 @@ import { FaIcon } from '@/components/ui/fa-icon'
 import { Link, usePathname } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import type { SiteSettings } from '@/lib/cms'
+import {
+    findNav,
+    homeLink,
+    mainNav,
+    moreNav,
+    presentationPdf,
+    services,
+} from '@/lib/site-config'
+import type { NavItem } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
-import { closeLabel, menuLabel, slideLinks } from './site-header.constants'
+interface SlideLink extends NavItem {
+    bold?: boolean
+    external?: boolean
+    modal?: string
+}
+
+const btHizmetleri = services.find(s => s.slug === 'bt-hizmetleri')!
+const allNav = [...mainNav, ...moreNav]
+
+const menuLabel = { en: 'Menu', tr: 'Menü' }
+const closeLabel = { en: 'Close menu', tr: 'Menüyü kapat' }
+
+const slideLinks: SlideLink[] = [
+    homeLink,
+    findNav(allNav, '/hakkimizda'),
+    findNav(allNav, '/neler-yapiyoruz'),
+    findNav(allNav, '/ekip'),
+    findNav(allNav, '/referanslar'),
+    findNav(allNav, '/iletisim'),
+    { ...presentationPdf, bold: true, external: true },
+    findNav(allNav, '/insan-kaynaklari'),
+    { href: `/${btHizmetleri.slug}`, label: btHizmetleri.title },
+    findNav(allNav, '/sikca-sorulan-sorular'),
+    findNav(allNav, '/blog'),
+]
 
 export function SiteHeader({ socials }: { socials: SiteSettings['socials'] }) {
     const locale = useLocale() as Locale

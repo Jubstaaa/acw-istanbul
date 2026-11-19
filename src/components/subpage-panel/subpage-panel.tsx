@@ -1,10 +1,18 @@
+import type { ReactNode } from 'react'
+
 import Image from 'next/image'
 
 import { Reveal } from '@/components/ui/reveal'
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 
-import type { SubpagePanelProps } from './subpage-panel.types'
+interface SubpagePanelProps {
+    after?: ReactNode
+    beforeCard?: ReactNode
+    children: ReactNode
+    heading?: ReactNode
+    headingClassName?: string
+}
 
 export function SubpagePanel({
     after,

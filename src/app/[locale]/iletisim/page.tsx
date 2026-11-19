@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
+import { ContactView } from '@/app/[locale]/iletisim/_components/contact'
 import type { Locale } from '@/i18n/routing'
 import { localizedAlternates } from '@/lib/seo'
-import { ContactView } from '@/views/contact/contact'
 
 export async function generateMetadata({
     params,

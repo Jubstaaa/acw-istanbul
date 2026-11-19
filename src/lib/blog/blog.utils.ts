@@ -1,0 +1,56 @@
+import type { DefaultTypedEditorState } from '@payloadcms/richtext-lexical'
+import { convertLexicalToPlaintext } from '@payloadcms/richtext-lexical/plaintext'
+
+import type { MediaDoc, PostDoc, PostMeta } from './blog.types'
+
+export function plaintext(content: DefaultTypedEditorState): string {
+    try {
+        return convertLexicalToPlaintext({ data: content })
+    } catch {
+        return ''
+    }
+}
+
+export function mediaPath(
+    cover: MediaDoc | string | null | undefined
+): string | null {
+    const url = cover && typeof cover === 'object' ? cover.url : null
+    if (!url) return null
+    // Payload prefixes its own file route with serverURL — strip that so the URL
+    // works whichever hostname served the page. With the S3 adapter on, url is
+    // an absolute Spaces CDN URL instead, and must be left intact.
+    const { pathname, search } = new URL(url, 'http://relative.invalid')
+    return pathname.startsWith('/api/') ? pathname + search : url
+}
+
+export function toMeta(doc: PostDoc): PostMeta {
+    const cats = Array.isArray(doc.categories) ? doc.categories : []
+    return {
+        categories: cats.map(c => (typeof c === 'object' ? c.slug : c)),
+        categoryNames: cats
+            .map(c => (typeof c === 'object' ? c.name : ''))
+            .filter((n): n is string => Boolean(n)),
+        cover: mediaPath(doc.cover),
+        date: doc.publishedAt ?? doc.createdAt,
+        description: doc.description ?? '',
+        excerpt: doc.excerpt ?? '',
+        modified: doc.updatedAt,
+        slug: doc.slug,
+        tags: doc.tags ?? [],
+        title: doc.title,
+    }
+}
+
+export function slugifyTag(name: string): string {
+    return name
+        .toLowerCase()
+        .replaceAll('ı', 'i')
+        .replaceAll('i̇', 'i')
+        .replaceAll('ğ', 'g')
+        .replaceAll('ü', 'u')
+        .replaceAll('ş', 's')
+        .replaceAll('ö', 'o')
+        .replaceAll('ç', 'c')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+}

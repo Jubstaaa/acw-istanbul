@@ -12,7 +12,15 @@ import type { Locale } from '@/i18n/routing'
 import { findNav, moreNav } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
-import type { FaqAccordionProps } from './faq-accordion.types'
+interface FaqItem {
+    a: string
+    q: string
+}
+
+interface FaqAccordionProps {
+    items: FaqItem[]
+    variant?: 'light' | 'panel' | 'standalone'
+}
 
 export function FaqAccordion({ items, variant = 'light' }: FaqAccordionProps) {
     const locale = useLocale() as Locale

@@ -1,4 +1,4 @@
-import type { MetaEventName } from './tracking.types'
+import type { MetaEventName } from '@/lib/tracking.types'
 
 export function trackMetaEvent(eventName: MetaEventName) {
     if (typeof window === 'undefined') return

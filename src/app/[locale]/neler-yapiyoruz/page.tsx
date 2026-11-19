@@ -2,10 +2,10 @@ import type { Metadata } from 'next'
 
 import { setRequestLocale } from 'next-intl/server'
 
+import WhatWeDoView from '@/app/[locale]/neler-yapiyoruz/_components/what-we-do'
 import type { Locale } from '@/i18n/routing'
 import { getReferences } from '@/lib/cms'
 import { localizedAlternates } from '@/lib/seo'
-import WhatWeDoView from '@/views/what-we-do/what-we-do'
 
 export async function generateMetadata({
     params,

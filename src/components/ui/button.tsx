@@ -37,5 +37,3 @@ export function Button({ className, size, variant, ...props }: ButtonProps) {
         />
     )
 }
-
-export { buttonVariants }

@@ -1,6 +1,10 @@
 import type { MetadataRoute } from 'next'
 
-import { getAllPosts, getCategoriesWithCounts, getPostSlugs } from '@/lib/blog'
+import {
+    getAllPosts,
+    getCategoriesWithCounts,
+    getPostSlugs,
+} from '@/lib/blog/blog'
 import { getLandings } from '@/lib/cms'
 import { localizedPath } from '@/lib/seo'
 import { siteConfig } from '@/lib/site-config'

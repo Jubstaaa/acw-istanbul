@@ -1,8 +1,8 @@
 import { setRequestLocale } from 'next-intl/server'
 
-import { WelcomePopup } from '@/components/welcome-popup/welcome-popup'
+import { HomeView } from '@/app/[locale]/_components/home/home'
+import { WelcomePopup } from '@/app/[locale]/_components/home/welcome-popup'
 import type { Locale } from '@/i18n/routing'
-import { HomeView } from '@/views/home/home'
 
 export default async function HomePage({
     params,
