@@ -1,8 +1,7 @@
 import { cache } from 'react'
 
-import { getPayload } from 'payload'
-
 import config from '@payload-config'
+import { getPayload } from 'payload'
 
 import type { Locale } from '@/i18n/routing'
 
