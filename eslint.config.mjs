@@ -19,6 +19,7 @@ const eslintConfig = defineConfig([
         'scripts/**',
         'src/app/(payload)/**',
         'src/payload-types.ts',
+        'src/migrations/**',
     ]),
     {
         files: ['src/**/*.{ts,tsx,js,jsx}'],

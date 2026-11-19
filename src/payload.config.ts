@@ -20,6 +20,7 @@ import { Team } from './collections/team'
 import { Users } from './collections/users'
 import { SiteSettings } from './globals/site-settings'
 import { emailRelayAdapter } from './lib/email-relay'
+import { migrations } from './migrations'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -77,6 +78,11 @@ export default buildConfig({
         client: {
             url: process.env.DATABASE_URI || 'file:./payload-data/acw.db',
         },
+        // Production never pushes schema, so pending migrations run when Payload
+        // initialises there: at server start (src/instrumentation.ts), before
+        // any request. The image build has already applied them to its copy of
+        // the live database (Dockerfile).
+        prodMigrations: migrations,
     }),
     editor: lexicalEditor(),
     email: process.env.EMAIL_RELAY_URL
