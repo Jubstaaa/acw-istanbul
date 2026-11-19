@@ -61,6 +61,10 @@ jobs:
             - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
               with:
                   context: .
+                  # The DB goes in as a named context bind-mounted by one RUN, so it
+                  # is excluded from the main context (.dockerignore), from every
+                  # layer and from the cache exported below.
+                  build-contexts: payload-data=./payload-data
                   push: true
                   tags: ${{ steps.meta.outputs.tags }}
                   labels: ${{ steps.meta.outputs.labels }}

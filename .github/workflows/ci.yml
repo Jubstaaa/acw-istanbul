@@ -26,6 +26,7 @@ jobs:
             - run: bun run format:check
             - run: bun run lint
             - run: bun run type-check
+            - run: bun run test
             # Fails on any high or critical advisory except the reviewed ignores in
             # package.json (see README: Dependency audit).
             - run: bun run audit

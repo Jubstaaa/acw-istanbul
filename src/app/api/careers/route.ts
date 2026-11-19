@@ -14,8 +14,16 @@ import {
     safeFileName,
 } from '@/lib/career-schema'
 import { getSiteSettings } from '@/lib/cms'
-import { clientIp, rateLimit, tooMany } from '@/lib/rate-limit'
-import { verifyTurnstile } from '@/lib/turnstile'
+import { clientIp } from '@/lib/security/client-ip'
+import { consume, createLimiter, tooMany } from '@/lib/security/rate-limit'
+import { readBody } from '@/lib/security/read-json'
+import { sameOrigin } from '@/lib/security/same-origin'
+import { verifyTurnstile } from '@/lib/security/turnstile'
+
+// Two attachments at MAX_FILE_BYTES plus the text fields and multipart framing.
+const MAX_BODY_BYTES = 2 * MAX_FILE_BYTES + 1024 * 1024
+
+const perIp = createLimiter({ duration: 300, points: 3 })
 
 interface Attachment {
     content: string
@@ -58,12 +66,26 @@ async function readAttachment(
 }
 
 export async function POST(request: Request) {
-    const limit = rateLimit(request, 'careers', 3, 300)
+    if (!sameOrigin(request)) {
+        return NextResponse.json(
+            { error: 'forbidden', ok: false },
+            { status: 403 }
+        )
+    }
+
+    const limit = await consume(perIp, clientIp(request) ?? 'unknown')
     if (!limit.ok) return tooMany(limit.retryAfter)
+
+    const read = await readBody(request, MAX_BODY_BYTES)
+    if (!read.ok) return read.response
 
     let form: FormData
     try {
-        form = await request.formData()
+        form = await new Response(read.bytes, {
+            headers: {
+                'content-type': request.headers.get('content-type') ?? '',
+            },
+        }).formData()
     } catch {
         return NextResponse.json(
             { error: 'invalid_form', ok: false },

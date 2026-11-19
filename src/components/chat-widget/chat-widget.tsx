@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 
 import { useChat } from '@ai-sdk/react'
+import { DefaultChatTransport } from 'ai'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Send, X } from 'lucide-react'
 import { useLocale } from 'next-intl'
@@ -87,8 +88,27 @@ export function ChatWidget({
             })
             .catch(() => {})
     }
+    // The session cookie lives two hours; once it lapses the server answers 403,
+    // and remounting Turnstile fetches a fresh token instead of leaving the
+    // widget stuck on an error until the page is reloaded.
+    const [challenge, setChallenge] = useState(0)
+    const [transport] = useState(
+        () =>
+            new DefaultChatTransport<ChatUIMessage>({
+                fetch: async (input, init) => {
+                    const res = await fetch(input, init)
+                    if (res.status === 403) {
+                        setVerified(false)
+                        setChallenge(n => n + 1)
+                    }
+                    return res
+                },
+            })
+    )
     const [input, setInput] = useState('')
-    const { error, messages, sendMessage, status } = useChat<ChatUIMessage>()
+    const { error, messages, sendMessage, status } = useChat<ChatUIMessage>({
+        transport,
+    })
     const scrollRef = useRef<HTMLDivElement>(null)
 
     const busy = status === 'submitted' || status === 'streaming'
@@ -204,7 +224,10 @@ export function ChatWidget({
                                 {t.welcome[locale]}
                             </Bubble>
 
-                            <Turnstile onVerify={startSession} />
+                            <Turnstile
+                                key={challenge}
+                                onVerify={startSession}
+                            />
 
                             {messages.map(m => {
                                 const text = m.parts
