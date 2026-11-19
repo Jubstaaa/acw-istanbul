@@ -1,8 +1,7 @@
 import { unstable_cache } from 'next/cache'
 
-import { getPayload } from 'payload'
-
 import config from '@payload-config'
+import { getPayload } from 'payload'
 
 import { POSTS_TAG } from './blog-cache'
 import { POSTS_PER_PAGE } from './blog.constants'

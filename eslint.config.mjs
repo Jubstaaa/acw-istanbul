@@ -1,7 +1,7 @@
 import { defineConfig, globalIgnores } from 'eslint/config'
 import nextVitals from 'eslint-config-next/core-web-vitals'
 import nextTs from 'eslint-config-next/typescript'
-import importPlugin from 'eslint-plugin-import'
+import importX from 'eslint-plugin-import-x'
 import perfectionistPlugin from 'eslint-plugin-perfectionist'
 import prettierConfig from 'eslint-config-prettier'
 import prettierPlugin from 'eslint-plugin-prettier'
@@ -23,10 +23,10 @@ const eslintConfig = defineConfig([
     {
         files: ['src/**/*.{ts,tsx,js,jsx}'],
         plugins: {
-            import: importPlugin,
-            perfectionist: perfectionistPlugin,
-            prettier: prettierPlugin,
-            react: reactPlugin,
+            'import-x': importX,
+            'perfectionist': perfectionistPlugin,
+            'prettier': prettierPlugin,
+            'react': reactPlugin,
         },
         rules: {
             'prettier/prettier': 'error',
@@ -36,7 +36,7 @@ const eslintConfig = defineConfig([
             '@typescript-eslint/consistent-type-imports': 'error',
             '@typescript-eslint/no-empty-object-type': 'off',
             '@typescript-eslint/no-unused-expressions': 'off',
-            'import/order': [
+            'import-x/order': [
                 'error',
                 {
                     'groups': [

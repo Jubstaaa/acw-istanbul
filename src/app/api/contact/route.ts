@@ -1,9 +1,8 @@
 import { NextResponse } from 'next/server'
 
+import config from '@payload-config'
 import { render } from '@react-email/render'
 import { getPayload } from 'payload'
-
-import config from '@payload-config'
 
 import { ContactEmail } from '@/emails/contact-email'
 import { getSiteSettings } from '@/lib/cms'
