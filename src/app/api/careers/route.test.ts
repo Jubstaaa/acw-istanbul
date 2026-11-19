@@ -30,3 +30,26 @@ describe('POST /api/careers', () => {
         expect(res.status).toBe(413)
     })
 })
+
+describe('POST /api/careers body cap', () => {
+    test('stops reading a chunked upload without Content-Length at the cap', async () => {
+        const stream = new ReadableStream<Uint8Array>({
+            pull(controller) {
+                controller.enqueue(new Uint8Array(1024 * 1024))
+            },
+        })
+        const res = await POST(
+            new Request(`${SITE}/api/careers`, {
+                body: stream,
+                duplex: 'half',
+                headers: {
+                    'content-type': 'multipart/form-data; boundary=x',
+                    'origin': SITE,
+                    'x-real-ip': '198.51.100.4',
+                },
+                method: 'POST',
+            } as RequestInit)
+        )
+        expect(res.status).toBe(413)
+    })
+})

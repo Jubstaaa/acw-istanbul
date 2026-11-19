@@ -3,14 +3,21 @@ import { z } from 'zod'
 
 import { routing } from '@/i18n/routing'
 
-const MAX_MESSAGES = 24
+// The widget resends the whole history with every question, so old turns are
+// trimmed rather than rejected: rejecting would break the conversation for
+// good once it grew past a cap. Only the new question is held to its limit.
+const MODEL_HISTORY = 24
 const MAX_QUESTION_CHARS = 2000
-// Replies are capped at 1,500 output tokens; this leaves headroom without
-// letting a client pad the history it sends back.
+// Replies are capped at 1,500 output tokens; this keeps them whole.
 const MAX_ANSWER_CHARS = 8000
+// Outer bounds on what is parsed at all; the route's body cap is tighter still.
+const MAX_RAW_MESSAGES = 200
+const MAX_RAW_TEXT = 20_000
 
-const textPart = (max: number) =>
-    z.object({ text: z.string().max(max), type: z.literal('text') })
+const textPart = z.object({
+    text: z.string().max(MAX_RAW_TEXT),
+    type: z.literal('text'),
+})
 
 // The suggestion chips the server streams back come along with the history;
 // they are accepted here and dropped before the model sees anything.
@@ -21,55 +28,61 @@ const suggestionsPart = z.object({
 
 const userMessage = z.object({
     id: z.string().max(100),
-    parts: z.array(textPart(MAX_QUESTION_CHARS)).min(1).max(4),
+    parts: z.array(textPart).min(1).max(4),
     role: z.literal('user'),
 })
 
 const assistantMessage = z.object({
     id: z.string().max(100),
-    parts: z
-        .array(z.union([textPart(MAX_ANSWER_CHARS), suggestionsPart]))
-        .max(4),
+    parts: z.array(z.union([textPart, suggestionsPart])).max(4),
     role: z.literal('assistant'),
 })
 
-const chatRequestSchema = z.object({
-    locale: z.enum(routing.locales).default(routing.defaultLocale),
-    messages: z
-        .array(z.discriminatedUnion('role', [userMessage, assistantMessage]))
-        .min(1)
-        .max(MAX_MESSAGES),
+type ParsedMessage = z.infer<typeof userMessage | typeof assistantMessage>
+
+const textOf = (message: ParsedMessage) =>
+    message.parts.flatMap(p => (p.type === 'text' ? [p.text] : [])).join(' ')
+
+const toModelMessage = (message: ParsedMessage): UIMessage => ({
+    id: message.id,
+    parts: [
+        {
+            text: textOf(message).slice(
+                0,
+                message.role === 'user' ? MAX_QUESTION_CHARS : MAX_ANSWER_CHARS
+            ),
+            type: 'text',
+        },
+    ],
+    role: message.role,
 })
 
-const toModelInput = chatRequestSchema
+const chatRequestSchema = z
+    .object({
+        locale: z.enum(routing.locales).default(routing.defaultLocale),
+        messages: z
+            .array(
+                z.discriminatedUnion('role', [userMessage, assistantMessage])
+            )
+            .min(1)
+            .max(MAX_RAW_MESSAGES),
+    })
     .transform(({ locale, messages }) => {
         const last = messages.at(-1)
         return {
             locale,
-            messages: messages.map((m): UIMessage => ({
-                id: m.id,
-                parts: m.parts.flatMap(p =>
-                    p.type === 'text'
-                        ? [{ text: p.text, type: 'text' as const }]
-                        : []
-                ),
-                role: m.role,
-            })),
-            question:
-                last?.role === 'user'
-                    ? last.parts
-                          .map(p => p.text)
-                          .join(' ')
-                          .trim()
-                    : '',
+            messages: messages.slice(-MODEL_HISTORY).map(toModelMessage),
+            question: last?.role === 'user' ? textOf(last).trim() : '',
         }
     })
-    .refine(data => data.question.length > 0, {
-        message: 'The conversation must end with a non-empty user message',
-    })
+    .refine(
+        ({ question }) =>
+            question.length > 0 && question.length <= MAX_QUESTION_CHARS,
+        { message: 'The conversation must end with a user question' }
+    )
 
-export type ChatRequest = z.output<typeof toModelInput>
+export type ChatRequest = z.output<typeof chatRequestSchema>
 
 export function parseChatRequest(body: unknown) {
-    return toModelInput.safeParse(body)
+    return chatRequestSchema.safeParse(body)
 }

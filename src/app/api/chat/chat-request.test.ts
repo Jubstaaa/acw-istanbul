@@ -70,20 +70,45 @@ describe('parseChatRequest', () => {
         }
     })
 
-    test('caps the number of messages', () => {
-        const messages = Array.from({ length: 25 }, (_, i) =>
-            i % 2 ? assistant('a', `a${i}`) : user('q', `u${i}`)
+    test('keeps only the most recent messages of a long conversation', () => {
+        const messages = Array.from({ length: 31 }, (_, i) =>
+            i % 2 ? assistant('a', `a${i}`) : user(`q${i}`, `u${i}`)
         )
-        expect(parseChatRequest({ messages }).success).toBe(false)
+        const result = parseChatRequest({ messages })
+
+        expect(result.success).toBe(true)
+        if (!result.success) return
+        expect(result.data.messages).toHaveLength(24)
+        expect(result.data.question).toBe('q30')
     })
 
-    test('caps the length of every user message, not only the last', () => {
-        const long = 'x'.repeat(2001)
+    test('truncates long earlier turns instead of failing the conversation', () => {
+        const result = parseChatRequest({
+            messages: [
+                user('x'.repeat(5000)),
+                assistant('y'.repeat(20_000)),
+                user('short', 'u2'),
+            ],
+        })
+
+        expect(result.success).toBe(true)
+        if (!result.success) return
+        const [first, second] = result.data.messages
+        expect(JSON.stringify(first).length).toBeLessThan(2200)
+        expect(JSON.stringify(second).length).toBeLessThan(8200)
+    })
+
+    test('rejects a new question over the length cap', () => {
         expect(
-            parseChatRequest({
-                messages: [user(long), assistant('ok'), user('short', 'u2')],
-            }).success
+            parseChatRequest({ messages: [user('x'.repeat(2001))] }).success
         ).toBe(false)
+    })
+
+    test('refuses an absurdly long history outright', () => {
+        const messages = Array.from({ length: 201 }, (_, i) =>
+            user('q', `u${i}`)
+        )
+        expect(parseChatRequest({ messages }).success).toBe(false)
     })
 
     test('requires the conversation to end with a user message', () => {

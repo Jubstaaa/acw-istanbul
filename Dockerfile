@@ -49,7 +49,9 @@ ENV NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAAD7iv0YVe7UOXg0b
 # is discarded with the mount.
 RUN --mount=type=secret,id=payload_secret \
     --mount=type=bind,from=payload-data,target=/app/payload-data,rw \
-    PAYLOAD_SECRET="$(cat /run/secrets/payload_secret)" bun run build
+    test -s /app/payload-data/acw.db \
+        || { echo 'payload-data build context with acw.db is required' >&2; exit 1; } \
+    && PAYLOAD_SECRET="$(cat /run/secrets/payload_secret)" bun run build
 
 # ─── runner ──────────────────────────────────────────────────────────────
 # Node (alpine/musl) running Next's standalone server — same base as webgooh, so

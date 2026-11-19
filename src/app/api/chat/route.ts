@@ -19,7 +19,8 @@ import { parseChatRequest } from './chat-request'
 
 export const maxDuration = 30
 
-const MAX_BODY_BYTES = 64 * 1024
+// Room for a full 24-turn history of capped answers.
+const MAX_BODY_BYTES = 256 * 1024
 const DAY = 24 * 60 * 60
 
 const perIpBurst = createLimiter({ duration: 60, points: 12 })

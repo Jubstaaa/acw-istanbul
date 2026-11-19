@@ -16,6 +16,7 @@ import {
 import { getSiteSettings } from '@/lib/cms'
 import { clientIp } from '@/lib/security/client-ip'
 import { consume, createLimiter, tooMany } from '@/lib/security/rate-limit'
+import { readBody } from '@/lib/security/read-json'
 import { sameOrigin } from '@/lib/security/same-origin'
 import { verifyTurnstile } from '@/lib/security/turnstile'
 
@@ -75,17 +76,16 @@ export async function POST(request: Request) {
     const limit = await consume(perIp, clientIp(request) ?? 'unknown')
     if (!limit.ok) return tooMany(limit.retryAfter)
 
-    // formData() buffers the whole body, so the size is refused up front.
-    if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY_BYTES) {
-        return NextResponse.json(
-            { error: 'file_too_large', ok: false },
-            { status: 413 }
-        )
-    }
+    const read = await readBody(request, MAX_BODY_BYTES)
+    if (!read.ok) return read.response
 
     let form: FormData
     try {
-        form = await request.formData()
+        form = await new Response(read.bytes, {
+            headers: {
+                'content-type': request.headers.get('content-type') ?? '',
+            },
+        }).formData()
     } catch {
         return NextResponse.json(
             { error: 'invalid_form', ok: false },

@@ -84,6 +84,7 @@ export async function POST(request: NextRequest) {
     })
 
     if (!sent) {
+        await seenEventIds.delete(event.eventId)
         return NextResponse.json(
             { error: 'meta_capi_failed', ok: false },
             { status: 502 }

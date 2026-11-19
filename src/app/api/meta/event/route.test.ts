@@ -86,8 +86,13 @@ describe('POST /api/meta/event', () => {
         expect(sendMetaEvent).not.toHaveBeenCalled()
     })
 
+    test('accepts the PageView the inline pixel bootstrap sends', async () => {
+        const res = await POST(post({ ...validEvent(), eventName: 'PageView' }))
+        expect(res.status).toBe(200)
+    })
+
     test('rejects event names outside the allow-list', async () => {
-        for (const eventName of ['Purchase', 'PageView', '']) {
+        for (const eventName of ['Purchase', 'pageview', '']) {
             const res = await POST(post({ ...validEvent(), eventName }))
             expect(res.status).toBe(400)
         }
@@ -132,6 +137,15 @@ describe('POST /api/meta/event', () => {
         expect((await POST(post(event))).status).toBe(200)
         expect((await POST(post(event))).status).toBe(200)
         expect(sendMetaEvent).toHaveBeenCalledTimes(1)
+    })
+
+    test('lets a failed send be retried with the same eventId', async () => {
+        const event = validEvent()
+        sendMetaEvent.mockImplementationOnce(async () => false)
+
+        expect((await POST(post(event))).status).toBe(502)
+        expect((await POST(post(event))).status).toBe(200)
+        expect(sendMetaEvent).toHaveBeenCalledTimes(2)
     })
 
     test('rate-limits a single IP', async () => {
