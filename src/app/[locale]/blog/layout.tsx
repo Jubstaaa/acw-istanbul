@@ -27,7 +27,7 @@ export default async function BlogLayout({
             </ul>
             <div className="relative z-10 flex min-h-dvh flex-col">
                 <BlogTopbar />
-                <main className="flex-1">{children}</main>
+                <div className="flex-1">{children}</div>
                 <BlogFooter />
             </div>
         </div>

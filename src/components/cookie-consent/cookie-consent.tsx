@@ -29,9 +29,11 @@ export function CookieConsent() {
     }
 
     return (
-        <div className="fixed inset-x-0 bottom-0 z-[1000] bg-white px-4 py-4 text-sm text-black shadow-[0_-2px_10px_rgba(0,0,0,0.15)] sm:px-8">
-            <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 sm:flex-row">
-                <p className="flex-1 leading-relaxed">
+        <div className="fixed inset-x-0 bottom-0 z-[1000] bg-white px-4 py-3 text-xs text-black shadow-[0_-2px_10px_rgba(0,0,0,0.15)] sm:px-8">
+            <div className="mx-auto flex max-w-6xl items-center gap-3 sm:gap-4">
+                {/* Kept compact on purpose: it mounts after hydration, and as the
+                    largest text block it used to become the LCP element. */}
+                <p className="flex-1 leading-snug">
                     {copy.message[locale]}{' '}
                     <Link
                         className="underline hover:no-underline"

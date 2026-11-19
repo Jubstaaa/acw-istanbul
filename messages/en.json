@@ -23,7 +23,8 @@
         "address": "Address",
         "home": "Home",
         "playMusic": "Play music",
-        "pauseMusic": "Pause music"
+        "pauseMusic": "Pause music",
+        "skipToContent": "Skip to content"
     },
     "home": {
         "philosophyKicker": "Our Philosophy",
@@ -95,7 +96,8 @@
         "bannerBrand": "ACW İstanbul",
         "bannerAction": "is at your service",
         "bannerBody": "Visit our homepage to request a quote.",
-        "homepage": "Homepage"
+        "homepage": "Homepage",
+        "slideOf": "Post {n} of {total}"
     },
     "careers": {
         "title": "Careers",
@@ -168,29 +170,24 @@
         "text": "The page you’re looking for may have been moved or removed.",
         "home": "Back to Home"
     },
-
     "GraphicDesign": {
         "hero": {
             "slide1Title": "Graphic Design",
             "slide1Sub1": "Making your brand more memorable,",
             "slide1Sub2": "stronger and more impactful.",
             "description1": "As ACW Istanbul, we visualize your brand story in the most accurate way with our creative perspective and professional design approach.\n\nFrom logo design to corporate identity, social media designs to print materials, we are by your side for all your graphic design needs.",
-
             "slide2Title": "Corporate Identity",
             "slide2Sub1": "Crown your brand's image with professional",
             "slide2Sub2": "and original lines.",
             "description2": "Corporate identity is the face of your brand in the market. We meticulously craft every detail, from business cards to letterheads, title designs to brand guidelines.",
-
             "slide3Title": "Digital Media",
             "slide3Sub1": "We build visual languages that make a difference",
             "slide3Sub2": "in digital worlds and social media.",
             "description3": "We produce dynamic post, story, and advertising designs that will catch the attention of your target audience and increase engagement across digital channels.",
-
             "slide4Title": "Print Materials",
             "slide4Sub1": "Leave a physical mark with catalogs,",
             "slide4Sub2": "brochures and posters.",
             "description4": "We enable you to showcase your products and services in the most striking way with our tangible, high-quality print design solutions.",
-
             "btnQuote": "Get a Quote",
             "btnPortfolio": "Our References"
         },
@@ -242,7 +239,6 @@
             "item6Title": "Packaging & Label",
             "item6Desc": "We create aesthetic packaging and label designs that make your product attract attention on the shelf."
         },
-
         "process": {
             "title": "Our Design Process",
             "step1Title": "Discovery",
@@ -297,14 +293,12 @@
             "btnQuote": "Get a Quote",
             "btnPortfolio": "Our References"
         },
-
         "importanceSection": {
             "mainTitle": "The Importance of Social Media",
             "mainDesc": "Social media is one of the most powerful communication and growth channels for brands. When managed correctly, it increases brand awareness, builds trust, creates a loyal community, and directly contributes to your sales.",
             "subTitle": "Why is Social Media Important?",
             "subDesc": "Proper social media management ensures brands reach the right audience, build brand loyalty, maintain regular communication, and establish a strong presence in the digital world.",
             "quote": "Good social media management is not just about posting; it's about delivering the right message to the right audience at the right time.",
-
             "card1Title": "Brand Awareness & Trust",
             "card1Desc": "We increase your brand awareness with regular and professional content and build trust in your target audience.",
             "card2Title": "Reaching Target Audience",
@@ -368,7 +362,6 @@
             "btnAll": "Explore All Our Works"
         }
     },
-
     "WebDevelopment": {
         "hero": {
             "slide1Title": "Website and Software",
@@ -662,7 +655,6 @@
             "btnAll": "VIEW ALL OUR WORKS"
         }
     },
-
     "Common": {
         "ctaSection": {
             "why": "Why",

@@ -430,7 +430,7 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
         },
     ]
     return (
-        <main className="w-full bg-[#0d0d0d] font-sans text-white">
+        <div className="w-full bg-[#0d0d0d] font-sans text-white">
             {/* 1. SECTION: HERO SLIDER */}
             <section className="relative flex min-h-[92vh] items-center overflow-hidden px-6 pt-32 pb-20 md:px-16">
                 <div className="absolute inset-0 z-0">
@@ -1719,6 +1719,6 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                     </div>
                 </div>
             </section>
-        </main>
+        </div>
     )
 }

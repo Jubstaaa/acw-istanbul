@@ -5,7 +5,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
-import { setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { Analytics } from '@/components/analytics/analytics'
 import { CareerModal } from '@/components/career-modal/career-modal'
@@ -91,6 +91,7 @@ export default async function LocaleLayout({
     const { locale } = await params
     if (!hasLocale(routing.locales, locale)) notFound()
     setRequestLocale(locale as Locale)
+    const t = await getTranslations('common')
 
     const settings = await getSiteSettings()
     const waNumber = settings.contact.whatsapp.replace(/[^0-9]/g, '')
@@ -105,10 +106,17 @@ export default async function LocaleLayout({
                 className="bg-paper text-ink-900 flex min-h-dvh flex-col">
                 <JsonLd data={siteGraph(locale as Locale, settings)} />
                 <NextIntlClientProvider>
+                    <a
+                        className="focus:bg-brand focus:text-ink-900 sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[2000] focus:rounded-lg focus:px-4 focus:py-2 focus:font-semibold"
+                        href="#main">
+                        {t('skipToContent')}
+                    </a>
                     <RouteVisible hidePrefixes={['/blog']}>
                         <SiteHeader socials={settings.socials} />
                     </RouteVisible>
-                    <main className="flex-1">{children}</main>
+                    <main className="flex-1" id="main" tabIndex={-1}>
+                        {children}
+                    </main>
                     <RouteVisible hidePrefixes={['/blog']}>
                         <SiteFooter settings={settings} />
                     </RouteVisible>

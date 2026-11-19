@@ -111,7 +111,7 @@ export default function WebYazilimPage() {
     const currentSlide = heroSlides[activeTab]
 
     return (
-        <main className="w-full bg-white font-sans text-gray-900">
+        <div className="w-full bg-white font-sans text-gray-900">
             {/* 1. SECTION: HERO */}
             <section className="relative flex min-h-screen items-center overflow-hidden px-6 pt-32 pb-20 md:px-16">
                 <div className="absolute inset-0 z-0">
@@ -1144,6 +1144,6 @@ export default function WebYazilimPage() {
                     </div>
                 </div>
             </section>
-        </main>
+        </div>
     )
 }
