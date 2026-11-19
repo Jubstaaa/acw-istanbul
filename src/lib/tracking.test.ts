@@ -1,11 +1,13 @@
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
 
 let marketing = false
-// Bun shares module mocks across test files, so this exposes every export the
-// app's consent modules import.
+// Bun shares module mocks across test files, so every mock of this module
+// exposes the same exports.
 mock.module('vanilla-cookieconsent', () => ({
     acceptedCategory: (name: string) => name === 'marketing' && marketing,
     eraseCookies: () => {},
+    getUserPreferences: () => ({ acceptedCategories: [] }),
+    validConsent: () => false,
 }))
 
 const { trackMetaEvent } = await import('./tracking')

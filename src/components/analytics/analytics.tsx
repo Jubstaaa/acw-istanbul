@@ -27,9 +27,11 @@ export function Analytics() {
         <>
             {tags.size > 0 && (
                 // Rendered before the tags so the update is queued ahead of
-                // their config calls; the id changes with the choice so
-                // next/script runs it again instead of deduplicating it.
-                <Script id={`google-consent-${accepted.join('-')}`}>
+                // their config calls. A mounted <Script> never runs again, so
+                // the key remounts it when the visitor adds a category.
+                <Script
+                    key={accepted.join('-')}
+                    id={`google-consent-${accepted.join('-')}`}>
                     {`gtag('consent','update',${consentUpdate});`}
                 </Script>
             )}
