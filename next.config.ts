@@ -11,7 +11,8 @@ const CDN_BASE = 'https://acw.fra1.cdn.digitaloceanspaces.com'
 // Defense-in-depth against XSS: unknown script hosts, framing and form hijacking
 // are blocked. 'unsafe-inline'/'unsafe-eval' stay because GTM and the analytics
 // tags inject inline scripts; the allow-list is still what limits the blast
-// radius. Keep in sync with src/components/analytics/analytics.tsx.
+// radius. The vendor hosts are only contacted after cookie consent. Keep in
+// sync with src/components/analytics/analytics.tsx.
 const csp = [
     "default-src 'self'",
     "base-uri 'self'",
@@ -24,12 +25,14 @@ const csp = [
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data:",
-    // The Meta Pixel forwards events to its Conversions API Gateway host;
-    // without it every page logs a CSP violation.
+    // The Meta Pixel forwards events to its Conversions API Gateway: the
+    // conversionsapigateway.com endpoint and this pixel's Cloud Run instance
+    // (exact host only — *.run.app would admit any Cloud Run app). Both are
+    // reached only after marketing consent.
     // Google Ads posts conversions and remarketing hits to google.com/ccm and
     // /rmkt plus ad.doubleclick.net — without these the Ads tag loads but
     // reports nothing.
-    "connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://ad.doubleclick.net https://googleads.g.doubleclick.net https://www.google.com https://www.googleadservices.com https://www.googletagmanager.com https://*.clarity.ms https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.com https://connect.facebook.net https://www.facebook.com https://*.conversionsapigateway.com",
+    "connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://ad.doubleclick.net https://googleads.g.doubleclick.net https://www.google.com https://www.googleadservices.com https://www.googletagmanager.com https://*.clarity.ms https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.com https://connect.facebook.net https://www.facebook.com https://*.conversionsapigateway.com https://mpc2-prod-28-is5qnl632q-ue.a.run.app",
     "frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com https://mc.yandex.com",
     // The hero video and the ambience track come from the Spaces CDN, not the
     // app origin — without this host they are blocked outright.

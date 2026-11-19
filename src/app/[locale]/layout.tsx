@@ -8,6 +8,7 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { Analytics } from '@/components/analytics/analytics'
+import { GoogleConsentDefault } from '@/components/analytics/google-consent-default'
 import { CareerModal } from '@/components/career-modal/career-modal'
 import { ChatWidget } from '@/components/chat-widget/chat-widget'
 import { CookieConsent } from '@/components/cookie-consent/cookie-consent'
@@ -104,6 +105,7 @@ export default async function LocaleLayout({
             <body
                 suppressHydrationWarning
                 className="bg-paper text-ink-900 flex min-h-dvh flex-col">
+                <GoogleConsentDefault />
                 <JsonLd data={siteGraph(locale as Locale, settings)} />
                 <NextIntlClientProvider>
                     <a

@@ -1,0 +1,22 @@
+/* Brand the library's theme through its own custom properties. */
+#cc-main {
+    --cc-font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    --cc-modal-border-radius: 0.75rem;
+    --cc-btn-border-radius: 0.375rem;
+    --cc-primary-color: var(--color-ink-900);
+    --cc-secondary-color: var(--color-ink-600);
+    --cc-link-color: var(--color-ink-900);
+    --cc-btn-primary-bg: var(--color-brand);
+    --cc-btn-primary-color: var(--color-ink-900);
+    --cc-btn-primary-border-color: var(--color-brand);
+    --cc-btn-primary-hover-bg: var(--color-ink-900);
+    --cc-btn-primary-hover-color: #fff;
+    --cc-btn-primary-hover-border-color: var(--color-ink-900);
+    --cc-btn-secondary-bg: var(--color-ink-100);
+    --cc-btn-secondary-color: var(--color-ink-900);
+    --cc-btn-secondary-hover-bg: var(--color-ink-200);
+    --cc-btn-secondary-hover-color: var(--color-ink-900);
+    --cc-toggle-on-bg: var(--color-ink-900);
+    --cc-toggle-off-bg: var(--color-ink-400);
+    --cc-footer-color: var(--color-ink-600);
+}
