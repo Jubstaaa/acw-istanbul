@@ -9,6 +9,6 @@
         "SMTP_STARTTLS": "false",
         "SMTP_USER": "noreply@acwistanbul.com",
         "FROM_EMAIL": "noreply@acwistanbul.com",
-        "FROM_NAME": "ACW İstanbul"
-    }
+        "FROM_NAME": "ACW İstanbul",
+    },
 }
