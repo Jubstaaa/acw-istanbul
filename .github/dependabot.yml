@@ -40,3 +40,11 @@ updates:
       # usually caught and pulled within days.
       cooldown:
           default-days: 7
+    # Keeps the digest-pinned base images in the Dockerfile current. These
+    # never auto-merge (see dependabot-auto-merge.yml).
+    - package-ecosystem: docker
+      directory: /
+      schedule:
+          interval: weekly
+      cooldown:
+          default-days: 7

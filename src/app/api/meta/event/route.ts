@@ -1,121 +1,94 @@
-import { cookies } from 'next/headers'
-import { NextResponse } from 'next/server'
+import { type NextRequest, NextResponse } from 'next/server'
+
+import { z } from 'zod'
 
 import { sendMetaEvent } from '@/lib/meta-conversions-api'
+import { clientIp } from '@/lib/security/client-ip'
+import { consume, createLimiter, tooMany } from '@/lib/security/rate-limit'
+import { readJson } from '@/lib/security/read-json'
+import { sameOrigin } from '@/lib/security/same-origin'
+import { META_EVENTS } from '@/lib/tracking.types'
 
-const ALLOWED_EVENTS = new Set(['PageView', 'Contact', 'Lead'])
-
+const SITE_ROOT = 'https://www.acwistanbul.com/'
 const ALLOWED_HOSTNAMES = new Set(['acwistanbul.com', 'www.acwistanbul.com'])
+const MAX_BODY_BYTES = 2048
 
-function getClientIp(request: Request) {
-    const forwarded = request.headers.get('x-forwarded-for')
+const perIp = createLimiter({ duration: 60, points: 20 })
+// Meta dedupes on event_id too, but only after the Graph call has been spent.
+const seenEventIds = createLimiter({ duration: 60 * 60, points: 1 })
 
-    if (forwarded) {
-        return forwarded.split(',')[0].trim()
-    }
+const eventSchema = z.object({
+    eventId: z
+        .string()
+        .min(8)
+        .max(200)
+        .regex(/^[a-zA-Z0-9._:-]+$/),
+    eventName: z.enum(META_EVENTS),
+    eventSourceUrl: z.string().max(2048).optional(),
+})
 
-    return request.headers.get('x-real-ip') ?? undefined
-}
-
-function isValidEventId(value: unknown): value is string {
-    return (
-        typeof value === 'string' &&
-        value.length >= 8 &&
-        value.length <= 200 &&
-        /^[a-zA-Z0-9._:-]+$/.test(value)
-    )
-}
-
-function getSafeEventUrl(value: unknown, request: Request) {
-    const fallback =
-        request.headers.get('referer') ?? 'https://www.acwistanbul.com/'
-
-    if (typeof value !== 'string') {
-        return fallback
-    }
-
+function safeEventUrl(value: string | undefined): string {
+    if (!value) return SITE_ROOT
     try {
         const url = new URL(value)
-
-        if (url.protocol !== 'https:') {
-            return fallback
-        }
-
-        if (!ALLOWED_HOSTNAMES.has(url.hostname)) {
-            return fallback
-        }
-
-        return url.toString()
+        return url.protocol === 'https:' && ALLOWED_HOSTNAMES.has(url.hostname)
+            ? url.toString()
+            : SITE_ROOT
     } catch {
-        return fallback
+        return SITE_ROOT
     }
 }
 
-export async function POST(request: Request) {
-    let body: unknown
-
-    try {
-        body = await request.json()
-    } catch {
+export async function POST(request: NextRequest) {
+    if (!sameOrigin(request)) {
         return NextResponse.json(
-            {
-                error: 'invalid_json',
-                ok: false,
-            },
-            { status: 400 }
+            { error: 'forbidden', ok: false },
+            { status: 403 }
         )
     }
 
-    const data = body as {
-        eventId?: unknown
-        eventName?: unknown
-        eventSourceUrl?: unknown
-    }
+    const ip = clientIp(request)
+    const limit = await consume(perIp, ip ?? 'unknown')
+    if (!limit.ok) return tooMany(limit.retryAfter)
 
-    if (
-        typeof data.eventName !== 'string' ||
-        !ALLOWED_EVENTS.has(data.eventName) ||
-        !isValidEventId(data.eventId)
-    ) {
+    const read = await readJson(request, MAX_BODY_BYTES)
+    if (!read.ok) return read.response
+
+    const parsed = eventSchema.safeParse(read.body)
+    if (!parsed.success) {
         return NextResponse.json(
-            {
-                error: 'invalid_event',
-                ok: false,
-            },
+            { error: 'invalid_event', ok: false },
             { status: 400 }
         )
     }
+    const event = parsed.data
 
-    const cookieStore = await cookies()
+    if (!(await consume(seenEventIds, event.eventId)).ok) {
+        return NextResponse.json({ ok: true })
+    }
 
-    const fbp = cookieStore.get('_fbp')?.value
-    const fbc = cookieStore.get('_fbc')?.value
-    const clientIp = getClientIp(request)
+    const fbp = request.cookies.get('_fbp')?.value
+    const fbc = request.cookies.get('_fbc')?.value
     const userAgent = request.headers.get('user-agent')
 
     const sent = await sendMetaEvent({
-        eventId: data.eventId,
-        eventName: data.eventName,
-        eventSourceUrl: getSafeEventUrl(data.eventSourceUrl, request),
+        eventId: event.eventId,
+        eventName: event.eventName,
+        eventSourceUrl: safeEventUrl(event.eventSourceUrl),
         userData: {
             ...(fbp ? { fbp } : {}),
             ...(fbc ? { fbc } : {}),
-            ...(clientIp ? { client_ip_address: clientIp } : {}),
+            ...(ip ? { client_ip_address: ip } : {}),
             ...(userAgent ? { client_user_agent: userAgent } : {}),
         },
     })
 
     if (!sent) {
         return NextResponse.json(
-            {
-                error: 'meta_capi_failed',
-                ok: false,
-            },
+            { error: 'meta_capi_failed', ok: false },
             { status: 502 }
         )
     }
 
-    return NextResponse.json({
-        ok: true,
-    })
+    return NextResponse.json({ ok: true })
 }

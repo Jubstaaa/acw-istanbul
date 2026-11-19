@@ -14,8 +14,15 @@ import {
     safeFileName,
 } from '@/lib/career-schema'
 import { getSiteSettings } from '@/lib/cms'
-import { clientIp, rateLimit, tooMany } from '@/lib/rate-limit'
-import { verifyTurnstile } from '@/lib/turnstile'
+import { clientIp } from '@/lib/security/client-ip'
+import { consume, createLimiter, tooMany } from '@/lib/security/rate-limit'
+import { sameOrigin } from '@/lib/security/same-origin'
+import { verifyTurnstile } from '@/lib/security/turnstile'
+
+// Two attachments at MAX_FILE_BYTES plus the text fields and multipart framing.
+const MAX_BODY_BYTES = 2 * MAX_FILE_BYTES + 1024 * 1024
+
+const perIp = createLimiter({ duration: 300, points: 3 })
 
 interface Attachment {
     content: string
@@ -58,8 +65,23 @@ async function readAttachment(
 }
 
 export async function POST(request: Request) {
-    const limit = rateLimit(request, 'careers', 3, 300)
+    if (!sameOrigin(request)) {
+        return NextResponse.json(
+            { error: 'forbidden', ok: false },
+            { status: 403 }
+        )
+    }
+
+    const limit = await consume(perIp, clientIp(request) ?? 'unknown')
     if (!limit.ok) return tooMany(limit.retryAfter)
+
+    // formData() buffers the whole body, so the size is refused up front.
+    if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY_BYTES) {
+        return NextResponse.json(
+            { error: 'file_too_large', ok: false },
+            { status: 413 }
+        )
+    }
 
     let form: FormData
     try {

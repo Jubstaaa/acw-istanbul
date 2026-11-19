@@ -3,7 +3,6 @@ node_modules
 .git
 media
 payload-data
-!payload-data/acw.db
 .playwright-mcp
 scratchpad
 *.jpeg
