@@ -14,4 +14,5 @@ bun.lock
 package-lock.json
 *.tsbuildinfo
 src/app/(payload)
+src/migrations
 next-env.d.ts

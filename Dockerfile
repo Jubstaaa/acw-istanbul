@@ -47,11 +47,20 @@ ENV NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAAD7iv0YVe7UOXg0b
 # /opt/acw/.env on the droplet.
 # The mount is read-write so SQLite can take its locks; anything written to it
 # is discarded with the mount.
+# Pending Payload migrations are applied to the database copy once, before the
+# build: Next's page-data workers each initialise Payload in parallel, and left
+# to prodMigrations they race for SQLite's write lock (SQLITE_BUSY) or apply the
+# same migration twice. They then find nothing pending. Payload's CLI needs Node
+# (its tsx loader hooks fail under Bun), so the binary is copied in off PATH and
+# `bun run build` still runs on Bun.
+COPY --from=node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 /usr/local/bin/node /opt/node/bin/node
 RUN --mount=type=secret,id=payload_secret \
     --mount=type=bind,from=payload-data,target=/app/payload-data,rw \
     test -s /app/payload-data/acw.db \
         || { echo 'payload-data build context with acw.db is required' >&2; exit 1; } \
-    && PAYLOAD_SECRET="$(cat /run/secrets/payload_secret)" bun run build
+    && export PAYLOAD_SECRET="$(cat /run/secrets/payload_secret)" \
+    && /opt/node/bin/node node_modules/payload/bin.js migrate \
+    && bun run build
 
 # ─── runner ──────────────────────────────────────────────────────────────
 # Node (alpine/musl) running Next's standalone server — same base as webgooh, so
