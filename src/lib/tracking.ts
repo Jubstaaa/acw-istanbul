@@ -1,7 +1,10 @@
+import { acceptedCategory } from 'vanilla-cookieconsent'
+
 import type { MetaEventName } from '@/lib/tracking.types'
 
 export function trackMetaEvent(eventName: MetaEventName) {
     if (typeof window === 'undefined') return
+    if (!acceptedCategory('marketing')) return
 
     const eventId =
         `${eventName.toLowerCase()}_` +
