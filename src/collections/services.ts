@@ -1,33 +1,7 @@
-import { revalidatePath, revalidateTag } from 'next/cache'
+import type { CollectionConfig } from 'payload'
 
-import type {
-    CollectionAfterChangeHook,
-    CollectionAfterDeleteHook,
-    CollectionConfig,
-} from 'payload'
-
-import { SERVICES_TAG } from '@/lib/cms-cache'
+import { CMS_TAGS, revalidateCollection } from '@/lib/cms-cache'
 import { SERVICE_ICON_OPTIONS } from '@/lib/service-icons'
-
-function revalidate() {
-    if (process.env.DISABLE_REVALIDATE) return
-    try {
-        revalidateTag(SERVICES_TAG, 'max')
-        revalidatePath('/[locale]/[service]', 'page')
-        revalidatePath('/[locale]/neler-yapiyoruz', 'page')
-        revalidatePath('/[locale]', 'page')
-    } catch {}
-}
-
-const afterChange: CollectionAfterChangeHook = ({ doc }) => {
-    revalidate()
-    return doc
-}
-
-const afterDelete: CollectionAfterDeleteHook = ({ doc }) => {
-    revalidate()
-    return doc
-}
 
 export const Services: CollectionConfig = {
     access: { read: () => true },
@@ -140,7 +114,7 @@ export const Services: CollectionConfig = {
             type: 'number',
         },
     ],
-    hooks: { afterChange: [afterChange], afterDelete: [afterDelete] },
+    hooks: revalidateCollection([CMS_TAGS.services]),
     labels: {
         plural: 'Hizmetler',
         singular: 'Hizmet',

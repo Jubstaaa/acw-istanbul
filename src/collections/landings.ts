@@ -1,30 +1,6 @@
-import { revalidatePath, revalidateTag } from 'next/cache'
+import type { CollectionConfig } from 'payload'
 
-import type {
-    CollectionAfterChangeHook,
-    CollectionAfterDeleteHook,
-    CollectionConfig,
-} from 'payload'
-
-import { LANDINGS_TAG } from '@/lib/cms-cache'
-
-function revalidate() {
-    if (process.env.DISABLE_REVALIDATE) return
-    try {
-        revalidateTag(LANDINGS_TAG, 'max')
-        revalidatePath('/[locale]/[service]', 'page')
-    } catch {}
-}
-
-const afterChange: CollectionAfterChangeHook = ({ doc }) => {
-    revalidate()
-    return doc
-}
-
-const afterDelete: CollectionAfterDeleteHook = ({ doc }) => {
-    revalidate()
-    return doc
-}
+import { CMS_TAGS, revalidateCollection } from '@/lib/cms-cache'
 
 export const Landings: CollectionConfig = {
     access: { read: () => true },
@@ -135,7 +111,7 @@ export const Landings: CollectionConfig = {
             type: 'number',
         },
     ],
-    hooks: { afterChange: [afterChange], afterDelete: [afterDelete] },
+    hooks: revalidateCollection([CMS_TAGS.landings]),
     labels: {
         plural: 'Landing Sayfaları',
         singular: 'Landing Sayfası',

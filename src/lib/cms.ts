@@ -1,10 +1,13 @@
 import { cache } from 'react'
 
+import { unstable_cache } from 'next/cache'
+
 import config from '@payload-config'
 import { getPayload } from 'payload'
 
 import type { Locale } from '@/i18n/routing'
 import { mediaPath } from '@/lib/blog/blog.utils'
+import { CMS_TAGS, type CmsTag } from '@/lib/cms-cache'
 
 export interface TeamMemberCms {
     bio: string
@@ -53,7 +56,19 @@ async function db() {
     return (cached ??= await getPayload({ config }))
 }
 
-export const getTeam = cache(
+// Cached across requests under the tag the source's hook expires, so a page
+// that read it is re-rendered after an edit, and deduplicated within one render.
+function cachedRead<Args extends unknown[], Result>(
+    key: string,
+    tag: CmsTag,
+    read: (...args: Args) => Promise<Result>
+) {
+    return cache(unstable_cache(read, [key], { tags: [tag] }))
+}
+
+export const getTeam = cachedRead(
+    'cms-team',
+    CMS_TAGS.team,
     async (locale: Locale): Promise<TeamMemberCms[]> => {
         const payload = await db()
         const res = await payload.find({
@@ -74,7 +89,9 @@ export const getTeam = cache(
     }
 )
 
-export const getReferences = cache(
+export const getReferences = cachedRead(
+    'cms-references',
+    CMS_TAGS.references,
     async (locale: Locale): Promise<ReferenceCms[]> => {
         const payload = await db()
         const res = await payload.find({
@@ -93,7 +110,9 @@ export const getReferences = cache(
     }
 )
 
-export const getServices = cache(
+export const getServices = cachedRead(
+    'cms-services',
+    CMS_TAGS.services,
     async (locale: Locale): Promise<ServiceCms[]> => {
         const payload = await db()
         const res = await payload.find({
@@ -127,7 +146,9 @@ export async function getServiceBySlug(
     return (await getServices(locale)).find(s => s.slug === slug)
 }
 
-export const getLandings = cache(
+export const getLandings = cachedRead(
+    'cms-landings',
+    CMS_TAGS.landings,
     async (locale: Locale): Promise<LandingCms[]> => {
         const payload = await db()
         const res = await payload.find({
@@ -160,23 +181,27 @@ export async function getLandingBySlug(
     return (await getLandings(locale)).find(l => l.slug === slug)
 }
 
-export const getFaq = cache(async (locale: Locale): Promise<FaqItemCms[]> => {
-    const payload = await db()
-    const res = await payload.find({
-        collection: 'faq',
-        depth: 0,
-        limit: 1000,
-        locale,
-        pagination: false,
-        sort: 'order',
-    })
-    return res.docs
-        .map(d => ({
-            a: d.answer,
-            q: d.question,
-        }))
-        .filter(f => f.q && f.a)
-})
+export const getFaq = cachedRead(
+    'cms-faq',
+    CMS_TAGS.faq,
+    async (locale: Locale): Promise<FaqItemCms[]> => {
+        const payload = await db()
+        const res = await payload.find({
+            collection: 'faq',
+            depth: 0,
+            limit: 1000,
+            locale,
+            pagination: false,
+            sort: 'order',
+        })
+        return res.docs
+            .map(d => ({
+                a: d.answer,
+                q: d.question,
+            }))
+            .filter(f => f.q && f.a)
+    }
+)
 
 interface SocialLinkCms {
     icon: string | null
@@ -198,33 +223,37 @@ export interface SiteSettings {
     socials: SocialLinkCms[]
 }
 
-export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
-    const payload = await db()
-    const g = await payload.findGlobal({
-        depth: 1,
-        slug: 'site-settings',
-    })
-    // Fallback YOK — DB'de ne varsa o. Boş/eksik alan frontend'de render
-    // edilmez; müşteri panelden ekler/çıkarır, ikonu da kendi yükler.
-    return {
-        contact: {
-            address: g.contact?.address ?? '',
-            email: g.contact?.email ?? '',
-            mapEmbedUrl: g.contact?.mapEmbedUrl ?? '',
-            mapLat: g.contact?.mapLat ?? 0,
-            mapLng: g.contact?.mapLng ?? 0,
-            mapUrl: g.contact?.mapUrl ?? '',
-            phones: (g.contact?.phones ?? [])
-                .map(p => p.number ?? '')
-                .filter(Boolean),
-            whatsapp: g.contact?.whatsapp ?? '',
-        },
-        socials: (g.socials ?? [])
-            .map(s => ({
-                icon: mediaPath(s.icon),
-                label: s.label ?? '',
-                url: s.url ?? '',
-            }))
-            .filter(s => s.url && s.icon),
+export const getSiteSettings = cachedRead(
+    'cms-site-settings',
+    CMS_TAGS.siteSettings,
+    async (): Promise<SiteSettings> => {
+        const payload = await db()
+        const g = await payload.findGlobal({
+            depth: 1,
+            slug: 'site-settings',
+        })
+        // Fallback YOK — DB'de ne varsa o. Boş/eksik alan frontend'de render
+        // edilmez; müşteri panelden ekler/çıkarır, ikonu da kendi yükler.
+        return {
+            contact: {
+                address: g.contact?.address ?? '',
+                email: g.contact?.email ?? '',
+                mapEmbedUrl: g.contact?.mapEmbedUrl ?? '',
+                mapLat: g.contact?.mapLat ?? 0,
+                mapLng: g.contact?.mapLng ?? 0,
+                mapUrl: g.contact?.mapUrl ?? '',
+                phones: (g.contact?.phones ?? [])
+                    .map(p => p.number ?? '')
+                    .filter(Boolean),
+                whatsapp: g.contact?.whatsapp ?? '',
+            },
+            socials: (g.socials ?? [])
+                .map(s => ({
+                    icon: mediaPath(s.icon),
+                    label: s.label ?? '',
+                    url: s.url ?? '',
+                }))
+                .filter(s => s.url && s.icon),
+        }
     }
-})
+)

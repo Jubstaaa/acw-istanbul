@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
+import { CMS_TAGS, revalidateCollection } from '@/lib/cms-cache'
+
 export const Categories: CollectionConfig = {
     access: { read: ({ req }) => Boolean(req.user) },
     admin: { defaultColumns: ['name', 'slug'], useAsTitle: 'name' },
@@ -24,6 +26,7 @@ export const Categories: CollectionConfig = {
             type: 'textarea',
         },
     ],
+    hooks: revalidateCollection([CMS_TAGS.categories, CMS_TAGS.posts]),
     labels: {
         plural: 'Kategoriler',
         singular: 'Kategori',

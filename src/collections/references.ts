@@ -1,31 +1,6 @@
-import { revalidatePath, revalidateTag } from 'next/cache'
+import type { CollectionConfig } from 'payload'
 
-import type {
-    CollectionAfterChangeHook,
-    CollectionAfterDeleteHook,
-    CollectionConfig,
-} from 'payload'
-
-import { REFERENCES_TAG } from '@/lib/cms-cache'
-
-function revalidate() {
-    if (process.env.DISABLE_REVALIDATE) return
-    try {
-        revalidateTag(REFERENCES_TAG, 'max')
-        revalidatePath('/[locale]/referanslar', 'page')
-        revalidatePath('/[locale]', 'page')
-    } catch {}
-}
-
-const afterChange: CollectionAfterChangeHook = ({ doc }) => {
-    revalidate()
-    return doc
-}
-
-const afterDelete: CollectionAfterDeleteHook = ({ doc }) => {
-    revalidate()
-    return doc
-}
+import { CMS_TAGS, revalidateCollection } from '@/lib/cms-cache'
 
 export const References: CollectionConfig = {
     access: { read: () => true },
@@ -63,7 +38,7 @@ export const References: CollectionConfig = {
             type: 'number',
         },
     ],
-    hooks: { afterChange: [afterChange], afterDelete: [afterDelete] },
+    hooks: revalidateCollection([CMS_TAGS.references]),
     labels: {
         plural: 'Referanslar',
         singular: 'Referans',

@@ -5,6 +5,9 @@
 // post, then:
 // - expects pages to show the seeded settings, then to show a changed value
 //   after an edit (the CMS hooks revalidate the cached pages);
+// - for every other collection a page renders, renders that page first, then
+//   creates or edits a document and expects the page to show it, so a reader
+//   whose cache tag no hook revalidates cannot ship;
 // - requests every URL in the sitemap, both languages, and expects a 200, so
 //   a page that fails to render cannot ship.
 // CI separately checks that no CMS page was rendered at build time.
@@ -97,6 +100,19 @@ async function seedBlog(token: string) {
     })
 }
 
+async function patch(path: string, token: string, body: unknown) {
+    const response = await request(path, {
+        body: JSON.stringify(body),
+        headers: { authorization: `JWT ${token}` },
+        method: 'PATCH',
+    })
+    if (!response.ok) {
+        throw new Error(
+            `${path} answered ${response.status}: ${await response.text()}`
+        )
+    }
+}
+
 async function expectPage(path: string, status = 200, text?: string) {
     const started = performance.now()
     const response = await request(path)
@@ -134,6 +150,75 @@ for (const path of ['/', '/en', '/iletisim']) {
 await setAddress(token, after)
 for (const path of ['/', '/en', '/iletisim']) {
     await expectPage(path, 200, after)
+}
+
+// Each edit lands on pages rendered and cached just before it, and is checked
+// before the next edit, so a page only shows the new value if that edit's own
+// hook revalidates the tag the page's read carries.
+const landingSlug = `smoke-landing-${run}`
+const edits: {
+    apply: () => Promise<unknown>
+    expect: [path: string, text: string][]
+    name: string
+}[] = [
+    {
+        apply: () => api('/api/references', token, { name: `Marka ${run}` }),
+        expect: [
+            ['/neler-yapiyoruz', `Marka ${run}`],
+            ['/referanslar', `Marka ${run}`],
+        ],
+        name: 'references',
+    },
+    {
+        apply: () => api('/api/team', token, { name: `Ekip ${run}` }),
+        expect: [['/ekip', `Ekip ${run}`]],
+        name: 'team',
+    },
+    {
+        apply: () =>
+            api('/api/faq', token, {
+                answer: 'Smoke cevabı.',
+                question: `Soru ${run}?`,
+            }),
+        expect: [['/sikca-sorulan-sorular', `Soru ${run}?`]],
+        name: 'faq',
+    },
+    {
+        apply: () =>
+            api('/api/services', token, {
+                slug: 'yapay-zeka',
+                title: `Hizmet ${run}`,
+            }),
+        expect: [['/yapay-zeka', `Hizmet ${run}`]],
+        name: 'services',
+    },
+    {
+        apply: () =>
+            api('/api/landings', token, {
+                heroTitle: `Landing ${run}`,
+                slug: landingSlug,
+            }),
+        expect: [
+            ['/sitemap.xml', landingSlug],
+            [`/${landingSlug}`, `Landing ${run}`],
+        ],
+        name: 'landings',
+    },
+    {
+        apply: () =>
+            patch(`/api/categories?where[slug][equals]=${categorySlug}`, token, {
+                name: `Kategori ${run}`,
+            }),
+        expect: [[`/blog/kategori/${categorySlug}`, `Kategori ${run}`]],
+        name: 'categories',
+    },
+]
+for (const edit of edits) {
+    for (const [path] of edit.expect) {
+        if (path !== `/${landingSlug}`) await expectPage(path)
+    }
+    await edit.apply()
+    for (const [path, text] of edit.expect) await expectPage(path, 200, text)
 }
 
 await expectPage('/blog', 200, postSlug)

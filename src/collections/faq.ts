@@ -1,31 +1,6 @@
-import { revalidatePath, revalidateTag } from 'next/cache'
+import type { CollectionConfig } from 'payload'
 
-import type {
-    CollectionAfterChangeHook,
-    CollectionAfterDeleteHook,
-    CollectionConfig,
-} from 'payload'
-
-import { FAQ_TAG } from '@/lib/cms-cache'
-
-function revalidate() {
-    if (process.env.DISABLE_REVALIDATE) return
-    try {
-        revalidateTag(FAQ_TAG, 'max')
-        revalidatePath('/[locale]/sikca-sorulan-sorular', 'page')
-        revalidatePath('/[locale]', 'page')
-    } catch {}
-}
-
-const afterChange: CollectionAfterChangeHook = ({ doc }) => {
-    revalidate()
-    return doc
-}
-
-const afterDelete: CollectionAfterDeleteHook = ({ doc }) => {
-    revalidate()
-    return doc
-}
+import { CMS_TAGS, revalidateCollection } from '@/lib/cms-cache'
 
 export const Faq: CollectionConfig = {
     access: { read: () => true },
@@ -59,7 +34,7 @@ export const Faq: CollectionConfig = {
             type: 'number',
         },
     ],
-    hooks: { afterChange: [afterChange], afterDelete: [afterDelete] },
+    hooks: revalidateCollection([CMS_TAGS.faq]),
     labels: {
         plural: 'Sıkça Sorulan Sorular',
         singular: 'Soru',

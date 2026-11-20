@@ -3,9 +3,9 @@ import { unstable_cache } from 'next/cache'
 import config from '@payload-config'
 import { getPayload } from 'payload'
 
+import { CMS_TAGS } from '@/lib/cms-cache'
 import type { Post as PostDoc } from '@/payload-types'
 
-import { POSTS_TAG } from './blog-cache'
 import type {
     Category,
     CategoryPostsPage,
@@ -52,7 +52,7 @@ const loadAllMeta = unstable_cache(
     async () => (await allDocs(1)).map(toMeta),
     ['blog-all-meta'],
     {
-        tags: [POSTS_TAG],
+        tags: [CMS_TAGS.posts],
     }
 )
 
@@ -79,7 +79,7 @@ async function loadPostsPage(page: number): Promise<PostsPage> {
 }
 
 const cachedPostsPage = unstable_cache(loadPostsPage, ['blog-posts-page'], {
-    tags: [POSTS_TAG],
+    tags: [CMS_TAGS.posts],
 })
 
 export async function getPostsPage(page: number): Promise<PostsPage> {
@@ -176,22 +176,30 @@ export async function getTagCloud(limit = 40): Promise<TagCount[]> {
         .sort((a, b) => a.tag.localeCompare(b.tag, 'tr'))
 }
 
-export async function getCategoriesWithCounts(): Promise<Category[]> {
-    const payload = await db()
-    const [cats, posts] = await Promise.all([
-        payload.find({
+const loadCategories = unstable_cache(
+    async () => {
+        const payload = await db()
+        const res = await payload.find({
             collection: 'categories',
             limit: 1000,
             pagination: false,
-        }),
-        getAllPosts(),
-    ])
-    return cats.docs
-        .map(c => ({
-            count: posts.filter(p => p.categories.includes(c.slug)).length,
+        })
+        return res.docs.map(c => ({
             description: c.description ?? '',
             name: c.name,
             slug: c.slug,
+        }))
+    },
+    ['blog-categories'],
+    { tags: [CMS_TAGS.categories] }
+)
+
+export async function getCategoriesWithCounts(): Promise<Category[]> {
+    const [cats, posts] = await Promise.all([loadCategories(), getAllPosts()])
+    return cats
+        .map(c => ({
+            ...c,
+            count: posts.filter(p => p.categories.includes(c.slug)).length,
         }))
         .filter(c => c.count > 0)
         .sort((a, b) => a.name.localeCompare(b.name, 'tr'))
@@ -222,7 +230,7 @@ export async function getFeaturedByCategory(): Promise<PostMeta[]> {
 export const getSearchDocs = unstable_cache(
     async () => (await allDocs(1)).map(toSearchDoc),
     ['blog-search-docs'],
-    { tags: [POSTS_TAG] }
+    { tags: [CMS_TAGS.posts] }
 )
 
 export async function searchPosts(

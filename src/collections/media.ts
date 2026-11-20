@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
+import { CMS_TAGS, revalidateCollection } from '@/lib/cms-cache'
+
 export const Media: CollectionConfig = {
     access: { read: () => true },
     fields: [
@@ -9,6 +11,13 @@ export const Media: CollectionConfig = {
             type: 'text',
         },
     ],
+    hooks: revalidateCollection([
+        CMS_TAGS.posts,
+        CMS_TAGS.references,
+        CMS_TAGS.services,
+        CMS_TAGS.siteSettings,
+        CMS_TAGS.team,
+    ]),
     labels: {
         plural: 'Medya',
         singular: 'Medya',
