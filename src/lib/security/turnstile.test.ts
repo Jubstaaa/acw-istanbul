@@ -105,6 +105,35 @@ describe('verifyTurnstile', () => {
         expect(fn).toHaveBeenCalledTimes(1)
     })
 
+    test('logs when Cloudflare rejects the secret', async () => {
+        env.NODE_ENV = 'production'
+        env.TURNSTILE_SECRET = '0x4AAAAAAArealsecretvalue'
+        globalThis.fetch = mock(async () =>
+            Response.json({
+                'error-codes': ['invalid-input-secret'],
+                'success': false,
+            })
+        ) as unknown as typeof fetch
+        const logged = spyOn(console, 'error').mockImplementation(() => {})
+
+        expect(await verifyTurnstile('token', '203.0.113.7')).toBe(false)
+        expect(JSON.stringify(logged.mock.calls)).toContain(
+            'invalid-input-secret'
+        )
+    })
+
+    test('fails closed and logs when siteverify answers with an HTTP error', async () => {
+        env.NODE_ENV = 'production'
+        env.TURNSTILE_SECRET = '0x4AAAAAAArealsecretvalue'
+        globalThis.fetch = mock(
+            async () => new Response('bad gateway', { status: 502 })
+        ) as unknown as typeof fetch
+        const logged = spyOn(console, 'error').mockImplementation(() => {})
+
+        expect(await verifyTurnstile('token', '203.0.113.7')).toBe(false)
+        expect(JSON.stringify(logged.mock.calls)).toContain('502')
+    })
+
     test('fails closed when Cloudflare is unreachable', async () => {
         env.NODE_ENV = 'production'
         env.TURNSTILE_SECRET = '0x4AAAAAAArealsecretvalue'

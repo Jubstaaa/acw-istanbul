@@ -7,6 +7,8 @@ const TEST_SECRET = /^[123]x0+AA$/
 // Cloudflare documents 2048 characters as the maximum token length.
 const MAX_TOKEN_LENGTH = 2048
 
+const CONFIG_ERRORS = new Set(['invalid-input-secret', 'missing-input-secret'])
+
 function secret(): string | null {
     const value = process.env.TURNSTILE_SECRET
     if (process.env.NODE_ENV === 'production') {
@@ -45,7 +47,19 @@ export async function verifyTurnstile(
             method: 'POST',
             signal: AbortSignal.timeout(8000),
         })
-        const result = (await res.json()) as { success?: boolean }
+        if (!res.ok) {
+            console.error('[turnstile] siteverify answered HTTP', res.status)
+            return false
+        }
+        const result = (await res.json()) as {
+            'error-codes'?: string[]
+            'success'?: boolean
+        }
+        // A bad key makes every visitor look like a bot, so it must be visible.
+        const codes = result['error-codes'] ?? []
+        if (codes.some(code => CONFIG_ERRORS.has(code))) {
+            console.error('[turnstile] siteverify rejected the secret', codes)
+        }
         return result.success === true
     } catch (error) {
         console.error('[turnstile] siteverify failed', error)
