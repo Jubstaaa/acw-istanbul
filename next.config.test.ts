@@ -33,3 +33,32 @@ describe('security headers', () => {
         expect(frame).toContain('https://mc.yandex.com')
     })
 })
+
+describe('redirects', () => {
+    const redirects = async () => (await config.redirects?.()) ?? []
+
+    test('are all permanent, so search engines move the indexed URLs', async () => {
+        const rules = await redirects()
+        expect(rules.length).toBeGreaterThan(0)
+        expect(rules.every(rule => rule.permanent)).toBe(true)
+    })
+
+    test('send every legacy upload URL to its WebP on the CDN', async () => {
+        const rules = await redirects()
+        for (const ext of ['png', 'jpg', 'jpeg', 'webp']) {
+            const rule = rules.find(
+                r => r.source === `/api/media/file/:name.${ext}`
+            )
+            expect(rule?.destination).toBe(
+                'https://acw.fra1.cdn.digitaloceanspaces.com/media/:name.webp'
+            )
+        }
+    })
+
+    test('fold the English blog into the Turkish one', async () => {
+        const rules = await redirects()
+        expect(
+            rules.find(r => r.source === '/en/blog/:path*')?.destination
+        ).toBe('/blog/:path*')
+    })
+})
