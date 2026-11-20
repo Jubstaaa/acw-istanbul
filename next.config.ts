@@ -2,11 +2,10 @@ import type { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
 import { withPayload } from '@payloadcms/next/withPayload'
 
-const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
+// Relative: the tsconfig path aliases do not exist when this file is evaluated.
+import { CDN_BASE } from './src/lib/cdn'
 
-// Kept in sync with S3_BUCKET/S3_REGION in src/payload.config.ts, which this
-// file cannot import (evaluated before the tsconfig path aliases exist).
-const CDN_BASE = 'https://acw.fra1.cdn.digitaloceanspaces.com'
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 
 // Defense-in-depth against XSS: unknown script hosts, framing and form hijacking
 // are blocked. 'unsafe-inline'/'unsafe-eval' stay because GTM and the analytics
@@ -36,7 +35,7 @@ const csp = [
     "frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com https://mc.yandex.com",
     // The hero video and the ambience track come from the Spaces CDN, not the
     // app origin — without this host they are blocked outright.
-    "media-src 'self' https://acw.fra1.cdn.digitaloceanspaces.com",
+    `media-src 'self' ${CDN_BASE}`,
     "worker-src 'self' blob:",
     'upgrade-insecure-requests',
 ].join('; ')
@@ -46,13 +45,9 @@ const nextConfig: NextConfig = {
     poweredByHeader: false,
     images: {
         // Payload media and the public assets are absolute Spaces CDN URLs now,
-        // so next/image needs the host allow-listed. Keep in sync with
-        // S3_BUCKET/S3_REGION in src/payload.config.ts.
+        // so next/image needs the host allow-listed.
         remotePatterns: [
-            {
-                protocol: 'https',
-                hostname: 'acw.fra1.cdn.digitaloceanspaces.com',
-            },
+            { protocol: 'https', hostname: new URL(CDN_BASE).hostname },
         ],
     },
     // Hardening headers on every app-served route. Kept in-app so they apply
