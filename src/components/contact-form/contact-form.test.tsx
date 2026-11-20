@@ -87,6 +87,21 @@ async function submitValidLead(
 }
 
 describe('ContactForm', () => {
+    test('shows the confirmation once the lead is delivered', async () => {
+        const request = spyOn(globalThis, 'fetch').mockResolvedValue(
+            Response.json({ delivered: true, ok: true })
+        )
+        const { act, container } = await renderForm()
+
+        await submitValidLead(container, act)
+
+        expect(container.querySelector('form')).toBeNull()
+        expect(container.textContent).toContain(
+            'Ön görüşme talebiniz başarıyla alındı.'
+        )
+        request.mockRestore()
+    })
+
     test('shows an error and keeps the form when the request fails', async () => {
         const request = spyOn(globalThis, 'fetch').mockResolvedValue(
             Response.json({ error: 'send_failed', ok: false }, { status: 502 })

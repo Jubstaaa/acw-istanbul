@@ -44,7 +44,6 @@ export function ContactForm() {
         formState: { errors, isSubmitSuccessful, isSubmitting },
         handleSubmit,
         register,
-        reset,
         setError,
         setValue,
     } = useForm<ContactInput>({
@@ -88,8 +87,6 @@ export function ContactForm() {
         }
 
         trackMetaEvent('Lead')
-
-        reset()
     }
 
     if (isSubmitSuccessful && !errors.root) {
