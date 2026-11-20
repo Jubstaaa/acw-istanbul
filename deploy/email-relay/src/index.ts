@@ -91,8 +91,9 @@ const relay = {
         }
 
         const port = Number(env.SMTP_PORT || 587)
+        let mailer: undefined | WorkerMailer
         try {
-            const mailer = await WorkerMailer.connect({
+            mailer = await WorkerMailer.connect({
                 authType: ['plain', 'login'],
                 credentials: {
                     password: env.SMTP_PASS,
@@ -113,7 +114,6 @@ const relay = {
                 text: message.text,
                 to: message.to,
             })
-            await mailer.close()
             return Response.json({ ok: true })
         } catch (error) {
             // The SMTP server's reply stays in the worker log (wrangler tail);
@@ -123,6 +123,11 @@ const relay = {
                 { error: 'send_failed', ok: false },
                 { status: 502 }
             )
+        } finally {
+            // A failed close must not turn a delivered message into an error.
+            await mailer
+                ?.close()
+                .catch(error => console.error('relay close failed', error))
         }
     },
 }

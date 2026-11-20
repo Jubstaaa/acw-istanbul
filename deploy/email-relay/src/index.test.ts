@@ -1,10 +1,18 @@
-import { beforeEach, describe, expect, mock, test } from 'bun:test'
+import { beforeEach, describe, expect, mock, spyOn, test } from 'bun:test'
+
+interface MailerWithWrite {
+    write: (data: string) => Promise<void>
+}
 
 const send = mock<(message: Record<string, unknown>) => Promise<void>>(
     async () => {}
 )
 const close = mock(async () => {})
-const fakeMailer = { close, send, writer: { write: async () => {} } }
+const fakeMailer: {
+    close: typeof close
+    send: typeof send
+    writer: { write: (bytes: Uint8Array) => Promise<void> }
+} = { close, send, writer: { write: async () => {} } }
 const connect = mock<
     (options: Record<string, unknown>) => Promise<typeof fakeMailer>
 >(async () => fakeMailer)
@@ -134,19 +142,43 @@ describe('email relay worker', () => {
         expect(connect.mock.calls[0]?.[0]).toMatchObject({ startTls: true })
     })
 
-    test('answers 502 without echoing the SMTP server reply', async () => {
-        const logged = mock(() => {})
-        const original = console.error
-        console.error = logged
+    test('answers 502 without echoing the SMTP reply and closes the connection', async () => {
+        const logged = spyOn(console, 'error').mockImplementation(() => {})
+        try {
+            send.mockImplementationOnce(async () => {
+                throw new Error('535 auth failed for noreply@example.com')
+            })
+            const res = await call()
+            expect(res.status).toBe(502)
+            const body = await res.text()
+            expect(JSON.parse(body)).toEqual({
+                error: 'send_failed',
+                ok: false,
+            })
+            expect(body).not.toContain('535')
+            expect(logged).toHaveBeenCalledWith(
+                'relay send failed',
+                expect.objectContaining({
+                    message: expect.stringContaining('535'),
+                })
+            )
+            expect(close).toHaveBeenCalled()
+        } finally {
+            logged.mockRestore()
+        }
+    })
+
+    test('writes a large message to the socket in 16 KB chunks', async () => {
+        const written: number[] = []
+        fakeMailer.writer.write = async (bytes: Uint8Array) => {
+            written.push(bytes.length)
+        }
         send.mockImplementationOnce(async () => {
-            throw new Error('535 auth failed for noreply@example.com')
+            await (fakeMailer as unknown as MailerWithWrite).write(
+                'x'.repeat(40 * 1024)
+            )
         })
-        const res = await call()
-        console.error = original
-        expect(res.status).toBe(502)
-        const body = await res.text()
-        expect(JSON.parse(body)).toEqual({ error: 'send_failed', ok: false })
-        expect(body).not.toContain('535')
-        expect(logged).toHaveBeenCalled()
+        expect((await call()).status).toBe(200)
+        expect(written).toEqual([16 * 1024, 16 * 1024, 8 * 1024])
     })
 })
