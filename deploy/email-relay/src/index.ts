@@ -73,7 +73,7 @@ async function debugEhlo(env: Env): Promise<Response> {
     return new Response(log)
 }
 
-export default {
+const relay = {
     async fetch(request: Request, env: Env): Promise<Response> {
         const auth = request.headers.get('authorization')
         if (!env.RELAY_TOKEN || auth !== `Bearer ${env.RELAY_TOKEN}`) {
@@ -152,3 +152,5 @@ export default {
         }
     },
 }
+
+export default relay

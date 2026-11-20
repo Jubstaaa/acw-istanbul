@@ -40,24 +40,24 @@ interface WhatWeDoViewProps {
     references?: ReferenceItem[]
 }
 
+// Brands shown first, in this order; the rest follow in CMS order.
+const PREFERRED_BRAND_ORDER = [
+    'Hacıbaba',
+    'ABA Otizm',
+    'Sampi10 Tekstil',
+    'Prodor Plus',
+    'Escarelle',
+    'Rota Concept',
+    'Liven Concept',
+    'Forma Makina',
+]
+
 export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
     const locale = useLocale()
     const isTr = locale === 'tr'
     const [activeTab, setActiveTab] = useState(0)
     const [brandIndex, setBrandIndex] = useState(0)
     const [isBrandsPaused, setIsBrandsPaused] = useState(false)
-
-    // 1. İstediğin ilk 8 öncelikli marka ismi sırası
-    const preferredOrder = [
-        'Hacıbaba',
-        'ABA Otizm',
-        'Sampi10 Tekstil',
-        'Prodor Plus',
-        'Escarelle',
-        'Rota Concept',
-        'Liven Concept',
-        'Forma Makina',
-    ]
 
     // 2. Veritabanından gelen referansları bu sıralamaya göre filtreleyip başa alıyoruz,
     // kalanı da arkasından ekliyoruz (Görseller DB'den gelir).
@@ -67,7 +67,7 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
         const ordered: ReferenceItem[] = []
         const remaining: ReferenceItem[] = [...references]
 
-        preferredOrder.forEach(prefName => {
+        PREFERRED_BRAND_ORDER.forEach(prefName => {
             const index = remaining.findIndex(
                 r =>
                     r.name.toLowerCase().trim() ===
