@@ -89,20 +89,27 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: 'chat_unavailable' }, { status: 503 })
     }
 
-    const relevant = await retrieveRelevantPosts(question, 3)
+    try {
+        const relevant = await retrieveRelevantPosts(question, 3)
 
-    const { text } = await generateText({
-        maxOutputTokens: 1500,
-        messages: await convertToModelMessages(messages),
-        model: resolveChatModel(),
-        system: await buildChatSystemPrompt(relevant),
-    })
+        const { text } = await generateText({
+            maxOutputTokens: 1500,
+            messages: await convertToModelMessages(messages),
+            model: resolveChatModel(),
+            system: await buildChatSystemPrompt(relevant),
+        })
 
-    const suggestions = await suggestFollowUps({
-        answer: text,
-        locale,
-        question,
-    })
+        const suggestions = await suggestFollowUps({
+            answer: text,
+            locale,
+            question,
+        })
 
-    return chatReply(text, { suggestions })
+        return chatReply(text, { suggestions })
+    } catch (error) {
+        // The widget shows its own retry message for any failed reply; the
+        // cause stays in the server log.
+        console.error('[chat] reply failed', error)
+        return NextResponse.json({ error: 'chat_failed' }, { status: 502 })
+    }
 }
