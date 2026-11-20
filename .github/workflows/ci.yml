@@ -17,7 +17,8 @@ permissions:
     contents: read
 
 # A newer push to a pull request supersedes the running one; a deploy's run is
-# never cancelled, so every merge to main ships.
+# never cancelled mid-way (GitHub may still drop a queued one in favour of a
+# newer push, which then ships both changes).
 concurrency:
     group: ci-${{ github.workflow }}-${{ github.ref }}
     cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -156,8 +157,13 @@ jobs:
                   cache-to: type=gha,mode=max
                   build-args: |
                       NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL }}
-            # DISABLE_REVALIDATE keeps the CMS hooks from refreshing pages, so the
-            # smoke test sees what the request-time render produced (scripts/smoke.ts).
+            # CMS pages must render on request: a page baked at build would show
+            # the build's empty database until someone edits that content.
+            - name: No CMS page rendered at build
+              run: |
+                  baked=$(docker run --rm --entrypoint sh "$IMAGE:candidate" -c \
+                      'find /app/.next/server/app -name "*.html" ! -name _not-found.html ! -name _global-error.html')
+                  [[ -z "$baked" ]] || { echo "::error::pages rendered at build time:"; echo "$baked"; exit 1; }
             - name: Start candidate
               env:
                   IMAGE_TAG: candidate
@@ -169,7 +175,6 @@ jobs:
                   {
                       echo "PAYLOAD_SECRET=$(openssl rand -hex 32)"
                       echo 'DATABASE_URI=file:./payload-data/acw.db'
-                      echo 'DISABLE_REVALIDATE=1'
                       echo 'PORTAINER_TEAMS=ci'
                   } > .env
                   docker compose up -d --wait --wait-timeout 120 app

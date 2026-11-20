@@ -16,8 +16,12 @@ shared Caddy in `/opt/proxy` proxies `acwistanbul.com` to `127.0.0.1:3000`.
    waits for `/api/health`: 200 only when the database answers and every migration of
    the release is applied. Pending migrations run at container start.
 3. Not healthy within 120 s: the previous tag starts again on the snapshot. Healthy: the
-   job requests every sitemap URL once (pages render on first request) and moves
-   `:latest`.
+   job requests every sitemap URL once (pages render on first request; a URL that
+   fails turns the run red although the release stays live) and moves `:latest`.
+
+Migrations are tested in CI on an empty database only; on the real data the deploy's
+snapshot and automatic rollback are the safety net, which is why migrations stay
+additive (expand now, contract in a later release).
 
 Expect a short 502 while the old container stops and the new one starts (one SQLite
 writer, so no overlap). Writes made between the snapshot and an automatic rollback are
@@ -29,7 +33,8 @@ lost; the window is the start-up time.
 serving <sha>` means the site is up on the previous release and nothing else is needed
   beyond fixing the change.
 - `ROLLBACK TO <sha> FAILED`: production is down. Go to "Roll back by hand" with the last
-  good SHA (`/opt/acw/release.env` has `PREVIOUS_TAG`).
+  good SHA: `IMAGE_TAG` in `/opt/acw/release.env` (it is only rewritten after a healthy
+  release; `PREVIOUS_TAG` there is one release further back).
 - Container logs: `ssh root@<droplet> docker logs --tail 200 acw`. Failed requests are
   JSON lines with `"msg":"request failed"` and the route.
 
@@ -70,7 +75,10 @@ cd /opt/acw && docker compose stop app
 mv data/payload-data/acw.db data/payload-data/acw.db.before-restore-$(date -u +%Y%m%dT%H%M%SZ)
 rm -f data/payload-data/acw.db-wal data/payload-data/acw.db-shm data/payload-data/acw.db-journal
 install -o 1001 -g 65533 -m 644 /root/restore/db/acw.db data/payload-data/acw.db
-docker compose up -d --wait app && curl -fsS http://127.0.0.1:3000/api/health
+# Always start a SHA, never :latest: the next deploy names its snapshot after the
+# running tag, and a restore looks snapshots up by SHA.
+IMAGE_TAG=$(sed -n 's/^IMAGE_TAG=//p' release.env) docker compose up -d --wait app
+curl -fsS http://127.0.0.1:3000/api/health
 ```
 
 If the backup predates a migration the running image expects, the container applies it

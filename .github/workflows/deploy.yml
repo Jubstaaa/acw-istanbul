@@ -101,22 +101,32 @@ jobs:
                   registry-token: ${{ secrets.GITHUB_TOKEN }}
             # Pages render on their first request after a release (the build has no
             # content), so request every sitemap URL once from the host before
-            # visitors do. The release is already live: a failure only warns.
+            # visitors do. The release is already live, but a page that fails here
+            # is broken in production: the step fails so the run shows it.
             - name: Warm the page cache
               run: |
-                  ssh droplet 'bash -s' <<'EOF' || echo "::warning::cache warm-up failed; pages render on their first visit instead"
+                  ssh droplet 'bash -s' <<'EOF'
                   set -euo pipefail
                   origin=http://127.0.0.1:3000
-                  paths=$(curl -fsS --max-time 30 "$origin/sitemap.xml" | grep -o '<loc>[^<]*' | sed -E 's#<loc>https?://[^/]+##')
-                  slow=0
-                  total=0
+                  sitemap=$(curl -fsS --max-time 30 "$origin/sitemap.xml") || { echo "::error::sitemap.xml failed after a healthy release"; exit 1; }
+                  paths=$(grep -oE '(<loc>|href=")https?://[^<"]+' <<<"$sitemap" | sed -E 's#^(<loc>|href=")https?://[^/]+##' | sort -u)
+                  [[ -n "$paths" ]] || { echo "::error::sitemap.xml lists no pages"; exit 1; }
+                  total=0 slow=0 failed=0
                   for path in $paths; do
                       total=$((total + 1))
-                      t=$(curl -fsS -o /dev/null --max-time 30 -w '%{time_starttransfer}' "$origin${path:-/}") || { echo "::warning::$path failed"; continue; }
-                      awk -v t="$t" 'BEGIN { exit !(t > 1) }' && { slow=$((slow + 1)); echo "slow first render: ${path:-/} ${t}s"; }
+                      if ! t=$(curl -fsS -o /dev/null --max-time 30 -w '%{time_starttransfer}' "$origin${path:-/}"); then
+                          failed=$((failed + 1))
+                          echo "::error::${path:-/} failed to render"
+                          continue
+                      fi
+                      if awk -v t="$t" 'BEGIN { exit !(t > 1) }'; then
+                          slow=$((slow + 1))
+                          echo "slow first render: ${path:-/} ${t}s"
+                      fi
                   done
-                  echo "warmed $total pages ($slow over 1s on first render)"
+                  echo "warmed $total pages: $failed failed, $slow over 1s on first render"
                   for path in / /en /iletisim /blog; do
-                      echo "warm ${path}: $(curl -fsS -o /dev/null --max-time 10 -w '%{time_starttransfer}s' "$origin$path")"
+                      echo "cached ${path}: $(curl -fsS -o /dev/null --max-time 10 -w '%{time_starttransfer}s' "$origin$path" || echo FAILED)"
                   done
+                  ((failed == 0))
                   EOF
