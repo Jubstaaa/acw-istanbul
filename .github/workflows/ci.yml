@@ -45,15 +45,15 @@ jobs:
                   bun-version-file: package.json
             - run: bun install --frozen-lockfile
             - run: bun run format:check
-            # --max-warnings holds the 104 no-img-element warnings of the landing
-            # views at their current count until those views move to next/image.
+            # --max-warnings holds the 97 no-img-element warnings (96 in the five
+            # landing views, 1 in the contact form) until they move to next/image.
             - run: bun run lint
             - run: bun run type-check
             - run: bun run test
             - run: bun run knip
             - run: bun run depcruise
-            # Threshold 17 % sits just above today's 16.6 % (the five landing
-            # views); it only goes down from here.
+            # Threshold 16 % sits just above today's 15.5 % (mostly the five
+            # landing views); it only goes down from here.
             - run: bun run jscpd
             # Payload's CLI runs on Node (its tsx loader hooks do not work under
             # Bun); 26 matches the runner image in the Dockerfile.
