@@ -26,7 +26,7 @@ describe('requestErrorRecord', () => {
             message: 'SQLITE_BUSY',
             method: 'GET',
             msg: 'request failed',
-            path: '/blog/yazi?utm=1',
+            path: '/blog/yazi',
             routePath: '/[locale]/blog/[slug]',
             routeType: 'render',
         })
@@ -41,5 +41,13 @@ describe('requestErrorRecord', () => {
         const record = requestErrorRecord('boom', request, context)
         expect(record.message).toBe('boom')
         expect(record.digest).toBeUndefined()
+    })
+    test('drops the query string and password-reset tokens from the path', () => {
+        const reset = requestErrorRecord(
+            new Error('x'),
+            { ...request, path: '/admin/reset/abc123?next=/admin' },
+            context
+        )
+        expect(reset.path).toBe('/admin/reset/[token]')
     })
 })

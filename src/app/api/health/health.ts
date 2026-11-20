@@ -12,13 +12,20 @@ export interface HealthPayload {
 /**
  * True when the database answers a real query and every migration this release
  * ships has been applied to it. A prerendered page would answer 200 even with
- * the database gone, which is why the deploy gate probes this instead.
+ * the database gone, so the container healthcheck and the deploy gate should
+ * probe this rather than a page.
  */
 export async function isHealthy(
-    payload: HealthPayload,
+    loadPayload: () => Promise<HealthPayload>,
     expectedMigrations: readonly string[]
 ): Promise<boolean> {
+    // An empty list would make the migration comparison pass vacuously.
+    if (expectedMigrations.length === 0) {
+        console.error('health: the release lists no migrations')
+        return false
+    }
     try {
+        const payload = await loadPayload()
         await payload.count({ collection: 'users' })
         const { docs } = await payload.find({
             collection: 'payload-migrations',

@@ -1,11 +1,23 @@
 'use client'
 
+import { useEffect } from 'react'
+
 import Link from 'next/link'
 
 // Replaces the root layout, so it carries its own document, styles and copy:
 // neither the stylesheet nor the translations are loaded at this point. Same
 // look as the global not-found page.
-export default function GlobalError({ retry }: { retry: () => void }) {
+export default function GlobalError({
+    error,
+    retry,
+}: {
+    error: unknown
+    retry: () => void
+}) {
+    // Server errors are logged by onRequestError; this catches client ones.
+    useEffect(() => {
+        console.error(error)
+    }, [error])
     return (
         <html lang="tr">
             <body

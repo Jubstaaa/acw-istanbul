@@ -13,8 +13,7 @@ export const dynamic = 'force-dynamic'
 const expectedMigrations = migrations.map(migration => migration.name)
 
 export async function GET() {
-    const payload = await getPayload({ config })
-    const ok = await isHealthy(payload, expectedMigrations)
+    const ok = await isHealthy(() => getPayload({ config }), expectedMigrations)
     return NextResponse.json(
         { status: ok ? 'ok' : 'error' },
         {

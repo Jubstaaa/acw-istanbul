@@ -1,11 +1,23 @@
 'use client'
 
+import { useEffect } from 'react'
+
 import { useTranslations } from 'next-intl'
 
 import { Button } from '@/components/ui/button'
 import { Link } from '@/i18n/navigation'
 
-export default function ErrorPage({ retry }: { retry: () => void }) {
+export default function ErrorPage({
+    error,
+    retry,
+}: {
+    error: unknown
+    retry: () => void
+}) {
+    // Server errors are logged by onRequestError; this catches client ones.
+    useEffect(() => {
+        console.error(error)
+    }, [error])
     const t = useTranslations('error')
     return (
         <section className="container flex min-h-[60vh] flex-col items-center justify-center py-24 text-center">
