@@ -27,7 +27,8 @@ jobs:
             # schema change the production database needs a migration for. Nor do
             # the framework groups (next, react, tailwind): their minors change
             # prerendering, the RSC runtime and the generated CSS, which the
-            # automated checks only partly cover.
+            # automated checks only partly cover. A security update arrives outside
+            # its group, hence the package names as well.
             # A merge made with GITHUB_TOKEN starts no workflows, so instead of --auto
             # this waits for the required checks, merges, then dispatches the deploy
             # (workflow_dispatch is the one event GITHUB_TOKEN may start).
@@ -41,6 +42,10 @@ jobs:
                   steps.metadata.outputs.dependency-group != 'next' &&
                   steps.metadata.outputs.dependency-group != 'react' &&
                   steps.metadata.outputs.dependency-group != 'tailwind' &&
+                  steps.metadata.outputs.dependency-names != 'next' &&
+                  steps.metadata.outputs.dependency-names != 'react' &&
+                  steps.metadata.outputs.dependency-names != 'react-dom' &&
+                  steps.metadata.outputs.dependency-names != 'tailwindcss' &&
                   !contains(steps.metadata.outputs.dependency-names, 'payload')
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

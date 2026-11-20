@@ -61,21 +61,19 @@ jobs:
                   ignore-unfixed: true
                   exit-code: '1'
             # Every commit of the pull request, so a secret added and removed again
-            # within it is still caught; elsewhere the tree as it stands.
+            # within it is still caught; elsewhere (the deploy) the commit itself.
             - name: gitleaks
               env:
                   GITLEAKS: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
                   BASE_SHA: ${{ github.event.pull_request.base.sha }}
               run: |
-                  if [[ -n "$BASE_SHA" ]]; then
-                      # The container's root does not own the checkout; without
-                      # safe.directory git refuses it and nothing is scanned.
-                      docker run --rm -v "$PWD:/repo" \
-                          -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo \
-                          "$GITLEAKS" git /repo --redact --no-banner --log-opts="$BASE_SHA..HEAD"
-                  else
-                      docker run --rm -v "$PWD:/repo" "$GITLEAKS" dir /repo --redact --no-banner
-                  fi
+                  range="${BASE_SHA:+$BASE_SHA..}HEAD"
+                  [[ -n "$BASE_SHA" ]] || range="-1 HEAD"
+                  # The container's root does not own the checkout; without
+                  # safe.directory git refuses it and nothing is scanned.
+                  docker run --rm -v "$PWD:/repo" \
+                      -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo \
+                      "$GITLEAKS" git /repo --redact --no-banner --log-opts="$range"
             - name: actionlint
               run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 -color
 
