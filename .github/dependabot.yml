@@ -32,6 +32,12 @@ updates:
           # payload declares graphql ^16 as a peer dependency.
           - dependency-name: graphql
             update-types: ['version-update:semver-major']
+    - package-ecosystem: bun
+      directory: /deploy/email-relay
+      schedule:
+          interval: weekly
+      cooldown:
+          default-days: 7
     - package-ecosystem: github-actions
       directory: /
       schedule:

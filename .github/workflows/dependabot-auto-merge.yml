@@ -24,7 +24,10 @@ jobs:
             # the Docker base image wait for a human: those run inside the deploy, next
             # to its secrets.
             # Payload never auto-merges either: even a minor release can expect a
-            # schema change the production database needs a migration for.
+            # schema change the production database needs a migration for. Nor do
+            # the framework groups (next, react, tailwind): their minors change
+            # prerendering, the RSC runtime and the generated CSS, which the
+            # automated checks only partly cover.
             # A merge made with GITHUB_TOKEN starts no workflows, so instead of --auto
             # this waits for the required checks, merges, then dispatches the deploy
             # (workflow_dispatch is the one event GITHUB_TOKEN may start).
@@ -34,6 +37,10 @@ jobs:
                    steps.metadata.outputs.update-type == 'version-update:semver-minor') &&
                   steps.metadata.outputs.package-ecosystem != 'github_actions' &&
                   steps.metadata.outputs.package-ecosystem != 'docker' &&
+                  steps.metadata.outputs.dependency-group != 'payload' &&
+                  steps.metadata.outputs.dependency-group != 'next' &&
+                  steps.metadata.outputs.dependency-group != 'react' &&
+                  steps.metadata.outputs.dependency-group != 'tailwind' &&
                   !contains(steps.metadata.outputs.dependency-names, 'payload')
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
