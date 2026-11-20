@@ -26,6 +26,10 @@ function abs(locale: 'tr' | 'en', path: string) {
     return `${siteConfig.domain}${localizedPath(locale, path)}`
 }
 
+// Read on each request: the build has an empty database, and the post and
+// landing lists come from cached reads (unstable_cache), so this stays cheap.
+export const dynamic = 'force-dynamic'
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const [allPosts, cats, slugs, landings] = await Promise.all([
         getAllPosts(),

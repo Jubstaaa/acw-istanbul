@@ -18,12 +18,9 @@ import {
 import { blogListSchema } from '@/lib/schema'
 import { blogAlternates } from '@/lib/seo'
 
-export async function generateStaticParams() {
-    const { totalPages } = await getPostsPage(1)
-    return Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) => ({
-        locale: routing.defaultLocale,
-        num: String(i + 2),
-    }))
+// Rendered on first request, like every page under [locale] (see its layout).
+export function generateStaticParams() {
+    return []
 }
 
 export async function generateMetadata({

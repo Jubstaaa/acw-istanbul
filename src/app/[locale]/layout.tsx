@@ -27,8 +27,12 @@ import { siteConfig } from '@/lib/site-config'
 
 import '../globals.css'
 
+// No path is rendered at build: the build has an empty database. Every page
+// under [locale] renders on its first request and is cached until a CMS
+// change revalidates it (the collection hooks). An empty array, not a
+// missing function, keeps them cacheable rather than fully dynamic.
 export function generateStaticParams() {
-    return routing.locales.map(locale => ({ locale }))
+    return []
 }
 
 export async function generateMetadata({

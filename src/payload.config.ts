@@ -36,11 +36,11 @@ const S3_BUCKET = 'acw'
 const S3_MEDIA_PREFIX = 'media'
 const CDN_BASE = `https://${S3_BUCKET}.${S3_REGION}.cdn.digitaloceanspaces.com`
 
-// Keyed off NODE_ENV rather than the credentials: the Docker build prerenders
-// SSG pages against the live DB, and it has no credentials, so gating on those
-// would bake `/api/media/file/...` URLs into the HTML instead of CDN ones. The
-// S3 client is created lazily, so being "enabled" without credentials during the
-// build is harmless. Local dev keeps writing uploads to disk.
+// Keyed off NODE_ENV rather than the credentials, so the URL shape cannot depend
+// on whether a process happens to hold them: gating on the credentials would
+// give `/api/media/file/...` URLs instead of CDN ones wherever they are absent.
+// The S3 client is created lazily, so being "enabled" without credentials is
+// harmless. Local dev keeps writing uploads to disk.
 const s3Enabled = process.env.NODE_ENV === 'production'
 
 export default buildConfig({
@@ -80,8 +80,8 @@ export default buildConfig({
         },
         // Production never pushes schema, so pending migrations run when Payload
         // initialises there: at server start (src/instrumentation.ts), before
-        // any request. The image build has already applied them to its copy of
-        // the live database (Dockerfile).
+        // any request. The deploy snapshots the database first and restores it
+        // if the release never turns healthy (deploy.yml).
         prodMigrations: migrations,
     }),
     editor: lexicalEditor(),
