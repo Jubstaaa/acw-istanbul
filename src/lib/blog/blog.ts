@@ -17,7 +17,7 @@ import type {
 } from './blog.types'
 import { plaintext, slugifyTag, toMeta } from './blog.utils'
 
-export const POSTS_PER_PAGE = 10
+const POSTS_PER_PAGE = 10
 
 export type {
     Category,
@@ -123,13 +123,6 @@ export async function getTagBySlug(
         if (match) return match
     }
     return undefined
-}
-
-export async function getAllTagSlugs(): Promise<string[]> {
-    const set = new Set<string>()
-    for (const p of await getAllPosts())
-        for (const t of p.tags) set.add(slugifyTag(t))
-    return Array.from(set)
 }
 
 export async function getPostsByCategoryPage(

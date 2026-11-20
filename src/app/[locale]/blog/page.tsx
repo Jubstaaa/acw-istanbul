@@ -16,8 +16,9 @@ import {
 import { blogListSchema } from '@/lib/schema'
 import { blogAlternates } from '@/lib/seo'
 
+// Rendered on first request, like every page under [locale] (see its layout).
 export function generateStaticParams() {
-    return [{ locale: routing.defaultLocale }]
+    return []
 }
 
 export async function generateMetadata(): Promise<Metadata> {

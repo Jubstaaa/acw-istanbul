@@ -2,17 +2,36 @@ name: CI
 
 on:
     pull_request:
+    # deploy.yml runs this before every release.
     workflow_call:
+        inputs:
+            skip-check:
+                description: >-
+                    Skip the static checks and only build, smoke-test and push the
+                    image. For a push to main: the ruleset requires branches to be up
+                    to date, so its pull request already ran them on this exact tree.
+                type: boolean
+                default: false
 
 permissions:
     contents: read
 
+# A newer push to a pull request supersedes the running one; a deploy's run is
+# never cancelled mid-way (GitHub may still drop a queued one in favour of a
+# newer push, which then ships both changes).
 concurrency:
-    group: ci-${{ github.ref }}
-    cancel-in-progress: true
+    group: ci-${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+    IMAGE: ghcr.io/jubstaaa/acw-istanbul
+    # Public and fixed; a literal rather than a repository variable so runs
+    # Dependabot triggers, which get restricted access, build the same image.
+    SITE_URL: https://www.acwistanbul.com
 
 jobs:
     check:
+        if: ${{ !inputs.skip-check }}
         runs-on: ubuntu-latest
         timeout-minutes: 15
         steps:
@@ -82,6 +101,7 @@ jobs:
     # The Cloudflare Worker that carries form and auth mail. It deploys by hand
     # (see deploy/email-relay), so this is the only check its code gets.
     email-relay:
+        if: ${{ !inputs.skip-check }}
         runs-on: ubuntu-latest
         timeout-minutes: 5
         defaults:
@@ -97,3 +117,96 @@ jobs:
             - run: bun install --frozen-lockfile
             - run: bun run type-check
             - run: bun audit --audit-level=high
+
+    # Builds the production image exactly as it ships, runs it with the
+    # production compose file (hardening, limits, healthcheck) on an empty,
+    # freshly migrated database, and smoke-tests it. On main it then pushes that
+    # same image by commit SHA; :latest moves only after production is healthy.
+    image:
+        needs: check
+        if: ${{ !cancelled() && (needs.check.result == 'success' || needs.check.result == 'skipped') }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 25
+        permissions:
+            contents: read
+            packages: write
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - id: meta
+              uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+              with:
+                  images: ${{ env.IMAGE }}
+                  # `candidate` is what docker-compose.yml runs below (IMAGE_TAG);
+                  # the full commit SHA is what deploy and rollback address.
+                  tags: |
+                      type=raw,value=candidate
+                      type=sha,format=long,prefix=
+            - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+            - name: Build candidate
+              uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+              with:
+                  context: .
+                  load: true
+                  push: false
+                  tags: ${{ steps.meta.outputs.tags }}
+                  labels: ${{ steps.meta.outputs.labels }}
+                  cache-from: type=gha
+                  cache-to: type=gha,mode=max
+                  build-args: |
+                      NEXT_PUBLIC_SITE_URL=${{ env.SITE_URL }}
+            # CMS pages must render on request: a page baked at build would show
+            # the build's empty database until someone edits that content.
+            - name: No CMS page rendered at build
+              run: |
+                  baked=$(docker run --rm --entrypoint sh "$IMAGE:candidate" -c \
+                      'find /app/.next/server/app -name "*.html" ! -name _not-found.html ! -name _global-error.html')
+                  [[ -z "$baked" ]] || { echo "::error::pages rendered at build time:"; echo "$baked"; exit 1; }
+            - name: Start candidate
+              env:
+                  IMAGE_TAG: candidate
+                  ACW_DATA_DIR: ${{ runner.temp }}/payload-data
+                  ACW_CACHE_DIR: ${{ runner.temp }}/next-cache
+              run: |
+                  install -d -m 777 "$ACW_DATA_DIR" "$ACW_CACHE_DIR"
+                  umask 077
+                  {
+                      echo "PAYLOAD_SECRET=$(openssl rand -hex 32)"
+                      echo 'DATABASE_URI=file:./payload-data/acw.db'
+                      echo 'PORTAINER_TEAMS=ci'
+                  } > .env
+                  docker compose up -d --wait --wait-timeout 120 app
+            - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+              with:
+                  bun-version-file: package.json
+            - name: Smoke test
+              env:
+                  SMOKE_BASE_URL: http://127.0.0.1:3000
+              run: bun run smoke
+            - name: Candidate logs
+              if: failure()
+              env:
+                  IMAGE_TAG: candidate
+                  ACW_DATA_DIR: ${{ runner.temp }}/payload-data
+                  ACW_CACHE_DIR: ${{ runner.temp }}/next-cache
+              run: docker compose logs app
+            # OS packages, the Node runtime and the server's node_modules as shipped.
+            - name: Trivy (image)
+              uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+              with:
+                  image-ref: ${{ env.IMAGE }}:candidate
+                  scanners: vuln
+                  severity: HIGH,CRITICAL
+                  ignore-unfixed: true
+                  exit-code: '1'
+            - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+              if: github.ref == 'refs/heads/main'
+              with:
+                  registry: ghcr.io
+                  username: ${{ github.actor }}
+                  password: ${{ secrets.GITHUB_TOKEN }}
+            # Push the exact image that passed the smoke test, by SHA only.
+            - name: Push the SHA tag
+              if: github.ref == 'refs/heads/main'
+              run: docker push "$IMAGE:$GITHUB_SHA"

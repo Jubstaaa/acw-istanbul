@@ -6,10 +6,9 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { CategoryIndex } from '@/app/[locale]/blog/_components/category-index'
 import { JsonLd } from '@/components/json-ld/json-ld'
-import { type Locale, routing } from '@/i18n/routing'
+import { type Locale } from '@/i18n/routing'
 import {
     getAllPosts,
-    getAllTagSlugs,
     getCategoriesWithCounts,
     getPostsByTagPage,
     getRecentPosts,
@@ -19,11 +18,9 @@ import {
 import { breadcrumbSchema } from '@/lib/schema'
 import { blogAlternates } from '@/lib/seo'
 
-export async function generateStaticParams() {
-    return (await getAllTagSlugs()).map(slug => ({
-        locale: routing.defaultLocale,
-        slug,
-    }))
+// Rendered on first request, like every page under [locale] (see its layout).
+export function generateStaticParams() {
+    return []
 }
 
 export async function generateMetadata({

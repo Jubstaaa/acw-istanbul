@@ -1,13 +1,5 @@
 # syntax=docker/dockerfile:1
 
-# ─── payload-data ────────────────────────────────────────────────────────
-# Placeholder for the live database the SSG build reads. CI replaces this stage
-# with the named build context `payload-data` (the directory it scp'd the DB
-# into), and the build stage bind-mounts it for the single RUN that needs it.
-# A bind mount lands in no layer, so the DB (user password hashes, reset tokens)
-# never reaches an image layer or the GitHub Actions layer cache.
-FROM scratch AS payload-data
-
 # ─── deps ────────────────────────────────────────────────────────────────
 FROM oven/bun:1-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b AS deps
 RUN apk add --no-cache libc6-compat python3 make g++
@@ -22,11 +14,9 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NODE_ENV=production
-# NEXT_PUBLIC_* are inlined at build. SSG prerenders against the real acw.db,
-# mounted from the payload-data stage above (CI fetches it from the droplet).
+# NEXT_PUBLIC_* are inlined at build.
 ARG NEXT_PUBLIC_SITE_URL
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
-ENV DATABASE_URI=file:./payload-data/acw.db
 # Public analytics IDs — inlined into the client bundle at build (not secrets).
 ENV NEXT_PUBLIC_GTM_ID=GTM-5BFN4GL
 ENV NEXT_PUBLIC_GA_ID=G-VY8MFMRP5D
@@ -35,38 +25,30 @@ ENV NEXT_PUBLIC_CLARITY_ID=jint5slwej
 ENV NEXT_PUBLIC_YANDEX_METRICA_ID=50424679
 ENV NEXT_PUBLIC_FACEBOOK_PIXEL_ID=419110207626437
 ENV NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAAD7iv0YVe7UOXg0b
-# PAYLOAD_SECRET arrives as a BuildKit secret rather than ARG/ENV. Payload needs
-# it to initialise while SSG prerenders against the real database, but an ARG is
-# recorded in image history and an ENV is baked into image metadata, readable by
-# anyone who can pull the image — for a Payload secret that means forging admin
-# sessions. A secret mount exists only for the lifetime of this RUN and lands in
-# no layer, which is also what silences Docker's SecretsUsedInArgOrEnv warning.
-#
-# It stays out of the final image either way: this is the build stage and only
-# the runner stage below is pushed. At runtime the value comes from
-# /opt/acw/.env on the droplet.
-# The mount is read-write so SQLite can take its locks; anything written to it
-# is discarded with the mount.
-# Pending Payload migrations are applied to the database copy once, before the
-# build: Next's page-data workers each initialise Payload in parallel, and left
-# to prodMigrations they race for SQLite's write lock (SQLITE_BUSY) or apply the
-# same migration twice. They then find nothing pending. Payload's CLI needs Node
-# (its tsx loader hooks fail under Bun), so the binary is copied in off PATH and
-# `bun run build` still runs on Bun.
+# The build never sees live data or the live secret. Pages that read the CMS
+# are rendered on their first request and cached from then on (their
+# generateStaticParams return no paths), so the build only needs Payload to
+# start: an empty database migrated here and a random secret that dies with
+# this RUN. Migrating first matters: Next's page-data workers each initialise
+# Payload in parallel, and left to prodMigrations they race to apply the same
+# migration. Payload's CLI needs Node (its tsx loader hooks fail under Bun), so
+# the binary is copied in off PATH and `bun run build` still runs on Bun.
 COPY --from=node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 /usr/local/bin/node /opt/node/bin/node
-RUN --mount=type=secret,id=payload_secret \
-    --mount=type=bind,from=payload-data,target=/app/payload-data,rw \
-    test -s /app/payload-data/acw.db \
-        || { echo 'payload-data build context with acw.db is required' >&2; exit 1; } \
-    && export PAYLOAD_SECRET="$(cat /run/secrets/payload_secret)" \
+RUN export DATABASE_URI=file:/tmp/build.db \
+        PAYLOAD_SECRET="$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')" \
     && /opt/node/bin/node node_modules/payload/bin.js migrate \
-    && bun run build
+    && bun run build \
+    && rm -f /tmp/build.db
 
 # ─── runner ──────────────────────────────────────────────────────────────
 # Node (alpine/musl) running Next's standalone server — same base as webgooh, so
 # sharp's musl libvips loads correctly. `output: 'standalone'` keeps idle RSS low.
 FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS runner
-RUN apk add --no-cache libc6-compat
+# The server never runs npm, and the copy bundled with the base image carries
+# its own vulnerable dependencies (undici, brace-expansion), so it goes.
+RUN apk add --no-cache libc6-compat \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+        /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
@@ -98,5 +80,12 @@ RUN mkdir -p /app/payload-data /app/.next/cache/images \
 
 USER nextjs
 EXPOSE 3000
+
+# /api/health reads the database and checks the migrations, so "healthy" means
+# the app can serve its content, not just that a prerendered page answers.
+# next-server binds the container's own address, not loopback, and wget here is
+# BusyBox (-T is its timeout).
+HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --start-interval=2s --retries=3 \
+    CMD wget -q -O /dev/null -T 3 "http://$HOSTNAME:3000/api/health" || exit 1
 
 CMD ["node", "server.js"]

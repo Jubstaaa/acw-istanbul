@@ -24,7 +24,8 @@
         "migrate:status": "payload migrate:status",
         "migrate:check": "sh scripts/check-migrations.sh",
         "generated:check": "sh scripts/check-generated.sh",
-        "test": "bun test"
+        "test": "bun test",
+        "smoke": "bun scripts/smoke.ts"
     },
     "dependencies": {
         "@ai-sdk/openai-compatible": "^3.0.93",

@@ -7,21 +7,13 @@ import { setRequestLocale } from 'next-intl/server'
 import { LandingView } from '@/app/[locale]/[service]/_components/landing'
 import { ServiceView } from '@/app/[locale]/[service]/_components/service'
 import { type Locale, routing } from '@/i18n/routing'
-import { getLandingBySlug, getLandings, getServiceBySlug } from '@/lib/cms'
+import { getLandingBySlug, getServiceBySlug } from '@/lib/cms'
 import { blogAlternates, localizedAlternates, localizedPath } from '@/lib/seo'
-import { serviceBySlug, services } from '@/lib/site-config'
+import { serviceBySlug } from '@/lib/site-config'
 
-export async function generateStaticParams() {
-    const landings = await getLandings(routing.defaultLocale)
-    return [
-        ...routing.locales.flatMap(locale =>
-            services.map(s => ({ locale, service: s.slug }))
-        ),
-        ...landings.map(l => ({
-            locale: routing.defaultLocale,
-            service: l.slug,
-        })),
-    ]
+// Rendered on first request, like every page under [locale] (see its layout).
+export function generateStaticParams() {
+    return []
 }
 
 export async function generateMetadata({

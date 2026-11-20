@@ -24,7 +24,7 @@ bun run test                 # bun test
 bun run lint && bun run type-check
 ```
 
-Pages prerender against the Payload database, so a local build needs a populated `payload-data/acw.db`.
+Pages that read the CMS render on their first request, so a build needs no content: `NODE_ENV=production bun run migrate` (under Node 26) on an empty `DATABASE_URI`, then `bun run build`. Migrate first: the build's workers otherwise race to apply the same migration.
 
 ## Environment Variables
 
@@ -61,15 +61,18 @@ All public endpoints are same-origin only, rate-limited per client IP in process
 
 A Docker image behind the shared Caddy (`/opt/proxy`) on the DigitalOcean droplet; the SQLite file lives on the host (`/opt/acw/data/payload-data`).
 
-- **CI** (`.github/workflows/ci.yml`): format, lint, type-check, tests, dependency audit, actionlint. It is the required check on `main`.
-- **Deploy** (`.github/workflows/deploy.yml`, on push to `main`): copies the live DB to the runner for the prerender, builds the image with the DB as a bind-mounted build context (it never lands in a layer or the build cache), pushes `ghcr.io/jubstaaa/acw-istanbul:<sha>`, then `Jubstaaa/deploy-actions/compose` runs `docker compose up --wait` and rolls back automatically if the container never turns healthy.
-- **Rollback**: run the Deploy workflow manually with `image_tag=<full commit sha>`.
+- **CI** (`.github/workflows/ci.yml`, required on every pull request, branches must be up to date):
+    - `check`: format, lint (`--max-warnings 104`), type-check, tests, knip, dependency-cruiser, jscpd, `migrate:check`, `generated:check`, dependency audit, Trivy (dependencies, secrets, Dockerfile), gitleaks, actionlint.
+    - `email-relay`: type-check and audit of the Worker in `deploy/email-relay`.
+    - `image`: builds the production image (no live data, no live secret: it migrates an empty database and uses a throwaway secret), runs it with the production `docker-compose.yml`, runs `bun run smoke` against it and scans it with Trivy. On `main` it pushes exactly that image as `ghcr.io/jubstaaa/acw-istanbul:<sha>`.
+- **Deploy** (`.github/workflows/deploy.yml`, on push to `main`, `production` environment): the push skips `check` (its pull request ran it on the same tree) and runs `image`; then `Jubstaaa/deploy-actions/compose` snapshots `acw.db`, runs `docker compose up --wait`, gates on `/api/health`, rolls back image and database together if the release never turns healthy, and finally requests every sitemap URL once so visitors get cached pages.
+- **Rollback**: see `deploy/RUNBOOK.md`. In short: run the Deploy workflow with `image_tag=<full commit sha>`, and add `restore_snapshot=true` when that release predates a migration.
 
 See `deploy/README.md` for the droplet bootstrap.
 
 ## Database migrations
 
-Production runs with `NODE_ENV=production`, where Payload never pushes schema, so `src/migrations` is the only way a schema change reaches the live SQLite database. Pending migrations run automatically: first in the image build (`payload migrate` in the `Dockerfile`), against the copy of the live database the SSG prerender reads, and then at server start (`prodMigrations` in `src/payload.config.ts`, triggered by `src/instrumentation.ts`), before the container turns healthy. A failing migration therefore fails the build or the health check, and the deploy rolls back instead of going live.
+Production runs with `NODE_ENV=production`, where Payload never pushes schema, so `src/migrations` is the only way a schema change reaches the live SQLite database. Pending migrations run at server start (`prodMigrations` in `src/payload.config.ts`, triggered by `src/instrumentation.ts`), before the container turns healthy; CI's image job runs every migration on an empty database first. The deploy snapshots the database before the new release starts, so a migration that fails, or a release that never turns healthy, is rolled back together with the database.
 
 Local development keeps using push mode; never run `bun run migrate` against a database that development pushed to.
 
@@ -77,7 +80,7 @@ Local development keeps using push mode; never run `bun run migrate` against a d
 
 1. Bump every `payload` / `@payloadcms/*` package to the same version (or edit the collection), then run `bun run migrate:create <name>` under Node 26 (`fnm exec --using=26 bun run migrate:create <name>`).
 2. Review the generated SQL in `src/migrations/` and commit it with the change. CI's `bun run migrate:check` fails when the Payload config and the committed migrations disagree, which is what catches an upgrade that quietly adds a column.
-3. Before merging, take a manual run of the Cronicle "droplet backup" job; the deploy applies the migration to the live database.
+3. Keep migrations additive (expand, then contract in a later release) so the previous image still runs on the new schema; the deploy's snapshot covers the automatic rollback, and `restore_snapshot` a manual one.
 4. After the deploy, `bun run migrate:status` (or `select * from payload_migrations` on the droplet) shows it applied.
 
 The first migration is a baseline of the 3.94 schema. On a database that already has it (production) it only records itself in `payload_migrations`. On an empty one it builds the schema.
