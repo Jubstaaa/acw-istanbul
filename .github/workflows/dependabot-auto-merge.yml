@@ -23,30 +23,33 @@ jobs:
             # the required check passes. Majors, unknown update types, GitHub Actions and
             # the Docker base image wait for a human: those run inside the deploy, next
             # to its secrets.
-            # Payload never auto-merges either: even a minor release can expect a
-            # schema change the production database needs a migration for. Nor do
-            # the framework groups (next, react, tailwind): their minors change
-            # prerendering, the RSC runtime and the generated CSS, which the
-            # automated checks only partly cover. A security update arrives outside
-            # its group, hence the package names as well.
+            # Payload and the framework packages wait too: scripts/needs-review.sh
+            # lists them and checks every name of a grouped update.
             # A merge made with GITHUB_TOKEN starts no workflows, so instead of --auto
             # this waits for the required checks, merges, then dispatches the deploy
             # (workflow_dispatch is the one event GITHUB_TOKEN may start).
+
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+                  sparse-checkout: scripts/needs-review.sh
+                  sparse-checkout-cone-mode: false
+            - id: review
+              env:
+                  NAMES: ${{ steps.metadata.outputs.dependency-names }}
+              run: |
+                  if sh scripts/needs-review.sh "$NAMES"; then
+                      echo "needed=true" >> "$GITHUB_OUTPUT"
+                  else
+                      echo "needed=false" >> "$GITHUB_OUTPUT"
+                  fi
 
             - if: >-
                   (steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
                    steps.metadata.outputs.update-type == 'version-update:semver-minor') &&
                   steps.metadata.outputs.package-ecosystem != 'github_actions' &&
                   steps.metadata.outputs.package-ecosystem != 'docker' &&
-                  steps.metadata.outputs.dependency-group != 'payload' &&
-                  steps.metadata.outputs.dependency-group != 'next' &&
-                  steps.metadata.outputs.dependency-group != 'react' &&
-                  steps.metadata.outputs.dependency-group != 'tailwind' &&
-                  steps.metadata.outputs.dependency-names != 'next' &&
-                  steps.metadata.outputs.dependency-names != 'react' &&
-                  steps.metadata.outputs.dependency-names != 'react-dom' &&
-                  steps.metadata.outputs.dependency-names != 'tailwindcss' &&
-                  !contains(steps.metadata.outputs.dependency-names, 'payload')
+                  steps.review.outputs.needed == 'false'
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
                   PR_URL: ${{ github.event.pull_request.html_url }}
