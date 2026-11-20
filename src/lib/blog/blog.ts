@@ -15,7 +15,7 @@ import type {
     PostsPage,
     TagCount,
 } from './blog.types'
-import { plaintext, slugifyTag, toMeta } from './blog.utils'
+import { slugifyTag, toMeta, toSearchDoc } from './blog.utils'
 
 const POSTS_PER_PAGE = 10
 
@@ -220,14 +220,7 @@ export async function getFeaturedByCategory(): Promise<PostMeta[]> {
 }
 
 export const getSearchDocs = unstable_cache(
-    async () =>
-        (await allDocs(1)).map(d => ({
-            body: d.content ? plaintext(d.content) : '',
-            excerpt: d.excerpt ?? '',
-            slug: d.slug,
-            tags: (d.tags ?? []).join(' '),
-            title: d.title,
-        })),
+    async () => (await allDocs(1)).map(toSearchDoc),
     ['blog-search-docs'],
     { tags: [POSTS_TAG] }
 )

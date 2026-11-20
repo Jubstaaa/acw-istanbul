@@ -1,9 +1,14 @@
 import { generateText } from 'ai'
 
 import { resolveChatModel } from './ai-model'
+import { createFailureLog } from './failure-log'
 
 const MAX_CHARS = 4000
 const MAX_CHIP_CHARS = 60
+
+const reportSuggestionFailure = createFailureLog(
+    'chat: follow-up suggestions failed'
+)
 
 const PROMPT = {
     en: 'Write 3 short follow-up questions the visitor is most likely to ask next, in English.',
@@ -55,7 +60,8 @@ export async function suggestFollowUps(options: {
         })
 
         return parseSuggestions(text)
-    } catch {
+    } catch (error) {
+        reportSuggestionFailure(error)
         return []
     }
 }

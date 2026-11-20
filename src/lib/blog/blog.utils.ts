@@ -3,16 +3,30 @@ import { convertLexicalToPlaintext } from '@payloadcms/richtext-lexical/plaintex
 
 import type { Media, Post as PostDoc } from '@/payload-types'
 
-import type { PostMeta } from './blog.types'
+import type { PostMeta, SearchDoc } from './blog.types'
 
-export function plaintext(content: DefaultTypedEditorState): string {
+function plaintext(content: DefaultTypedEditorState, slug: string): string {
     try {
         return convertLexicalToPlaintext({ data: content })
     } catch (error) {
         // Search and the excerpt fallback lose this post's text, but the page
         // itself still renders, so log it rather than fail the whole list.
-        console.error('blog: could not convert post content to text', error)
+        console.error(
+            `blog: could not convert the content of post "${slug}" to text`,
+            error
+        )
         return ''
+    }
+}
+
+export function toSearchDoc(doc: PostDoc): SearchDoc {
+    return {
+        body: doc.content ? plaintext(doc.content, doc.slug) : '',
+        excerpt: doc.excerpt ?? '',
+        slug: doc.slug,
+        tags: (doc.tags ?? []).join(' '),
+        title: doc.title,
+        updatedAt: doc.updatedAt,
     }
 }
 

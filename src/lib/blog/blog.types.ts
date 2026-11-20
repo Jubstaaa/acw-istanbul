@@ -24,6 +24,15 @@ export interface Post extends PostMeta {
     content: DefaultTypedEditorState | null
 }
 
+export interface SearchDoc {
+    body: string
+    excerpt: string
+    slug: string
+    tags: string
+    title: string
+    updatedAt: string
+}
+
 export interface PostsPage {
     page: number
     posts: PostMeta[]
