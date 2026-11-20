@@ -166,6 +166,12 @@
         "followUs": "Follow us on social media",
         "faq": "FAQ"
     },
+    "error": {
+        "title": "Something Went Wrong",
+        "text": "This page could not be loaded right now. Please try again.",
+        "retry": "Try Again",
+        "home": "Back to Home"
+    },
     "notFound": {
         "title": "Page Not Found",
         "text": "The page you’re looking for may have been moved or removed.",
