@@ -1,8 +1,11 @@
-import { describe, expect, mock, test } from 'bun:test'
+import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test'
+
+const sendEmail = mock(async () => {})
+const getSiteSettings = mock(async () => ({ contact: { email: '' } }))
 
 mock.module('@payload-config', () => ({ default: {} }))
-mock.module('payload', () => ({ getPayload: mock() }))
-mock.module('@/lib/cms', () => ({ getSiteSettings: mock() }))
+mock.module('payload', () => ({ getPayload: async () => ({ sendEmail }) }))
+mock.module('@/lib/cms', () => ({ getSiteSettings }))
 
 process.env.NEXT_PUBLIC_SITE_URL = 'https://www.acwistanbul.com'
 
@@ -22,6 +25,27 @@ const post = (body: string, headers: Record<string, string> = {}) =>
         method: 'POST',
     })
 
+const validLead = {
+    businessModel: 'B2B',
+    company: 'Acme',
+    email: 'lead@example.com',
+    goal: 'Diğer',
+    name: 'Ada Lovelace',
+    phone: '05551234567',
+    sector: 'Retail',
+    website: '',
+}
+
+afterEach(() => {
+    delete process.env.TURNSTILE_SECRET
+    delete process.env.FORM_TO_EMAIL
+    sendEmail.mockClear()
+    getSiteSettings.mockReset()
+    getSiteSettings.mockImplementation(async () => ({
+        contact: { email: '' },
+    }))
+})
+
 describe('POST /api/contact', () => {
     test('rejects a cross-origin caller', async () => {
         const res = await POST(post('{}', { origin: 'https://evil.example' }))
@@ -31,5 +55,71 @@ describe('POST /api/contact', () => {
     test('refuses an oversized body', async () => {
         const res = await POST(post(JSON.stringify({ x: 'y'.repeat(40_000) })))
         expect(res.status).toBe(413)
+    })
+
+    test('charges the rate limit only after Turnstile passes', async () => {
+        process.env.TURNSTILE_SECRET = 'server-secret'
+        const statuses: number[] = []
+        for (let i = 0; i < 7; i++) {
+            const res = await POST(
+                post(JSON.stringify(validLead), {
+                    'x-real-ip': '198.51.100.20',
+                })
+            )
+            statuses.push(res.status)
+        }
+        expect(statuses.every(status => status === 403)).toBe(true)
+    })
+
+    test('answers a validation failure with flat field errors only', async () => {
+        const res = await POST(
+            post(JSON.stringify({ ...validLead, email: 'nope' }), {
+                'x-real-ip': '198.51.100.21',
+            })
+        )
+        expect(res.status).toBe(422)
+        const body = (await res.json()) as Record<string, unknown>
+        expect(body).toEqual({
+            error: 'validation',
+            fields: { email: [expect.any(String)] },
+            ok: false,
+        })
+    })
+
+    test('reports a missing recipient as a configuration error', async () => {
+        const logged = spyOn(console, 'error').mockImplementation(() => {})
+        const res = await POST(
+            post(JSON.stringify(validLead), { 'x-real-ip': '198.51.100.22' })
+        )
+        expect(res.status).toBe(500)
+        expect(await res.json()).toEqual({
+            error: 'not_configured',
+            ok: false,
+        })
+        expect(sendEmail).not.toHaveBeenCalled()
+        expect(String(logged.mock.calls[0]?.[0])).toContain('no recipient')
+        logged.mockRestore()
+    })
+
+    test('logs and answers when the settings read fails', async () => {
+        const logged = spyOn(console, 'error').mockImplementation(() => {})
+        getSiteSettings.mockImplementation(async () => {
+            throw new Error('db down')
+        })
+        const res = await POST(
+            post(JSON.stringify(validLead), { 'x-real-ip': '198.51.100.23' })
+        )
+        expect(res.status).toBe(502)
+        expect(logged).toHaveBeenCalled()
+        logged.mockRestore()
+    })
+
+    test('sends the lead to the configured recipient', async () => {
+        process.env.FORM_TO_EMAIL = 'sales@example.com'
+        const res = await POST(
+            post(JSON.stringify(validLead), { 'x-real-ip': '198.51.100.24' })
+        )
+        expect(res.status).toBe(200)
+        expect(sendEmail).toHaveBeenCalledTimes(1)
     })
 })

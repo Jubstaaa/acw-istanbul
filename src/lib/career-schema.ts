@@ -4,6 +4,8 @@ import type { Locale } from '@/i18n/routing'
 
 export const MAX_FILE_BYTES = 8 * 1024 * 1024
 
+export const TURNSTILE_HEADER = 'x-turnstile-token'
+
 // The client schema above runs in the browser, so the route re-checks the same
 // fields on its own — locale-free, since nobody reads these messages.
 export const careerServerSchema = z.object({

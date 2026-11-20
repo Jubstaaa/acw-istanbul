@@ -12,6 +12,7 @@ import {
     MAX_FILE_BYTES,
     PORTFOLIO_TYPES,
     safeFileName,
+    TURNSTILE_HEADER,
 } from '@/lib/career-schema'
 import { getSiteSettings } from '@/lib/cms'
 import { clientIp } from '@/lib/security/client-ip'
@@ -73,6 +74,17 @@ export async function POST(request: Request) {
         )
     }
 
+    // The token travels in a header so an unchallenged request is turned away
+    // before its multipart body, attachments included, is buffered and parsed.
+    // The rate-limit point is charged only after the challenge passes.
+    const token = request.headers.get(TURNSTILE_HEADER) ?? undefined
+    if (!(await verifyTurnstile(token, clientIp(request)))) {
+        return NextResponse.json(
+            { error: 'forbidden', ok: false },
+            { status: 403 }
+        )
+    }
+
     const limit = await consume(perIp, clientIp(request) ?? 'unknown')
     if (!limit.ok) return tooMany(limit.retryAfter)
 
@@ -90,14 +102,6 @@ export async function POST(request: Request) {
         return NextResponse.json(
             { error: 'invalid_form', ok: false },
             { status: 400 }
-        )
-    }
-
-    const token = text(form, 'turnstileToken')
-    if (!(await verifyTurnstile(token, clientIp(request)))) {
-        return NextResponse.json(
-            { error: 'forbidden', ok: false },
-            { status: 403 }
         )
     }
 
@@ -142,24 +146,33 @@ export async function POST(request: Request) {
         telefon: phone,
     } = parsed.data
 
-    const to =
-        process.env.FORM_TO_EMAIL || (await getSiteSettings()).contact.email
-    const html = await render(
-        CareerEmail({
-            city,
-            email,
-            hasCv: Boolean(cv.attachment),
-            hasPortfolioFile: Boolean(portfolio.attachment),
-            name,
-            note,
-            phone,
-            portfolioLink,
-            position,
-            salary,
-        })
-    )
-
     try {
+        const to =
+            process.env.FORM_TO_EMAIL || (await getSiteSettings()).contact.email
+        if (!to) {
+            console.error(
+                '[careers] no recipient: set FORM_TO_EMAIL or the contact email in site settings'
+            )
+            return NextResponse.json(
+                { error: 'not_configured', ok: false },
+                { status: 500 }
+            )
+        }
+
+        const html = await render(
+            CareerEmail({
+                city,
+                email,
+                hasCv: Boolean(cv.attachment),
+                hasPortfolioFile: Boolean(portfolio.attachment),
+                name,
+                note,
+                phone,
+                portfolioLink,
+                position,
+                salary,
+            })
+        )
         const payload = await getPayload({ config })
         await payload.sendEmail({
             attachments: attachments.length > 0 ? attachments : undefined,
