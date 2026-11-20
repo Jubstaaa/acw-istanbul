@@ -133,9 +133,11 @@ export default async function PostPage({
                             {post.title}
                         </h1>
 
-                        <div className="mt-6">
-                            <PostBody content={post.content} />
-                        </div>
+                        {post.content && (
+                            <div className="mt-6">
+                                <PostBody content={post.content} />
+                            </div>
+                        )}
 
                         {(post.categoryNames.length > 0 ||
                             post.tags.length > 0) && (

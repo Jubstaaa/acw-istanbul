@@ -16,3 +16,4 @@ package-lock.json
 src/app/(payload)
 src/migrations
 next-env.d.ts
+src/payload-types.ts

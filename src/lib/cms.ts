@@ -65,11 +65,11 @@ export const getTeam = cache(
             sort: 'order',
         })
         return res.docs.map(d => ({
-            bio: (d.bio as string) ?? '',
-            code: (d.code as string) ?? '',
-            name: d.name as string,
-            photo: mediaPath(d.photo as never),
-            role: (d.role as string) ?? '',
+            bio: d.bio ?? '',
+            code: d.code ?? '',
+            name: d.name,
+            photo: mediaPath(d.photo),
+            role: d.role ?? '',
         }))
     }
 )
@@ -86,9 +86,9 @@ export const getReferences = cache(
             sort: 'order',
         })
         return res.docs.map(d => ({
-            href: (d.href as string) ?? null,
-            name: d.name as string,
-            src: mediaPath(d.logo as never),
+            href: d.href ?? null,
+            name: d.name,
+            src: mediaPath(d.logo),
         }))
     }
 )
@@ -105,21 +105,17 @@ export const getServices = cache(
             sort: 'order',
         })
         return res.docs.map(d => ({
-            features: ((d.features as { item?: string }[]) ?? [])
-                .map(f => f.item ?? '')
-                .filter(Boolean),
-            intro: (d.intro as string) ?? '',
-            listIcon: (d.listIcon as string) ?? '',
-            picto: mediaPath(d.picto as never),
-            sections: (
-                (d.sections as { body?: string; heading?: string }[]) ?? []
-            )
+            features: (d.features ?? []).map(f => f.item ?? '').filter(Boolean),
+            intro: d.intro ?? '',
+            listIcon: d.listIcon ?? '',
+            picto: mediaPath(d.picto),
+            sections: (d.sections ?? [])
                 .map(s => ({ body: s.body ?? '', heading: s.heading ?? '' }))
                 .filter(s => s.body || s.heading),
-            slug: d.slug as string,
-            subtitle: (d.subtitle as string) ?? '',
-            summary: (d.summary as string) ?? '',
-            title: (d.title as string) ?? '',
+            slug: d.slug,
+            subtitle: d.subtitle ?? '',
+            summary: d.summary ?? '',
+            title: d.title,
         }))
     }
 )
@@ -143,18 +139,16 @@ export const getLandings = cache(
             sort: 'order',
         })
         return res.docs.map(d => ({
-            heroTitle: (d.heroTitle as string) ?? '',
-            intro: (d.intro as string) ?? '',
-            motto: (d.motto as string) ?? '',
-            sections: (
-                (d.sections as { body?: string; heading?: string }[]) ?? []
-            )
+            heroTitle: d.heroTitle,
+            intro: d.intro ?? '',
+            motto: d.motto ?? '',
+            sections: (d.sections ?? [])
                 .map(s => ({ body: s.body ?? '', heading: s.heading ?? '' }))
                 .filter(s => s.body || s.heading),
-            seoDescription: (d.seoDescription as string) ?? '',
-            seoTitle: (d.seoTitle as string) ?? '',
-            slogan: (d.slogan as string) ?? '',
-            slug: d.slug as string,
+            seoDescription: d.seoDescription ?? '',
+            seoTitle: d.seoTitle ?? '',
+            slogan: d.slogan ?? '',
+            slug: d.slug,
         }))
     }
 )
@@ -178,8 +172,8 @@ export const getFaq = cache(async (locale: Locale): Promise<FaqItemCms[]> => {
     })
     return res.docs
         .map(d => ({
-            a: (d.answer as string) ?? '',
-            q: (d.question as string) ?? '',
+            a: d.answer,
+            q: d.question,
         }))
         .filter(f => f.q && f.a)
 })
@@ -206,40 +200,28 @@ export interface SiteSettings {
 
 export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
     const payload = await db()
-    const g = (await payload.findGlobal({
+    const g = await payload.findGlobal({
         depth: 1,
         slug: 'site-settings',
-    })) as {
-        contact?: {
-            address?: string
-            email?: string
-            mapEmbedUrl?: string
-            mapLat?: number
-            mapLng?: number
-            mapUrl?: string
-            phones?: { number?: string }[]
-            whatsapp?: string
-        }
-        socials?: { icon?: unknown; label?: string; url?: string }[]
-    }
+    })
     // Fallback YOK — DB'de ne varsa o. Boş/eksik alan frontend'de render
     // edilmez; müşteri panelden ekler/çıkarır, ikonu da kendi yükler.
     return {
         contact: {
-            address: g?.contact?.address ?? '',
-            email: g?.contact?.email ?? '',
-            mapEmbedUrl: g?.contact?.mapEmbedUrl ?? '',
-            mapLat: g?.contact?.mapLat ?? 0,
-            mapLng: g?.contact?.mapLng ?? 0,
-            mapUrl: g?.contact?.mapUrl ?? '',
-            phones: (g?.contact?.phones ?? [])
+            address: g.contact?.address ?? '',
+            email: g.contact?.email ?? '',
+            mapEmbedUrl: g.contact?.mapEmbedUrl ?? '',
+            mapLat: g.contact?.mapLat ?? 0,
+            mapLng: g.contact?.mapLng ?? 0,
+            mapUrl: g.contact?.mapUrl ?? '',
+            phones: (g.contact?.phones ?? [])
                 .map(p => p.number ?? '')
                 .filter(Boolean),
-            whatsapp: g?.contact?.whatsapp ?? '',
+            whatsapp: g.contact?.whatsapp ?? '',
         },
-        socials: (g?.socials ?? [])
+        socials: (g.socials ?? [])
             .map(s => ({
-                icon: mediaPath(s.icon as never),
+                icon: mediaPath(s.icon),
                 label: s.label ?? '',
                 url: s.url ?? '',
             }))

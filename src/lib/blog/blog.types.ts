@@ -1,29 +1,5 @@
 import type { DefaultTypedEditorState } from '@payloadcms/richtext-lexical'
 
-export interface MediaDoc {
-    url?: string | null
-}
-
-export interface CategoryDoc {
-    description?: string | null
-    name: string
-    slug: string
-}
-
-export interface PostDoc {
-    categories?: (CategoryDoc | string)[] | null
-    content: DefaultTypedEditorState
-    cover?: MediaDoc | string | null
-    createdAt: string
-    description?: string | null
-    excerpt?: string | null
-    publishedAt?: string | null
-    slug: string
-    tags?: string[] | null
-    title: string
-    updatedAt: string
-}
-
 export interface Category {
     count: number
     description: string
@@ -45,7 +21,7 @@ export interface PostMeta {
 }
 
 export interface Post extends PostMeta {
-    content: DefaultTypedEditorState
+    content: DefaultTypedEditorState | null
 }
 
 export interface PostsPage {
