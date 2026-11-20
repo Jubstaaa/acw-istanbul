@@ -13,6 +13,10 @@ const { POST } = await import('./route')
 
 const SITE = 'https://www.acwistanbul.com'
 
+const stubSiteverify = (success: boolean) =>
+    spyOn(globalThis, 'fetch').mockImplementation((async () =>
+        Response.json({ success })) as unknown as typeof fetch)
+
 const post = (headers: Record<string, string>) =>
     new Request(`${SITE}/api/careers`, {
         body: new FormData(),
@@ -96,13 +100,48 @@ describe('POST /api/careers Turnstile gate', () => {
     })
 })
 
+describe('POST /api/careers throttling', () => {
+    test('throttles challenge attempts per IP before calling Cloudflare', async () => {
+        process.env.TURNSTILE_SECRET = 'server-secret'
+        const siteverify = stubSiteverify(false)
+        const statuses: number[] = []
+        for (let i = 0; i < 12; i++) {
+            const res = await POST(
+                post({
+                    'x-real-ip': '198.51.100.35',
+                    'x-turnstile-token': 'bad',
+                })
+            )
+            statuses.push(res.status)
+        }
+        expect(statuses.slice(0, 10).every(status => status === 403)).toBe(true)
+        expect(statuses.slice(10)).toEqual([429, 429])
+        expect(siteverify).toHaveBeenCalledTimes(10)
+        siteverify.mockRestore()
+    })
+
+    test('keeps the stricter send quota once the challenge passes', async () => {
+        process.env.FORM_TO_EMAIL = 'hr@example.com'
+        const statuses: number[] = []
+        for (let i = 0; i < 4; i++) {
+            const res = await POST(
+                new Request(`${SITE}/api/careers`, {
+                    body: application(),
+                    headers: { 'origin': SITE, 'x-real-ip': '198.51.100.36' },
+                    method: 'POST',
+                })
+            )
+            statuses.push(res.status)
+        }
+        expect(statuses).toEqual([200, 200, 200, 429])
+    })
+})
+
 describe('POST /api/careers delivery', () => {
     test('verifies the Turnstile token sent in the header', async () => {
         process.env.TURNSTILE_SECRET = 'server-secret'
         process.env.FORM_TO_EMAIL = 'hr@example.com'
-        const siteverify = spyOn(globalThis, 'fetch').mockResolvedValue(
-            Response.json({ success: true })
-        )
+        const siteverify = stubSiteverify(true)
         const res = await POST(
             new Request(`${SITE}/api/careers`, {
                 body: application(),

@@ -24,6 +24,9 @@ import { verifyTurnstile } from '@/lib/security/turnstile'
 // Two attachments at MAX_FILE_BYTES plus the text fields and multipart framing.
 const MAX_BODY_BYTES = 2 * MAX_FILE_BYTES + 1024 * 1024
 
+// Generous cap on challenge attempts, checked before every siteverify call
+// (same budget as /api/turnstile); the send quota below applies once it passes.
+const challengeAttempts = createLimiter({ duration: 60, points: 10 })
 const perIp = createLimiter({ duration: 300, points: 3 })
 
 interface Attachment {
@@ -74,10 +77,16 @@ export async function POST(request: Request) {
         )
     }
 
+    const attempt = await consume(
+        challengeAttempts,
+        clientIp(request) ?? 'unknown'
+    )
+    if (!attempt.ok) return tooMany(attempt.retryAfter)
+
     // The token travels in a header so an unchallenged request is turned away
     // before its multipart body, attachments included, is buffered and parsed.
-    // The rate-limit point is charged only after the challenge passes.
-    const token = request.headers.get(TURNSTILE_HEADER) ?? undefined
+    // The send quota is charged only after the challenge passes.
+    const token = request.headers.get(TURNSTILE_HEADER)
     if (!(await verifyTurnstile(token, clientIp(request)))) {
         return NextResponse.json(
             { error: 'forbidden', ok: false },

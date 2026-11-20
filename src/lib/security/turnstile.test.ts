@@ -77,6 +77,34 @@ describe('verifyTurnstile', () => {
         expect(fn).not.toHaveBeenCalled()
     })
 
+    test.each([
+        ['an empty string', ''],
+        ['a number', 42],
+        ['an object', { token: 'x' }],
+        ['an over-length string', 'a'.repeat(2049)],
+    ])(
+        'rejects %s as a token without calling Cloudflare',
+        async (_label, token) => {
+            env.NODE_ENV = 'production'
+            env.TURNSTILE_SECRET = '0x4AAAAAAArealsecretvalue'
+            const fn = stubSiteverify(true)
+
+            expect(await verifyTurnstile(token, '203.0.113.7')).toBe(false)
+            expect(fn).not.toHaveBeenCalled()
+        }
+    )
+
+    test('accepts a token at the documented maximum length', async () => {
+        env.NODE_ENV = 'production'
+        env.TURNSTILE_SECRET = '0x4AAAAAAArealsecretvalue'
+        const fn = stubSiteverify(true)
+
+        expect(await verifyTurnstile('a'.repeat(2048), '203.0.113.7')).toBe(
+            true
+        )
+        expect(fn).toHaveBeenCalledTimes(1)
+    })
+
     test('fails closed when Cloudflare is unreachable', async () => {
         env.NODE_ENV = 'production'
         env.TURNSTILE_SECRET = '0x4AAAAAAArealsecretvalue'

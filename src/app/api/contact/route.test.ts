@@ -13,6 +13,10 @@ const { POST } = await import('./route')
 
 const SITE = 'https://www.acwistanbul.com'
 
+const stubSiteverify = (success: boolean) =>
+    spyOn(globalThis, 'fetch').mockImplementation((async () =>
+        Response.json({ success })) as unknown as typeof fetch)
+
 const post = (body: string, headers: Record<string, string> = {}) =>
     new Request(`${SITE}/api/contact`, {
         body,
@@ -69,6 +73,38 @@ describe('POST /api/contact', () => {
             statuses.push(res.status)
         }
         expect(statuses.every(status => status === 403)).toBe(true)
+    })
+
+    test('throttles challenge attempts per IP before calling Cloudflare', async () => {
+        process.env.TURNSTILE_SECRET = 'server-secret'
+        const siteverify = stubSiteverify(false)
+        const statuses: number[] = []
+        for (let i = 0; i < 12; i++) {
+            const res = await POST(
+                post(JSON.stringify({ ...validLead, turnstileToken: 'bad' }), {
+                    'x-real-ip': '198.51.100.25',
+                })
+            )
+            statuses.push(res.status)
+        }
+        expect(statuses.slice(0, 10).every(status => status === 403)).toBe(true)
+        expect(statuses.slice(10)).toEqual([429, 429])
+        expect(siteverify).toHaveBeenCalledTimes(10)
+        siteverify.mockRestore()
+    })
+
+    test('keeps the stricter send quota once the challenge passes', async () => {
+        process.env.FORM_TO_EMAIL = 'sales@example.com'
+        const statuses: number[] = []
+        for (let i = 0; i < 6; i++) {
+            const res = await POST(
+                post(JSON.stringify(validLead), {
+                    'x-real-ip': '198.51.100.26',
+                })
+            )
+            statuses.push(res.status)
+        }
+        expect(statuses).toEqual([200, 200, 200, 200, 200, 429])
     })
 
     test('answers a validation failure with flat field errors only', async () => {
