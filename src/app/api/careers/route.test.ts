@@ -305,14 +305,25 @@ describe('POST /api/careers application handling', () => {
     test('answers 502 send_failed without leaking the mail error', async () => {
         process.env.FORM_TO_EMAIL = 'hr@example.com'
         const logged = spyOn(console, 'error').mockImplementation(() => {})
-        sendEmail.mockImplementationOnce(async () => {
-            throw new Error('smtp auth rejected for noreply')
-        })
-        const res = await submit(application())
-        expect(res.status).toBe(502)
-        expect(await res.json()).toEqual({ error: 'send_failed', ok: false })
-        expect(logged).toHaveBeenCalled()
-        logged.mockRestore()
+        try {
+            sendEmail.mockImplementationOnce(async () => {
+                throw new Error('smtp auth rejected for noreply')
+            })
+            const res = await submit(application())
+            expect(res.status).toBe(502)
+            expect(await res.json()).toEqual({
+                error: 'send_failed',
+                ok: false,
+            })
+            expect(logged).toHaveBeenCalledWith(
+                '[careers] send failed',
+                expect.objectContaining({
+                    message: 'smtp auth rejected for noreply',
+                })
+            )
+        } finally {
+            logged.mockRestore()
+        }
     })
 
     test('tells a throttled sender when to retry and sends nothing more', async () => {

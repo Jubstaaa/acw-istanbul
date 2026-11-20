@@ -163,15 +163,23 @@ describe('GET /api/chat (boot warm-up)', () => {
 describe('POST /api/chat model failure', () => {
     test('answers 502 with a plain error and logs the cause', async () => {
         const logged = spyOn(console, 'error').mockImplementation(() => {})
-        generateText.mockImplementationOnce(async () => {
-            throw new Error('upstream 500 at https://inference.internal/v1')
-        })
-        const res = await POST(post(ask('What do you do?')))
-        expect(res.status).toBe(502)
-        const body = await res.text()
-        expect(JSON.parse(body)).toEqual({ error: 'chat_failed' })
-        expect(body).not.toContain('inference.internal')
-        expect(logged).toHaveBeenCalled()
-        logged.mockRestore()
+        try {
+            generateText.mockImplementationOnce(async () => {
+                throw new Error('upstream 500 at https://inference.internal/v1')
+            })
+            const res = await POST(post(ask('What do you do?')))
+            expect(res.status).toBe(502)
+            const body = await res.text()
+            expect(JSON.parse(body)).toEqual({ error: 'chat_failed' })
+            expect(body).not.toContain('inference.internal')
+            expect(logged).toHaveBeenCalledWith(
+                '[chat] reply failed',
+                expect.objectContaining({
+                    message: expect.stringContaining('upstream 500'),
+                })
+            )
+        } finally {
+            logged.mockRestore()
+        }
     })
 })
