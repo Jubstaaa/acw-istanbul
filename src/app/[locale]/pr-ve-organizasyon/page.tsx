@@ -17,7 +17,7 @@ export async function generateMetadata({
     const isTr = l === 'tr'
 
     return {
-        alternates: localizedAlternates(l, '/pr-organizasyon'),
+        alternates: localizedAlternates(l, '/pr-ve-organizasyon'),
         description: isTr
             ? 'Kurumsal etkinlikler, marka lansmanları, basın toplantıları ve stratejik PR yönetimi ile markanızın itibarını güçlendiriyor, unutulmaz organizasyonlara imza atıyoruz.'
             : 'We strengthen your brand reputation and create unforgettable events with corporate gatherings, brand launches, press conferences, and strategic PR management.',

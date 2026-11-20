@@ -17,7 +17,10 @@ export async function generateMetadata({
     const isTr = l === 'tr'
 
     return {
-        alternates: localizedAlternates(l, '/ads-ve-seo'),
+        alternates: localizedAlternates(
+            l,
+            '/meta-google-ads-reklam-yonetimi-ve-seo-calismalari'
+        ),
         description: isTr
             ? 'Meta Ads, Google Ads reklam yönetimi ve SEO optimizasyonu ile dijital dünyada görünürlüğünüzü artırıyor, dönüşüm odaklı kampanyalarla satışlarınızı büyütüyoruz.'
             : 'We increase your digital visibility with Meta Ads, Google Ads management and SEO optimization, and grow your sales with conversion-focused campaigns.',

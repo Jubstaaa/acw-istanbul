@@ -17,7 +17,7 @@ export async function generateMetadata({
     const isTr = l === 'tr'
 
     return {
-        alternates: localizedAlternates(l, '/web-yazilim'),
+        alternates: localizedAlternates(l, '/web-tasarim-ve-e-ticaret-yazilim'),
         description: isTr
             ? 'Kurumsal web sitesi, e-ticaret çözümleri, özel yazılım, landing page ve UI/UX tasarımı ile dijital dünyada güçlü bir altyapı kuruyoruz.'
             : 'We build a strong infrastructure in the digital world with corporate websites, e-commerce solutions, custom software, landing pages and UI/UX design.',
