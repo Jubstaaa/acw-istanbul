@@ -17,9 +17,9 @@ import {
 
 import messages from '../../../messages/tr.json'
 
-mock.module('@/components/turnstile/turnstile', () => ({
-    Turnstile: FakeTurnstile,
-}))
+mock.module('@marsidev/react-turnstile', () => ({ Turnstile: FakeTurnstile }))
+
+process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = 'site-key'
 
 beforeAll(() => GlobalRegistrator.register())
 afterAll(() => GlobalRegistrator.unregister())

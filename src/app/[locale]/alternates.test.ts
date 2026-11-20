@@ -1,6 +1,7 @@
-import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+
+import { describe, expect, test } from 'bun:test'
 
 const LOCALE_ROOT = import.meta.dir
 

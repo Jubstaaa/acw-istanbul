@@ -1,6 +1,6 @@
 'use client'
 
-import type { Ref } from 'react'
+import { useEffect, useRef } from 'react'
 
 import {
     Turnstile as CloudflareTurnstile,
@@ -8,18 +8,25 @@ import {
 } from '@marsidev/react-turnstile'
 
 export function Turnstile({
+    resetKey = 0,
     onVerify,
-    ref,
 }: {
+    // Bump after a failed submit: tokens are single-use, so a retry needs a
+    // fresh challenge.
+    resetKey?: number
     onVerify: (token: string | null) => void
-    ref?: Ref<TurnstileInstance>
 }) {
+    const widget = useRef<TurnstileInstance>(null)
+    useEffect(() => {
+        if (resetKey > 0) widget.current?.reset()
+    }, [resetKey])
+
     const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
     if (!siteKey) return null
 
     return (
         <CloudflareTurnstile
-            ref={ref}
+            ref={widget}
             siteKey={siteKey}
             options={{
                 action: 'turnstile-spin-v2',

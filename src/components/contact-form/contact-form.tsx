@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 
 import { useForm } from 'react-hook-form'
 
@@ -20,7 +20,6 @@ import {
     faUserGroup,
 } from '@fortawesome/free-solid-svg-icons'
 import { zodResolver } from '@hookform/resolvers/zod'
-import type { TurnstileInstance } from '@marsidev/react-turnstile'
 import { useLocale, useTranslations } from 'next-intl'
 //import { z } from 'zod'
 
@@ -36,7 +35,7 @@ export function ContactForm() {
     const isTr = locale === 'tr'
     const t = useTranslations('contact')
     const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
-    const turnstile = useRef<TurnstileInstance>(null)
+    const [turnstileResets, setTurnstileResets] = useState(0)
     const [selectedModel, setSelectedModel] = useState<
         'B2B' | 'B2C' | 'Her İkisi'
     >('B2B')
@@ -53,11 +52,10 @@ export function ContactForm() {
         resolver: zodResolver(contactSchema),
     })
 
-    // Turnstile tokens are single-use, so a retry needs a fresh challenge.
     const failSubmission = () => {
         setError('root', { message: t('error') })
         setTurnstileToken(null)
-        turnstile.current?.reset()
+        setTurnstileResets(count => count + 1)
     }
 
     const onSubmit = async (values: ContactInput) => {
@@ -423,7 +421,10 @@ export function ContactForm() {
 
                 {/* Turnstile ve Gönder Butonu */}
                 <div className="pt-2 sm:col-span-2">
-                    <Turnstile onVerify={setTurnstileToken} ref={turnstile} />
+                    <Turnstile
+                        resetKey={turnstileResets}
+                        onVerify={setTurnstileToken}
+                    />
                     <button
                         className="mt-4 flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-[#FFDE00] px-6 py-4 text-base font-extrabold tracking-wide text-gray-900 uppercase shadow-lg transition-all hover:bg-[#e6c800] hover:shadow-xl disabled:opacity-60"
                         disabled={isSubmitting}

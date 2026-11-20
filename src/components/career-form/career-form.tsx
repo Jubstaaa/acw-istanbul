@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 
 import { useForm, type UseFormRegisterReturn } from 'react-hook-form'
 
@@ -20,7 +20,6 @@ import {
     faUser,
 } from '@fortawesome/free-solid-svg-icons'
 import { zodResolver } from '@hookform/resolvers/zod'
-import type { TurnstileInstance } from '@marsidev/react-turnstile'
 import { useLocale, useTranslations } from 'next-intl'
 
 import { Turnstile } from '@/components/turnstile/turnstile'
@@ -140,13 +139,12 @@ export function CareerForm() {
     })
 
     const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
-    const turnstile = useRef<TurnstileInstance>(null)
+    const [turnstileResets, setTurnstileResets] = useState(0)
 
-    // Turnstile tokens are single-use, so a retry needs a fresh challenge.
     const failSubmission = () => {
         setError('root', { message: t('error') })
         setTurnstileToken(null)
-        turnstile.current?.reset()
+        setTurnstileResets(count => count + 1)
     }
 
     const onSubmit = async (values: CareerInput) => {
@@ -292,7 +290,10 @@ export function CareerForm() {
             </FileDrop>
 
             <div className="sm:col-span-2">
-                <Turnstile onVerify={setTurnstileToken} ref={turnstile} />
+                <Turnstile
+                    resetKey={turnstileResets}
+                    onVerify={setTurnstileToken}
+                />
                 <button
                     className="bg-ink-900 hover:bg-ink-800 inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold tracking-wide text-white uppercase transition-colors disabled:opacity-60"
                     disabled={isSubmitting}
