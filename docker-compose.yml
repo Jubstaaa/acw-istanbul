@@ -10,22 +10,20 @@ services:
         container_name: acw
         restart: unless-stopped
         mem_limit: 512m
-        # next-server binds the container's own address rather than loopback, so the
-        # probe has to resolve $HOSTNAME: wget against 127.0.0.1 gets connection
-        # refused. The name is doubled so Compose passes the variable through to the
-        # shell inside the container instead of substituting the host's value. wget
-        # here is BusyBox — -T is the timeout, the GNU long options do not exist.
+        # Probes /api/health, which reads the database and checks that every
+        # migration is applied (Dockerfile HEALTHCHECK has the same command).
+        # next-server binds the container's own address rather than loopback, so
+        # the probe resolves $HOSTNAME (doubled so Compose passes it through to the
+        # container's shell); wget is BusyBox, -T is its timeout.
         #
-        # Docker does not restart an unhealthy container, and Beszel
-        # cannot alert per container, so this fills the Health column and nothing
-        # more: it surfaces "process alive but application wedged", which the
-        # restart policy alone never catches. Deploys also wait on it
-        # (`compose up --wait`) and roll back when it never passes.
+        # Docker does not restart an unhealthy container, and Beszel cannot alert
+        # per container, so this fills the Health column and gates deploys: they
+        # wait on it (`compose up --wait`) and roll back when it never passes.
         healthcheck:
             test:
                 [
                     'CMD-SHELL',
-                    'wget -q -O /dev/null -T 3 "http://$$HOSTNAME:3000/" || exit 1',
+                    'wget -q -O /dev/null -T 3 "http://$$HOSTNAME:3000/api/health" || exit 1',
                 ]
             interval: 30s
             timeout: 5s
@@ -34,6 +32,18 @@ services:
             # Probe quickly while starting so a deploy's `compose up --wait` returns as
             # soon as the app answers instead of after the first 30s interval.
             start_interval: 2s
+        # The app needs no Linux capability (it runs as uid 1001 on port 3000)
+        # and never escalates. The root filesystem stays writable: Next writes the
+        # pages it renders on first request under .next/server/app, inside the
+        # image's own build output, so read_only would turn that cache off.
+        cap_drop: [ALL]
+        security_opt: ['no-new-privileges:true']
+        pids_limit: 256
+        logging:
+            driver: json-file
+            options:
+                max-size: 10m
+                max-file: '3'
         env_file: .env
         # Portainer access control, applied on every recreate. Setting this from
         # the Portainer UI instead would tie the permission to the container ID
@@ -45,8 +55,10 @@ services:
             io.portainer.accesscontrol.teams: ${PORTAINER_TEAMS}
         ports:
             - '127.0.0.1:3000:3000'
+        # The host paths default to the droplet's; CI points them at temporary
+        # directories to run this same file against the candidate image.
         volumes:
-            - /opt/acw/data/payload-data:/app/payload-data
+            - ${ACW_DATA_DIR:-/opt/acw/data/payload-data}:/app/payload-data
             # The whole cache directory, not just cache/images. Mounting only the
             # subdirectory made Docker create the parent inside the container, and
             # it creates it as root — the app runs as uid 1001, so Next could not
@@ -55,4 +67,4 @@ services:
             # The data cache was therefore off and ISR refetched everything.
             # Mounting the parent gives it the host directory's 1001 ownership,
             # and the fetch cache now survives redeploys alongside the image cache.
-            - /opt/acw/cache:/app/.next/cache
+            - ${ACW_CACHE_DIR:-/opt/acw/cache}:/app/.next/cache
