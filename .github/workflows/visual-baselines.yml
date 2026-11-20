@@ -1,0 +1,18 @@
+name: Visual baselines
+
+# Regenerates the e2e screenshot baselines in the same environment the check
+# runs in and uploads them as the `e2e-baselines` artifact (see README: Visual
+# baselines). A separate caller, so its jobs report as "Visual baselines / …"
+# and can never stand in for the required CI checks of a pull request. It
+# never publishes an image.
+on:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    baselines:
+        uses: ./.github/workflows/ci.yml
+        with:
+            update-snapshots: true

@@ -11,6 +11,12 @@ on:
                     to date, so its pull request already ran them on this exact tree.
                 type: boolean
                 default: false
+            # visual-baselines.yml: write new and changed e2e screenshots and
+            # upload them instead of comparing. Declared ahead of the e2e suite
+            # so the caller workflow can be registered on main first.
+            update-snapshots:
+                type: boolean
+                default: false
 
 permissions:
     contents: read
