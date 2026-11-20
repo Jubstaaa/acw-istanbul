@@ -34,7 +34,7 @@ export async function consume(
 
 export function tooMany(retryAfter: number): Response {
     return Response.json(
-        { error: 'rate_limited' },
+        { error: 'rate_limited', ok: false },
         { headers: { 'Retry-After': String(retryAfter) }, status: 429 }
     )
 }

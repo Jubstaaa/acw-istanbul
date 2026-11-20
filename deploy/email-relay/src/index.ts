@@ -51,28 +51,6 @@ function patchChunkedWrite(mailer: WorkerMailer) {
     }
 }
 
-async function debugEhlo(env: Env): Promise<Response> {
-    const { connect } = await import('cloudflare:sockets')
-    const socket = connect({
-        hostname: env.SMTP_HOST,
-        port: Number(env.SMTP_PORT || 587),
-    })
-    const reader = socket.readable.getReader()
-    const writer = socket.writable.getWriter()
-    const decoder = new TextDecoder()
-    let log = ''
-    const read = async () => {
-        const { value } = await reader.read()
-        log += decoder.decode(value)
-    }
-    await read()
-    await writer.write(new TextEncoder().encode('EHLO relay.test\r\n'))
-    await read()
-    await writer.write(new TextEncoder().encode('QUIT\r\n'))
-    socket.close()
-    return new Response(log)
-}
-
 const relay = {
     async fetch(request: Request, env: Env): Promise<Response> {
         const auth = request.headers.get('authorization')
@@ -83,23 +61,17 @@ const relay = {
             )
         }
 
-        if (
-            request.method === 'GET' &&
-            new URL(request.url).pathname === '/debug-ehlo'
-        ) {
-            return debugEhlo(env)
-        }
-
+        // Sending is the only thing this worker does; it has no other routes.
         if (request.method !== 'POST') {
             return Response.json(
-                { error: 'method_not_allowed', ok: false },
-                { status: 405 }
+                { error: 'not_found', ok: false },
+                { status: 404 }
             )
         }
 
         let message: RelayMessage
         try {
-            message = await request.json()
+            message = (await request.json()) as RelayMessage
         } catch {
             return Response.json(
                 { error: 'invalid_json', ok: false },
@@ -119,8 +91,9 @@ const relay = {
         }
 
         const port = Number(env.SMTP_PORT || 587)
+        let mailer: undefined | WorkerMailer
         try {
-            const mailer = await WorkerMailer.connect({
+            mailer = await WorkerMailer.connect({
                 authType: ['plain', 'login'],
                 credentials: {
                     password: env.SMTP_PASS,
@@ -141,14 +114,20 @@ const relay = {
                 text: message.text,
                 to: message.to,
             })
-            await mailer.close()
             return Response.json({ ok: true })
         } catch (error) {
+            // The SMTP server's reply stays in the worker log (wrangler tail);
+            // the caller only learns that sending failed.
             console.error('relay send failed', error)
             return Response.json(
-                { detail: String(error), error: 'send_failed', ok: false },
+                { error: 'send_failed', ok: false },
                 { status: 502 }
             )
+        } finally {
+            // A failed close must not turn a delivered message into an error.
+            await mailer
+                ?.close()
+                .catch(error => console.error('relay close failed', error))
         }
     },
 }

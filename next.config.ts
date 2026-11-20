@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next'
-import createNextIntlPlugin from 'next-intl/plugin'
+
 import { withPayload } from '@payloadcms/next/withPayload'
+import createNextIntlPlugin from 'next-intl/plugin'
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 
@@ -42,26 +43,12 @@ const csp = [
 ].join('; ')
 
 const nextConfig: NextConfig = {
-    output: 'standalone',
-    poweredByHeader: false,
-    images: {
-        // Payload media and the public assets are absolute Spaces CDN URLs now,
-        // so next/image needs the host allow-listed. Keep in sync with
-        // S3_BUCKET/S3_REGION in src/payload.config.ts.
-        remotePatterns: [
-            {
-                protocol: 'https',
-                hostname: 'acw.fra1.cdn.digitaloceanspaces.com',
-            },
-        ],
-    },
     // Hardening headers on every app-served route. Kept in-app so they apply
     // regardless of the reverse proxy in front. HSTS is only honoured over
     // HTTPS, so it is inert on the http→https redirect hop.
     async headers() {
         return [
             {
-                source: '/:path*',
                 headers: [
                     { key: 'Content-Security-Policy', value: csp },
                     { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
@@ -84,42 +71,56 @@ const nextConfig: NextConfig = {
                         value: 'max-age=31536000',
                     },
                 ],
+                source: '/:path*',
             },
         ]
     },
+    images: {
+        // Payload media and the public assets are absolute Spaces CDN URLs now,
+        // so next/image needs the host allow-listed. Keep in sync with
+        // S3_BUCKET/S3_REGION in src/payload.config.ts.
+        remotePatterns: [
+            {
+                hostname: 'acw.fra1.cdn.digitaloceanspaces.com',
+                protocol: 'https',
+            },
+        ],
+    },
+    output: 'standalone',
+    poweredByHeader: false,
     async redirects() {
         return [
-            { source: '/index.php', destination: '/', permanent: true },
+            { destination: '/', permanent: true, source: '/index.php' },
             {
-                source: '/insankaynaklari',
                 destination: '/insan-kaynaklari',
                 permanent: true,
+                source: '/insankaynaklari',
             },
             {
-                source: '/en/insankaynaklari',
                 destination: '/en/insan-kaynaklari',
                 permanent: true,
+                source: '/en/insankaynaklari',
             },
             // The old site had ~53 orphan /portfolio/<slug> case-study pages —
             // indexed by Google but linked from nowhere. Until they are back as
             // real content, funnel them to the references page so the indexed
             // URLs consolidate there instead of 404ing.
             {
-                source: '/portfolio/:slug*',
                 destination: '/referanslar',
                 permanent: true,
+                source: '/portfolio/:slug*',
             },
             {
-                source: '/en/portfolio/:slug*',
                 destination: '/en/referanslar',
                 permanent: true,
+                source: '/en/portfolio/:slug*',
             },
             // Blog is Turkish-only; funnel any EN blog URL to the single canonical TR page.
-            { source: '/en/blog', destination: '/blog', permanent: true },
+            { destination: '/blog', permanent: true, source: '/en/blog' },
             {
-                source: '/en/blog/:path*',
                 destination: '/blog/:path*',
                 permanent: true,
+                source: '/en/blog/:path*',
             },
             // Everything below now lives in the Spaces bucket. Until recently
             // /api/media/file/<name> was the real public URL of every upload —

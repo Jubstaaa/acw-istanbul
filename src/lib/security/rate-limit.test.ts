@@ -23,11 +23,11 @@ describe('rate limiting', () => {
         expect((await consume(limiter, 'a')).ok).toBe(false)
     })
 
-    test('tooMany answers 429 with Retry-After', async () => {
+    test('tooMany answers 429 with Retry-After in the shared error envelope', async () => {
         const res = tooMany(17)
 
         expect(res.status).toBe(429)
         expect(res.headers.get('retry-after')).toBe('17')
-        expect(await res.json()).toEqual({ error: 'rate_limited' })
+        expect(await res.json()).toEqual({ error: 'rate_limited', ok: false })
     })
 })

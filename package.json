@@ -24,7 +24,7 @@
         "migrate:status": "payload migrate:status",
         "migrate:check": "sh scripts/check-migrations.sh",
         "generated:check": "sh scripts/check-generated.sh",
-        "test": "bun test",
+        "test": "bun test --isolate --coverage",
         "smoke": "bun scripts/smoke.ts"
     },
     "dependencies": {

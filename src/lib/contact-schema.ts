@@ -14,7 +14,9 @@ export const contactSchema = z.object({
     preference: z.enum(['phone', 'email']).optional(),
     sector: z.string().min(2, 'Sektör bilgisi gereklidir.').max(120),
     service: z.string().max(120).optional(),
-    website: z.string().max(0),
+    // Honeypot: any value is accepted here so the route can answer a bot
+    // with a plain success instead of a validation error that names the trap.
+    website: z.string().max(200),
 })
 
 export type ContactInput = z.infer<typeof contactSchema>
