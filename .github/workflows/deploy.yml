@@ -10,6 +10,11 @@ on:
                 required: false
                 default: ''
                 type: string
+            restore_snapshot:
+                description: 'Rollback across a migration: also put back the database snapshot taken while image_tag was live. Discards every write made since (see deploy/RUNBOOK.md).'
+                required: false
+                default: false
+                type: boolean
 
 permissions:
     contents: read
@@ -22,104 +27,96 @@ jobs:
         # A rollback skips the gate: that SHA passed it when it was built.
         if: ${{ !inputs.image_tag }}
         uses: ./.github/workflows/ci.yml
-
-    build:
-        needs: ci
-        if: ${{ !inputs.image_tag }}
-        runs-on: ubuntu-latest
-        timeout-minutes: 30
+        with:
+            # A push to main is a merged pull request whose checks ran on this
+            # exact tree (the ruleset requires up-to-date branches), so only the
+            # image is built, smoke-tested and pushed. A manual run checks too.
+            skip-check: ${{ github.event_name == 'push' }}
         permissions:
             contents: read
             packages: write
-        steps:
-            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-              with:
-                  persist-credentials: false
-            - uses: Jubstaaa/deploy-actions/ssh@1d9b582d7547aa6f02352b655c0721dd5a88071f # v1.3.0
-              with:
-                  host: ${{ secrets.DROPLET_HOST }}
-                  user: ${{ secrets.DROPLET_USER }}
-                  key: ${{ secrets.DROPLET_SSH_KEY }}
-                  known-hosts: ${{ secrets.DROPLET_KNOWN_HOSTS }}
-            # SSG prerenders against the live content, so the build reads a copy of it.
-            - name: Fetch live DB for SSG prerender
-              run: |
-                  mkdir -p payload-data
-                  scp droplet:/opt/acw/data/payload-data/acw.db payload-data/acw.db
-            - id: meta
-              uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
-              with:
-                  images: ${{ env.IMAGE }}
-                  # Only the commit SHA: :latest moves after production reports healthy.
-                  tags: type=sha,format=long,prefix=
-            - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-            - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-              with:
-                  registry: ghcr.io
-                  username: ${{ github.actor }}
-                  password: ${{ secrets.GITHUB_TOKEN }}
-            - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-              with:
-                  context: .
-                  # The DB goes in as a named context bind-mounted by one RUN, so it
-                  # is excluded from the main context (.dockerignore), from every
-                  # layer and from the cache exported below.
-                  build-contexts: payload-data=./payload-data
-                  push: true
-                  tags: ${{ steps.meta.outputs.tags }}
-                  labels: ${{ steps.meta.outputs.labels }}
-                  cache-from: type=gha
-                  cache-to: type=gha,mode=max
-                  build-args: |
-                      NEXT_PUBLIC_SITE_URL=${{ secrets.NEXT_PUBLIC_SITE_URL }}
-                  # Not a build-arg: build args are recorded in image history, and
-                  # this one would also reach the GitHub Actions layer cache that
-                  # cache-to exports. A secret mount is scoped to the single RUN
-                  # that reads it. See the matching --mount in the Dockerfile.
-                  secrets: |
-                      payload_secret=${{ secrets.PAYLOAD_SECRET }}
 
     deploy:
-        needs: build
-        if: ${{ !cancelled() && (inputs.image_tag || needs.build.result == 'success') }}
+        needs: ci
+        if: ${{ !cancelled() && (inputs.image_tag || needs.ci.result == 'success') }}
         runs-on: ubuntu-latest
-        timeout-minutes: 10
+        timeout-minutes: 15
+        environment:
+            name: production
+            url: https://www.acwistanbul.com
         # Never cancel a deploy halfway through `compose up`.
         concurrency:
             group: production-deploy
             cancel-in-progress: false
         permissions:
             contents: read
+            # Pulls the private image on the host and moves :latest after a healthy release.
             packages: write
         env:
             IMAGE_TAG: ${{ inputs.image_tag || github.sha }}
+            RESTORE_SNAPSHOT: ${{ inputs.restore_snapshot || false }}
         steps:
-            - name: Validate the tag
-              run: '[[ "$IMAGE_TAG" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::image_tag must be a full 40-char commit SHA"; exit 1; }'
+            - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+              with:
+                  registry: ghcr.io
+                  username: ${{ github.actor }}
+                  password: ${{ secrets.GITHUB_TOKEN }}
+            - name: Validate the inputs and confirm the image exists
+              env:
+                  ROLLBACK_TAG: ${{ inputs.image_tag }}
+              run: |
+                  [[ "$IMAGE_TAG" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::image_tag must be a full 40-char commit SHA"; exit 1; }
+                  if [[ "$RESTORE_SNAPSHOT" == true && -z "$ROLLBACK_TAG" ]]; then
+                      echo "::error::restore_snapshot is a rollback: set image_tag to the release to go back to"
+                      exit 1
+                  fi
+                  docker buildx imagetools inspect "$IMAGE:$IMAGE_TAG" > /dev/null
             # The compose file comes from the repository, so the server never drifts from git.
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
                   sparse-checkout: docker-compose.yml
                   sparse-checkout-cone-mode: false
-            - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-              with:
-                  registry: ghcr.io
-                  username: ${{ github.actor }}
-                  password: ${{ secrets.GITHUB_TOKEN }}
-            - uses: Jubstaaa/deploy-actions/ssh@1d9b582d7547aa6f02352b655c0721dd5a88071f # v1.3.0
+            - uses: Jubstaaa/deploy-actions/ssh@233419e4b4936a17bf710cb7038f7dbc23a8a5f5 # v1.4.0
               with:
                   host: ${{ secrets.DROPLET_HOST }}
                   user: ${{ secrets.DROPLET_USER }}
                   key: ${{ secrets.DROPLET_SSH_KEY }}
                   known-hosts: ${{ secrets.DROPLET_KNOWN_HOSTS }}
-            - uses: Jubstaaa/deploy-actions/compose@1d9b582d7547aa6f02352b655c0721dd5a88071f # v1.3.0
+            # Snapshots acw.db (SQLite online backup) before the new tag starts, and
+            # puts it back if the release never turns healthy, so a release whose
+            # migration ran is rolled back together with its schema. The health
+            # URL reads the database and checks every migration of the release.
+            - uses: Jubstaaa/deploy-actions/compose@233419e4b4936a17bf710cb7038f7dbc23a8a5f5 # v1.4.0
               with:
                   app-dir: /opt/acw
                   container: acw
                   image: ${{ env.IMAGE }}
                   tag: ${{ env.IMAGE_TAG }}
-                  health-url: http://127.0.0.1:3000/
+                  health-url: http://127.0.0.1:3000/api/health
+                  sqlite-snapshot: /opt/acw/data/payload-data/acw.db
+                  restore-snapshot: ${{ env.RESTORE_SNAPSHOT }}
                   # The image is private; the token only lives for this job.
                   registry-user: ${{ github.actor }}
                   registry-token: ${{ secrets.GITHUB_TOKEN }}
+            # Pages render on their first request after a release (the build has no
+            # content), so request every sitemap URL once from the host before
+            # visitors do. The release is already live: a failure only warns.
+            - name: Warm the page cache
+              run: |
+                  ssh droplet 'bash -s' <<'EOF' || echo "::warning::cache warm-up failed; pages render on their first visit instead"
+                  set -euo pipefail
+                  origin=http://127.0.0.1:3000
+                  paths=$(curl -fsS --max-time 30 "$origin/sitemap.xml" | grep -o '<loc>[^<]*' | sed -E 's#<loc>https?://[^/]+##')
+                  slow=0
+                  total=0
+                  for path in $paths; do
+                      total=$((total + 1))
+                      t=$(curl -fsS -o /dev/null --max-time 30 -w '%{time_starttransfer}' "$origin${path:-/}") || { echo "::warning::$path failed"; continue; }
+                      awk -v t="$t" 'BEGIN { exit !(t > 1) }' && { slow=$((slow + 1)); echo "slow first render: ${path:-/} ${t}s"; }
+                  done
+                  echo "warmed $total pages ($slow over 1s on first render)"
+                  for path in / /en /iletisim /blog; do
+                      echo "warm ${path}: $(curl -fsS -o /dev/null --max-time 10 -w '%{time_starttransfer}s' "$origin$path")"
+                  done
+                  EOF
