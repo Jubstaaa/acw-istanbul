@@ -166,6 +166,12 @@
         "followUs": "Sosyal medyada bizi takip ediniz",
         "faq": "S.S.S"
     },
+    "error": {
+        "title": "Bir Hata Oluştu",
+        "text": "Sayfa şu anda yüklenemedi. Lütfen tekrar deneyin.",
+        "retry": "Tekrar Dene",
+        "home": "Anasayfaya Dön"
+    },
     "notFound": {
         "title": "Sayfa Bulunamadı",
         "text": "Aradığınız sayfa taşınmış veya kaldırılmış olabilir.",

@@ -1,3 +1,7 @@
+import type { Instrumentation } from 'next'
+
+import { requestErrorRecord } from './request-error'
+
 export async function register() {
     if (process.env.NEXT_RUNTIME !== 'nodejs') return
 
@@ -18,4 +22,12 @@ export async function register() {
     setTimeout(() => {
         fetch(`http://${host}:${port}/api/chat`).catch(() => {})
     }, 5000).unref()
+}
+
+export const onRequestError: Instrumentation.onRequestError = (
+    error,
+    request,
+    context
+) => {
+    console.error(JSON.stringify(requestErrorRecord(error, request, context)))
 }
