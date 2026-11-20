@@ -3,13 +3,13 @@ import { unstable_cache } from 'next/cache'
 import config from '@payload-config'
 import { getPayload } from 'payload'
 
+import type { Post as PostDoc } from '@/payload-types'
+
 import { POSTS_TAG } from './blog-cache'
 import type {
     Category,
-    CategoryDoc,
     CategoryPostsPage,
     Post,
-    PostDoc,
     PostMeta,
     PostSearchResult,
     PostsPage,
@@ -45,7 +45,7 @@ async function allDocs(depth: number): Promise<PostDoc[]> {
         sort: '-publishedAt',
         where: { _status: { equals: 'published' } },
     })
-    return res.docs as unknown as PostDoc[]
+    return res.docs
 }
 
 const loadAllMeta = unstable_cache(
@@ -72,7 +72,7 @@ async function loadPostsPage(page: number): Promise<PostsPage> {
     })
     return {
         page: res.page ?? page,
-        posts: (res.docs as unknown as PostDoc[]).map(toMeta),
+        posts: res.docs.map(toMeta),
         totalDocs: res.totalDocs,
         totalPages: res.totalPages,
     }
@@ -98,9 +98,9 @@ export async function getPost(slug: string): Promise<Post | undefined> {
         limit: 1,
         where: { _status: { equals: 'published' }, slug: { equals: slug } },
     })
-    const doc = res.docs[0] as unknown as PostDoc | undefined
+    const doc = res.docs[0]
     if (!doc) return undefined
-    return { ...toMeta(doc), content: doc.content }
+    return { ...toMeta(doc), content: doc.content ?? null }
 }
 
 async function getPostsByCategory(categorySlug: string): Promise<PostMeta[]> {
@@ -193,7 +193,7 @@ export async function getCategoriesWithCounts(): Promise<Category[]> {
         }),
         getAllPosts(),
     ])
-    return (cats.docs as unknown as CategoryDoc[])
+    return cats.docs
         .map(c => ({
             count: posts.filter(p => p.categories.includes(c.slug)).length,
             description: c.description ?? '',
@@ -229,7 +229,7 @@ export async function getFeaturedByCategory(): Promise<PostMeta[]> {
 export const getSearchDocs = unstable_cache(
     async () =>
         (await allDocs(1)).map(d => ({
-            body: plaintext(d.content),
+            body: d.content ? plaintext(d.content) : '',
             excerpt: d.excerpt ?? '',
             slug: d.slug,
             tags: (d.tags ?? []).join(' '),

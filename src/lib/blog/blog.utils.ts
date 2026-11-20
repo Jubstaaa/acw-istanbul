@@ -1,18 +1,23 @@
 import type { DefaultTypedEditorState } from '@payloadcms/richtext-lexical'
 import { convertLexicalToPlaintext } from '@payloadcms/richtext-lexical/plaintext'
 
-import type { MediaDoc, PostDoc, PostMeta } from './blog.types'
+import type { Media, Post as PostDoc } from '@/payload-types'
+
+import type { PostMeta } from './blog.types'
 
 export function plaintext(content: DefaultTypedEditorState): string {
     try {
         return convertLexicalToPlaintext({ data: content })
-    } catch {
+    } catch (error) {
+        // Search and the excerpt fallback lose this post's text, but the page
+        // itself still renders, so log it rather than fail the whole list.
+        console.error('blog: could not convert post content to text', error)
         return ''
     }
 }
 
 export function mediaPath(
-    cover: MediaDoc | string | null | undefined
+    cover: Media | number | null | undefined
 ): string | null {
     const url = cover && typeof cover === 'object' ? cover.url : null
     if (!url) return null
@@ -24,12 +29,11 @@ export function mediaPath(
 }
 
 export function toMeta(doc: PostDoc): PostMeta {
-    const cats = Array.isArray(doc.categories) ? doc.categories : []
+    // Unpopulated relations are bare ids, which carry neither slug nor name.
+    const cats = (doc.categories ?? []).filter(c => typeof c === 'object')
     return {
-        categories: cats.map(c => (typeof c === 'object' ? c.slug : c)),
-        categoryNames: cats
-            .map(c => (typeof c === 'object' ? c.name : ''))
-            .filter((n): n is string => Boolean(n)),
+        categories: cats.map(c => c.slug),
+        categoryNames: cats.map(c => c.name).filter(Boolean),
         cover: mediaPath(doc.cover),
         date: doc.publishedAt ?? doc.createdAt,
         description: doc.description ?? '',

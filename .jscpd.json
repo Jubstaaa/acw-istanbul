@@ -1,0 +1,14 @@
+{
+    "path": ["src", "deploy/email-relay/src"],
+    "pattern": "**/*.{ts,tsx}",
+    "ignore": [
+        "**/node_modules/**",
+        "src/payload-types.ts",
+        "src/migrations/**",
+        "src/app/(payload)/**"
+    ],
+    "minTokens": 60,
+    "threshold": 17,
+    "reporters": ["consoleFull"],
+    "gitignore": true
+}

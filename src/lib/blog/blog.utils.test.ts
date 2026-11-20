@@ -1,9 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { MediaDoc } from './blog.types'
-import { mediaPath, slugifyTag } from './blog.utils'
+import type { Media, Post } from '@/payload-types'
 
-const media = (url: string) => ({ url }) as unknown as MediaDoc
+import { mediaPath, slugifyTag, toMeta } from './blog.utils'
+
+const media = (url: string) => ({ url }) as unknown as Media
 
 describe('mediaPath', () => {
     test('keeps an absolute CDN URL intact', () => {
@@ -19,7 +20,7 @@ describe('mediaPath', () => {
 
     test('returns null without a cover', () => {
         expect(mediaPath(null)).toBeNull()
-        expect(mediaPath('id-only')).toBeNull()
+        expect(mediaPath(42)).toBeNull()
     })
 })
 
@@ -32,5 +33,30 @@ describe('slugifyTag', () => {
         ['  SEO & Google Ads  ', 'seo-google-ads'],
     ])('%p -> %p', (name, slug) => {
         expect(slugifyTag(name)).toBe(slug)
+    })
+})
+
+describe('toMeta', () => {
+    test('keeps populated categories and drops bare ids', () => {
+        const post = {
+            categories: [
+                {
+                    createdAt: '',
+                    id: 1,
+                    name: 'Tasarım',
+                    slug: 'tasarim',
+                    updatedAt: '',
+                },
+                7,
+            ],
+            createdAt: '2026-01-01',
+            id: 3,
+            slug: 'yazi',
+            title: 'Yazı',
+            updatedAt: '2026-01-02',
+        } satisfies Post
+        const meta = toMeta(post)
+        expect(meta.categories).toEqual(['tasarim'])
+        expect(meta.categoryNames).toEqual(['Tasarım'])
     })
 })

@@ -1,3 +1,5 @@
+import type { PayloadMigration } from '@/payload-types'
+
 // The narrow slice of the Payload Local API the check uses, so the check can be
 // exercised without booting Payload.
 export interface HealthPayload {
@@ -6,7 +8,7 @@ export interface HealthPayload {
         collection: 'payload-migrations'
         limit: number
         pagination: false
-    }): Promise<{ docs: Record<string, unknown>[] }>
+    }): Promise<{ docs: Pick<PayloadMigration, 'batch' | 'name'>[] }>
 }
 
 /**

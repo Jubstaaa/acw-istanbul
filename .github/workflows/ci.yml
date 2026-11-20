@@ -19,14 +19,23 @@ jobs:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
+                  # gitleaks reads the pull request's commits.
+                  fetch-depth: 0
             - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
               with:
                   bun-version-file: package.json
             - run: bun install --frozen-lockfile
             - run: bun run format:check
+            # --max-warnings holds the 104 no-img-element warnings of the landing
+            # views at their current count until those views move to next/image.
             - run: bun run lint
             - run: bun run type-check
             - run: bun run test
+            - run: bun run knip
+            - run: bun run depcruise
+            # Threshold 17 % sits just above today's 16.6 % (the five landing
+            # views); it only goes down from here.
+            - run: bun run jscpd
             # Payload's CLI runs on Node (its tsx loader hooks do not work under
             # Bun); 26 matches the runner image in the Dockerfile.
             - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -36,8 +45,55 @@ jobs:
             # without a committed migration: production never pushes schema, so
             # that change would otherwise reach the live database only as errors.
             - run: bun run migrate:check
+            # src/payload-types.ts and the admin import map are generated from the
+            # Payload config and committed; this fails when either is stale.
+            - run: bun run generated:check
             # Fails on any high or critical advisory except the reviewed ignores in
             # package.json (see README: Dependency audit).
             - run: bun run audit
+            - name: Trivy (dependencies, secrets, misconfiguration)
+              uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+              with:
+                  scan-type: fs
+                  scan-ref: .
+                  scanners: vuln,secret,misconfig
+                  severity: HIGH,CRITICAL
+                  ignore-unfixed: true
+                  exit-code: '1'
+            # A pull request: each of its commits, so a secret added and removed
+            # again within it is still caught. Anything else (a deploy): the whole
+            # history, a few seconds at this repo's size. -m diffs merge commits
+            # against each parent, so a conflict resolution is scanned too.
+            - name: gitleaks
+              env:
+                  GITLEAKS: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+                  BASE_SHA: ${{ github.event.pull_request.base.sha }}
+              run: |
+                  range="-m HEAD"
+                  [[ -z "$BASE_SHA" ]] || range="-m $BASE_SHA..HEAD"
+                  # The container's root does not own the checkout; without
+                  # safe.directory git refuses it and nothing is scanned.
+                  docker run --rm -v "$PWD:/repo" \
+                      -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo \
+                      "$GITLEAKS" git /repo --redact --no-banner --log-opts="$range"
             - name: actionlint
               run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 -color
+
+    # The Cloudflare Worker that carries form and auth mail. It deploys by hand
+    # (see deploy/email-relay), so this is the only check its code gets.
+    email-relay:
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        defaults:
+            run:
+                working-directory: deploy/email-relay
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+              with:
+                  bun-version-file: package.json
+            - run: bun install --frozen-lockfile
+            - run: bun run type-check
+            - run: bun audit --audit-level=high
