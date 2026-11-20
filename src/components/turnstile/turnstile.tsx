@@ -1,17 +1,25 @@
 'use client'
 
-import { Turnstile as CloudflareTurnstile } from '@marsidev/react-turnstile'
+import type { Ref } from 'react'
+
+import {
+    Turnstile as CloudflareTurnstile,
+    type TurnstileInstance,
+} from '@marsidev/react-turnstile'
 
 export function Turnstile({
     onVerify,
+    ref,
 }: {
     onVerify: (token: string | null) => void
+    ref?: Ref<TurnstileInstance>
 }) {
     const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
     if (!siteKey) return null
 
     return (
         <CloudflareTurnstile
+            ref={ref}
             siteKey={siteKey}
             options={{
                 action: 'turnstile-spin-v2',

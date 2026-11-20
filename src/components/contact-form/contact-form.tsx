@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 import { useForm } from 'react-hook-form'
 
@@ -20,6 +20,7 @@ import {
     faUserGroup,
 } from '@fortawesome/free-solid-svg-icons'
 import { zodResolver } from '@hookform/resolvers/zod'
+import type { TurnstileInstance } from '@marsidev/react-turnstile'
 import { useLocale, useTranslations } from 'next-intl'
 //import { z } from 'zod'
 
@@ -35,6 +36,7 @@ export function ContactForm() {
     const isTr = locale === 'tr'
     const t = useTranslations('contact')
     const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
+    const turnstile = useRef<TurnstileInstance>(null)
     const [selectedModel, setSelectedModel] = useState<
         'B2B' | 'B2C' | 'Her İkisi'
     >('B2B')
@@ -44,19 +46,36 @@ export function ContactForm() {
         handleSubmit,
         register,
         reset,
+        setError,
         setValue,
     } = useForm<ContactInput>({
         defaultValues: { businessModel: 'B2B', website: '' },
         resolver: zodResolver(contactSchema),
     })
 
+    // Turnstile tokens are single-use, so a retry needs a fresh challenge.
+    const failSubmission = () => {
+        setError('root', { message: t('error') })
+        setTurnstileToken(null)
+        turnstile.current?.reset()
+    }
+
     const onSubmit = async (values: ContactInput) => {
-        const res = await fetch('/api/contact', {
-            body: JSON.stringify({ ...values, turnstileToken }),
-            headers: { 'Content-Type': 'application/json' },
-            method: 'POST',
-        })
-        if (!res.ok) throw new Error('request_failed')
+        let res: Response
+        try {
+            res = await fetch('/api/contact', {
+                body: JSON.stringify({ ...values, turnstileToken }),
+                headers: { 'Content-Type': 'application/json' },
+                method: 'POST',
+            })
+        } catch {
+            failSubmission()
+            return
+        }
+        if (!res.ok) {
+            failSubmission()
+            return
+        }
 
         // BAŞARILI FORM GÖNDERİMİ (Success Callback / Event Tetikleme)
         if (typeof window !== 'undefined') {
@@ -75,7 +94,7 @@ export function ContactForm() {
         reset()
     }
 
-    if (isSubmitSuccessful) {
+    if (isSubmitSuccessful && !errors.root) {
         return (
             <div className="flex flex-col items-center justify-center rounded-[30px] border border-[#FFDE00]/40 bg-white p-12 text-center shadow-xl">
                 <FaIcon
@@ -404,7 +423,7 @@ export function ContactForm() {
 
                 {/* Turnstile ve Gönder Butonu */}
                 <div className="pt-2 sm:col-span-2">
-                    <Turnstile onVerify={setTurnstileToken} />
+                    <Turnstile onVerify={setTurnstileToken} ref={turnstile} />
                     <button
                         className="mt-4 flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-[#FFDE00] px-6 py-4 text-base font-extrabold tracking-wide text-gray-900 uppercase shadow-lg transition-all hover:bg-[#e6c800] hover:shadow-xl disabled:opacity-60"
                         disabled={isSubmitting}
@@ -420,6 +439,13 @@ export function ContactForm() {
                               ? 'ÜCRETSİZ ÖN GÖRÜŞME TALEP ET'
                               : 'REQUEST FREE CONSULTATION'}
                     </button>
+                    {errors.root && (
+                        <p
+                            className="mt-3 text-center text-sm text-red-600"
+                            role="alert">
+                            {errors.root.message}
+                        </p>
+                    )}
                     <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs text-gray-400">
                         <FaIcon
                             className="size-3.5 text-gray-400"

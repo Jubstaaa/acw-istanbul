@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 import { useForm, type UseFormRegisterReturn } from 'react-hook-form'
 
@@ -20,6 +20,7 @@ import {
     faUser,
 } from '@fortawesome/free-solid-svg-icons'
 import { zodResolver } from '@hookform/resolvers/zod'
+import type { TurnstileInstance } from '@marsidev/react-turnstile'
 import { useLocale, useTranslations } from 'next-intl'
 
 import { Turnstile } from '@/components/turnstile/turnstile'
@@ -31,6 +32,7 @@ import {
     CV_TYPES,
     makeCareerSchema,
     PORTFOLIO_TYPES,
+    TURNSTILE_HEADER,
 } from '@/lib/career-schema'
 import { hrPositions } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
@@ -138,6 +140,14 @@ export function CareerForm() {
     })
 
     const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
+    const turnstile = useRef<TurnstileInstance>(null)
+
+    // Turnstile tokens are single-use, so a retry needs a fresh challenge.
+    const failSubmission = () => {
+        setError('root', { message: t('error') })
+        setTurnstileToken(null)
+        turnstile.current?.reset()
+    }
 
     const onSubmit = async (values: CareerInput) => {
         const fd = new FormData()
@@ -152,9 +162,20 @@ export function CareerForm() {
         if (values.portfolioFile?.[0]) {
             fd.append('portfolioFile', values.portfolioFile[0])
         }
-        if (turnstileToken) fd.append('turnstileToken', turnstileToken)
-        const res = await fetch('/api/careers', { body: fd, method: 'POST' })
-        if (!res.ok) setError('root', { message: t('error') })
+        let res: Response
+        try {
+            res = await fetch('/api/careers', {
+                body: fd,
+                headers: turnstileToken
+                    ? { [TURNSTILE_HEADER]: turnstileToken }
+                    : {},
+                method: 'POST',
+            })
+        } catch {
+            failSubmission()
+            return
+        }
+        if (!res.ok) failSubmission()
     }
 
     if (isSubmitSuccessful && !errors.root) {
@@ -271,7 +292,7 @@ export function CareerForm() {
             </FileDrop>
 
             <div className="sm:col-span-2">
-                <Turnstile onVerify={setTurnstileToken} />
+                <Turnstile onVerify={setTurnstileToken} ref={turnstile} />
                 <button
                     className="bg-ink-900 hover:bg-ink-800 inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold tracking-wide text-white uppercase transition-colors disabled:opacity-60"
                     disabled={isSubmitting}
@@ -282,7 +303,9 @@ export function CareerForm() {
                     )}
                 </button>
                 {errors.root && (
-                    <p className="mt-3 text-center text-sm text-red-600">
+                    <p
+                        className="mt-3 text-center text-sm text-red-600"
+                        role="alert">
                         {errors.root.message}
                     </p>
                 )}
