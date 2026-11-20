@@ -65,8 +65,11 @@ export async function POST(request: Request) {
     }
 
     const data = parsed.data
+    // Answered exactly like a delivery so a bot cannot tell it was caught; the
+    // log line is the only trace if a real visitor's browser ever fills it.
     if (data.website) {
-        return NextResponse.json({ ok: true })
+        console.error('[contact] honeypot filled, mail not sent')
+        return NextResponse.json({ delivered: true, ok: true })
     }
 
     try {

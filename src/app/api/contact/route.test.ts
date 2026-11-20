@@ -1,4 +1,12 @@
-import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test'
+import {
+    afterEach,
+    beforeEach,
+    describe,
+    expect,
+    mock,
+    spyOn,
+    test,
+} from 'bun:test'
 
 const sendEmail = mock(async () => {})
 const getSiteSettings = mock(async () => ({ contact: { email: '' } }))
@@ -161,7 +169,15 @@ describe('POST /api/contact', () => {
 })
 
 describe('POST /api/contact outcomes', () => {
-    test('acknowledges a filled honeypot without sending mail', async () => {
+    let logged: ReturnType<typeof spyOn<Console, 'error'>>
+    beforeEach(() => {
+        logged = spyOn(console, 'error').mockImplementation(() => {})
+    })
+    afterEach(() => {
+        logged.mockRestore()
+    })
+
+    test('answers a filled honeypot like a delivery, sends nothing and logs it', async () => {
         process.env.FORM_TO_EMAIL = 'sales@example.com'
         const res = await POST(
             post(JSON.stringify({ ...validLead, website: 'spam.example' }), {
@@ -169,13 +185,15 @@ describe('POST /api/contact outcomes', () => {
             })
         )
         expect(res.status).toBe(200)
-        expect(await res.json()).toEqual({ ok: true })
+        expect(await res.json()).toEqual({ delivered: true, ok: true })
         expect(sendEmail).not.toHaveBeenCalled()
+        expect(logged).toHaveBeenCalledWith(
+            '[contact] honeypot filled, mail not sent'
+        )
     })
 
     test('answers 502 send_failed without leaking the mail error', async () => {
         process.env.FORM_TO_EMAIL = 'sales@example.com'
-        const logged = spyOn(console, 'error').mockImplementation(() => {})
         sendEmail.mockImplementationOnce(async () => {
             throw new Error('smtp auth rejected for noreply')
         })
@@ -184,8 +202,12 @@ describe('POST /api/contact outcomes', () => {
         )
         expect(res.status).toBe(502)
         expect(await res.json()).toEqual({ error: 'send_failed', ok: false })
-        expect(logged).toHaveBeenCalled()
-        logged.mockRestore()
+        expect(logged).toHaveBeenCalledWith(
+            '[contact] send failed',
+            expect.objectContaining({
+                message: 'smtp auth rejected for noreply',
+            })
+        )
     })
 
     test('tells a throttled sender when to retry and sends nothing more', async () => {
