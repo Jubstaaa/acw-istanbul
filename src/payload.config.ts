@@ -19,6 +19,7 @@ import { Services } from './collections/services'
 import { Team } from './collections/team'
 import { Users } from './collections/users'
 import { SiteSettings } from './globals/site-settings'
+import { CDN_BASE } from './lib/cdn'
 import { emailRelayAdapter } from './lib/email-relay'
 import { migrations } from './migrations'
 
@@ -28,13 +29,11 @@ const serverURL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 
 // Uploads live in a DigitalOcean Spaces bucket and are served straight from its
 // CDN edge, so the droplet never streams image bytes. Bucket and region are
-// fixed deployment constants — the CDN hostname derived from them is also
-// hardcoded in next.config.ts (remotePatterns and the CSP), so change them
-// together.
+// fixed deployment constants; the CDN host in src/lib/cdn.ts is derived from
+// them, so change them together.
 const S3_REGION = 'fra1'
 const S3_BUCKET = 'acw'
 const S3_MEDIA_PREFIX = 'media'
-const CDN_BASE = `https://${S3_BUCKET}.${S3_REGION}.cdn.digitaloceanspaces.com`
 
 // Keyed off NODE_ENV rather than the credentials, so the URL shape cannot depend
 // on whether a process happens to hold them: gating on the credentials would

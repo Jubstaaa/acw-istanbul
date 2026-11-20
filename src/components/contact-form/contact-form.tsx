@@ -4,6 +4,8 @@ import { useState } from 'react'
 
 import { useForm } from 'react-hook-form'
 
+import Image from 'next/image'
+
 import {
     faBriefcase,
     faBriefcase as faBriefcaseIcon,
@@ -26,6 +28,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Turnstile } from '@/components/turnstile/turnstile'
 import { FaIcon } from '@/components/ui/fa-icon'
 import type { Locale } from '@/i18n/routing'
+import { CDN_BASE } from '@/lib/cdn'
 import { type ContactInput, contactSchema } from '@/lib/contact-schema'
 import { trackMetaEvent } from '@/lib/tracking'
 import { cn } from '@/lib/utils'
@@ -115,10 +118,12 @@ export function ContactForm() {
             {/* Form Üst Bilgi Kartı */}
             <div className="mb-8 flex items-center gap-4 border-b border-gray-100 pb-6">
                 <div className="flex h-15 w-15 shrink-0 items-center justify-center">
-                    <img
+                    <Image
                         alt="Form Icon"
                         className="h-full w-full rounded-full object-cover"
-                        src="https://fra1.digitaloceanspaces.com/acw/media/form-icon.png"
+                        height={60}
+                        src={`${CDN_BASE}/media/form-icon.png`}
+                        width={60}
                     />
                 </div>
                 <div>

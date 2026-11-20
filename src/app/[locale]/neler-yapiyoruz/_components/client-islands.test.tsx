@@ -118,7 +118,7 @@ describe('BrandsCarousel', () => {
             <BrandsCarousel brands={brands} title="Brands" />
         )
         const track = () =>
-            container.querySelector<HTMLElement>('[data-brand-track]')!.style
+            container.querySelector<HTMLElement>('[style*="translateX"]')!.style
                 .transform
 
         expect(timers.live().map(t => t.ms)).toEqual([3500])
@@ -142,6 +142,22 @@ describe('BrandsCarousel', () => {
 
         expect(timers.live()).toHaveLength(0)
     })
+
+    test('keeps rotating after a mouse click focuses a control', async () => {
+        const timers = intervals()
+        const { BrandsCarousel } = await import('./brands-carousel')
+        const { act, container } = await render(
+            <BrandsCarousel brands={brands} title="Brands" />
+        )
+        const next = container.querySelector<HTMLButtonElement>(
+            '[aria-label="Next Brand"]'
+        )!
+        spyOn(next, 'matches').mockReturnValue(false)
+
+        await act(async () => next.focus())
+
+        expect(timers.live().map(t => t.ms)).toEqual([3500])
+    })
 })
 
 const works = ['W1', 'W2', 'W3'].map(title => ({
@@ -154,27 +170,36 @@ const works = ['W1', 'W2', 'W3'].map(title => ({
 }))
 
 describe('WorksCarousel', () => {
-    test('opens a work from the keyboard and closes it with Escape', async () => {
+    test('opens a work from its button in a modal dialog that Escape closes', async () => {
         const { WorksCarousel } = await import('./works-carousel')
         const { act, container } = await render(
             <WorksCarousel isTr heading={<h2>Works</h2>} works={works} />
         )
-        const card = container.querySelector<HTMLElement>('[role="button"]')!
+        const open = container.querySelector<HTMLButtonElement>(
+            'button[aria-haspopup="dialog"]'
+        )!
+
+        expect(open.getAttribute('aria-label')).toBe('W1')
+        await act(async () => open.click())
+        const dialog = container.querySelector('dialog')!
+        expect(dialog.open).toBe(true)
+        expect(dialog.textContent).toContain('W1 tr')
 
         await act(async () =>
-            card.dispatchEvent(
-                new KeyboardEvent('keydown', { bubbles: true, key: 'Enter' })
-            )
+            dialog.dispatchEvent(new Event('cancel', { cancelable: true }))
         )
-        const dialog = container.querySelector('[role="dialog"]')
-        expect(dialog?.textContent).toContain('W1 tr')
+        expect(container.querySelector('dialog')).toBeNull()
+    })
 
-        await act(async () =>
-            document.dispatchEvent(
-                new KeyboardEvent('keydown', { bubbles: true, key: 'Escape' })
-            )
+    test('keeps each work title out of the button so it stays a heading', async () => {
+        const { WorksCarousel } = await import('./works-carousel')
+        const { container } = await render(
+            <WorksCarousel isTr heading={<h2>Works</h2>} works={works} />
         )
-        expect(container.querySelector('[role="dialog"]')).toBeNull()
+
+        expect(container.querySelectorAll('h3')).toHaveLength(3)
+        expect(container.querySelector('[role="button"]')).toBeNull()
+        expect(container.querySelector('button h3')).toBeNull()
     })
 
     test('the next button keeps every work on screen, rotated', async () => {

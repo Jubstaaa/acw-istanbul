@@ -1,11 +1,6 @@
 'use client'
 
-import {
-    type KeyboardEvent,
-    type ReactNode,
-    useCallback,
-    useState,
-} from 'react'
+import { type ReactNode, useCallback, useState } from 'react'
 
 import Image from 'next/image'
 
@@ -28,12 +23,6 @@ export function WorksCarousel({ heading, isTr, works }: WorksCarouselProps) {
     const [selected, setSelected] = useState<WorkItem | null>(null)
     const close = useCallback(() => setSelected(null), [])
     const count = works.length
-
-    const openOnKey = (event: KeyboardEvent, work: WorkItem) => {
-        if (event.key !== 'Enter' && event.key !== ' ') return
-        event.preventDefault()
-        setSelected(work)
-    }
 
     return (
         <>
@@ -67,24 +56,26 @@ export function WorksCarousel({ heading, isTr, works }: WorksCarouselProps) {
                     {rotate(works, index).map((work, position) => (
                         <div
                             key={`work-${index}-${position}`}
-                            aria-haspopup="dialog"
-                            role="button"
-                            tabIndex={0}
-                            className={`group flex cursor-pointer flex-col justify-between space-y-3 ${
+                            className={`group relative flex cursor-pointer flex-col justify-between space-y-3 ${
                                 position > 0 ? 'hidden lg:flex' : 'flex'
                             }`}
                             style={{
                                 animation:
                                     'fadeInSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-                            }}
-                            onClick={() => setSelected(work)}
-                            onKeyDown={event => openOnKey(event, work)}>
+                            }}>
+                            <button
+                                aria-haspopup="dialog"
+                                aria-label={work.title}
+                                className="absolute inset-0 z-10 cursor-pointer rounded-xl"
+                                type="button"
+                                onClick={() => setSelected(work)}
+                            />
                             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-gray-200">
                                 <Image
                                     fill
                                     alt={work.title}
                                     className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                                    sizes="(min-width: 1280px) 220px, (min-width: 1024px) 18vw, 100vw"
+                                    sizes="(min-width: 1280px) 220px, (min-width: 1024px) 18vw, (min-width: 768px) 33vw, 100vw"
                                     src={work.image}
                                 />
                             </div>

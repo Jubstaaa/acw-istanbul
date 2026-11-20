@@ -45,8 +45,8 @@ jobs:
                   bun-version-file: package.json
             - run: bun install --frozen-lockfile
             - run: bun run format:check
-            # --max-warnings holds the 97 no-img-element warnings (96 in the five
-            # landing views, 1 in the contact form) until they move to next/image.
+            # --max-warnings holds the 96 no-img-element warnings of the five
+            # landing views until they move to next/image.
             - run: bun run lint
             - run: bun run type-check
             - run: bun run test

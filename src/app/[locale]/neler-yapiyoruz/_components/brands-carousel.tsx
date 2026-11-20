@@ -51,7 +51,6 @@ export function BrandsCarousel({ brands, title }: BrandsCarouselProps) {
 
                     <div className="w-full overflow-hidden py-[5px]">
                         <div
-                            data-brand-track
                             className="flex items-center gap-8 transition-transform duration-700 ease-out md:gap-16"
                             style={{
                                 transform: `translateX(-${index * SLIDE_WIDTH_PX}px)`,
@@ -65,6 +64,7 @@ export function BrandsCarousel({ brands, title }: BrandsCarouselProps) {
                                             alt={brand.name}
                                             className="h-auto max-w-[110px] object-contain"
                                             height={FEATURED_LOGO_SIZE}
+                                            loading="eager"
                                             src={brand.src}
                                             width={FEATURED_LOGO_SIZE}
                                         />

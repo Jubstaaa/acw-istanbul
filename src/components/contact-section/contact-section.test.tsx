@@ -1,49 +1,61 @@
-import { describe, expect, mock, test } from 'bun:test'
+import { describe, expect, test } from 'bun:test'
+import { NextIntlClientProvider } from 'next-intl'
 import { renderToStaticMarkup } from 'react-dom/server'
 
-mock.module('@/components/contact-form/contact-form', () => ({
-    ContactForm: () => <form data-contact-form />,
-}))
+import type { Locale } from '@/i18n/routing'
 
-const { ContactSection } = await import('./contact-section')
+import messages from '../../../messages/tr.json'
+
+import { ContactSection } from './contact-section'
+
+function render(headingLevel: 'h1' | 'h2', locale: Locale = 'tr') {
+    return renderToStaticMarkup(
+        <NextIntlClientProvider locale="tr" messages={messages}>
+            <ContactSection headingLevel={headingLevel} locale={locale} />
+        </NextIntlClientProvider>
+    )
+}
+
+const background =
+    '/_next/image?url=https%3A%2F%2Facw.fra1.cdn.digitaloceanspaces.com%2Fmedia%2Fbg-acw-istanbul-reklam-ajansi.png'
 
 describe('ContactSection', () => {
     test('is the page heading on the contact page', () => {
-        const html = renderToStaticMarkup(
-            <ContactSection headingLevel="h1" locale="tr" />
-        )
+        const html = render('h1')
 
         expect(html).toMatch(/<h1[^>]*>MARKANIZ İÇİN/)
         expect(html).not.toContain('<h2')
     })
 
     test('is a section heading inside another page', () => {
-        const html = renderToStaticMarkup(
-            <ContactSection headingLevel="h2" locale="en" />
-        )
+        const html = render('h2', 'en')
 
         expect(html).toMatch(/<h2[^>]*>FOR YOUR BRAND/)
         expect(html).not.toContain('<h1')
     })
 
     test('loads its background through the image optimiser from the CDN', () => {
-        const html = renderToStaticMarkup(
-            <ContactSection headingLevel="h2" locale="tr" />
-        )
+        const html = render('h2')
 
         expect(html).not.toContain('fra1.digitaloceanspaces.com/acw/')
-        expect(html).toContain(
-            '/_next/image?url=https%3A%2F%2Facw.fra1.cdn.digitaloceanspaces.com%2Fmedia%2Fbg-acw-istanbul-reklam-ajansi.png'
-        )
-        expect(html).toContain('loading="lazy"')
+        expect(html).toContain(background)
+    })
+
+    test('defers the background below the fold of another page', () => {
+        expect(render('h2')).toContain('loading="lazy"')
+    })
+
+    test('loads the background first where it sits above the fold', () => {
+        const html = render('h1')
+
+        expect(html).toContain('loading="eager"')
+        expect(html).toContain('fetchPriority="high"')
     })
 
     test('keeps the form and the nine social profiles', () => {
-        const html = renderToStaticMarkup(
-            <ContactSection headingLevel="h2" locale="tr" />
-        )
+        const html = render('h2')
 
-        expect(html).toContain('data-contact-form')
+        expect(html).toContain('<form')
         expect(html.match(/rel="noopener noreferrer nofollow"/g)).toHaveLength(
             9
         )

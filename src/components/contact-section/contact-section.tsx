@@ -79,6 +79,9 @@ export function ContactSection({
     locale,
 }: ContactSectionProps) {
     const isTr = locale === 'tr'
+    // As the contact page's h1 the section sits right under the page hero, so
+    // its background is part of the first screen.
+    const isPageSubject = Heading === 'h1'
 
     return (
         <section className="relative bg-black py-16 text-white md:py-24">
@@ -87,6 +90,8 @@ export function ContactSection({
                     fill
                     alt="Background"
                     className="object-cover object-center"
+                    fetchPriority={isPageSubject ? 'high' : 'auto'}
+                    loading={isPageSubject ? 'eager' : 'lazy'}
                     sizes="100vw"
                     src={`${CDN_BASE}/media/bg-acw-istanbul-reklam-ajansi.png`}
                 />

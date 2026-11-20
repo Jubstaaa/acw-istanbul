@@ -21,7 +21,8 @@ mock.module('@marsidev/react-turnstile', () => ({ Turnstile: FakeTurnstile }))
 
 process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = 'site-key'
 
-beforeAll(() => GlobalRegistrator.register())
+// next/image resolves image URLs against the page location.
+beforeAll(() => GlobalRegistrator.register({ url: 'http://localhost/' }))
 afterAll(() => GlobalRegistrator.unregister())
 
 const unmounts: (() => Promise<void>)[] = []

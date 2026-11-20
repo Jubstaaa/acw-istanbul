@@ -49,6 +49,16 @@ export default async function WhatWeDoPage({
 
     const isTr = l === 'tr'
     const references = await getReferences(l)
+    if (references.length === 0) {
+        // The featured brands stand in for an empty table, which would otherwise
+        // look exactly like a healthy page (wrong database, failed restore).
+        console.error(
+            JSON.stringify({
+                event: 'references.empty',
+                path: '/neler-yapiyoruz',
+            })
+        )
+    }
     const brands = brandLogos(
         references.map(ref => ({
             href: ref.href ?? undefined,

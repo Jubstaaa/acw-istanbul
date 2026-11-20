@@ -22,7 +22,12 @@ export function useAutoAdvance(advance: () => void, intervalMs: number) {
                 setHasFocus(false)
             }
         },
-        onFocus: () => setHasFocus(true),
+        onFocus: (event: FocusEvent<HTMLElement>) => {
+            // A mouse click focuses the button too; only keyboard focus pauses.
+            if ((event.target as Element).matches(':focus-visible')) {
+                setHasFocus(true)
+            }
+        },
         onMouseEnter: () => setIsHovered(true),
         onMouseLeave: () => setIsHovered(false),
     }
