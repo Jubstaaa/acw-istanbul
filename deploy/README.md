@@ -1,6 +1,6 @@
 # Droplet Bootstrap
 
-One-time setup for the DigitalOcean droplet that runs `docker-compose.yml`. After this, every push to `main` triggers `.github/workflows/deploy.yml`, which builds a SHA-tagged image, pushes it to GHCR, and releases it with `Jubstaaa/deploy-actions/compose` (`docker compose up --wait`, automatic rollback to the previous tag if the container never turns healthy).
+One-time setup for the DigitalOcean droplet that runs `docker-compose.yml`. After this, every push to `main` runs `.github/workflows/deploy.yml`: CI's `image` job builds, smoke-tests and pushes a SHA-tagged image to GHCR, and `Jubstaaa/deploy-actions/compose` releases it (database snapshot, `docker compose up --wait`, `/api/health` gate, automatic rollback of image and database). Day-to-day operations and incidents: `RUNBOOK.md`.
 
 ## 1. Install Docker
 
@@ -22,13 +22,11 @@ mkdir -p /opt/acw/data/payload-data /opt/acw/cache
 chown -R 1001:1001 /opt/acw/data /opt/acw/cache
 ```
 
-The SQLite DB and Next's cache are bind-mounted so they survive container recreation. Uploaded media lives in the Spaces bucket, not on the droplet.
+The SQLite DB and Next's image cache are bind-mounted so they survive container recreation. Uploaded media lives in the Spaces bucket, not on the droplet. The deploy creates `/opt/acw/snapshots` itself (mode 711; snapshots stay owned by uid 1001) and needs the `sqlite3` CLI on the host (`apt-get install sqlite3`).
 
-## 3. Copy config onto the droplet
+## 3. Environment
 
-From the repo into `/opt/acw/`:
-
-- `.env.example` → `/opt/acw/.env` (fill in real secrets, never commit)
+`/opt/acw/.env` is rendered by `infisical-agent` from the acw project in Infisical (environment prod) and the container is recreated when it changes. Never write the file by hand: add or change the key in Infisical. `.env.example` lists every key the app reads, with what it is for.
 
 The deploy job copies `docker-compose.yml` itself on every release. TLS and the reverse proxy are the shared Caddy in `/opt/proxy` (not part of this repo); its `www.acwistanbul.com` block must keep setting `X-Real-IP` and `X-Forwarded-For` to `{remote_host}`, which the app's rate limiting relies on.
 
@@ -72,6 +70,8 @@ curl -sI https://www.acwistanbul.com | head -1
 
 The bot challenge is a Cloudflare product but does not require the domain to be on Cloudflare DNS. In the Turnstile dashboard, the widget's **allowed hostnames** must list `acwistanbul.com` and `www.acwistanbul.com`, otherwise the challenge fails in production and every form/chat submission is rejected.
 
-## GitHub secrets (for the deploy workflow)
+## GitHub settings (for the deploy workflow)
 
-`DROPLET_HOST`, `DROPLET_USER`, `DROPLET_SSH_KEY` (a dedicated deploy keypair whose public key is in the droplet's `~/.ssh/authorized_keys`), `DROPLET_KNOWN_HOSTS` (the pinned host key), `PAYLOAD_SECRET`, `NEXT_PUBLIC_SITE_URL`. GHCR push/pull uses the built-in `GITHUB_TOKEN` — no registry secret needed.
+- Environment `production` (deployment branches: `main` only); the deploy job runs in it.
+- Secrets: `DROPLET_HOST`, `DROPLET_USER`, `DROPLET_SSH_KEY` (a dedicated deploy keypair whose public key is in the droplet's `~/.ssh/authorized_keys`), `DROPLET_KNOWN_HOSTS` (the pinned host key). The build reads no secret: `NEXT_PUBLIC_SITE_URL` is a literal in `ci.yml`.
+- GHCR push/pull uses the built-in `GITHUB_TOKEN`; no registry secret needed.

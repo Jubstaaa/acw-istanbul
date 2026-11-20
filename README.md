@@ -28,7 +28,7 @@ Pages that read the CMS render on their first request, so a build needs no conte
 
 ## Environment Variables
 
-`.env.example` lists every variable with a comment. Without the inference keys the chatbot answers 503; without mail settings the forms cannot deliver. In production `TURNSTILE_SECRET` and `PAYLOAD_SECRET` are required: a missing or test Turnstile secret makes every form and chat request fail closed.
+`.env.example` lists every variable the app reads, with a comment; the few the runtime or the deploy sets are named at its end. Without the inference keys the chatbot answers 503; without mail settings the forms cannot deliver. In production `TURNSTILE_SECRET` and `PAYLOAD_SECRET` are required: a missing or test Turnstile secret makes every form and chat request fail closed.
 
 ## Project Structure
 
