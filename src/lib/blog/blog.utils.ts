@@ -8,7 +8,10 @@ import type { PostMeta } from './blog.types'
 export function plaintext(content: DefaultTypedEditorState): string {
     try {
         return convertLexicalToPlaintext({ data: content })
-    } catch {
+    } catch (error) {
+        // Search and the excerpt fallback lose this post's text, but the page
+        // itself still renders, so log it rather than fail the whole list.
+        console.error('blog: could not convert post content to text', error)
         return ''
     }
 }

@@ -8,8 +8,7 @@
         "src/app/(payload)/**"
     ],
     "minTokens": 60,
-    "threshold": 18,
-    "reporters": ["console"],
-    "silent": true,
+    "threshold": 17,
+    "reporters": ["consoleFull"],
     "gitignore": true
 }
