@@ -159,3 +159,48 @@ describe('POST /api/contact', () => {
         expect(sendEmail).toHaveBeenCalledTimes(1)
     })
 })
+
+describe('POST /api/contact outcomes', () => {
+    test('acknowledges a filled honeypot without sending mail', async () => {
+        process.env.FORM_TO_EMAIL = 'sales@example.com'
+        const res = await POST(
+            post(JSON.stringify({ ...validLead, website: 'spam.example' }), {
+                'x-real-ip': '198.51.100.40',
+            })
+        )
+        expect(res.status).toBe(200)
+        expect(await res.json()).toEqual({ ok: true })
+        expect(sendEmail).not.toHaveBeenCalled()
+    })
+
+    test('answers 502 send_failed without leaking the mail error', async () => {
+        process.env.FORM_TO_EMAIL = 'sales@example.com'
+        const logged = spyOn(console, 'error').mockImplementation(() => {})
+        sendEmail.mockImplementationOnce(async () => {
+            throw new Error('smtp auth rejected for noreply')
+        })
+        const res = await POST(
+            post(JSON.stringify(validLead), { 'x-real-ip': '198.51.100.41' })
+        )
+        expect(res.status).toBe(502)
+        expect(await res.json()).toEqual({ error: 'send_failed', ok: false })
+        expect(logged).toHaveBeenCalled()
+        logged.mockRestore()
+    })
+
+    test('tells a throttled sender when to retry and sends nothing more', async () => {
+        process.env.FORM_TO_EMAIL = 'sales@example.com'
+        const send = () =>
+            POST(
+                post(JSON.stringify(validLead), {
+                    'x-real-ip': '198.51.100.42',
+                })
+            )
+        for (let i = 0; i < 5; i++) expect((await send()).status).toBe(200)
+        const res = await send()
+        expect(res.status).toBe(429)
+        expect(Number(res.headers.get('retry-after'))).toBeGreaterThan(0)
+        expect(await res.json()).toEqual({ error: 'rate_limited', ok: false })
+        expect(sendEmail).toHaveBeenCalledTimes(5)
+    })
+})
