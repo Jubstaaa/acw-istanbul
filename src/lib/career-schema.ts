@@ -56,6 +56,8 @@ export function isAcceptedFile(file: File, types: FileTypes) {
     return !file.type || types[extension].includes(file.type)
 }
 
+const MAX_FILE_NAME = 120
+
 export function safeFileName(name: string, fallback: string) {
     const base = name.split(/[/\\]/).pop() ?? ''
     const cleaned = [...base]
@@ -66,7 +68,13 @@ export function safeFileName(name: string, fallback: string) {
         .join('')
         .trim()
 
-    return cleaned.slice(0, 120) || fallback
+    if (cleaned.length <= MAX_FILE_NAME) return cleaned || fallback
+
+    // Truncate the stem, not the extension the mail client opens the file by.
+    const dot = cleaned.lastIndexOf('.')
+    const extension =
+        dot > 0 && cleaned.length - dot <= 10 ? cleaned.slice(dot) : ''
+    return cleaned.slice(0, MAX_FILE_NAME - extension.length) + extension
 }
 
 export function makeCareerSchema(locale: Locale) {
