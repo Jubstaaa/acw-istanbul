@@ -37,11 +37,15 @@ jobs:
             - id: review
               env:
                   NAMES: ${{ steps.metadata.outputs.dependency-names }}
+              # Fails closed: only the script's explicit "safe" code (10) lets the
+              # update merge on its own; any other exit, an error included, holds it.
               run: |
-                  if sh scripts/needs-review.sh "$NAMES"; then
-                      echo "needed=true" >> "$GITHUB_OUTPUT"
-                  else
+                  code=0
+                  sh scripts/needs-review.sh "$NAMES" || code=$?
+                  if [[ "$code" == 10 ]]; then
                       echo "needed=false" >> "$GITHUB_OUTPUT"
+                  else
+                      echo "needed=true" >> "$GITHUB_OUTPUT"
                   fi
 
             - if: >-

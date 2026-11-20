@@ -2,8 +2,15 @@ import { describe, expect, test } from 'bun:test'
 
 const script = `${import.meta.dir}/needs-review.sh`
 
+// Mirrors the workflow: only exit code 10 lets an update merge on its own.
+const SAFE = 10
+
+function exitCode(args: string[], path = script) {
+    return Bun.spawnSync(['sh', path, ...args]).exitCode
+}
+
 function needsReview(names: string) {
-    return Bun.spawnSync(['sh', script, names]).exitCode === 0
+    return exitCode([names]) !== SAFE
 }
 
 describe('needs-review.sh', () => {
@@ -35,5 +42,18 @@ describe('needs-review.sh', () => {
         'zod, clsx',
     ])('lets %p merge on its own', names => {
         expect(needsReview(names)).toBe(false)
+    })
+    test('holds an update with no package names', () => {
+        expect(needsReview('')).toBe(true)
+    })
+
+    test('fails closed when called without arguments', () => {
+        expect(exitCode([])).not.toBe(SAFE)
+    })
+
+    test('fails closed when the script is missing', () => {
+        expect(exitCode(['zod'], `${import.meta.dir}/missing.sh`)).not.toBe(
+            SAFE
+        )
     })
 })

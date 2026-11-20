@@ -1,13 +1,17 @@
 #!/bin/sh
-# Exits 0 when a Dependabot update touches a package that must wait for a human:
-# Payload (a release can need a schema migration) and the framework packages
-# (next, react, tailwind), whose updates change prerendering, the RSC runtime
-# and the generated CSS. Exits 1 when the update may merge on its own.
+# Decides whether a Dependabot update must wait for a human. Payload can need a
+# schema migration, and the framework packages (next, react, tailwind) change
+# prerendering, the RSC runtime and the generated CSS.
 #   needs-review.sh "<comma-separated package names>"
+# Exits 10 when the update may merge on its own, and 0 when it needs review.
+# Only 10 means safe, so any error (exit 1, 2, 127...) also holds the update.
 set -eu
 
+names="$1"
+[ -n "$(printf '%s' "$names" | tr -d '[:space:],')" ] || exit 0
+
 IFS=','
-for name in $1; do
+for name in $names; do
     name=$(printf '%s' "$name" | tr -d '[:space:]')
     case "$name" in
         payload | @payloadcms/* | \
@@ -18,4 +22,4 @@ for name in $1; do
             ;;
     esac
 done
-exit 1
+exit 10
