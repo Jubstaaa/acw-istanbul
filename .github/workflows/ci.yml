@@ -49,6 +49,7 @@ jobs:
             # views at their current count until those views move to next/image.
             - run: bun run lint
             - run: bun run type-check
+            # Coverage floor in bunfig.toml; fails when a tested file drops below it.
             - run: bun run test
             - run: bun run knip
             - run: bun run depcruise
@@ -116,6 +117,7 @@ jobs:
                   bun-version-file: package.json
             - run: bun install --frozen-lockfile
             - run: bun run type-check
+            - run: bun run test
             - run: bun audit --audit-level=high
 
     # Builds the production image exactly as it ships, runs it with the

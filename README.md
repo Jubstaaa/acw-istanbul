@@ -20,7 +20,7 @@ The legacy PHP (CodeIgniter) marketing site **and** the separate WordPress blog,
 bun install
 cp .env.example .env.local   # add keys; most are optional for local dev
 bun dev                      # http://localhost:3000
-bun run test                 # bun test
+bun run test                 # bun test --isolate --coverage (fails under the floor in bunfig.toml)
 bun run lint && bun run type-check
 ```
 
@@ -51,7 +51,7 @@ src/
 └── messages/{tr,en}.json      # UI strings
 ```
 
-Tests sit next to the code they cover (`*.test.ts`).
+Tests sit next to the code they cover (`*.test.ts`). Each test file runs in its own module registry (`--isolate`), so a `mock.module` in one file never leaks into another. `bun run test` enforces the per-file coverage floor in `bunfig.toml`; Bun counts only files some test imports, so the aggregate it prints is not a share of the codebase.
 
 ## API protection
 
@@ -62,8 +62,8 @@ All public endpoints are same-origin only, rate-limited per client IP in process
 A Docker image behind the shared Caddy (`/opt/proxy`) on the DigitalOcean droplet; the SQLite file lives on the host (`/opt/acw/data/payload-data`).
 
 - **CI** (`.github/workflows/ci.yml`, required on every pull request, branches must be up to date):
-    - `check`: format, lint (`--max-warnings 104`), type-check, tests, knip, dependency-cruiser, jscpd, `migrate:check`, `generated:check`, dependency audit, Trivy (dependencies, secrets, Dockerfile), gitleaks, actionlint.
-    - `email-relay`: type-check and audit of the Worker in `deploy/email-relay`.
+    - `check`: format, lint (`--max-warnings 104`; every TypeScript file, scripts and root config included, `.only`/`.skip` banned in tests), type-check, tests with the coverage floor, knip, dependency-cruiser, jscpd, `migrate:check`, `generated:check`, dependency audit, Trivy (dependencies, secrets, Dockerfile), gitleaks, actionlint.
+    - `email-relay`: type-check, tests and audit of the Worker in `deploy/email-relay`.
     - `image`: builds the production image (no live data, no live secret: it migrates an empty database and uses a throwaway secret), runs it with the production `docker-compose.yml`, runs `bun run smoke` against it and scans it with Trivy. On `main` it pushes exactly that image as `ghcr.io/jubstaaa/acw-istanbul:<sha>`.
 - **Deploy** (`.github/workflows/deploy.yml`, on push to `main`, `production` environment): the push skips `check` (its pull request ran it on the same tree) and runs `image`; then `Jubstaaa/deploy-actions/compose` snapshots `acw.db`, runs `docker compose up --wait`, gates on `/api/health`, rolls back image and database together if the release never turns healthy, and finally requests every sitemap URL once so visitors get cached pages.
 - **Rollback**: see `deploy/RUNBOOK.md`. In short: run the Deploy workflow with `image_tag=<full commit sha>`, and add `restore_snapshot=true` when that release predates a migration.
