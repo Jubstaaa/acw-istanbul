@@ -16,13 +16,14 @@ const eslintConfig = defineConfig([
         'out/**',
         'build/**',
         'next-env.d.ts',
-        'scripts/**',
         'src/app/(payload)/**',
         'src/payload-types.ts',
         'src/migrations/**',
     ]),
     {
-        files: ['src/**/*.{ts,tsx,js,jsx}'],
+        // Every TypeScript file in the repo: app code, scripts, root config and
+        // tests, and the email relay Worker.
+        files: ['**/*.{ts,tsx,mts}'],
         plugins: {
             'import-x': importX,
             'perfectionist': perfectionistPlugin,
@@ -147,6 +148,28 @@ const eslintConfig = defineConfig([
                     shorthandFirst: true,
                     shorthandLast: false,
                 },
+            ],
+        },
+    },
+    {
+        // Command-line scripts report to the terminal.
+        files: ['scripts/**'],
+        rules: { 'no-console': 'off' },
+    },
+    {
+        files: ['**/*.test.{ts,tsx}'],
+        rules: {
+            // A focused or skipped test committed by accident silently turns
+            // the rest of the suite (or that test) off in CI.
+            'no-restricted-properties': [
+                'error',
+                ...['describe', 'it', 'test'].flatMap(object =>
+                    ['only', 'skip', 'todo'].map(property => ({
+                        message: `${object}.${property} must not be committed.`,
+                        object,
+                        property,
+                    }))
+                ),
             ],
         },
     },
