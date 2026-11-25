@@ -67,8 +67,8 @@ COPY --from=build --chown=nextjs:nodejs /app/.next/static ./.next/static
 # on 2026-07-26 that reverted the live site to its build-time HTML while the
 # Payload admin still showed the newer content.
 #
-# The compose file currently mounts the whole directory, whose host ownership
-# already makes this writable, so this is defence in depth rather than load
+# The compose file mounts the whole directory, whose host ownership already
+# makes this writable, so this is defence in depth rather than load
 # bearing: it keeps the image correct on its own, and correct again if the mount
 # is ever narrowed back to a subdirectory. Next's with-docker example does the
 # same thing and calls it "set the correct permission for prerender cache".
@@ -88,4 +88,8 @@ EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --start-interval=2s --retries=3 \
     CMD wget -q -O /dev/null -T 3 "http://$HOSTNAME:3000/api/health" || exit 1
 
-CMD ["node", "server.js"]
+# The data cache (fetch-cache: every CMS read) is emptied on each start. Its
+# tag invalidations live only in the server's memory, so an entry written
+# before an edit would count as fresh again after a restart if the edit came
+# just before it. The image cache next to it is kept.
+CMD ["sh", "-c", "rm -rf /app/.next/cache/fetch-cache && exec node server.js"]

@@ -65,6 +65,7 @@ services:
             # add its own subdirectories and every request logged
             # "EACCES: permission denied, mkdir '/app/.next/cache/fetch-cache'".
             # The data cache was therefore off and ISR refetched everything.
-            # Mounting the parent gives it the host directory's 1001 ownership,
-            # and the fetch cache now survives redeploys alongside the image cache.
+            # Mounting the parent gives it the host directory's 1001 ownership.
+            # Only the image cache outlives a restart: the Dockerfile CMD empties
+            # the data cache (fetch-cache) on every start.
             - ${ACW_CACHE_DIR:-/opt/acw/cache}:/app/.next/cache

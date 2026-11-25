@@ -1,11 +1,13 @@
 import { cache } from 'react'
 
 import { unstable_cache } from 'next/cache'
+import { notFound } from 'next/navigation'
 
 import config from '@payload-config'
+import { hasLocale } from 'next-intl'
 import { getPayload } from 'payload'
 
-import type { Locale } from '@/i18n/routing'
+import { type Locale, routing } from '@/i18n/routing'
 import { mediaPath } from '@/lib/blog/blog.utils'
 import { CMS_TAGS, type CmsTag } from '@/lib/cms-cache'
 
@@ -58,12 +60,22 @@ async function db() {
 
 // Cached across requests under the tag the source's hook expires, so a page
 // that read it is re-rendered after an edit, and deduplicated within one render.
-function cachedRead<Args extends unknown[], Result>(
+// The locale is checked first: a dotted first segment skips the proxy and
+// reaches [locale] unvalidated, and every distinct string would otherwise be
+// stored as its own cache entry.
+function cachedRead<Args extends [] | [Locale], Result>(
     key: string,
     tag: CmsTag,
     read: (...args: Args) => Promise<Result>
 ) {
-    return cache(unstable_cache(read, [key], { tags: [tag] }))
+    const cached = cache(unstable_cache(read, [key], { tags: [tag] }))
+    return async (...args: Args): Promise<Result> => {
+        const [locale] = args
+        if (locale !== undefined && !hasLocale(routing.locales, locale)) {
+            notFound()
+        }
+        return cached(...args)
+    }
 }
 
 export const getTeam = cachedRead(

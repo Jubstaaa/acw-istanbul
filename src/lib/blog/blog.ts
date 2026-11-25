@@ -1,9 +1,11 @@
+import { cache } from 'react'
+
 import { unstable_cache } from 'next/cache'
 
 import config from '@payload-config'
 import { getPayload } from 'payload'
 
-import { CMS_TAGS } from '@/lib/cms-cache'
+import { CMS_TAGS, postTag } from '@/lib/cms-cache'
 import type { Post as PostDoc } from '@/payload-types'
 
 import type {
@@ -90,7 +92,7 @@ export async function getPostSlugs(): Promise<string[]> {
     return (await loadAllMeta()).map(p => p.slug)
 }
 
-export async function getPost(slug: string): Promise<Post | undefined> {
+async function loadPost(slug: string): Promise<Post | null> {
     const payload = await db()
     const res = await payload.find({
         collection: 'posts',
@@ -99,9 +101,18 @@ export async function getPost(slug: string): Promise<Post | undefined> {
         where: { _status: { equals: 'published' }, slug: { equals: slug } },
     })
     const doc = res.docs[0]
-    if (!doc) return undefined
+    if (!doc) return null
     return { ...toMeta(doc), content: doc.content ?? null }
 }
+
+// Tagged with the post's own tag, which its hook expires at once, and with
+// `posts`, which media and category edits expire.
+export const getPost = cache(
+    async (slug: string): Promise<Post | undefined> =>
+        (await unstable_cache(loadPost, ['blog-post'], {
+            tags: [CMS_TAGS.posts, postTag(slug)],
+        })(slug)) ?? undefined
+)
 
 async function getPostsByCategory(categorySlug: string): Promise<PostMeta[]> {
     return (await getAllPosts()).filter(p =>

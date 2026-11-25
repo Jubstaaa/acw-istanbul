@@ -1,3 +1,5 @@
+import { APICallError, RetryError } from 'ai'
+
 const FIVE_MINUTES = 5 * 60 * 1000
 
 interface FailureLogOptions {
@@ -11,6 +13,31 @@ interface FailureLogOptions {
 // instead. One line per window, counting what it skipped, is enough to see it.
 // (A plain timestamp: rate-limiter-flexible is async and request-keyed, which
 // is more machinery than a log throttle needs.)
+// AI SDK errors carry the request body (the visitor's chat text, or the whole
+// embedding corpus) and the response; only what identifies the failure goes
+// to the log.
+function summarize(error: unknown): unknown {
+    if (RetryError.isInstance(error)) {
+        return {
+            last: summarize(error.lastError),
+            name: error.name,
+            reason: error.reason,
+        }
+    }
+    if (APICallError.isInstance(error)) {
+        return {
+            message: error.message,
+            name: error.name,
+            statusCode: error.statusCode,
+            url: error.url,
+        }
+    }
+    if (error instanceof Error) {
+        return { message: error.message, name: error.name }
+    }
+    return String(error)
+}
+
 export function createFailureLog(
     message: string,
     {
@@ -32,7 +59,7 @@ export function createFailureLog(
             skipped > 0
                 ? `${message} (${skipped} more since the last log)`
                 : message,
-            error
+            summarize(error)
         )
         lastLoggedAt = at
         skipped = 0

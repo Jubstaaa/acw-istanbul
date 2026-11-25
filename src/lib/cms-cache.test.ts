@@ -14,8 +14,10 @@ const actualCache = await import('next/cache')
 const revalidateTag = mock<(tag: string, profile: unknown) => void>(() => {})
 mock.module('next/cache', () => ({ ...actualCache, revalidateTag }))
 
-const { CMS_TAGS, revalidateCollection, revalidateGlobal } =
+const { CMS_TAGS, postTag, revalidateCollection, revalidateGlobal } =
     await import('./cms-cache')
+const { Media } = await import('../collections/media')
+const { Posts } = await import('../collections/posts')
 
 // Collections no page or chat answer reads.
 const NOT_RENDERED = new Set(['users'])
@@ -82,6 +84,8 @@ describe('revalidation hooks on every rendered collection', async () => {
     const collections = (await configsIn('collections')) as CollectionConfig[]
     const globals = (await configsIn('globals')) as GlobalConfig[]
     const knownTags = new Set<string>(Object.values(CMS_TAGS))
+    const isKnown = (tag: string) =>
+        knownTags.has(tag) || tag.startsWith(postTag(''))
 
     test('finds the collections and globals', () => {
         expect(collections.length).toBeGreaterThanOrEqual(9)
@@ -97,7 +101,7 @@ describe('revalidation hooks on every rendered collection', async () => {
             const deleted = await deleteTags(collection)
             expect(changed.length).toBeGreaterThan(0)
             expect(deleted).toEqual(changed)
-            for (const tag of changed) expect(knownTags).toContain(tag)
+            for (const tag of changed) expect(isKnown(tag)).toBe(true)
         }
     )
 
@@ -113,7 +117,9 @@ describe('revalidation hooks on every rendered collection', async () => {
     test('every read tag is revalidated by some hook', async () => {
         const revalidated = new Set<string>()
         for (const config of [...rendered, ...globals]) {
-            for (const tag of await changeTags(config)) revalidated.add(tag)
+            for (const tag of await changeTags(config)) {
+                if (knownTags.has(tag)) revalidated.add(tag)
+            }
         }
         expect([...revalidated].sort()).toEqual([...knownTags].sort())
     })
@@ -172,6 +178,89 @@ describe('revalidateGlobal', () => {
         ).toBe(doc)
         expect(revalidateTag.mock.calls).toEqual([
             [CMS_TAGS.siteSettings, { expire: 0 }],
+        ])
+    })
+})
+
+type Hook = (args: object) => unknown
+
+describe('media hook', () => {
+    const afterChange = Media.hooks?.afterChange?.[0] as Hook
+    const afterDelete = Media.hooks?.afterDelete?.[0] as Hook
+
+    test('a new upload expires nothing: no page references it yet', async () => {
+        await afterChange({ doc: { id: 1 }, operation: 'create', req })
+        expect(revalidateTag).not.toHaveBeenCalled()
+    })
+
+    test('a replaced or deleted file marks its readers stale, not expired', async () => {
+        await afterChange({ doc: { id: 1 }, operation: 'update', req })
+        await afterDelete({ doc: { id: 1 }, id: 1, req })
+        const calls = revalidateTag.mock.calls
+        expect(calls.length).toBeGreaterThan(0)
+        for (const [, profile] of calls) expect(profile).toBe('max')
+    })
+})
+
+describe('posts hook', () => {
+    const afterChange = Posts.hooks?.afterChange?.[0] as Hook
+    const afterDelete = Posts.hooks?.afterDelete?.[0] as Hook
+
+    test('publishing expires that post now and marks the lists stale', async () => {
+        await afterChange({
+            doc: { _status: 'published', slug: 'a' },
+            operation: 'update',
+            previousDoc: { _status: 'draft', slug: 'a' },
+            req,
+        })
+        expect(revalidateTag.mock.calls).toEqual([
+            [postTag('a'), { expire: 0 }],
+            [CMS_TAGS.posts, 'max'],
+        ])
+    })
+
+    test('a renamed post also expires its old slug', async () => {
+        await afterChange({
+            doc: { _status: 'published', slug: 'b' },
+            operation: 'update',
+            previousDoc: { _status: 'published', slug: 'a' },
+            req,
+        })
+        expect(revalidateTag.mock.calls.map(([tag]) => tag)).toEqual([
+            postTag('b'),
+            postTag('a'),
+            CMS_TAGS.posts,
+        ])
+    })
+
+    test('saving a draft that was never published expires nothing', async () => {
+        await afterChange({
+            doc: { _status: 'draft', slug: 'a' },
+            operation: 'update',
+            previousDoc: { _status: 'draft', slug: 'a' },
+            req,
+        })
+        expect(revalidateTag).not.toHaveBeenCalled()
+    })
+
+    test('unpublishing takes the post off its page', async () => {
+        await afterChange({
+            doc: { _status: 'draft', slug: 'a' },
+            operation: 'update',
+            previousDoc: { _status: 'published', slug: 'a' },
+            req,
+        })
+        expect(revalidateTag.mock.calls[0]).toEqual([
+            postTag('a'),
+            { expire: 0 },
+        ])
+    })
+
+    test('deleting expires the post and marks the lists stale', async () => {
+        await afterDelete({ doc: { slug: 'a' }, id: 1, req })
+        expect(revalidateTag.mock.calls).toEqual([
+            [postTag('a'), { expire: 0 }],
+            [CMS_TAGS.posts, 'max'],
         ])
     })
 })

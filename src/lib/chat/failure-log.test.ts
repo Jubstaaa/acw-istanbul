@@ -1,3 +1,4 @@
+import { APICallError, RetryError } from 'ai'
 import { describe, expect, mock, test } from 'bun:test'
 
 import { createFailureLog } from './failure-log'
@@ -27,7 +28,7 @@ describe('createFailureLog', () => {
         expect(log).toHaveBeenCalledTimes(1)
         expect(log.mock.calls[0]).toEqual([
             'chat: embedding search failed',
-            error,
+            { message: 'inference down', name: 'Error' },
         ])
     })
 
@@ -56,7 +57,41 @@ describe('createFailureLog', () => {
         expect(log).toHaveBeenCalledTimes(2)
         expect(log.mock.calls[1]).toEqual([
             'chat: embedding search failed (2 more since the last log)',
-            error,
+            { message: '4', name: 'Error' },
         ])
+    })
+})
+
+describe('what reaches the log', () => {
+    const apiError = new APICallError({
+        message: 'Bad Gateway',
+        requestBodyValues: { messages: [{ content: 'my phone is 0555' }] },
+        responseBody: '{"echo":"my phone is 0555"}',
+        statusCode: 502,
+        url: 'https://inference.example/v1/chat/completions',
+    })
+
+    test('an API error is reduced to its status and URL, never the request', () => {
+        const { log, report } = setup()
+        report(apiError)
+        const logged = JSON.stringify(log.mock.calls[0]?.[1])
+        expect(logged).toContain('502')
+        expect(logged).toContain('inference.example')
+        expect(logged).not.toContain('0555')
+    })
+
+    test('a retry error is reduced to its last cause', () => {
+        const { log, report } = setup()
+        report(
+            new RetryError({
+                errors: [apiError, apiError],
+                message: 'Failed after 2 attempts',
+                reason: 'maxRetriesExceeded',
+            })
+        )
+        const logged = JSON.stringify(log.mock.calls[0]?.[1])
+        expect(logged).toContain('maxRetriesExceeded')
+        expect(logged).toContain('502')
+        expect(logged).not.toContain('0555')
     })
 })

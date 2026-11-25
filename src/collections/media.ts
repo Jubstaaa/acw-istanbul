@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { CMS_TAGS, revalidateCollection } from '@/lib/cms-cache'
+import { CMS_TAGS, revalidateMedia } from '@/lib/cms-cache'
 
 export const Media: CollectionConfig = {
     access: { read: () => true },
@@ -11,7 +11,7 @@ export const Media: CollectionConfig = {
             type: 'text',
         },
     ],
-    hooks: revalidateCollection([
+    hooks: revalidateMedia([
         CMS_TAGS.posts,
         CMS_TAGS.references,
         CMS_TAGS.services,

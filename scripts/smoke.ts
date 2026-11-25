@@ -205,6 +205,17 @@ const edits: {
         name: 'landings',
     },
     {
+        // Only the post's own tag is expired at once; its page must still
+        // show the edit on the next view.
+        apply: () =>
+            patch(`/api/posts?where[slug][equals]=${postSlug}`, token, {
+                _status: 'published',
+                title: `Yazı ${run}`,
+            }),
+        expect: [[`/blog/${postSlug}`, `Yazı ${run}`]],
+        name: 'posts',
+    },
+    {
         apply: () =>
             patch(`/api/categories?where[slug][equals]=${categorySlug}`, token, {
                 name: `Kategori ${run}`,
@@ -222,7 +233,7 @@ for (const edit of edits) {
 }
 
 await expectPage('/blog', 200, postSlug)
-await expectPage(`/blog/${postSlug}`, 200, 'Smoke yazısı')
+await expectPage(`/blog/${postSlug}`, 200, `Yazı ${run}`)
 await expectPage(`/blog/kategori/${categorySlug}`, 200, postSlug)
 await expectPage(`/blog/etiket/${tag}`, 200, postSlug)
 await expectPage('/blog/rss.xml', 200, postSlug)

@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { CMS_TAGS, revalidateCollection } from '@/lib/cms-cache'
+import { revalidatePosts } from '@/lib/cms-cache'
 
 export const Posts: CollectionConfig = {
     access: { read: ({ req }) => Boolean(req.user) },
@@ -68,7 +68,7 @@ export const Posts: CollectionConfig = {
             type: 'richText',
         },
     ],
-    hooks: revalidateCollection([CMS_TAGS.posts]),
+    hooks: revalidatePosts(),
     labels: {
         plural: 'Yazılar',
         singular: 'Yazı',
