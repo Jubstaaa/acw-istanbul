@@ -11,9 +11,10 @@ on:
                     to date, so its pull request already ran them on this exact tree.
                 type: boolean
                 default: false
-            # visual-baselines.yml: write new and changed e2e screenshots and
-            # upload them instead of comparing. Declared ahead of the e2e suite
-            # so the caller workflow can be registered on main first.
+            # visual-baselines.yml: write new and changed e2e screenshots
+            # instead of comparing them. Declared ahead of the e2e suite so the
+            # caller can be registered on main first; until that suite lands it
+            # only turns off the image push and the build cache export.
             update-snapshots:
                 type: boolean
                 default: false
@@ -129,7 +130,8 @@ jobs:
                   tags: ${{ steps.meta.outputs.tags }}
                   labels: ${{ steps.meta.outputs.labels }}
                   cache-from: type=gha
-                  cache-to: type=gha,mode=max
+                  # A baselines run writes no layers into main's cache scope.
+                  cache-to: ${{ !inputs.update-snapshots && 'type=gha,mode=max' || '' }}
                   build-args: |
                       NEXT_PUBLIC_SITE_URL=${{ env.SITE_URL }}
             - name: No CMS page rendered at build
@@ -173,12 +175,14 @@ jobs:
                   severity: HIGH,CRITICAL
                   ignore-unfixed: true
                   exit-code: '1'
+            # Never from a baselines run: it would replace the SHA tag that
+            # deploy and rollback address with an image deploy never smoke-tested.
             - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-              if: github.ref == 'refs/heads/main'
+              if: github.ref == 'refs/heads/main' && !inputs.update-snapshots
               with:
                   registry: ghcr.io
                   username: ${{ github.actor }}
                   password: ${{ secrets.GITHUB_TOKEN }}
             - name: Push the SHA tag
-              if: github.ref == 'refs/heads/main'
+              if: github.ref == 'refs/heads/main' && !inputs.update-snapshots
               run: docker push "$IMAGE:$GITHUB_SHA"
