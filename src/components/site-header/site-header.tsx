@@ -1,19 +1,19 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-
-import Image from 'next/image'
-
 import { faXmark } from '@fortawesome/free-solid-svg-icons'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useLocale } from 'next-intl'
+import Image from 'next/image'
+import { useEffect, useState } from 'react'
+
+import type { Locale } from '@/i18n/routing'
+import type { SiteSettings } from '@/lib/cms'
+import type { NavItem } from '@/lib/site-config'
 
 import { InnerHeader } from '@/components/inner-header/inner-header'
 import { MusicToggle } from '@/components/music-toggle/music-toggle'
 import { FaIcon } from '@/components/ui/fa-icon'
 import { Link, usePathname } from '@/i18n/navigation'
-import type { Locale } from '@/i18n/routing'
-import type { SiteSettings } from '@/lib/cms'
 import {
     findNav,
     homeLink,
@@ -22,7 +22,6 @@ import {
     presentationPdf,
     services,
 } from '@/lib/site-config'
-import type { NavItem } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
 interface SlideLink extends NavItem {
@@ -31,7 +30,8 @@ interface SlideLink extends NavItem {
     modal?: string
 }
 
-const btHizmetleri = services.find(s => s.slug === 'bt-hizmetleri')!
+const btHizmetleri = services.find(s => s.slug === 'bt-hizmetleri')
+if (!btHizmetleri) throw new Error('services has no bt-hizmetleri entry')
 const allNav = [...mainNav, ...moreNav]
 
 const menuLabel = { en: 'Menu', tr: 'Menü' }
@@ -60,10 +60,14 @@ export function SiteHeader({ socials }: { socials: SiteSettings['socials'] }) {
 
     useEffect(() => {
         if (!isHome) return
-        const onScroll = () => setScrolled(window.scrollY >= 300)
+        const onScroll = () => {
+            setScrolled(window.scrollY >= 300)
+        }
         onScroll()
         window.addEventListener('scroll', onScroll, { passive: true })
-        return () => window.removeEventListener('scroll', onScroll)
+        return () => {
+            window.removeEventListener('scroll', onScroll)
+        }
     }, [isHome])
 
     useEffect(() => {
@@ -80,7 +84,9 @@ export function SiteHeader({ socials }: { socials: SiteSettings['socials'] }) {
             if (e.key === 'Escape') setOpen(false)
         }
         window.addEventListener('keydown', onKeyDown)
-        return () => window.removeEventListener('keydown', onKeyDown)
+        return () => {
+            window.removeEventListener('keydown', onKeyDown)
+        }
     }, [open, isHome])
 
     if (!isHome) {
@@ -101,28 +107,28 @@ export function SiteHeader({ socials }: { socials: SiteSettings['socials'] }) {
                 </li>
                 <li className="hidden items-center text-base leading-none font-bold uppercase md:flex">
                     <Link
-                        replace
                         aria-current={locale === 'tr' ? 'true' : undefined}
-                        href={pathname}
-                        locale="tr"
                         className={cn(
                             locale === 'tr'
                                 ? 'font-bold'
                                 : 'font-normal opacity-80'
-                        )}>
+                        )}
+                        href={pathname}
+                        locale="tr"
+                        replace>
                         TR
                     </Link>
                     <span className="px-1 font-normal">/</span>
                     <Link
-                        replace
                         aria-current={locale === 'en' ? 'true' : undefined}
-                        href={pathname}
-                        locale="en"
                         className={cn(
                             locale === 'en'
                                 ? 'font-bold'
                                 : 'font-normal opacity-80'
-                        )}>
+                        )}
+                        href={pathname}
+                        locale="en"
+                        replace>
                         EN
                     </Link>
                 </li>
@@ -134,15 +140,13 @@ export function SiteHeader({ socials }: { socials: SiteSettings['socials'] }) {
                 aria-label={open ? closeLabel[locale] : menuLabel[locale]}
                 className={cn(
                     'fixed top-4 right-4 h-8 w-[33px] opacity-100 transition-opacity duration-300 md:top-[50px] md:right-5',
-                    // The toggle only has to outrank the drawer while the drawer
-                    // is on screen. Parked under the chat panel otherwise: that
-                    // panel is 70vh tall and reaches this corner on a short
-                    // phone viewport, where the icon used to sit on top of the
-                    // conversation.
+
                     open ? 'z-[1320]' : 'z-[1150]',
                     !(scrolled || open) && 'md:pointer-events-none md:opacity-0'
                 )}
-                onClick={() => setOpen(v => !v)}>
+                onClick={() => {
+                    setOpen(v => !v)
+                }}>
                 <span
                     className={cn(
                         'absolute inset-x-0 top-1/2 -mt-0.5 h-1 rounded-sm transition-all duration-500',
@@ -175,7 +179,9 @@ export function SiteHeader({ socials }: { socials: SiteSettings['socials'] }) {
                         className="fixed inset-0 z-[1300] cursor-default"
                         exit={{ opacity: 0 }}
                         initial={{ opacity: 0 }}
-                        onClick={() => setOpen(false)}
+                        onClick={() => {
+                            setOpen(false)
+                        }}
                     />
                 )}
             </AnimatePresence>
@@ -196,40 +202,48 @@ export function SiteHeader({ socials }: { socials: SiteSettings['socials'] }) {
                         <button
                             aria-label={closeLabel[locale]}
                             className="text-brand absolute top-4 right-5"
-                            type="button"
-                            onClick={() => setOpen(false)}>
+                            onClick={() => {
+                                setOpen(false)
+                            }}
+                            type="button">
                             <FaIcon className="size-5" icon={faXmark} />
                         </button>
 
                         {slideLinks.map(item =>
                             item.modal ? (
                                 <button
-                                    key={item.href}
                                     className="hover:text-brand py-1.5 text-left text-base text-white uppercase hover:underline"
                                     data-modal={item.modal}
-                                    type="button"
-                                    onClick={() => setOpen(false)}>
+                                    key={item.href}
+                                    onClick={() => {
+                                        setOpen(false)
+                                    }}
+                                    type="button">
                                     {item.label[locale]}
                                 </button>
                             ) : item.external ? (
                                 <a
-                                    key={item.href}
-                                    href={item.href}
-                                    rel="noopener noreferrer"
-                                    target="_blank"
                                     className={cn(
                                         'hover:text-brand py-1.5 text-base text-white uppercase hover:underline',
                                         item.bold && 'font-bold'
                                     )}
-                                    onClick={() => setOpen(false)}>
+                                    href={item.href}
+                                    key={item.href}
+                                    onClick={() => {
+                                        setOpen(false)
+                                    }}
+                                    rel="noopener noreferrer"
+                                    target="_blank">
                                     {item.label[locale]}
                                 </a>
                             ) : (
                                 <Link
-                                    key={item.href}
                                     className="hover:text-brand py-1.5 text-base text-white uppercase hover:underline"
                                     href={item.href}
-                                    onClick={() => setOpen(false)}>
+                                    key={item.href}
+                                    onClick={() => {
+                                        setOpen(false)
+                                    }}>
                                     {item.label[locale]}
                                 </Link>
                             )
@@ -237,9 +251,6 @@ export function SiteHeader({ socials }: { socials: SiteSettings['socials'] }) {
 
                         <div className="mt-4 flex items-center gap-2 text-base font-bold uppercase">
                             <Link
-                                replace
-                                href={pathname}
-                                locale="tr"
                                 aria-current={
                                     locale === 'tr' ? 'true' : undefined
                                 }
@@ -248,14 +259,16 @@ export function SiteHeader({ socials }: { socials: SiteSettings['socials'] }) {
                                         ? 'text-brand'
                                         : 'text-white'
                                 )}
-                                onClick={() => setOpen(false)}>
+                                href={pathname}
+                                locale="tr"
+                                onClick={() => {
+                                    setOpen(false)
+                                }}
+                                replace>
                                 TR
                             </Link>
                             <span className="text-white/40">/</span>
                             <Link
-                                replace
-                                href={pathname}
-                                locale="en"
                                 aria-current={
                                     locale === 'en' ? 'true' : undefined
                                 }
@@ -264,7 +277,12 @@ export function SiteHeader({ socials }: { socials: SiteSettings['socials'] }) {
                                         ? 'text-brand'
                                         : 'text-white'
                                 )}
-                                onClick={() => setOpen(false)}>
+                                href={pathname}
+                                locale="en"
+                                onClick={() => {
+                                    setOpen(false)
+                                }}
+                                replace>
                                 EN
                             </Link>
                         </div>

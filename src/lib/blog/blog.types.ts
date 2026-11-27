@@ -7,10 +7,21 @@ export interface Category {
     slug: string
 }
 
+export interface CategoryPostsPage {
+    page: number
+    posts: PostMeta[]
+    totalDocs: number
+    totalPages: number
+}
+
+export interface Post extends PostMeta {
+    content: DefaultTypedEditorState | null
+}
+
 export interface PostMeta {
     categories: string[]
     categoryNames: string[]
-    cover: string | null
+    cover: null | string
     date: string
     description: string
     excerpt: string
@@ -20,8 +31,10 @@ export interface PostMeta {
     title: string
 }
 
-export interface Post extends PostMeta {
-    content: DefaultTypedEditorState | null
+export interface PostSearchResult {
+    slug: string
+    text: string
+    title: string
 }
 
 export interface PostsPage {
@@ -31,20 +44,7 @@ export interface PostsPage {
     totalPages: number
 }
 
-export interface CategoryPostsPage {
-    page: number
-    posts: PostMeta[]
-    totalDocs: number
-    totalPages: number
-}
-
 export interface TagCount {
     count: number
     tag: string
-}
-
-export interface PostSearchResult {
-    slug: string
-    text: string
-    title: string
 }

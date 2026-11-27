@@ -1,10 +1,12 @@
-import { revalidatePath, revalidateTag } from 'next/cache'
-
 import type {
     CollectionAfterChangeHook,
     CollectionAfterDeleteHook,
     CollectionConfig,
 } from 'payload'
+
+import { revalidatePath, revalidateTag } from 'next/cache'
+
+import type { Service } from '@/payload-types'
 
 import { SERVICES_TAG } from '@/lib/cms-cache'
 import { SERVICE_ICON_OPTIONS } from '@/lib/service-icons'
@@ -19,12 +21,12 @@ function revalidate() {
     } catch {}
 }
 
-const afterChange: CollectionAfterChangeHook = ({ doc }) => {
+const afterChange: CollectionAfterChangeHook<Service> = ({ doc }) => {
     revalidate()
     return doc
 }
 
-const afterDelete: CollectionAfterDeleteHook = ({ doc }) => {
+const afterDelete: CollectionAfterDeleteHook<Service> = ({ doc }) => {
     revalidate()
     return doc
 }

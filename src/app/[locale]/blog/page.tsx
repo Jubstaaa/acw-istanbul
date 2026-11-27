@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 
-import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
 
 import { BlogIndex } from '@/app/[locale]/blog/_components/blog-index'
 import { JsonLd } from '@/components/json-ld/json-ld'
+import { applyRequestLocale } from '@/i18n/locale'
 import { type Locale, routing } from '@/i18n/routing'
 import {
     getAllPosts,
@@ -16,26 +17,6 @@ import {
 import { blogListSchema } from '@/lib/schema'
 import { blogAlternates } from '@/lib/seo'
 
-// Rendered on first request, like every page under [locale] (see its layout).
-export function generateStaticParams() {
-    return []
-}
-
-export async function generateMetadata(): Promise<Metadata> {
-    const t = await getTranslations({
-        locale: routing.defaultLocale,
-        namespace: 'blog',
-    })
-    return {
-        alternates: {
-            ...blogAlternates('/blog'),
-            types: { 'application/rss+xml': '/blog/rss.xml' },
-        },
-        description: t('subtitle'),
-        title: t('title'),
-    }
-}
-
 export default async function BlogPage({
     params,
 }: {
@@ -43,7 +24,7 @@ export default async function BlogPage({
 }) {
     const { locale: raw } = await params
     const locale = raw as Locale
-    setRequestLocale(locale)
+    applyRequestLocale(locale)
     const t = await getTranslations('blog')
 
     const [
@@ -84,4 +65,23 @@ export default async function BlogPage({
             </section>
         </>
     )
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations({
+        locale: routing.defaultLocale,
+        namespace: 'blog',
+    })
+    return {
+        alternates: {
+            ...blogAlternates('/blog'),
+            types: { 'application/rss+xml': '/blog/rss.xml' },
+        },
+        description: t('subtitle'),
+        title: t('title'),
+    }
+}
+
+export function generateStaticParams() {
+    return []
 }

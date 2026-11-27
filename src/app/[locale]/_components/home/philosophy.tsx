@@ -1,9 +1,10 @@
 import { getLocale } from 'next-intl/server'
 
+import type { Locale } from '@/i18n/routing'
+
 import { LeadParagraphs } from '@/components/ui/lead-paragraphs'
 import { PanelBrand } from '@/components/ui/panel-brand'
 import { Reveal } from '@/components/ui/reveal'
-import type { Locale } from '@/i18n/routing'
 import { content, pick, pickList } from '@/lib/content'
 
 export async function Philosophy() {
@@ -33,7 +34,7 @@ export async function Philosophy() {
                 />
                 <p className="mt-4 text-[13px] leading-6 md:pl-[100px] md:text-lg md:leading-[24px]">
                     {badgeLines.map(line => (
-                        <span key={line} className="text-brand block font-bold">
+                        <span className="text-brand block font-bold" key={line}>
                             {line}
                         </span>
                     ))}

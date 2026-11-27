@@ -1,10 +1,12 @@
-import { revalidatePath, revalidateTag } from 'next/cache'
-
 import type {
     CollectionAfterChangeHook,
     CollectionAfterDeleteHook,
     CollectionConfig,
 } from 'payload'
+
+import { revalidatePath, revalidateTag } from 'next/cache'
+
+import type { Landing } from '@/payload-types'
 
 import { LANDINGS_TAG } from '@/lib/cms-cache'
 
@@ -16,12 +18,12 @@ function revalidate() {
     } catch {}
 }
 
-const afterChange: CollectionAfterChangeHook = ({ doc }) => {
+const afterChange: CollectionAfterChangeHook<Landing> = ({ doc }) => {
     revalidate()
     return doc
 }
 
-const afterDelete: CollectionAfterDeleteHook = ({ doc }) => {
+const afterDelete: CollectionAfterDeleteHook<Landing> = ({ doc }) => {
     revalidate()
     return doc
 }

@@ -1,15 +1,15 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-
-import Image from 'next/image'
-
 import { AnimatePresence, motion } from 'framer-motion'
 import { useLocale } from 'next-intl'
+import Image from 'next/image'
+import { useEffect, useState } from 'react'
 
-import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import type { SiteSettings } from '@/lib/cms'
+import type { NavItem } from '@/lib/site-config'
+
+import { Link } from '@/i18n/navigation'
 import { heroQuotes, heroTitle } from '@/lib/site-config'
 import {
     findNav,
@@ -19,7 +19,6 @@ import {
     presentationPdf,
     services,
 } from '@/lib/site-config'
-import type { NavItem } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
 interface HeroBottomLink extends NavItem {
@@ -40,7 +39,8 @@ const welcomeLinks: NavItem[] = [
     findNav(mainNav, '/iletisim'),
 ]
 
-const btHizmetleri = services.find(s => s.slug === 'bt-hizmetleri')!
+const btHizmetleri = services.find(s => s.slug === 'bt-hizmetleri')
+if (!btHizmetleri) throw new Error('services has no bt-hizmetleri entry')
 
 const bottomMiddleLinks: HeroBottomLink[] = [
     { ...presentationPdf, bold: true, external: true },
@@ -61,19 +61,25 @@ export function Hero({ mapUrl, socials }: HeroProps) {
     const [showVideo, setShowVideo] = useState(false)
 
     useEffect(() => {
-        const id = setInterval(
-            () => setI(v => (v + 1) % heroQuotes.length),
-            3800
-        )
-        return () => clearInterval(id)
+        const id = setInterval(() => {
+            setI(v => (v + 1) % heroQuotes.length)
+        }, 3800)
+        return () => {
+            clearInterval(id)
+        }
     }, [])
 
     useEffect(() => {
-        const id = window.setTimeout(() => setShowVideo(true), 500)
-        return () => window.clearTimeout(id)
+        const id = window.setTimeout(() => {
+            setShowVideo(true)
+        }, 500)
+        return () => {
+            window.clearTimeout(id)
+        }
     }, [])
 
     const quote = heroQuotes[i]
+    if (!quote) return null
     const [brand, rest] = heroTitle[locale].split('♥')
 
     return (
@@ -81,21 +87,21 @@ export function Hero({ mapUrl, socials }: HeroProps) {
             className="bg-ink-950 relative flex min-h-screen flex-col overflow-hidden text-white"
             id="top">
             <Image
-                fill
-                priority
                 alt=""
                 className="pointer-events-none object-cover"
                 fetchPriority="high"
+                fill
+                priority
                 sizes="100vw"
                 src={HERO_POSTER}
             />
             {showVideo && (
                 <video
                     autoPlay
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover"
                     loop
                     muted
                     playsInline
-                    className="pointer-events-none absolute inset-0 h-full w-full object-cover"
                     preload="none">
                     <source
                         src="https://acw.fra1.cdn.digitaloceanspaces.com/static/media/video/istanbul.mp4"
@@ -136,10 +142,10 @@ export function Hero({ mapUrl, socials }: HeroProps) {
                 <div className="mt-8 flex min-h-[7rem] max-w-4xl flex-col items-center justify-center md:mt-10 md:min-h-[11rem]">
                     <AnimatePresence mode="wait">
                         <motion.div
-                            key={i}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
                             initial={{ opacity: 0 }}
+                            key={i}
                             transition={{ duration: 0.6, ease: 'easeInOut' }}>
                             <p className="text-2xl leading-tight text-white min-[600px]:text-[64px] min-[600px]:leading-[64px]">
                                 {quote.text[locale]}
@@ -206,13 +212,13 @@ export function Hero({ mapUrl, socials }: HeroProps) {
                             ) : item.external ? (
                                 <li key={item.href}>
                                     <a
-                                        href={item.href}
-                                        rel="noopener noreferrer"
-                                        target="_blank"
                                         className={cn(
                                             'text-base text-white/90 uppercase hover:text-white hover:underline',
                                             item.bold && 'font-bold'
-                                        )}>
+                                        )}
+                                        href={item.href}
+                                        rel="noopener noreferrer"
+                                        target="_blank">
                                         {item.label[locale]}
                                     </a>
                                 </li>

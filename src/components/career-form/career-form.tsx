@@ -1,10 +1,7 @@
 'use client'
 
-import { useState } from 'react'
-
-import { useForm, type UseFormRegisterReturn } from 'react-hook-form'
-
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
+
 import {
     faBriefcase,
     faChevronDown,
@@ -21,10 +18,13 @@ import {
 } from '@fortawesome/free-solid-svg-icons'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useLocale, useTranslations } from 'next-intl'
+import { useState } from 'react'
+import { useForm, type UseFormRegisterReturn } from 'react-hook-form'
+
+import type { Locale } from '@/i18n/routing'
 
 import { Turnstile } from '@/components/turnstile/turnstile'
 import { FaIcon } from '@/components/ui/fa-icon'
-import type { Locale } from '@/i18n/routing'
 import {
     acceptList,
     type CareerInput,
@@ -126,6 +126,28 @@ const cities = [
 
 const optionalFields = ['sehir', 'maas', 'not', 'portfolioLink'] as const
 
+interface FieldProps {
+    children: React.ReactNode
+    className?: string | undefined
+    error?: undefined | { message?: string | undefined }
+    icon?: IconDefinition | undefined
+    label: string
+}
+
+interface FileDropProps {
+    accept: string
+    children?: React.ReactNode | undefined
+    error?: undefined | { message?: string }
+    hint: string
+    label: string
+    registration: UseFormRegisterReturn
+}
+
+interface SelectProps extends UseFormRegisterReturn {
+    children: React.ReactNode
+    placeholder: string
+}
+
 export function CareerForm() {
     const locale = useLocale() as Locale
     const t = useTranslations('careers')
@@ -138,7 +160,7 @@ export function CareerForm() {
         resolver: zodResolver(makeCareerSchema(locale)),
     })
 
-    const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
+    const [turnstileToken, setTurnstileToken] = useState<null | string>(null)
     const [turnstileResets, setTurnstileResets] = useState(0)
 
     const failSubmission = () => {
@@ -156,7 +178,7 @@ export function CareerForm() {
         optionalFields.forEach(key => {
             if (values[key]) fd.append(key, values[key])
         })
-        if (values.cv?.[0]) fd.append('cv', values.cv[0])
+        if (values.cv[0]) fd.append('cv', values.cv[0])
         if (values.portfolioFile?.[0]) {
             fd.append('portfolioFile', values.portfolioFile[0])
         }
@@ -193,7 +215,9 @@ export function CareerForm() {
     return (
         <form
             className="border-ink-900/10 grid gap-5 rounded-2xl border bg-white p-6 sm:grid-cols-2 md:rounded-[28px] md:p-10"
-            onSubmit={handleSubmit(onSubmit)}>
+            onSubmit={e => {
+                void handleSubmit(onSubmit)(e)
+            }}>
             <Field error={errors.ad} icon={faUser} label={t('name')}>
                 <input
                     className={inputClass}
@@ -291,8 +315,8 @@ export function CareerForm() {
 
             <div className="sm:col-span-2">
                 <Turnstile
-                    resetKey={turnstileResets}
                     onVerify={setTurnstileToken}
+                    resetKey={turnstileResets}
                 />
                 <button
                     className="bg-ink-900 hover:bg-ink-800 inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold tracking-wide text-white uppercase transition-colors disabled:opacity-60"
@@ -315,14 +339,6 @@ export function CareerForm() {
     )
 }
 
-interface FieldProps {
-    children: React.ReactNode
-    className?: string
-    error?: { message?: string }
-    icon?: IconDefinition
-    label: string
-}
-
 function Field({ children, className, error, icon, label }: FieldProps) {
     return (
         <label className={cn('flex flex-col gap-2', className)}>
@@ -335,50 +351,19 @@ function Field({ children, className, error, icon, label }: FieldProps) {
     )
 }
 
-function FieldLabel({ icon, label }: { icon?: IconDefinition; label: string }) {
+function FieldLabel({
+    icon,
+    label,
+}: {
+    icon?: IconDefinition | undefined
+    label: string
+}) {
     return (
         <span className="text-ink-800 flex items-center gap-2 text-sm font-medium">
             {icon && <FaIcon className="text-ink-900 size-4" icon={icon} />}
             {label}
         </span>
     )
-}
-
-interface SelectProps extends UseFormRegisterReturn {
-    children: React.ReactNode
-    placeholder: string
-}
-
-function Select({ children, placeholder, ...registration }: SelectProps) {
-    return (
-        <div className="relative">
-            <select
-                defaultValue=""
-                className={cn(
-                    inputClass,
-                    'cursor-pointer appearance-none pr-10'
-                )}
-                {...registration}>
-                <option disabled value="">
-                    {placeholder}
-                </option>
-                {children}
-            </select>
-            <FaIcon
-                className="text-ink-400 pointer-events-none absolute top-1/2 right-4 size-3.5 -translate-y-1/2"
-                icon={faChevronDown}
-            />
-        </div>
-    )
-}
-
-interface FileDropProps {
-    accept: string
-    children?: React.ReactNode
-    error?: { message?: string }
-    hint: string
-    label: string
-    registration: UseFormRegisterReturn
 }
 
 function FileDrop({
@@ -418,7 +403,7 @@ function FileDrop({
                         type="file"
                         {...registration}
                         onChange={e => {
-                            registration.onChange(e)
+                            void registration.onChange(e)
                             setFileName(e.target.files?.[0]?.name ?? '')
                         }}
                     />
@@ -428,6 +413,29 @@ function FileDrop({
             {error && (
                 <span className="text-xs text-red-600">{error.message}</span>
             )}
+        </div>
+    )
+}
+
+function Select({ children, placeholder, ...registration }: SelectProps) {
+    return (
+        <div className="relative">
+            <select
+                className={cn(
+                    inputClass,
+                    'cursor-pointer appearance-none pr-10'
+                )}
+                defaultValue=""
+                {...registration}>
+                <option disabled value="">
+                    {placeholder}
+                </option>
+                {children}
+            </select>
+            <FaIcon
+                className="text-ink-400 pointer-events-none absolute top-1/2 right-4 size-3.5 -translate-y-1/2"
+                icon={faChevronDown}
+            />
         </div>
     )
 }

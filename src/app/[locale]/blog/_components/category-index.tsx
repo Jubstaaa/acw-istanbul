@@ -1,10 +1,11 @@
 import { getTranslations } from 'next-intl/server'
 
+import type { Category, PostMeta, TagCount } from '@/lib/blog/blog'
+
 import { BlogPagination } from '@/app/[locale]/blog/_components/blog-pagination'
 import { BlogSidebar } from '@/app/[locale]/blog/_components/blog-sidebar'
 import { PostCard } from '@/app/[locale]/blog/_components/post-card'
 import { Reveal } from '@/components/ui/reveal'
-import type { Category, PostMeta, TagCount } from '@/lib/blog/blog'
 
 interface CategoryIndexProps {
     basePath?: string
@@ -45,8 +46,8 @@ export async function CategoryIndex({
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
                         {posts.map((post, i) => (
                             <Reveal
-                                key={post.slug}
                                 delay={(i % 3) * 0.05}
+                                key={post.slug}
                                 y={16}>
                                 <PostCard post={post} />
                             </Reveal>

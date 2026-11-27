@@ -1,7 +1,8 @@
+import { getLocale, getTranslations } from 'next-intl/server'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 
-import { getLocale, getTranslations } from 'next-intl/server'
+import type { Locale } from '@/i18n/routing'
 
 import { JsonLd } from '@/components/json-ld/json-ld'
 import { PageHero } from '@/components/page-hero/page-hero'
@@ -9,21 +10,10 @@ import { SubpagePanel } from '@/components/subpage-panel/subpage-panel'
 import { FaIcon } from '@/components/ui/fa-icon'
 import { MarkedText } from '@/components/ui/marked-text'
 import { Link } from '@/i18n/navigation'
-import type { Locale } from '@/i18n/routing'
 import { getServiceBySlug } from '@/lib/cms'
 import { breadcrumbSchema, serviceSchema } from '@/lib/schema'
 import { listIconByName } from '@/lib/service-icon-map'
 import { serviceBySlug } from '@/lib/site-config'
-
-function cleanSectionBody(body: string, heading: string) {
-    const withoutMarker = body.replace(/^@@H@@\s*/, '')
-    const lines = withoutMarker.split('\n')
-    if (lines[0]?.trim() === heading.trim()) {
-        lines.shift()
-        if (lines[0] === '') lines.shift()
-    }
-    return lines.join('\n').trim()
-}
 
 export async function ServiceView({ service }: { service: string }) {
     const locale = (await getLocale()) as Locale
@@ -89,7 +79,7 @@ export async function ServiceView({ service }: { service: string }) {
 
                 <div className={`space-y-5 ${bodyClass}`}>
                     {introParagraphs.map((p, i) => (
-                        <p key={i} className="whitespace-pre-line">
+                        <p className="whitespace-pre-line" key={i}>
                             <MarkedText text={p} />
                         </p>
                     ))}
@@ -100,7 +90,7 @@ export async function ServiceView({ service }: { service: string }) {
                     const body = cleanSectionBody(sec.body, heading)
                     const paragraphs = body.split('\n\n').filter(Boolean)
                     return (
-                        <div key={i} className={isBt ? 'mt-[45px]' : 'mt-8'}>
+                        <div className={isBt ? 'mt-[45px]' : 'mt-8'} key={i}>
                             {heading &&
                                 (isBt ? (
                                     <h3 className="text-brand mb-5 border-b border-[rgba(255,233,0,0.2)] pb-2.5 text-xl font-bold md:text-[25.6px] md:leading-[33px]">
@@ -114,7 +104,7 @@ export async function ServiceView({ service }: { service: string }) {
                                 ))}
                             <div className={`space-y-4 ${bodyClass}`}>
                                 {paragraphs.map((p, j) => (
-                                    <p key={j} className="whitespace-pre-line">
+                                    <p className="whitespace-pre-line" key={j}>
                                         <MarkedText text={p} />
                                     </p>
                                 ))}
@@ -127,7 +117,7 @@ export async function ServiceView({ service }: { service: string }) {
                     (isBt ? (
                         <div className="border-brand mt-10 space-y-3 rounded-[15px] border-l-[3px] bg-[rgba(255,233,0,0.05)] p-5 md:p-6">
                             {features.map((f, i) => (
-                                <p key={i} className={bodyClass}>
+                                <p className={bodyClass} key={i}>
                                     {i === 0 && (
                                         <strong className="text-brand font-bold">
                                             {t('service.inShort')}
@@ -145,7 +135,7 @@ export async function ServiceView({ service }: { service: string }) {
                                     sep > 0 ? f.slice(0, sep + 1) : null
                                 const rest = sep > 0 ? f.slice(sep + 1) : f
                                 return (
-                                    <li key={i} className="flex gap-3">
+                                    <li className="flex gap-3" key={i}>
                                         {ListIcon && (
                                             <FaIcon
                                                 className="text-brand mt-2 size-4 shrink-0 md:mt-2.5"
@@ -184,4 +174,14 @@ export async function ServiceView({ service }: { service: string }) {
             </SubpagePanel>
         </>
     )
+}
+
+function cleanSectionBody(body: string, heading: string) {
+    const withoutMarker = body.replace(/^@@H@@\s*/, '')
+    const lines = withoutMarker.split('\n')
+    if (lines[0]?.trim() === heading.trim()) {
+        lines.shift()
+        if (lines[0] === '') lines.shift()
+    }
+    return lines.join('\n').trim()
 }

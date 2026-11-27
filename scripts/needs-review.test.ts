@@ -2,7 +2,6 @@ import { describe, expect, test } from 'bun:test'
 
 const script = `${import.meta.dir}/needs-review.sh`
 
-// Mirrors the workflow: only exit code 10 lets an update merge on its own.
 const SAFE = 10
 
 function exitCode(args: string[], path = script) {
@@ -25,7 +24,7 @@ describe('needs-review.sh', () => {
         '@types/react',
         'tailwindcss',
         '@tailwindcss/postcss',
-        // A group lists its packages comma-joined.
+
         'payload, @payloadcms/db-sqlite, @payloadcms/next',
         'zod, next',
         'zod,react-dom',

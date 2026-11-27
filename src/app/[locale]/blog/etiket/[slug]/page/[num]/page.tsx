@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
 
+import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 
-import { getTranslations, setRequestLocale } from 'next-intl/server'
+import type { Locale } from '@/i18n/routing'
 
 import { CategoryIndex } from '@/app/[locale]/blog/_components/category-index'
 import { JsonLd } from '@/components/json-ld/json-ld'
+import { applyRequestLocale } from '@/i18n/locale'
 import { redirect } from '@/i18n/navigation'
-import { type Locale } from '@/i18n/routing'
 import {
     getAllPosts,
     getCategoriesWithCounts,
@@ -48,7 +49,7 @@ export default async function TagPagePaginated({
 
     const tag = await getTagBySlug(slug)
     if (!tag) notFound()
-    setRequestLocale(locale)
+    applyRequestLocale(locale)
     const t = await getTranslations('blog')
     const tCommon = await getTranslations('common')
 

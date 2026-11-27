@@ -1,17 +1,17 @@
 'use client'
 
-import Image from 'next/image'
-
 import {
     faArrowRight,
     faBars,
     faChevronDown,
 } from '@fortawesome/free-solid-svg-icons'
 import { useLocale } from 'next-intl'
+import Image from 'next/image'
+
+import type { Locale } from '@/i18n/routing'
 
 import { FaIcon } from '@/components/ui/fa-icon'
 import { Link, usePathname } from '@/i18n/navigation'
-import type { Locale } from '@/i18n/routing'
 import { homeLink } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
@@ -60,17 +60,16 @@ export function InnerNavDesktop({
     return (
         <nav className="h-20 border-b border-white/10 bg-[rgba(16,20,23,0.9)] bg-[url('https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/hr-yellow.webp')] bg-bottom bg-no-repeat backdrop-blur-[5px]">
             <div className="container flex h-full max-w-[100rem] items-center justify-between gap-4 px-6 md:px-12">
-                {/* SOL: Logo */}
                 <Link
                     aria-label={homeLink.label[locale]}
                     className="flex shrink-0 items-center gap-3"
                     href="/"
                     title={locale === 'tr' ? 'Ana Sayfa' : 'Home'}>
                     <Image
-                        priority
                         alt="ACW İstanbul"
                         className="h-8 w-auto md:h-10"
                         height={40}
+                        priority
                         src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/logo-transparent.webp"
                         width={140}
                     />
@@ -82,7 +81,6 @@ export function InnerNavDesktop({
                     </span>
                 </Link>
 
-                {/* ORTA: Menü Linkleri */}
                 <ul className="hidden items-center gap-1 xl:flex xl:gap-2.5">
                     <li>
                         <Link
@@ -93,14 +91,13 @@ export function InnerNavDesktop({
                         </Link>
                     </li>
 
-                    {/* HİZMETLERİMİZ (Açılır Menü) */}
                     <li className="group relative">
                         <button
-                            type="button"
                             className={cn(
                                 navLinkClass(whatWeDoActive),
                                 'inline-flex cursor-pointer items-center gap-1.5'
-                            )}>
+                            )}
+                            type="button">
                             {locale === 'tr'
                                 ? 'Neler Yapıyoruz'
                                 : 'Our Services'}
@@ -109,9 +106,9 @@ export function InnerNavDesktop({
                         <div className="invisible absolute top-full left-0 z-10 mt-2 min-w-[320px] translate-y-2 rounded-b-lg border border-t-[3px] border-[#9b950a] bg-[#1a1e22] py-3 opacity-0 shadow-2xl transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 before:absolute before:-top-2 before:left-0 before:h-2 before:w-full before:content-['']">
                             {whatWeDoItems.map(item => (
                                 <Link
-                                    key={item.href}
                                     className={dropdownItemClass}
                                     href={item.href}
+                                    key={item.href}
                                     title={item.label[locale]}>
                                     {item.label[locale]}
                                 </Link>
@@ -119,14 +116,13 @@ export function InnerNavDesktop({
                         </div>
                     </li>
 
-                    {/* KURUMSAL (Açılır Menü) */}
                     <li className="group relative">
                         <button
-                            type="button"
                             className={cn(
                                 navLinkClass(kurumsalActive),
                                 'inline-flex cursor-pointer items-center gap-1.5'
-                            )}>
+                            )}
+                            type="button">
                             {locale === 'tr' ? 'Kurumsal' : 'Corporate'}
                             <FaIcon className="text-xs" icon={faChevronDown} />
                         </button>
@@ -191,31 +187,17 @@ export function InnerNavDesktop({
                         </div>
                     </li>
 
-                    {/* ÇALIŞMALARIMIZ (Gelecekte açılmak üzere gizlendi) */}
-                    {/* 
                     <li>
                         <Link
-                            href="/calismalarimiz"
-                            title={locale === 'tr' ? 'Çalışmalarımız' : 'Works'}
-                            className={navLinkClass(isActive('/calismalarimiz'))}>
-                            {locale === 'tr' ? 'Çalışmalarımız' : 'Works'}
-                        </Link>
-                    </li> 
-                    */}
-
-                    {/* REFERANSLAR */}
-                    <li>
-                        <Link
-                            href={referanslarNav.href}
-                            title={referanslarNav.label[locale]}
                             className={navLinkClass(
                                 isActive(referanslarNav.href)
-                            )}>
+                            )}
+                            href={referanslarNav.href}
+                            title={referanslarNav.label[locale]}>
                             {referanslarNav.label[locale]}
                         </Link>
                     </li>
 
-                    {/* BLOG */}
                     <li>
                         <Link
                             className={navLinkClass(isActive(blogNav.href))}
@@ -225,7 +207,6 @@ export function InnerNavDesktop({
                         </Link>
                     </li>
 
-                    {/* İLETİŞİM */}
                     <li>
                         <Link
                             className={navLinkClass(isActive(iletisimNav.href))}
@@ -236,7 +217,6 @@ export function InnerNavDesktop({
                     </li>
                 </ul>
 
-                {/* SAĞ: TEKLİF AL Butonu ve TR | EN Seçeneği */}
                 <div className="hidden items-center gap-4 xl:flex">
                     <button
                         className="flex cursor-pointer items-center gap-2 bg-[#FFDE00] px-4 py-2 text-xs font-bold tracking-wider text-black uppercase transition-all hover:bg-[#e6c800]"
@@ -250,43 +230,42 @@ export function InnerNavDesktop({
 
                     <div className="flex items-center text-sm font-bold text-white uppercase">
                         <Link
-                            replace
                             aria-current={locale === 'tr' ? 'true' : undefined}
-                            href={pathname}
-                            locale="tr"
-                            title="Türkçe"
                             className={cn(
                                 locale === 'tr'
                                     ? 'text-brand'
                                     : 'font-normal text-white opacity-70 hover:opacity-100'
-                            )}>
+                            )}
+                            href={pathname}
+                            locale="tr"
+                            replace
+                            title="Türkçe">
                             TR
                         </Link>
                         <span className="px-1.5 text-white/40">|</span>
                         <Link
-                            replace
                             aria-current={locale === 'en' ? 'true' : undefined}
-                            href={pathname}
-                            locale="en"
-                            title="English"
                             className={cn(
                                 locale === 'en'
                                     ? 'text-brand'
                                     : 'font-normal text-white opacity-70 hover:opacity-100'
-                            )}>
+                            )}
+                            href={pathname}
+                            locale="en"
+                            replace
+                            title="English">
                             EN
                         </Link>
                     </div>
                 </div>
 
-                {/* Mobil / Tablet Menü Butonu */}
                 <button
                     aria-controls="acw-inner-mobile-menu"
                     aria-label={menuLabel[locale]}
                     className="text-brand cursor-pointer p-2 xl:hidden"
+                    onClick={onOpenMobile}
                     title={locale === 'tr' ? 'Menüyü Aç' : 'Open Menu'}
-                    type="button"
-                    onClick={onOpenMobile}>
+                    type="button">
                     <FaIcon className="h-7 w-7" icon={faBars} />
                 </button>
             </div>

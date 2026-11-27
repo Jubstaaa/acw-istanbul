@@ -5,9 +5,9 @@ export type ReadBodyResult =
     | { bytes: Uint8Array<ArrayBuffer>; ok: true }
     | { ok: false; response: Response }
 
-// Route handlers have no default body limit, and req.text()/formData() buffer
-// everything they are sent. Content-Length can be absent (chunked) or lie, so
-// the stream itself is counted and cancelled as soon as it passes the cap.
+export type ReadJsonResult =
+    { body: unknown; ok: true } | { ok: false; response: Response }
+
 export async function readBody(
     req: Request,
     maxBytes: number
@@ -39,9 +39,6 @@ export async function readBody(
     }
     return { bytes, ok: true }
 }
-
-export type ReadJsonResult =
-    { body: unknown; ok: true } | { ok: false; response: Response }
 
 export async function readJson(
     req: Request,

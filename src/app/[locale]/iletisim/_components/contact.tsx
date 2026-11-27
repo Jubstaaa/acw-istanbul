@@ -11,10 +11,11 @@ import {
 } from '@fortawesome/free-brands-svg-icons'
 import { getTranslations } from 'next-intl/server'
 
+import type { Locale } from '@/i18n/routing'
+
 import { ContactForm } from '@/components/contact-form/contact-form'
 import { PageHero } from '@/components/page-hero/page-hero'
 import { FaIcon } from '@/components/ui/fa-icon'
-import type { Locale } from '@/i18n/routing'
 
 export async function ContactView({ locale }: { locale?: Locale }) {
     const t = await getTranslations('contact')
@@ -68,7 +69,6 @@ export async function ContactView({ locale }: { locale?: Locale }) {
         <div className="overflow-x-hidden">
             <PageHero title={t('title')} />
 
-            {/* Arka Plan Görseli ve Üzerindeki İçerik */}
             <section className="relative bg-black py-16 text-white md:py-24">
                 <div className="absolute inset-0 z-0">
                     <img
@@ -79,9 +79,7 @@ export async function ContactView({ locale }: { locale?: Locale }) {
                 </div>
 
                 <div className="relative z-10 container mx-auto">
-                    {/* Grid: Sol 5, Sağ 7 - items-center ile dikeyde ortalandı */}
                     <div className="grid items-center gap-12 lg:grid-cols-12">
-                        {/* SOL TARAF */}
                         <div className="flex w-full flex-col justify-center space-y-8 lg:col-span-5">
                             <div className="space-y-6">
                                 <h1 className="text-2xl leading-tight font-extrabold tracking-tight text-white uppercase md:text-3xl">
@@ -240,7 +238,6 @@ export async function ContactView({ locale }: { locale?: Locale }) {
                                 </div>
                             </div>
 
-                            {/* Sosyal Medya Kısmı */}
                             <div className="space-y-3 pt-5 lg:mt-[60px]">
                                 <h4 className="text-[11px] font-bold tracking-widest text-[#FFDE00] uppercase">
                                     {isTr
@@ -250,10 +247,10 @@ export async function ContactView({ locale }: { locale?: Locale }) {
                                 <div className="flex flex-wrap items-center gap-2 pt-1">
                                     {socialLinks.map(social => (
                                         <a
-                                            key={social.label}
                                             aria-label={social.label}
                                             className="grid size-9 shrink-0 place-items-center rounded-none border border-white/65 bg-[#141414] text-white transition-colors hover:border-[#FFDE00] hover:text-[#FFDE00]"
                                             href={social.url}
+                                            key={social.label}
                                             rel="noopener noreferrer nofollow"
                                             target="_blank">
                                             <FaIcon
@@ -265,7 +262,7 @@ export async function ContactView({ locale }: { locale?: Locale }) {
                                 </div>
                             </div>
                         </div>
-                        {/* SAĞ TARAF: 7 Sütun */}
+
                         <div className="w-full lg:col-span-7">
                             <ContactForm />
                         </div>

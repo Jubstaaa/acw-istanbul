@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
 
+import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 
-import { getTranslations, setRequestLocale } from 'next-intl/server'
+import type { Locale } from '@/i18n/routing'
 
 import { CategoryIndex } from '@/app/[locale]/blog/_components/category-index'
 import { JsonLd } from '@/components/json-ld/json-ld'
-import { type Locale } from '@/i18n/routing'
+import { applyRequestLocale } from '@/i18n/locale'
 import {
     getAllPosts,
     getCategoriesWithCounts,
@@ -17,11 +18,6 @@ import {
 } from '@/lib/blog/blog'
 import { breadcrumbSchema } from '@/lib/schema'
 import { blogAlternates } from '@/lib/seo'
-
-// Rendered on first request, like every page under [locale] (see its layout).
-export function generateStaticParams() {
-    return []
-}
 
 export async function generateMetadata({
     params,
@@ -38,6 +34,10 @@ export async function generateMetadata({
     }
 }
 
+export function generateStaticParams() {
+    return []
+}
+
 export default async function TagPage({
     params,
 }: {
@@ -47,7 +47,7 @@ export default async function TagPage({
     const locale = raw as Locale
     const tag = await getTagBySlug(slug)
     if (!tag) notFound()
-    setRequestLocale(locale)
+    applyRequestLocale(locale)
     const t = await getTranslations('blog')
     const tCommon = await getTranslations('common')
 

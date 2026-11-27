@@ -1,14 +1,13 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-
-import Image from 'next/image'
-
 import { AnimatePresence, motion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
+import Image from 'next/image'
+import { useEffect, useState } from 'react'
+
+import type { PostMeta } from '@/lib/blog/blog'
 
 import { Link } from '@/i18n/navigation'
-import type { PostMeta } from '@/lib/blog/blog'
 import { cn } from '@/lib/utils'
 
 interface FeaturedCarouselProps {
@@ -21,31 +20,36 @@ export function FeaturedCarousel({ posts }: FeaturedCarouselProps) {
 
     useEffect(() => {
         if (posts.length < 2) return
-        const id = setInterval(() => setI(v => (v + 1) % posts.length), 5000)
-        return () => clearInterval(id)
+        const id = setInterval(() => {
+            setI(v => (v + 1) % posts.length)
+        }, 5000)
+        return () => {
+            clearInterval(id)
+        }
     }, [posts.length])
 
     if (posts.length === 0) return null
     const post = posts[i]
+    if (!post) return null
 
     return (
         <div className="relative mb-5 h-[480px] overflow-hidden rounded-2xl">
             <AnimatePresence initial={false}>
                 <motion.div
-                    key={post.slug}
                     animate={{ x: 0 }}
                     className="absolute inset-0"
                     exit={{ x: '-100%' }}
                     initial={{ x: '100%' }}
+                    key={post.slug}
                     transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
                     <Link
                         className="group relative block h-full w-full"
                         href={`/blog/${post.slug}`}>
                         {post.cover ? (
                             <Image
-                                fill
                                 alt={post.title}
                                 className="object-cover"
+                                fill
                                 priority={i === 0}
                                 sizes="(max-width: 1024px) 100vw, 912px"
                                 src={post.cover}
@@ -76,15 +80,17 @@ export function FeaturedCarousel({ posts }: FeaturedCarouselProps) {
                 <div className="absolute top-[25%] right-10 z-10 flex flex-col gap-0.5">
                     {posts.map((p, idx) => (
                         <button
-                            key={p.slug}
                             aria-current={idx === i}
-                            className="group/dot grid size-6 place-items-center rounded-full"
-                            type="button"
                             aria-label={t('slideOf', {
                                 n: idx + 1,
                                 total: posts.length,
                             })}
-                            onClick={() => setI(idx)}>
+                            className="group/dot grid size-6 place-items-center rounded-full"
+                            key={p.slug}
+                            onClick={() => {
+                                setI(idx)
+                            }}
+                            type="button">
                             <span
                                 aria-hidden="true"
                                 className={cn(

@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 
+import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-
-import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { BlogIndex } from '@/app/[locale]/blog/_components/blog-index'
 import { JsonLd } from '@/components/json-ld/json-ld'
+import { applyRequestLocale } from '@/i18n/locale'
 import { redirect } from '@/i18n/navigation'
 import { type Locale, routing } from '@/i18n/routing'
 import {
@@ -17,28 +17,6 @@ import {
 } from '@/lib/blog/blog'
 import { blogListSchema } from '@/lib/schema'
 import { blogAlternates } from '@/lib/seo'
-
-// Rendered on first request, like every page under [locale] (see its layout).
-export function generateStaticParams() {
-    return []
-}
-
-export async function generateMetadata({
-    params,
-}: {
-    params: Promise<{ locale: string; num: string }>
-}): Promise<Metadata> {
-    const { num } = await params
-    const t = await getTranslations({
-        locale: routing.defaultLocale,
-        namespace: 'blog',
-    })
-    return {
-        alternates: blogAlternates(`/blog/page/${num}`),
-        description: t('subtitle'),
-        title: `${t('title')} — ${num}`,
-    }
-}
 
 export default async function BlogPagePaginated({
     params,
@@ -52,7 +30,7 @@ export default async function BlogPagePaginated({
     if (!Number.isInteger(page) || String(page) !== num || page < 1) notFound()
     if (page === 1) redirect({ href: '/blog', locale })
 
-    setRequestLocale(locale)
+    applyRequestLocale(locale)
     const t = await getTranslations('blog')
     const [{ posts, totalPages }, categories, recentPosts, tags, allPosts] =
         await Promise.all([
@@ -87,4 +65,25 @@ export default async function BlogPagePaginated({
             </section>
         </>
     )
+}
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ locale: string; num: string }>
+}): Promise<Metadata> {
+    const { num } = await params
+    const t = await getTranslations({
+        locale: routing.defaultLocale,
+        namespace: 'blog',
+    })
+    return {
+        alternates: blogAlternates(`/blog/page/${num}`),
+        description: t('subtitle'),
+        title: `${t('title')} — ${num}`,
+    }
+}
+
+export function generateStaticParams() {
+    return []
 }

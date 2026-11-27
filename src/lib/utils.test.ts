@@ -4,7 +4,9 @@ import { cn, formatDate } from './utils'
 
 describe('cn', () => {
     test('merges conditional classes and lets the later Tailwind class win', () => {
-        expect(cn('px-2 py-1', false && 'hidden', 'px-4')).toBe('py-1 px-4')
+        const off = false as boolean
+
+        expect(cn('px-2 py-1', off && 'hidden', 'px-4')).toBe('py-1 px-4')
     })
 })
 

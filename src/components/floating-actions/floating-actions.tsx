@@ -1,13 +1,11 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-
-import Image from 'next/image'
-
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useLocale } from 'next-intl'
+import Image from 'next/image'
+import { useEffect, useState } from 'react'
 
 import { trackMetaEvent } from '@/lib/tracking'
 
@@ -20,13 +18,17 @@ export function FloatingActions({ waNumber }: FloatingActionsProps) {
     const [showTop, setShowTop] = useState(false)
 
     useEffect(() => {
-        const onScroll = () => setShowTop(window.scrollY > 300)
+        const onScroll = () => {
+            setShowTop(window.scrollY > 300)
+        }
 
         onScroll()
 
         window.addEventListener('scroll', onScroll, { passive: true })
 
-        return () => window.removeEventListener('scroll', onScroll)
+        return () => {
+            window.removeEventListener('scroll', onScroll)
+        }
     }, [])
 
     const handleWhatsAppClick = () => {
@@ -47,12 +49,12 @@ export function FloatingActions({ waNumber }: FloatingActionsProps) {
                         className="fixed right-5 bottom-3 z-[1111] flex w-[60px] items-center justify-center"
                         exit={{ opacity: 0, scale: 0.6 }}
                         initial={{ opacity: 0, scale: 0.6 }}
-                        onClick={() =>
+                        onClick={() => {
                             window.scrollTo({
                                 behavior: 'smooth',
                                 top: 0,
                             })
-                        }>
+                        }}>
                         <Image
                             alt=""
                             className="h-auto w-10 drop-shadow-[0_2px_5px_rgba(0,0,0,0.3)]"
@@ -64,12 +66,11 @@ export function FloatingActions({ waNumber }: FloatingActionsProps) {
                 )}
             </AnimatePresence>
 
-            {/* TEKLİF AL */}
             <button
                 className="animate-breathet bg-brand text-ink-900 fixed bottom-[35px] left-5 z-[1111] flex h-[50px] w-[110px] items-center justify-center rounded-[100px] text-[13px] leading-4 font-bold shadow-[0_4px_14px_rgba(0,0,0,0.3)] transition-transform hover:scale-105 md:bottom-20"
                 data-modal="teklif-al"
-                type="button"
-                onClick={handleQuoteClick}>
+                onClick={handleQuoteClick}
+                type="button">
                 <svg
                     aria-hidden="true"
                     className="animate-beat size-9 shrink-0"
@@ -95,15 +96,14 @@ export function FloatingActions({ waNumber }: FloatingActionsProps) {
                 </span>
             </button>
 
-            {/* WHATSAPP */}
             {waNumber && (
                 <a
                     aria-label="WhatsApp"
                     className="animate-breathe fixed right-5 bottom-20 z-[1111] grid size-[60px] place-items-center rounded-full bg-[#25d366] shadow-[0_2px_5px_rgba(0,0,0,0.3)]"
                     href={`https://wa.me/${waNumber}`}
+                    onClick={handleWhatsAppClick}
                     rel="noopener noreferrer"
-                    target="_blank"
-                    onClick={handleWhatsAppClick}>
+                    target="_blank">
                     <FontAwesomeIcon
                         aria-hidden="true"
                         className="animate-beat size-6! text-white"

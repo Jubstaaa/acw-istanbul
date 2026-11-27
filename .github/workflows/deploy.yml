@@ -24,13 +24,9 @@ env:
 
 jobs:
     ci:
-        # A rollback skips the gate: that SHA passed it when it was built.
         if: ${{ !inputs.image_tag }}
         uses: ./.github/workflows/ci.yml
         with:
-            # A push to main is a merged pull request whose checks ran on this
-            # exact tree (the ruleset requires up-to-date branches), so only the
-            # image is built, smoke-tested and pushed. A manual run checks too.
             skip-check: ${{ github.event_name == 'push' }}
         permissions:
             contents: read
@@ -44,13 +40,11 @@ jobs:
         environment:
             name: production
             url: https://www.acwistanbul.com
-        # Never cancel a deploy halfway through `compose up`.
         concurrency:
             group: production-deploy
             cancel-in-progress: false
         permissions:
             contents: read
-            # Pulls the private image on the host and moves :latest after a healthy release.
             packages: write
         env:
             IMAGE_TAG: ${{ inputs.image_tag || github.sha }}
@@ -71,7 +65,6 @@ jobs:
                       exit 1
                   fi
                   docker buildx imagetools inspect "$IMAGE:$IMAGE_TAG" > /dev/null
-            # The compose file comes from the repository, so the server never drifts from git.
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
@@ -83,10 +76,6 @@ jobs:
                   user: ${{ secrets.DROPLET_USER }}
                   key: ${{ secrets.DROPLET_SSH_KEY }}
                   known-hosts: ${{ secrets.DROPLET_KNOWN_HOSTS }}
-            # Snapshots acw.db (SQLite online backup) before the new tag starts, and
-            # puts it back if the release never turns healthy, so a release whose
-            # migration ran is rolled back together with its schema. The health
-            # URL reads the database and checks every migration of the release.
             - uses: Jubstaaa/deploy-actions/compose@233419e4b4936a17bf710cb7038f7dbc23a8a5f5 # v1.4.0
               with:
                   app-dir: /opt/acw
@@ -96,13 +85,8 @@ jobs:
                   health-url: http://127.0.0.1:3000/api/health
                   sqlite-snapshot: /opt/acw/data/payload-data/acw.db
                   restore-snapshot: ${{ env.RESTORE_SNAPSHOT }}
-                  # The image is private; the token only lives for this job.
                   registry-user: ${{ github.actor }}
                   registry-token: ${{ secrets.GITHUB_TOKEN }}
-            # Pages render on their first request after a release (the build has no
-            # content), so request every sitemap URL once from the host before
-            # visitors do. The release is already live, but a page that fails here
-            # is broken in production: the step fails so the run shows it.
             - name: Warm the page cache
               run: |
                   ssh droplet 'bash -s' <<'EOF'

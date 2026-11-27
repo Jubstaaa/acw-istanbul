@@ -1,14 +1,3 @@
-// Smoke test for a running container, run by CI's image job against the
-// candidate image on a freshly migrated, empty database:
-//   SMOKE_BASE_URL=http://127.0.0.1:3000 bun scripts/smoke.ts
-// It creates the first admin and seeds site settings, a category and a tagged
-// post, then:
-// - expects pages to show the seeded settings, then to show a changed value
-//   after an edit (the CMS hooks revalidate the cached pages);
-// - requests every URL in the sitemap, both languages, and expects a 200, so
-//   a page that fails to render cannot ship.
-// CI separately checks that no CMS page was rendered at build time.
-
 import process from 'node:process'
 
 const base = process.env.SMOKE_BASE_URL ?? 'http://127.0.0.1:3000'
@@ -18,27 +7,6 @@ const categorySlug = `smoke-kategori-${run}`
 const tag = `smoketag${run}`
 
 const failures: string[] = []
-
-function fail(message: string) {
-    failures.push(message)
-    console.error(`FAIL ${message}`)
-}
-
-async function request(path: string, init: RequestInit = {}) {
-    return fetch(new URL(path, base), {
-        ...init,
-        headers: { 'content-type': 'application/json', ...init.headers },
-        signal: AbortSignal.timeout(30_000),
-    })
-}
-
-async function json(response: Response): Promise<Record<string, unknown>> {
-    const body: unknown = await response.json()
-    if (typeof body !== 'object' || body === null) {
-        throw new Error(`expected a JSON object, got ${String(body)}`)
-    }
-    return body as Record<string, unknown>
-}
 
 async function api(path: string, token: string, body: unknown) {
     const response = await request(path, {
@@ -52,6 +20,26 @@ async function api(path: string, token: string, body: unknown) {
         )
     }
     return json(response)
+}
+
+async function expectPage(path: string, status = 200, text?: string) {
+    const started = performance.now()
+    const response = await request(path)
+    const body = await response.text()
+    const ms = Math.round(performance.now() - started)
+    if (response.status !== status) {
+        fail(`${path}: expected ${status}, got ${response.status}`)
+    } else if (text && !body.includes(text)) {
+        fail(`${path}: body does not contain ${JSON.stringify(text)}`)
+    } else {
+        console.log(`ok   ${path} ${response.status} ${ms}ms`)
+    }
+    return body
+}
+
+function fail(message: string) {
+    failures.push(message)
+    console.error(`FAIL ${message}`)
 }
 
 async function firstAdmin(): Promise<string> {
@@ -70,13 +58,24 @@ async function firstAdmin(): Promise<string> {
     return token
 }
 
-function setAddress(token: string, address: string) {
-    return api('/api/globals/site-settings', token, {
-        contact: {
-            address,
-            email: 'smoke@example.com',
-            phones: [{ number: '+90 000 000 00 00' }],
-        },
+async function json(response: Response): Promise<Record<string, unknown>> {
+    const body: unknown = await response.json()
+    if (typeof body !== 'object' || body === null) {
+        throw new Error(`expected a JSON object, got ${String(body)}`)
+    }
+    return body as Record<string, unknown>
+}
+
+async function request(path: string, init: RequestInit = {}) {
+    const headers = new Headers({ 'content-type': 'application/json' })
+    for (const [key, value] of new Headers(init.headers)) {
+        headers.set(key, value)
+    }
+
+    return fetch(new URL(path, base), {
+        ...init,
+        headers,
+        signal: AbortSignal.timeout(30_000),
     })
 }
 
@@ -85,7 +84,7 @@ async function seedBlog(token: string) {
         name: 'Smoke kategori',
         slug: categorySlug,
     })
-    const doc = category.doc as { id?: unknown } | undefined
+    const doc = category.doc as undefined | { id?: unknown }
     if (doc?.id === undefined) throw new Error('category create gave no id')
     await api('/api/posts', token, {
         _status: 'published',
@@ -97,22 +96,16 @@ async function seedBlog(token: string) {
     })
 }
 
-async function expectPage(path: string, status = 200, text?: string) {
-    const started = performance.now()
-    const response = await request(path)
-    const body = await response.text()
-    const ms = Math.round(performance.now() - started)
-    if (response.status !== status) {
-        fail(`${path}: expected ${status}, got ${response.status}`)
-    } else if (text && !body.includes(text)) {
-        fail(`${path}: body does not contain ${JSON.stringify(text)}`)
-    } else {
-        console.log(`ok   ${path} ${response.status} ${ms}ms`)
-    }
-    return body
+function setAddress(token: string, address: string) {
+    return api('/api/globals/site-settings', token, {
+        contact: {
+            address,
+            email: 'smoke@example.com',
+            phones: [{ number: '+90 000 000 00 00' }],
+        },
+    })
 }
 
-// Every page URL the sitemap names, with its hreflang alternates, as paths.
 function sitemapPaths(xml: string) {
     const urls = [
         ...xml.matchAll(/<loc>([^<]+)<\/loc>/g),

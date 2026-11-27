@@ -1,7 +1,5 @@
 'use client'
 
-import React, { useCallback, useEffect, useState } from 'react'
-
 import {
     faBehance,
     faFacebookF,
@@ -15,11 +13,22 @@ import {
 } from '@fortawesome/free-brands-svg-icons'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useLocale } from 'next-intl'
+import React, { useCallback, useEffect, useState } from 'react'
 
 import { ContactForm } from '@/components/contact-form/contact-form'
 import { Button } from '@/components/ui/button'
 import { FaIcon } from '@/components/ui/fa-icon'
 import { Link } from '@/i18n/navigation'
+
+interface ReferenceItem {
+    href?: string | undefined
+    name: string
+    src?: string | undefined
+}
+
+interface WhatWeDoViewProps {
+    references?: ReferenceItem[] | undefined
+}
 
 interface WorkItem {
     descEn: string
@@ -30,17 +39,6 @@ interface WorkItem {
     title: string
 }
 
-interface ReferenceItem {
-    href?: string
-    name: string
-    src?: string
-}
-
-interface WhatWeDoViewProps {
-    references?: ReferenceItem[]
-}
-
-// Brands shown first, in this order; the rest follow in CMS order.
 const PREFERRED_BRAND_ORDER = [
     'Hacıbaba',
     'ABA Otizm',
@@ -59,10 +57,8 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
     const [brandIndex, setBrandIndex] = useState(0)
     const [isBrandsPaused, setIsBrandsPaused] = useState(false)
 
-    // 2. Veritabanından gelen referansları bu sıralamaya göre filtreleyip başa alıyoruz,
-    // kalanı da arkasından ekliyoruz (Görseller DB'den gelir).
     const sortedReferences = React.useMemo(() => {
-        if (!references || references.length === 0) return []
+        if (references.length === 0) return []
 
         const ordered: ReferenceItem[] = []
         const remaining: ReferenceItem[] = [...references]
@@ -73,8 +69,9 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                     r.name.toLowerCase().trim() ===
                     prefName.toLowerCase().trim()
             )
-            if (index !== -1) {
-                ordered.push(remaining[index])
+            const match = index === -1 ? undefined : remaining[index]
+            if (match) {
+                ordered.push(match)
                 remaining.splice(index, 1)
             }
         })
@@ -82,7 +79,6 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
         return [...ordered, ...remaining]
     }, [references])
 
-    // Eğer DB'den hiç veri gelmezse kullanılacak yedek liste
     const fallbackLogos = [
         {
             name: 'Hacıbaba',
@@ -125,22 +121,25 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
         setBrandIndex(prev => (prev + 1) % Math.max(1, brandLogos.length - 3))
     }, [brandLogos.length])
 
-    const prevBrand = () =>
+    const prevBrand = () => {
         setBrandIndex(
             prev =>
                 (prev - 1 + Math.max(1, brandLogos.length - 3)) %
                 Math.max(1, brandLogos.length - 3)
         )
+    }
 
     useEffect(() => {
         if (isBrandsPaused) return
         const interval = setInterval(() => {
             nextBrand()
         }, 3500)
-        return () => clearInterval(interval)
+        return () => {
+            clearInterval(interval)
+        }
     }, [isBrandsPaused, nextBrand])
 
-    const [selectedImage, setSelectedImage] = useState<WorkItem | null>(null)
+    const [selectedImage, setSelectedImage] = useState<null | WorkItem>(null)
     const [worksIndex, setWorksIndex] = useState(0)
     const [testimonialIndex, setTestimonialIndex] = useState(0)
     const [isPaused, setIsPaused] = useState(false)
@@ -150,7 +149,9 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
         const interval = setInterval(() => {
             setTestimonialIndex(prev => (prev + 1) % 8)
         }, 6000)
-        return () => clearInterval(interval)
+        return () => {
+            clearInterval(interval)
+        }
     }, [isPaused])
 
     const heroSlides = [
@@ -232,6 +233,7 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
     ]
 
     const currentSlide = heroSlides[activeTab]
+    if (!currentSlide) return null
 
     const features = [
         {
@@ -248,7 +250,7 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                 'M113.03,177.76c2.08-1.12,4.46-.41,5.58,1.61.89,1.62.33,4.04-1.25,5.09-1.91,1.27-4.34.79-5.55-.9-1.28-1.79-.93-4.64,1.22-5.8Z',
                 'M85.23,177.88c2.2-1.34,4.63-.51,5.73,1.48.9,1.64.33,4.04-1.25,5.11-1.87,1.26-4.33.71-5.54-.93s-1.03-4.38,1.07-5.66Z',
             ],
-            viewBox: '0 0 250 272.18', // 1. İkon
+            viewBox: '0 0 250 272.18',
         },
         {
             labelEnLine1: '360°',
@@ -264,7 +266,7 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                 'M423.8,37.61c2.47,1.42,2.76,4.31,1.67,6.08-1.34,2.17-3.91,2.79-6.18,1.48l-22.25-12.84c-2.17-1.25-3.03-3.38-2.21-5.61.73-2.01,3.53-3.74,5.88-2.39l23.09,13.28Z',
                 'M616.5,45.27c-2.34,1.35-4.82.36-6.01-1.56-1.12-1.81-.76-4.65,1.5-5.96l22.55-13.05c2.3-1.33,4.89-.83,6.24,1.34,1.16,1.88.77,4.78-1.52,6.1l-22.76,13.12Z',
             ],
-            viewBox: '370 0 290 272.18', // 2. İkon (360) için tam genişlik
+            viewBox: '370 0 290 272.18',
         },
         {
             labelEnLine1: 'Single Team',
@@ -295,7 +297,7 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                 'M1310.11,121.08c24.11-2.15,44.67,15.73,46.77,39.08,2.13,23.69-15.47,44.67-39.11,46.78-23.48,2.09-44.4-15.2-46.73-38.68s14.81-45.02,39.07-47.18ZM1310.65,129.86c-19.46,1.86-32.84,19.16-30.82,37.86,2.01,18.68,18.74,32.24,37.4,30.44,18.84-1.81,32.69-18.58,30.87-37.47-1.79-18.56-18.15-32.69-37.45-30.84Z',
                 'M1293.45,166.74c-1.27-2.22.38-4.89,1.91-5.65,2.23-1.11,4.7-.33,5.95,1.84l5.64,9.8,20.42-20.43c1.75-1.75,4.29-1.54,5.91-.19,1.83,1.53,2.09,4.5.24,6.35l-24.3,24.33c-1.97,1.97-5.42,1.96-6.9-.62l-8.87-15.42Z',
             ],
-            viewBox: '1210 0 240 272.18', // 4. İkon için tam genişlik
+            viewBox: '1210 0 240 272.18',
         },
     ]
 
@@ -431,7 +433,6 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
     ]
     return (
         <div className="w-full bg-[#0d0d0d] font-sans text-white">
-            {/* 1. SECTION: HERO SLIDER */}
             <section className="relative flex min-h-[92vh] items-center overflow-hidden px-6 pt-32 pb-20 md:px-16">
                 <div className="absolute inset-0 z-0">
                     <img
@@ -446,10 +447,13 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                         {heroSlides.map((slide, index) => {
                             const isActive = activeTab === index
                             return (
-                                <div
-                                    key={slide.id}
+                                <button
                                     className="group flex cursor-pointer items-center space-x-3 transition-all"
-                                    onClick={() => setActiveTab(index)}>
+                                    key={slide.id}
+                                    onClick={() => {
+                                        setActiveTab(index)
+                                    }}
+                                    type="button">
                                     {isActive ? (
                                         <div className="flex items-center space-x-2">
                                             <span className="h-[2px] w-6 bg-[#FFDE00]"></span>
@@ -462,7 +466,7 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                                             {slide.id}
                                         </span>
                                     )}
-                                </div>
+                                </button>
                             )
                         })}
                     </div>
@@ -579,12 +583,12 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                                 },
                             ].map((feat, idx) => (
                                 <div
-                                    key={idx}
                                     className={`relative flex flex-col items-center gap-2 text-center sm:items-start sm:text-left ${
                                         idx !== 3
                                             ? 'sm:border-r sm:border-white/10 sm:pr-8'
                                             : ''
-                                    }`}>
+                                    }`}
+                                    key={idx}>
                                     <div className="flex h-12 w-12 shrink-0 items-center justify-center text-[#FFDE00]">
                                         <svg
                                             className="h-8 w-8 fill-none stroke-current stroke-[1.8]"
@@ -615,11 +619,14 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                 </div>
             </section>
 
-            {/* 2. SECTION: SLIDER ALTI BEYAZ MARKA LOGOLARI BANDI (Öncelikli Sıralı Dinamik Referanslar) */}
             <section
                 className="w-full border-b border-gray-100 bg-white py-5 text-black"
-                onMouseEnter={() => setIsBrandsPaused(true)}
-                onMouseLeave={() => setIsBrandsPaused(false)}>
+                onMouseEnter={() => {
+                    setIsBrandsPaused(true)
+                }}
+                onMouseLeave={() => {
+                    setIsBrandsPaused(false)
+                }}>
                 <div className="mx-auto max-w-7xl px-6 md:px-16">
                     <div className="mb-5">
                         <p className="text-2xl font-bold tracking-[0em] text-[#111111] uppercase md:text-2xl">
@@ -645,8 +652,8 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                                 }}>
                                 {brandLogos.map((brand, idx) => (
                                     <div
-                                        key={brand.name || idx}
-                                        className="flex h-[60px] w-[150px] shrink-0 items-center justify-center opacity-60 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0">
+                                        className="flex h-[60px] w-[150px] shrink-0 items-center justify-center opacity-60 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0"
+                                        key={brand.name || idx}>
                                         {brand.src && (
                                             <img
                                                 alt={brand.name}
@@ -669,7 +676,6 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                 </div>
             </section>
 
-            {/* 3. SECTION: HİZMETLERİMİZ */}
             <section className="w-full bg-[#f4f5f5] py-16 text-black">
                 <div className="mx-auto max-w-7xl px-6 md:px-16">
                     <div className="mx-auto mb-10 max-w-2xl space-y-2 text-center">
@@ -691,8 +697,8 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
                         {servicesList.map((service, index) => (
                             <div
-                                key={index}
-                                className="group flex h-full flex-col justify-between rounded-2xl border border-gray-100 bg-white p-6 text-center shadow-sm transition-all duration-300 hover:shadow-md">
+                                className="group flex h-full flex-col justify-between rounded-2xl border border-gray-100 bg-white p-6 text-center shadow-sm transition-all duration-300 hover:shadow-md"
+                                key={index}>
                                 <div className="flex flex-col items-center space-y-4 text-center">
                                     <div className="flex h-18 w-18 items-center justify-center text-[#111111] transition-colors group-hover:text-[#FFB800]">
                                         <svg
@@ -701,8 +707,8 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                                             {service.svgPaths.map(
                                                 (pathD, pIdx) => (
                                                     <path
-                                                        key={pIdx}
                                                         d={pathD}
+                                                        key={pIdx}
                                                         strokeLinecap="round"
                                                         strokeLinejoin="round"
                                                     />
@@ -747,7 +753,7 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                     </div>
                 </div>
             </section>
-            {/* 4. SECTION: NEDEN ACW? */}
+
             <section className="w-full bg-[#0d0d0d] py-14 text-white">
                 <div className="mx-auto max-w-7xl px-6 md:px-16">
                     <div className="mx-auto mb-10 max-w-3xl space-y-2 text-center">
@@ -769,10 +775,9 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
                         {features.map((item, index) => (
                             <div
-                                key={index}
-                                className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#141414] p-8 transition-all duration-300 hover:border-[#FFDE00]/40">
+                                className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#141414] p-8 transition-all duration-300 hover:border-[#FFDE00]/40"
+                                key={index}>
                                 <div className="space-y-6">
-                                    {/* fill-none kaldırıldı, SVG doğrudan renk alacak şekilde ayarlandı */}
                                     <div className="flex h-14 w-full items-center justify-start text-[#FFDE00]">
                                         <svg
                                             className="h-13 max-h-16 w-auto fill-current"
@@ -784,8 +789,8 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                                             {item.svgPaths.map(
                                                 (pathD, pIdx) => (
                                                     <path
-                                                        key={pIdx}
                                                         d={pathD}
+                                                        key={pIdx}
                                                     />
                                                 )
                                             )}
@@ -821,7 +826,7 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                     </div>
                 </div>
             </section>
-            {/* 5. SECTION: ÇALIŞMALARIMIZ */}
+
             <section className="relative w-full overflow-hidden bg-[#f4f5f5] py-8 text-black">
                 <div className="mx-auto max-w-7xl px-6 md:px-16">
                     <div className="relative mb-6 flex flex-col items-center text-center">
@@ -843,17 +848,17 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                             <button
                                 aria-label="Previous Work"
                                 className="cursor-pointer rounded-lg border border-gray-300 bg-transparent p-2.5 text-gray-600 shadow-sm transition-all hover:bg-white hover:text-black active:scale-95"
-                                onClick={() =>
+                                onClick={() => {
                                     setWorksIndex(prev => (prev - 1 + 10) % 10)
-                                }>
+                                }}>
                                 <ChevronLeft size={18} />
                             </button>
                             <button
                                 aria-label="Next Work"
                                 className="cursor-pointer rounded-lg border border-gray-300 bg-transparent p-2.5 text-gray-600 shadow-sm transition-all hover:bg-white hover:text-black active:scale-95"
-                                onClick={() =>
+                                onClick={() => {
                                     setWorksIndex(prev => (prev + 1) % 10)
-                                }>
+                                }}>
                                 <ChevronRight size={18} />
                             </button>
                         </div>
@@ -958,16 +963,19 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                                     : []
                             )
                             .map((work, index) => (
-                                <div
-                                    key={`work-${worksIndex}-${index}`}
+                                <button
                                     className={`group flex cursor-pointer flex-col justify-between space-y-3 ${
                                         index > 0 ? 'hidden lg:flex' : 'flex'
                                     }`}
+                                    key={`work-${worksIndex}-${index}`}
+                                    onClick={() => {
+                                        setSelectedImage(work)
+                                    }}
                                     style={{
                                         animation:
                                             'fadeInSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
                                     }}
-                                    onClick={() => setSelectedImage(work)}>
+                                    type="button">
                                     <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-gray-200">
                                         <img
                                             alt={work.title}
@@ -986,28 +994,34 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                                             {isTr ? work.descTr : work.descEn}
                                         </p>
                                     </div>
-                                </div>
+                                </button>
                             ))}
                     </div>
                 </div>
 
-                {/* POPUP (LIGHTBOX) MODALİ */}
                 {selectedImage && (
-                    <div
+                    <button
                         className="animate-fadeIn fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-                        onClick={() => setSelectedImage(null)}>
-                        <div
+                        onClick={() => {
+                            setSelectedImage(null)
+                        }}
+                        type="button">
+                        <button
                             className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-white p-6 text-black shadow-2xl md:p-8"
-                            onClick={e => e.stopPropagation()}>
+                            onClick={e => {
+                                e.stopPropagation()
+                            }}
+                            type="button">
                             <button
                                 aria-label="Close Modal"
                                 className="absolute top-4 right-4 z-10 cursor-pointer rounded-full bg-gray-100 p-2 text-black transition-all hover:bg-gray-200"
-                                onClick={() => setSelectedImage(null)}>
+                                onClick={() => {
+                                    setSelectedImage(null)
+                                }}>
                                 ✕
                             </button>
 
                             <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
-                                {/* Sol Taraf: Görsel (Hiçbir yeri kesilmeden contain ile tam oturur) */}
                                 <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-gray-900 md:col-span-7 md:aspect-[4/3]">
                                     <img
                                         alt={selectedImage.title}
@@ -1016,7 +1030,6 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                                     />
                                 </div>
 
-                                {/* Sağ Taraf: Metinler ve Etiketler */}
                                 <div className="space-y-4 md:col-span-5">
                                     <span className="inline-block text-xs font-bold tracking-wider text-[#FFB800] uppercase">
                                         {isTr
@@ -1033,12 +1046,11 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                                     </p>
                                 </div>
                             </div>
-                        </div>
-                    </div>
+                        </button>
+                    </button>
                 )}
             </section>
 
-            {/* 6. SECTION: VAKA ÇALIŞMALARI */}
             <section className="w-full bg-white py-16 text-black">
                 <div className="mx-auto max-w-7xl px-6 md:px-16">
                     <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
@@ -1128,8 +1140,8 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                                 },
                             ].map((caseItem, index) => (
                                 <div
-                                    key={index}
-                                    className="flex flex-col justify-between space-y-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-md">
+                                    className="flex flex-col justify-between space-y-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-md"
+                                    key={index}>
                                     <div className="space-y-2">
                                         <h3 className="text-lg font-extrabold text-[#111111]">
                                             {caseItem.title}
@@ -1144,8 +1156,8 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                                     <div className="space-y-4 border-t border-gray-100 pt-4">
                                         {caseItem.stats.map((stat, sIdx) => (
                                             <div
-                                                key={sIdx}
-                                                className="space-y-0.5">
+                                                className="space-y-0.5"
+                                                key={sIdx}>
                                                 <div className="text-2xl font-black text-[#111111]">
                                                     {stat.value}
                                                 </div>
@@ -1164,7 +1176,6 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                 </div>
             </section>
 
-            {/* 7. SECTION: ÇALIŞMA SÜRECİMİZ */}
             <section className="w-full bg-[#0d0d0d] py-14 text-white">
                 <div className="mx-auto max-w-7xl px-6 md:px-16">
                     <div className="mx-auto mb-6 max-w-2xl space-y-2 text-center">
@@ -1220,8 +1231,8 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                                 },
                             ].map((item, index) => (
                                 <div
-                                    key={index}
-                                    className="flex flex-col items-center space-y-4 text-center">
+                                    className="flex flex-col items-center space-y-4 text-center"
+                                    key={index}>
                                     <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#FFDE00] bg-[#141414] text-sm font-extrabold text-[#FFDE00] shadow-md">
                                         {item.step}
                                     </div>
@@ -1240,11 +1251,14 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                 </div>
             </section>
 
-            {/* 8. SECTION: MÜŞTERİ YORUMLARI */}
             <section
                 className="relative w-full overflow-hidden bg-[#f4f5f5] py-14 text-black"
-                onMouseEnter={() => setIsPaused(true)}
-                onMouseLeave={() => setIsPaused(false)}>
+                onMouseEnter={() => {
+                    setIsPaused(true)
+                }}
+                onMouseLeave={() => {
+                    setIsPaused(false)
+                }}>
                 <div className="mx-auto max-w-7xl px-6 md:px-16">
                     <div className="relative mb-8 flex flex-col items-center text-center">
                         <span className="mb-1 text-xs font-bold tracking-[0.2em] text-[#FFB800] uppercase">
@@ -1260,19 +1274,19 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                             <button
                                 aria-label="Previous Testimonial"
                                 className="cursor-pointer rounded-lg border border-gray-300 bg-transparent p-2.5 text-gray-600 shadow-sm transition-all hover:bg-white hover:text-black active:scale-95"
-                                onClick={() =>
+                                onClick={() => {
                                     setTestimonialIndex(
                                         prev => (prev - 1 + 8) % 8
                                     )
-                                }>
+                                }}>
                                 <ChevronLeft size={18} />
                             </button>
                             <button
                                 aria-label="Next Testimonial"
                                 className="cursor-pointer rounded-lg border border-gray-300 bg-transparent p-2.5 text-gray-600 shadow-sm transition-all hover:bg-white hover:text-black active:scale-95"
-                                onClick={() =>
+                                onClick={() => {
                                     setTestimonialIndex(prev => (prev + 1) % 8)
-                                }>
+                                }}>
                                 <ChevronRight size={18} />
                             </button>
                         </div>
@@ -1386,10 +1400,10 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                             )
                             .map((item, index) => (
                                 <div
-                                    key={`slide-${testimonialIndex}-${index}`}
                                     className={`group relative flex flex-col justify-between space-y-8 rounded-2xl border border-gray-200/60 bg-white p-8 shadow-sm ${
                                         index > 0 ? 'hidden lg:flex' : 'flex'
                                     }`}
+                                    key={`slide-${testimonialIndex}-${index}`}
                                     style={{
                                         animation:
                                             'fadeInSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
@@ -1416,7 +1430,6 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                 </div>
             </section>
 
-            {/* 9. SECTION: İLETİŞİM / ÖN GÖRÜŞME */}
             <section className="relative bg-black py-16 text-white md:py-24">
                 <div className="absolute inset-0 z-0">
                     <img
@@ -1641,10 +1654,10 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                                         },
                                     ].map(social => (
                                         <a
-                                            key={social.label}
                                             aria-label={social.label}
                                             className="grid size-9 shrink-0 place-items-center rounded-none border border-white/65 bg-[#141414] text-white transition-colors hover:border-[#FFDE00] hover:text-[#FFDE00]"
                                             href={social.url}
+                                            key={social.label}
                                             rel="noopener noreferrer nofollow"
                                             target="_blank">
                                             <FaIcon
@@ -1664,7 +1677,6 @@ export default function WhatWeDoView({ references = [] }: WhatWeDoViewProps) {
                 </div>
             </section>
 
-            {/* 10. SECTION: SON CTA */}
             <section className="w-full border-t border-gray-100 bg-white px-6 py-6 font-sans text-gray-900 md:px-16">
                 <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-10 lg:flex-row">
                     <div className="flex w-full flex-col items-start gap-6 md:flex-row md:items-center lg:w-auto">

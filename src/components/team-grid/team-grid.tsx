@@ -1,9 +1,9 @@
+import { getLocale, getTranslations } from 'next-intl/server'
 import Image from 'next/image'
 
-import { getLocale, getTranslations } from 'next-intl/server'
+import type { Locale } from '@/i18n/routing'
 
 import { Reveal } from '@/components/ui/reveal'
-import type { Locale } from '@/i18n/routing'
 import { getTeam } from '@/lib/cms'
 import { findNav, mainNav } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils'
 interface TeamGridProps {
     subtitle?: string
     title?: string
-    variant?: 'grid' | 'cards'
+    variant?: 'cards' | 'grid'
 }
 
 export async function TeamGrid({
@@ -28,13 +28,13 @@ export async function TeamGrid({
 
     return (
         <section
-            id="ekip"
             className={cn(
                 'text-white',
                 cards
                     ? "relative bg-[#0d1012] bg-[url('https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/bg-neler-yapiyoruz.webp')] bg-cover bg-fixed bg-center py-16 md:pt-[80px] md:pb-[120px]"
                     : 'bg-ink-900 py-16 md:py-20'
-            )}>
+            )}
+            id="ekip">
             {cards && (
                 <div className="pointer-events-none absolute inset-0 bg-[rgba(13,16,18,0.85)]" />
             )}
@@ -75,26 +75,26 @@ export async function TeamGrid({
                     )}>
                     {team.map((m, i) => (
                         <Reveal
-                            key={`${m.name}-${i}`}
                             as="li"
-                            delay={(i % (cards ? 3 : 4)) * 0.05}
-                            y={16}
                             className={cn(
                                 cards &&
                                     'group hover:border-brand h-full rounded-[20px] border border-white/10 bg-white/[0.03] p-[25px] text-center backdrop-blur-md transition-all duration-300 hover:-translate-y-2.5 hover:bg-white/[0.08]'
-                            )}>
+                            )}
+                            delay={(i % (cards ? 3 : 4)) * 0.05}
+                            key={`${m.name}-${i}`}
+                            y={16}>
                             <div className="relative aspect-[526/663] w-full overflow-hidden rounded-[15px] bg-white/5">
                                 {m.photo ? (
                                     <Image
-                                        fill
                                         alt={m.name}
-                                        sizes="(max-width: 768px) 40vw, 20vw"
-                                        src={m.photo}
                                         className={cn(
                                             'object-cover',
                                             cards &&
                                                 'grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0'
                                         )}
+                                        fill
+                                        sizes="(max-width: 768px) 40vw, 20vw"
+                                        src={m.photo}
                                     />
                                 ) : (
                                     <div className="font-display grid h-full place-items-center text-3xl font-bold text-white/20">

@@ -1,6 +1,5 @@
-import type { ReactNode } from 'react'
-
 import type { Metadata, Viewport } from 'next'
+import type { ReactNode } from 'react'
 
 import { siteConfig } from '@/lib/site-config'
 

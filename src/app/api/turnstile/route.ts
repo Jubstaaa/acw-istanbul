@@ -20,7 +20,7 @@ export async function POST(req: Request) {
 
     const read = await readJson(req, 4096)
     if (!read.ok) return read.response
-    const token = (read.body as { token?: unknown } | null)?.token
+    const token = (read.body as null | { token?: unknown })?.token
 
     if (
         !(await verifyTurnstile(

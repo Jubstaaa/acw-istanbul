@@ -1,10 +1,23 @@
 import type { Metadata } from 'next'
 
-import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
+
+import type { Locale } from '@/i18n/routing'
 
 import { FaqView } from '@/app/[locale]/sikca-sorulan-sorular/_components/faq'
-import type { Locale } from '@/i18n/routing'
+import { applyRequestLocale } from '@/i18n/locale'
 import { localizedAlternates } from '@/lib/seo'
+
+export default async function FaqPage({
+    params,
+}: {
+    params: Promise<{ locale: string }>
+}) {
+    const { locale } = await params
+    applyRequestLocale(locale)
+
+    return <FaqView />
+}
 
 export async function generateMetadata({
     params,
@@ -19,15 +32,4 @@ export async function generateMetadata({
         description: t('metaDescription'),
         title: t('pageTitle'),
     }
-}
-
-export default async function FaqPage({
-    params,
-}: {
-    params: Promise<{ locale: string }>
-}) {
-    const { locale } = await params
-    setRequestLocale(locale as Locale)
-
-    return <FaqView />
 }

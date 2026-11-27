@@ -4,9 +4,9 @@ const STATIC_PATHS = new Set([
     '/',
     '/blog',
     '/ekip',
-    '/iletisim',
     '/gizlilik-politikasi',
     '/hakkimizda',
+    '/iletisim',
     '/neler-yapiyoruz',
     '/referanslar',
     '/sikca-sorulan-sorular',
@@ -37,12 +37,6 @@ export function buildChatLinkPolicy(
     return { allowedHosts, email: email.toLowerCase() }
 }
 
-function isAllowedInternalPath(path: string): boolean {
-    const clean = path.split(/[?#]/)[0].replace(/\/+$/, '') || '/'
-    if (STATIC_PATHS.has(clean) || SERVICE_PATHS.has(clean)) return true
-    return /^\/blog\/[a-z0-9-]+$/.test(clean)
-}
-
 export function isSafeChatLink(
     href: string | undefined,
     policy: ChatLinkPolicy
@@ -58,4 +52,10 @@ export function isSafeChatLink(
     } catch {
         return false
     }
+}
+
+function isAllowedInternalPath(path: string): boolean {
+    const clean = (path.split(/[?#]/)[0] ?? '').replace(/\/+$/, '') || '/'
+    if (STATIC_PATHS.has(clean) || SERVICE_PATHS.has(clean)) return true
+    return /^\/blog\/[a-z0-9-]+$/.test(clean)
 }

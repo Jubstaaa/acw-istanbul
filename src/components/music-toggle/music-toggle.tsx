@@ -1,27 +1,13 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-
 import { useTranslations } from 'next-intl'
+import { useEffect, useRef, useState } from 'react'
 
 import { cn } from '@/lib/utils'
 
 const MUSIC_OFF = 'acw-music-off'
 
 let sharedAudio: HTMLAudioElement | null = null
-
-function getAudio() {
-    if (typeof window === 'undefined') return null
-    if (!sharedAudio) {
-        sharedAudio = new Audio(
-            'https://acw.fra1.cdn.digitaloceanspaces.com/static/media/acwistanbul.mp3'
-        )
-        sharedAudio.loop = true
-        sharedAudio.volume = 0.5
-        sharedAudio.preload = 'none'
-    }
-    return sharedAudio
-}
 
 export function MusicToggle() {
     const t = useTranslations('common')
@@ -38,7 +24,9 @@ export function MusicToggle() {
         if (!audio) return
         audioRef.current = audio
 
-        const sync = () => setPlaying(!audio.paused)
+        const sync = () => {
+            setPlaying(!audio.paused)
+        }
         audio.addEventListener('play', sync)
         audio.addEventListener('pause', sync)
         sync()
@@ -46,8 +34,11 @@ export function MusicToggle() {
         const optedOut = () => localStorage.getItem(MUSIC_OFF) === '1'
 
         const events = ['pointerdown', 'touchstart', 'keydown'] as const
-        const remove = () =>
-            events.forEach(e => window.removeEventListener(e, tryStart))
+        const remove = () => {
+            events.forEach(e => {
+                window.removeEventListener(e, tryStart)
+            })
+        }
         const tryStart = () => {
             if (optedOut() || !audio.paused) {
                 remove()
@@ -60,9 +51,9 @@ export function MusicToggle() {
         }
 
         if (audio.paused && !optedOut()) {
-            events.forEach(e =>
+            events.forEach(e => {
                 window.addEventListener(e, tryStart, { passive: true })
-            )
+            })
         }
 
         return () => {
@@ -84,8 +75,12 @@ export function MusicToggle() {
             localStorage.removeItem(MUSIC_OFF)
             audio
                 .play()
-                .then(() => setPlaying(true))
-                .catch(() => setPlaying(false))
+                .then(() => {
+                    setPlaying(true)
+                })
+                .catch(() => {
+                    setPlaying(false)
+                })
         }
     }
 
@@ -94,15 +89,15 @@ export function MusicToggle() {
             aria-label={label}
             aria-pressed={playing}
             className="flex h-[30px] w-[26px] items-end justify-between"
-            title={label}
-            onClick={toggle}>
+            onClick={toggle}
+            title={label}>
             {[0, 1, 2, 3].map(n => (
                 <span
-                    key={n}
                     className={cn(
                         'w-[2px] bg-white',
                         playing ? 'animate-eq' : 'h-[3px]'
                     )}
+                    key={n}
                     style={
                         playing ? { animationDelay: `${n * 0.15}s` } : undefined
                     }
@@ -110,4 +105,17 @@ export function MusicToggle() {
             ))}
         </button>
     )
+}
+
+function getAudio() {
+    if (typeof window === 'undefined') return null
+    if (!sharedAudio) {
+        sharedAudio = new Audio(
+            'https://acw.fra1.cdn.digitaloceanspaces.com/static/media/acwistanbul.mp3'
+        )
+        sharedAudio.loop = true
+        sharedAudio.volume = 0.5
+        sharedAudio.preload = 'none'
+    }
+    return sharedAudio
 }

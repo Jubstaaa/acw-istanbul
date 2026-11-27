@@ -75,7 +75,7 @@ export interface ServiceMeta {
 
 export const services: ServiceMeta[] = [
     {
-        icon: 'Rocket', // Veya mevcut 360° simgen
+        icon: 'Rocket',
         slug: 'neler-yapiyoruz',
         title: {
             en: '360° Advertising and Brand Management',
@@ -156,13 +156,13 @@ export const services: ServiceMeta[] = [
     },
 ]
 
-export function serviceBySlug(slug: string) {
-    return services.find(s => s.slug === slug)
-}
-
 export interface NavItem {
     href: string
     label: L
+}
+
+export function serviceBySlug(slug: string) {
+    return services.find(s => s.slug === slug)
 }
 
 export const homeLink: NavItem = {
@@ -171,7 +171,10 @@ export const homeLink: NavItem = {
 }
 
 export function findNav(items: NavItem[], href: string): NavItem {
-    return items.find(item => item.href === href)!
+    const found = items.find(item => item.href === href)
+    if (!found) throw new Error('nav item not found')
+
+    return found
 }
 
 export const mainNav: NavItem[] = [
