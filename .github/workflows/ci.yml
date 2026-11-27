@@ -37,6 +37,9 @@ jobs:
               with:
                   bun-version-file: package.json
             - run: bun install --frozen-lockfile
+            - name: Install the Worker's dependencies
+              working-directory: deploy/email-relay
+              run: bun install --frozen-lockfile
             - run: bun run format:check
             - run: bun run lint
             - run: bun run typecheck

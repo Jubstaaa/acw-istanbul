@@ -64,7 +64,8 @@ const relay = {
 
         let message: RelayMessage
         try {
-            message = await request.json<RelayMessage>()
+            const payload: unknown = await request.json()
+            message = payload as RelayMessage
         } catch {
             return Response.json(
                 { error: 'invalid_json', ok: false },
