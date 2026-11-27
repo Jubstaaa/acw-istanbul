@@ -1,10 +1,12 @@
-import { revalidatePath, revalidateTag } from 'next/cache'
-
 import type {
     CollectionAfterChangeHook,
     CollectionAfterDeleteHook,
     CollectionConfig,
 } from 'payload'
+
+import { revalidatePath, revalidateTag } from 'next/cache'
+
+import type { Reference } from '@/payload-types'
 
 import { REFERENCES_TAG } from '@/lib/cms-cache'
 
@@ -17,12 +19,12 @@ function revalidate() {
     } catch {}
 }
 
-const afterChange: CollectionAfterChangeHook = ({ doc }) => {
+const afterChange: CollectionAfterChangeHook<Reference> = ({ doc }) => {
     revalidate()
     return doc
 }
 
-const afterDelete: CollectionAfterDeleteHook = ({ doc }) => {
+const afterDelete: CollectionAfterDeleteHook<Reference> = ({ doc }) => {
     revalidate()
     return doc
 }

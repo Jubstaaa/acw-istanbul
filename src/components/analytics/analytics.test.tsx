@@ -2,9 +2,8 @@ import { GlobalRegistrator } from '@happy-dom/global-registrator'
 import { afterAll, beforeAll, describe, expect, mock, test } from 'bun:test'
 
 let accepted: string[] = []
-// Bun shares module mocks across test files, so every mock of this module
-// exposes the same exports.
-mock.module('vanilla-cookieconsent', () => ({
+
+void mock.module('vanilla-cookieconsent', () => ({
     acceptedCategory: (name: string) => accepted.includes(name),
     eraseCookies: () => {},
     getUserPreferences: () => ({ acceptedCategories: accepted }),
@@ -14,7 +13,6 @@ mock.module('vanilla-cookieconsent', () => ({
 process.env.NEXT_PUBLIC_GA_ID = 'G-TEST'
 process.env.NEXT_PUBLIC_GOOGLE_ADS_ID = 'AW-TEST'
 
-// Tag scripts are only inspected, never fetched.
 beforeAll(() =>
     GlobalRegistrator.register({
         settings: {
@@ -26,7 +24,7 @@ afterAll(() => GlobalRegistrator.unregister())
 
 const consentUpdates = () =>
     [...document.querySelectorAll('script')]
-        .map(s => s.textContent ?? '')
+        .map(s => s.textContent)
         .filter(code => code.includes("'consent','update'"))
 
 async function choose(categories: string[]) {

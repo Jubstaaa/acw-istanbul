@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 
-import { setRequestLocale } from 'next-intl/server'
+import type { Locale } from '@/i18n/routing'
 
 import WhatWeDoView from '@/app/[locale]/neler-yapiyoruz/_components/what-we-do'
-import type { Locale } from '@/i18n/routing'
+import { applyRequestLocale } from '@/i18n/locale'
 import { getReferences } from '@/lib/cms'
 import { localizedAlternates } from '@/lib/seo'
 
@@ -35,11 +35,10 @@ export default async function WhatWeDoPage({
 }) {
     const { locale } = await params
     const l = locale as Locale
-    setRequestLocale(l)
+    applyRequestLocale(l)
 
     const rawReferences = await getReferences(l)
 
-    // Hem href hem de src alanlarındaki null değerlerini undefined'a çeviriyoruz
     const references = rawReferences.map(ref => ({
         ...ref,
         href: ref.href ?? undefined,

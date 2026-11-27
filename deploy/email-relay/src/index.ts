@@ -7,9 +7,7 @@ interface Env {
     SMTP_HOST: string
     SMTP_PASS: string
     SMTP_PORT: string
-    // mail.acwistanbul.com'un TLS sertifikası geçersiz ve Workers TLS
-    // doğrulaması kapatılamıyor; sunucuya geçerli sertifika kurulana dek
-    // 'false' — kurulunca bu var'ı silip STARTTLS'e dönülecek.
+
     SMTP_STARTTLS?: string
     SMTP_USER: string
 }
@@ -29,10 +27,6 @@ interface RelayMessage {
     to: string | string[]
 }
 
-// worker-mailer tüm MIME gövdesini tek writer.write() ile basıyor;
-// mail.acwistanbul.com ~32KB üzeri tek yazmada bağlantıyı kesiyor
-// ("Network connection lost"), ekli mailler bu yüzden gidemiyordu.
-// Yazmayı 16KB parçalara bölüp araya küçük nefes payı koyuyoruz.
 const WRITE_CHUNK = 16 * 1024
 
 function patchChunkedWrite(mailer: WorkerMailer) {
@@ -61,7 +55,6 @@ const relay = {
             )
         }
 
-        // Sending is the only thing this worker does; it has no other routes.
         if (request.method !== 'POST') {
             return Response.json(
                 { error: 'not_found', ok: false },
@@ -71,7 +64,8 @@ const relay = {
 
         let message: RelayMessage
         try {
-            message = (await request.json()) as RelayMessage
+            const payload: unknown = await request.json()
+            message = payload as RelayMessage
         } catch {
             return Response.json(
                 { error: 'invalid_json', ok: false },
@@ -116,18 +110,15 @@ const relay = {
             })
             return Response.json({ ok: true })
         } catch (error) {
-            // The SMTP server's reply stays in the worker log (wrangler tail);
-            // the caller only learns that sending failed.
             console.error('relay send failed', error)
             return Response.json(
                 { error: 'send_failed', ok: false },
                 { status: 502 }
             )
         } finally {
-            // A failed close must not turn a delivered message into an error.
-            await mailer
-                ?.close()
-                .catch(error => console.error('relay close failed', error))
+            await mailer?.close().catch((error: unknown) => {
+                console.error('relay close failed', error)
+            })
         }
     },
 }

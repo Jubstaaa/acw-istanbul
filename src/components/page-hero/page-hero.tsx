@@ -26,7 +26,7 @@ export async function PageHero({
     titleClassName,
 }: PageHeroProps) {
     const locale = (await getLocale()) as keyof typeof breadcrumbCopy
-    const t = breadcrumbCopy[locale] ?? breadcrumbCopy.tr
+    const t = breadcrumbCopy[locale]
 
     return (
         <section
@@ -36,10 +36,10 @@ export async function PageHero({
             )}>
             <video
                 autoPlay
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover"
                 loop
                 muted
                 playsInline
-                className="pointer-events-none absolute inset-0 h-full w-full object-cover"
                 poster="https://acw.fra1.cdn.digitaloceanspaces.com/static/media/video/istanbul-reklam-ajanslari.webp"
                 preload="none">
                 <source

@@ -24,7 +24,6 @@ describe('mediaPath', () => {
     })
 })
 
-// Pins the URLs already indexed under /blog/etiket/*.
 describe('slugifyTag', () => {
     test.each([
         ['Sosyal Medya', 'sosyal-medya'],

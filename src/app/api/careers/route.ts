@@ -1,7 +1,6 @@
-import { NextResponse } from 'next/server'
-
 import config from '@payload-config'
 import { render } from '@react-email/render'
+import { NextResponse } from 'next/server'
 import { getPayload } from 'payload'
 
 import { CareerEmail } from '@/emails/career-email'
@@ -21,11 +20,8 @@ import { readBody } from '@/lib/security/read-json'
 import { sameOrigin } from '@/lib/security/same-origin'
 import { verifyTurnstile } from '@/lib/security/turnstile'
 
-// Two attachments at MAX_FILE_BYTES plus the text fields and multipart framing.
 const MAX_BODY_BYTES = 2 * MAX_FILE_BYTES + 1024 * 1024
 
-// Generous cap on challenge attempts, checked before every siteverify call
-// (same budget as /api/turnstile); the send quota below applies once it passes.
 const challengeAttempts = createLimiter({ duration: 60, points: 10 })
 const perIp = createLimiter({ duration: 300, points: 3 })
 
@@ -44,29 +40,10 @@ const reject = (error: string, status: number) => ({
     ok: false as const,
 })
 
-const text = (form: FormData, key: string) => String(form.get(key) ?? '').trim()
+const text = (form: FormData, key: string) => {
+    const value = form.get(key)
 
-async function readAttachment(
-    entry: FormDataEntryValue | null,
-    types: Record<string, string[]>,
-    fallbackName: string
-): Promise<AttachmentResult> {
-    if (!(entry instanceof File) || entry.size === 0) {
-        return { attachment: null, ok: true }
-    }
-    if (entry.size > MAX_FILE_BYTES) return reject('file_too_large', 413)
-    if (!isAcceptedFile(entry, types)) {
-        return reject('unsupported_file_type', 415)
-    }
-    const buffer = Buffer.from(await entry.arrayBuffer())
-    return {
-        attachment: {
-            content: buffer.toString('base64'),
-            encoding: 'base64',
-            filename: safeFileName(entry.name, fallbackName),
-        },
-        ok: true,
-    }
+    return typeof value === 'string' ? value.trim() : ''
 }
 
 export async function POST(request: Request) {
@@ -83,9 +60,6 @@ export async function POST(request: Request) {
     )
     if (!attempt.ok) return tooMany(attempt.retryAfter)
 
-    // The token travels in a header so an unchallenged request is turned away
-    // before its multipart body, attachments included, is buffered and parsed.
-    // The send quota is charged only after the challenge passes.
     const token = request.headers.get(TURNSTILE_HEADER)
     if (!(await verifyTurnstile(token, clientIp(request)))) {
         return NextResponse.json(
@@ -197,5 +171,28 @@ export async function POST(request: Request) {
             { error: 'send_failed', ok: false },
             { status: 502 }
         )
+    }
+}
+
+async function readAttachment(
+    entry: FormDataEntryValue | null,
+    types: Record<string, string[]>,
+    fallbackName: string
+): Promise<AttachmentResult> {
+    if (!(entry instanceof File) || entry.size === 0) {
+        return { attachment: null, ok: true }
+    }
+    if (entry.size > MAX_FILE_BYTES) return reject('file_too_large', 413)
+    if (!isAcceptedFile(entry, types)) {
+        return reject('unsupported_file_type', 415)
+    }
+    const buffer = Buffer.from(await entry.arrayBuffer())
+    return {
+        attachment: {
+            content: buffer.toString('base64'),
+            encoding: 'base64',
+            filename: safeFileName(entry.name, fallbackName),
+        },
+        ok: true,
     }
 }

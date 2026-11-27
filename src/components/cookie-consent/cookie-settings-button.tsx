@@ -6,8 +6,8 @@ export function CookieSettingsButton({ label }: { label: string }) {
     return (
         <button
             className="text-brand hover:underline"
-            type="button"
-            onClick={showPreferences}>
+            onClick={showPreferences}
+            type="button">
             {label}
         </button>
     )

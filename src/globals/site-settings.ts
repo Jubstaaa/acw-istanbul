@@ -1,16 +1,16 @@
+import type { GlobalAfterChangeHook, GlobalConfig } from 'payload'
+
 import { revalidatePath } from 'next/cache'
 
-import type { GlobalAfterChangeHook, GlobalConfig } from 'payload'
+import type { SiteSetting } from '@/payload-types'
 
 const afterChange: GlobalAfterChangeHook = ({ doc }) => {
     if (!process.env.DISABLE_REVALIDATE) {
         try {
-            // Footer + floating actions layout'ta; layout revalidate'i tüm
-            // sayfaları tazeler.
             revalidatePath('/[locale]', 'layout')
         } catch {}
     }
-    return doc
+    return doc as SiteSetting
 }
 
 export const SiteSettings: GlobalConfig = {

@@ -1,7 +1,6 @@
-import Image from 'next/image'
-
 import { faChevronLeft } from '@fortawesome/free-solid-svg-icons'
 import { getTranslations } from 'next-intl/server'
+import Image from 'next/image'
 
 import { FaIcon } from '@/components/ui/fa-icon'
 import { Link } from '@/i18n/navigation'
@@ -24,10 +23,10 @@ export async function BlogTopbar() {
 
                 <Link aria-label="Blog" className="shrink-0 py-2" href="/blog">
                     <Image
-                        priority
                         alt="ACW İstanbul"
                         className="h-10 w-auto md:h-12"
                         height={56}
+                        priority
                         src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/cropped-logo-transparent-1.webp"
                         width={168}
                     />

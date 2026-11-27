@@ -1,10 +1,23 @@
 import type { Metadata } from 'next'
 
-import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
+
+import type { Locale } from '@/i18n/routing'
 
 import { ContactView } from '@/app/[locale]/iletisim/_components/contact'
-import type { Locale } from '@/i18n/routing'
+import { applyRequestLocale } from '@/i18n/locale'
 import { localizedAlternates } from '@/lib/seo'
+
+export default async function ContactPage({
+    params,
+}: {
+    params: Promise<{ locale: string }>
+}) {
+    const { locale } = await params
+    applyRequestLocale(locale)
+
+    return <ContactView locale={locale as Locale} />
+}
 
 export async function generateMetadata({
     params,
@@ -19,15 +32,4 @@ export async function generateMetadata({
         description: t('metaDescription'),
         title: t('title'),
     }
-}
-
-export default async function ContactPage({
-    params,
-}: {
-    params: Promise<{ locale: string }>
-}) {
-    const { locale } = await params
-    setRequestLocale(locale as Locale)
-
-    return <ContactView locale={locale as Locale} />
 }

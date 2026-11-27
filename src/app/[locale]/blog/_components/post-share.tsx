@@ -44,10 +44,10 @@ export async function PostShare({ url }: PostShareProps) {
             <div className="flex items-center gap-1.5">
                 {links.map(({ href, icon, key }) => (
                     <a
-                        key={key}
                         aria-label={key}
                         className="bg-brand text-ink-900 hover:bg-ink-900 hover:text-brand grid size-[30px] place-items-center rounded-full transition-colors"
                         href={href}
+                        key={key}
                         rel="noopener noreferrer"
                         target="_blank">
                         <FontAwesomeIcon className="size-3.5!" icon={icon} />

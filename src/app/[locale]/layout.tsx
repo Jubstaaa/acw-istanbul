@@ -1,11 +1,9 @@
+import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
-import type { Metadata } from 'next'
-
-import { notFound } from 'next/navigation'
-
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
-import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
+import { notFound } from 'next/navigation'
 
 import { Analytics } from '@/components/analytics/analytics'
 import { GoogleConsentDefault } from '@/components/analytics/google-consent-default'
@@ -18,6 +16,7 @@ import { QuoteModal } from '@/components/quote-modal/quote-modal'
 import { RouteVisible } from '@/components/route-visible/route-visible'
 import { SiteFooter } from '@/components/site-footer/site-footer'
 import { SiteHeader } from '@/components/site-header/site-header'
+import { applyRequestLocale } from '@/i18n/locale'
 import { type Locale, routing } from '@/i18n/routing'
 import { getSiteSettings } from '@/lib/cms'
 import { fontSans } from '@/lib/fonts'
@@ -26,14 +25,6 @@ import { localizedAlternates } from '@/lib/seo'
 import { siteConfig } from '@/lib/site-config'
 
 import '../globals.css'
-
-// No path is rendered at build: the build has an empty database. Every page
-// under [locale] renders on its first request and is cached until a CMS
-// change revalidates it (the collection hooks). An empty array, not a
-// missing function, keeps them cacheable rather than fully dynamic.
-export function generateStaticParams() {
-    return []
-}
 
 export async function generateMetadata({
     params,
@@ -86,6 +77,10 @@ export async function generateMetadata({
     }
 }
 
+export function generateStaticParams() {
+    return []
+}
+
 export default async function LocaleLayout({
     children,
     params,
@@ -95,7 +90,7 @@ export default async function LocaleLayout({
 }) {
     const { locale } = await params
     if (!hasLocale(routing.locales, locale)) notFound()
-    setRequestLocale(locale as Locale)
+    applyRequestLocale(locale)
     const t = await getTranslations('common')
 
     const settings = await getSiteSettings()
@@ -107,10 +102,10 @@ export default async function LocaleLayout({
             data-scroll-behavior="smooth"
             lang={locale}>
             <body
-                suppressHydrationWarning
-                className="bg-paper text-ink-900 flex min-h-dvh flex-col">
+                className="bg-paper text-ink-900 flex min-h-dvh flex-col"
+                suppressHydrationWarning>
                 <GoogleConsentDefault />
-                <JsonLd data={siteGraph(locale as Locale, settings)} />
+                <JsonLd data={siteGraph(locale, settings)} />
                 <NextIntlClientProvider>
                     <a
                         className="focus:bg-brand focus:text-ink-900 sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[2000] focus:rounded-lg focus:px-4 focus:py-2 focus:font-semibold"

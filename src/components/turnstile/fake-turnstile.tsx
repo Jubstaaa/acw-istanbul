@@ -1,17 +1,15 @@
-import { type Ref, useEffect, useImperativeHandle } from 'react'
-
 import type { TurnstileInstance } from '@marsidev/react-turnstile'
 
-// Test double for @marsidev/react-turnstile: issues a fresh single-use token
-// on mount and on every reset, the way the real widget does.
+import { type Ref, useEffect, useImperativeHandle } from 'react'
+
 export const fakeWidget = { issued: 0, resets: 0 }
 
 export function FakeTurnstile({
-    ref,
     onSuccess,
+    ref,
 }: {
-    ref?: Ref<TurnstileInstance>
     onSuccess: (token: string) => void
+    ref?: Ref<TurnstileInstance>
 }) {
     useImperativeHandle(
         ref,

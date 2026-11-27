@@ -5,10 +5,8 @@ on: pull_request
 permissions:
     contents: write
     pull-requests: write
-    # gh pr checks reads the required checks through these.
     checks: read
     statuses: read
-    # Dispatches the deploy after merging.
     actions: write
 
 jobs:
@@ -19,15 +17,6 @@ jobs:
         steps:
             - id: metadata
               uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
-            # Only explicit patch and minor updates of packages merge on their own, once
-            # the required check passes. Majors, unknown update types, GitHub Actions and
-            # the Docker base image wait for a human: those run inside the deploy, next
-            # to its secrets.
-            # Payload and the framework packages wait too: scripts/needs-review.sh
-            # lists them and checks every name of a grouped update.
-            # A merge made with GITHUB_TOKEN starts no workflows, so instead of --auto
-            # this waits for the required checks, merges, then dispatches the deploy
-            # (workflow_dispatch is the one event GITHUB_TOKEN may start).
 
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
@@ -37,8 +26,6 @@ jobs:
             - id: review
               env:
                   NAMES: ${{ steps.metadata.outputs.dependency-names }}
-              # Fails closed: only the script's explicit "safe" code (10) lets the
-              # update merge on its own; any other exit, an error included, holds it.
               run: |
                   code=0
                   sh scripts/needs-review.sh "$NAMES" || code=$?
@@ -59,7 +46,6 @@ jobs:
                   PR_URL: ${{ github.event.pull_request.html_url }}
                   BASE: ${{ github.event.pull_request.base.ref }}
               run: |
-                  # Let the required checks register before watching them.
                   sleep 30
                   gh pr checks "$PR_URL" --required --watch --fail-fast --interval 20
                   gh pr merge --merge "$PR_URL"

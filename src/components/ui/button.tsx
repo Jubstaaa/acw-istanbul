@@ -17,10 +17,10 @@ const buttonVariants = cva(
             variant: {
                 ghost: 'text-ink-900 hover:bg-ink-900/5',
                 ink: 'bg-ink-900 text-white hover:bg-ink-800',
+                onDark: 'bg-white text-ink-900 hover:bg-brand',
                 outline:
                     'border border-ink-900/20 text-ink-900 hover:border-ink-900 hover:bg-ink-900 hover:text-white',
                 primary: 'bg-brand text-brand-foreground hover:bg-brand-600',
-                onDark: 'bg-white text-ink-900 hover:bg-brand',
             },
         },
     }

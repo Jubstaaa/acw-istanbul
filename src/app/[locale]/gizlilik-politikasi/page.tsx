@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 
-import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
+
+import type { Locale } from '@/i18n/routing'
 
 import { PrivacyView } from '@/app/[locale]/gizlilik-politikasi/_components/privacy'
-import type { Locale } from '@/i18n/routing'
+import { applyRequestLocale } from '@/i18n/locale'
 import { content, pick } from '@/lib/content'
 import { localizedAlternates } from '@/lib/seo'
 
@@ -28,7 +30,7 @@ export default async function PrivacyPage({
     params: Promise<{ locale: string }>
 }) {
     const { locale } = await params
-    setRequestLocale(locale as Locale)
+    applyRequestLocale(locale)
 
     return <PrivacyView />
 }

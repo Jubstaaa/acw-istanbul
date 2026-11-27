@@ -1,12 +1,12 @@
 'use client'
 
+import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 
-import { useLocale, useTranslations } from 'next-intl'
-
-import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import type { PostMeta } from '@/lib/blog/blog'
+
+import { Link } from '@/i18n/navigation'
 import { formatDate } from '@/lib/utils'
 
 interface PostCardProps {
@@ -24,9 +24,9 @@ export function PostCard({ post }: PostCardProps) {
             <div className="bg-ink-900 relative h-[250px] overflow-hidden">
                 {post.cover ? (
                     <Image
-                        fill
                         alt={post.title}
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        fill
                         sizes="(max-width: 768px) 100vw, 33vw"
                         src={post.cover}
                     />

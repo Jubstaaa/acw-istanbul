@@ -7,15 +7,11 @@ import {
 
 import { CONSENT_COOKIE } from '@/lib/consent'
 
-// First-party cookies the tags write (mdd is Yandex's). Clearing only reaches
-// these; the page reloads on revoke so the running tags stop too.
 const CATEGORY_COOKIES = {
     analytics: [/^_ga/, /^_gid/, /^_ym/, /^_cl(ck|sk)$/, /^mdd$/],
     marketing: [/^_fbp/, /^_fbc/, /^_gcl/],
 }
 
-// A tag can still write a cookie between the library's clear and the reload,
-// so a rejected category's cookies are cleared again on every page load.
 function clearRejectedCookies() {
     for (const [category, cookies] of Object.entries(CATEGORY_COOKIES)) {
         if (!acceptedCategory(category)) eraseCookies(cookies)
@@ -139,8 +135,7 @@ export const cookieConsentConfig: CookieConsentConfig = {
         default: 'tr',
         translations: { en, tr },
     },
-    // Tags are rendered by components/analytics from the accepted categories,
-    // not by rewriting <script type="text/plain"> tags.
+
     manageScriptTags: false,
     onConsent: clearRejectedCookies,
 }

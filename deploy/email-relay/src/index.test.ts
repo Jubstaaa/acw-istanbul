@@ -17,7 +17,7 @@ const connect = mock<
     (options: Record<string, unknown>) => Promise<typeof fakeMailer>
 >(async () => fakeMailer)
 
-mock.module('worker-mailer', () => ({ WorkerMailer: { connect } }))
+void mock.module('worker-mailer', () => ({ WorkerMailer: { connect } }))
 
 const { default: relay } = await import('./index')
 
@@ -40,7 +40,7 @@ const message = {
 }
 
 const call = (
-    init: RequestInit & { path?: string; token?: string | null } = {}
+    init: RequestInit & { path?: string; token?: null | string } = {}
 ) => {
     const { path = '/', token = 'relay-token', ...rest } = init
     const headers = new Headers(rest.headers)

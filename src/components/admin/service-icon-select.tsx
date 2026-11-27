@@ -29,8 +29,9 @@ export function ServiceIconSelect({ field, path }: ServiceIconSelectProps) {
                     return (
                         <button
                             key={opt.value}
-                            title={opt.label}
-                            type="button"
+                            onClick={() => {
+                                setValue(active ? '' : opt.value)
+                            }}
                             style={{
                                 alignItems: 'center',
                                 background: active
@@ -48,7 +49,8 @@ export function ServiceIconSelect({ field, path }: ServiceIconSelectProps) {
                                 padding: '12px 4px',
                                 width: 88,
                             }}
-                            onClick={() => setValue(active ? '' : opt.value)}>
+                            title={opt.label}
+                            type="button">
                             {icon && (
                                 <FontAwesomeIcon
                                     icon={icon}

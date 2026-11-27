@@ -1,9 +1,9 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import React, { useState } from 'react'
 
-import { useTranslations } from 'next-intl'
-
+import { ScrollNav } from '@/components/scroll-nav/scroll-nav'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/i18n/navigation'
 
@@ -13,10 +13,10 @@ export default function WebYazilimPage() {
     const tCommon = useTranslations('Common')
     const [activeTab, setActiveTab] = useState(0)
 
-    const [activeImage, setActiveImage] = useState<{
+    const [activeImage, setActiveImage] = useState<null | {
         src: string
         title: string
-    } | null>(null)
+    }>(null)
 
     const portfolioItems = [
         {
@@ -109,10 +109,10 @@ export default function WebYazilimPage() {
     ]
 
     const currentSlide = heroSlides[activeTab]
+    if (!currentSlide) return null
 
     return (
         <div className="w-full bg-white font-sans text-gray-900">
-            {/* 1. SECTION: HERO */}
             <section className="relative flex min-h-screen items-center overflow-hidden px-6 pt-32 pb-20 md:px-16">
                 <div className="absolute inset-0 z-0">
                     <img
@@ -127,10 +127,13 @@ export default function WebYazilimPage() {
                         {heroSlides.map((slide, index) => {
                             const isActive = activeTab === index
                             return (
-                                <div
-                                    key={slide.id}
+                                <button
                                     className="group flex cursor-pointer items-center space-x-3"
-                                    onClick={() => setActiveTab(index)}>
+                                    key={slide.id}
+                                    onClick={() => {
+                                        setActiveTab(index)
+                                    }}
+                                    type="button">
                                     {isActive ? (
                                         <div className="flex items-center space-x-2">
                                             <span className="h-[1.5px] w-6 bg-white"></span>
@@ -143,7 +146,7 @@ export default function WebYazilimPage() {
                                             {slide.id}
                                         </span>
                                     )}
-                                </div>
+                                </button>
                             )
                         })}
                     </div>
@@ -253,7 +256,6 @@ export default function WebYazilimPage() {
                 </div>
             </section>
 
-            {/* 2. SECTION: WEB SİTESİNİN ÖNEMİ */}
             <section className="text-gray-900">
                 <div className="bg-[#F2F4F5] px-6 py-20 md:px-16">
                     <div className="mx-auto max-w-7xl">
@@ -300,10 +302,8 @@ export default function WebYazilimPage() {
                     </div>
                 </div>
 
-                {/* 5'li Avantaj Kartları */}
                 <div className="bg-white px-6 py-20 md:px-16">
                     <div className="mx-auto max-w-7xl space-y-12">
-                        {/* 1. Eksik Başlık Eklendi: Markanızı Dijitalde Güçlendiriyoruz */}
                         <div className="text-center">
                             <h3 className="text-3xl font-extrabold tracking-tight text-gray-900 md:text-5xl">
                                 {tImportance(
@@ -478,7 +478,6 @@ export default function WebYazilimPage() {
                 </div>
             </section>
 
-            {/* 3. SECTION: NEDEN ACW İSTANBUL */}
             <section className="w-full bg-white px-6 py-10 font-sans text-gray-900 md:px-16">
                 <div className="mx-auto max-w-7xl space-y-16">
                     <div className="space-y-2 text-center">
@@ -595,7 +594,6 @@ export default function WebYazilimPage() {
                 </div>
             </section>
 
-            {/* HİZMETLERİMİZ (6'lı Kartlar) */}
             <section className="w-full bg-[#F2F4F5] px-6 py-18 font-sans text-gray-900 md:px-16">
                 <div className="mx-auto max-w-[110rem] space-y-16">
                     <div className="space-y-3 text-center">
@@ -609,7 +607,7 @@ export default function WebYazilimPage() {
                                 default: 'Web Sitesi ve Yazılım Hizmetlerimiz',
                             })}
                         </h2>
-                        {/* Alt Açıklama Eklendi: İş hedeflerinize uygun, kaliteli ve sürdürülebilir web çözümleri sunuyoruz. */}
+
                         <p className="pt-1 text-xs leading-relaxed text-gray-600 md:text-sm">
                             {tImportance('services.description', {
                                 default:
@@ -761,68 +759,14 @@ export default function WebYazilimPage() {
                             </div>
                         </div>
 
-                        {/* Kaydırma Butonları */}
-                        <div className="mt-6 flex items-center justify-center gap-4 2xl:hidden">
-                            <button
-                                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-gray-800 shadow-md transition-all hover:bg-gray-100"
-                                onClick={() => {
-                                    const container = document.getElementById(
-                                        'services-scroll-container'
-                                    )
-                                    if (container)
-                                        container.scrollBy({
-                                            behavior: 'smooth',
-                                            left: -280,
-                                        })
-                                }}>
-                                <svg
-                                    className="h-5 w-5"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path
-                                        d="M15.75 19.5L8.25 12l7.5-7.5"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
-                            </button>
-                            <button
-                                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-gray-800 shadow-md transition-all hover:bg-gray-100"
-                                onClick={() => {
-                                    const container = document.getElementById(
-                                        'services-scroll-container'
-                                    )
-                                    if (container)
-                                        container.scrollBy({
-                                            behavior: 'smooth',
-                                            left: 280,
-                                        })
-                                }}>
-                                <svg
-                                    className="h-5 w-5"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path
-                                        d="M8.25 4.5l7.5 7.5-7.5 7.5"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
-                            </button>
-                        </div>
+                        <ScrollNav containerId="services-scroll-container" />
                     </div>
                 </div>
             </section>
 
-            {/* 4. SECTION: PROJE SÜRECİMİZ & PORTFOLYO */}
             <section className="mb-[-30px] w-full bg-white font-sans text-gray-900">
                 <div className="w-full overflow-hidden bg-[#141414] px-6 py-20 text-white md:px-16">
                     <div className="mx-auto max-w-7xl space-y-16">
-                        {/* 2. Eksik Başlık Eklendi: SÜRECİMİZ & Web Proje Sürecimiz */}
                         <div className="space-y-2 text-center">
                             <span className="text-sm font-semibold tracking-wide text-[#FFDE00] uppercase">
                                 {tImportance('process.sectionTopTitle', {
@@ -980,10 +924,8 @@ export default function WebYazilimPage() {
                     </div>
                 </div>
 
-                {/* Portfolyo Örnekleri Grid */}
                 <div className="w-full bg-white px-6 py-14 font-sans text-gray-900 md:px-16">
                     <div className="mx-auto max-w-7xl space-y-16">
-                        {/* 3. Eksik Başlık Eklendi: ÇALIŞMALARIMIZ & Seçilmiş Web & Yazılım Örnekleri */}
                         <div className="space-y-2 text-center">
                             <span className="text-sm font-semibold tracking-wide text-[#FFDE00] uppercase">
                                 {tImportance('portfolio.sectionTopTitle', {
@@ -1005,17 +947,18 @@ export default function WebYazilimPage() {
 
                         <div className="mb-[30px] grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
                             {portfolioItems.map((item, index) => (
-                                <div
-                                    key={index}
+                                <button
                                     className="group flex cursor-pointer flex-col overflow-hidden rounded-none border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
-                                    onClick={() =>
+                                    key={index}
+                                    onClick={() => {
                                         setActiveImage({
                                             src: item.src,
                                             title: tImportance(item.key, {
                                                 default: item.default,
                                             }),
                                         })
-                                    }>
+                                    }}
+                                    type="button">
                                     <div className="h-48 w-full overflow-hidden bg-gray-100">
                                         <img
                                             alt={item.alt}
@@ -1037,7 +980,7 @@ export default function WebYazilimPage() {
                                             &gt;&gt;
                                         </span>
                                     </div>
-                                </div>
+                                </button>
                             ))}
                         </div>
 
@@ -1055,17 +998,24 @@ export default function WebYazilimPage() {
                         </div>
                     </div>
 
-                    {/* Lightbox Modal (En Önde) */}
                     {activeImage && (
-                        <div
+                        <button
                             className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
-                            onClick={() => setActiveImage(null)}>
-                            <div
+                            onClick={() => {
+                                setActiveImage(null)
+                            }}
+                            type="button">
+                            <button
                                 className="relative flex max-h-[90vh] max-w-5xl flex-col items-center overflow-hidden rounded-2xl bg-white p-4 shadow-2xl"
-                                onClick={e => e.stopPropagation()}>
+                                onClick={e => {
+                                    e.stopPropagation()
+                                }}
+                                type="button">
                                 <button
                                     className="absolute top-4 right-4 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white transition-all hover:bg-black"
-                                    onClick={() => setActiveImage(null)}>
+                                    onClick={() => {
+                                        setActiveImage(null)
+                                    }}>
                                     ✕
                                 </button>
                                 <img
@@ -1076,13 +1026,12 @@ export default function WebYazilimPage() {
                                 <h3 className="text-center text-lg font-bold text-gray-900">
                                     {activeImage.title}
                                 </h3>
-                            </div>
-                        </div>
+                            </button>
+                        </button>
                     )}
                 </div>
             </section>
 
-            {/* 5. SECTION: GLOBAL CTA */}
             <section className="w-full border-t border-gray-100 bg-white px-6 py-6 font-sans text-gray-900 md:px-16">
                 <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-10 lg:flex-row">
                     <div className="flex w-full flex-col items-start gap-6 md:flex-row md:items-center lg:w-auto">

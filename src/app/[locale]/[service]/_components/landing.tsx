@@ -1,12 +1,12 @@
+import { getLocale, getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 
-import { getLocale, getTranslations } from 'next-intl/server'
+import type { Locale } from '@/i18n/routing'
 
 import { JsonLd } from '@/components/json-ld/json-ld'
 import { PageHero } from '@/components/page-hero/page-hero'
 import { SubpagePanel } from '@/components/subpage-panel/subpage-panel'
 import { MarkedText } from '@/components/ui/marked-text'
-import type { Locale } from '@/i18n/routing'
 import { getLandingBySlug } from '@/lib/cms'
 import { breadcrumbSchema, serviceSchema } from '@/lib/schema'
 
@@ -46,7 +46,7 @@ export async function LandingView({ slug }: { slug: string }) {
 
                 <div className={`space-y-5 ${bodyClass}`}>
                     {introParagraphs.map((p, i) => (
-                        <p key={i} className="whitespace-pre-line">
+                        <p className="whitespace-pre-line" key={i}>
                             <MarkedText text={p} />
                         </p>
                     ))}
@@ -55,7 +55,7 @@ export async function LandingView({ slug }: { slug: string }) {
                 {c.sections.map((sec, i) => {
                     const paragraphs = sec.body.split('\n\n').filter(Boolean)
                     return (
-                        <div key={i} className="mt-8">
+                        <div className="mt-8" key={i}>
                             {sec.heading && (
                                 <p
                                     className={`text-brand mb-3 font-bold ${bodyClass.replace('font-light', '')}`}>
@@ -64,7 +64,7 @@ export async function LandingView({ slug }: { slug: string }) {
                             )}
                             <div className={`space-y-4 ${bodyClass}`}>
                                 {paragraphs.map((p, j) => (
-                                    <p key={j} className="whitespace-pre-line">
+                                    <p className="whitespace-pre-line" key={j}>
                                         <MarkedText text={p} />
                                     </p>
                                 ))}

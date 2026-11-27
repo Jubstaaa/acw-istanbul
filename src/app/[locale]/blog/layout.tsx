@@ -1,10 +1,8 @@
 import type { ReactNode } from 'react'
 
-import { setRequestLocale } from 'next-intl/server'
-
 import { BlogFooter } from '@/app/[locale]/blog/_components/blog-footer'
 import { BlogTopbar } from '@/app/[locale]/blog/_components/blog-topbar'
-import type { Locale } from '@/i18n/routing'
+import { applyRequestLocale } from '@/i18n/locale'
 
 export default async function BlogLayout({
     children,
@@ -14,7 +12,7 @@ export default async function BlogLayout({
     params: Promise<{ locale: string }>
 }) {
     const { locale } = await params
-    setRequestLocale(locale as Locale)
+    applyRequestLocale(locale)
 
     return (
         <div className="text-ink-900 relative flex min-h-dvh flex-col overflow-hidden bg-white">

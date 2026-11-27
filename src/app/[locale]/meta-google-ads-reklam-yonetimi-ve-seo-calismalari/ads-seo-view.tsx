@@ -1,9 +1,9 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import React, { useState } from 'react'
 
-import { useTranslations } from 'next-intl'
-
+import { ScrollNav } from '@/components/scroll-nav/scroll-nav'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/i18n/navigation'
 
@@ -13,12 +13,11 @@ export default function AdsSeoPage() {
     const tCommon = useTranslations('Common')
     const [activeTab, setActiveTab] = useState(0)
 
-    const [activeImage, setActiveImage] = useState<{
+    const [activeImage, setActiveImage] = useState<null | {
         src: string
         title: string
-    } | null>(null)
+    }>(null)
 
-    // Reklam ve SEO Portföy Örnekleri (8 Adet)
     const portfolioItems = [
         {
             alt: 'Meta Reklam Örnekleri',
@@ -110,10 +109,10 @@ export default function AdsSeoPage() {
     ]
 
     const currentSlide = heroSlides[activeTab]
+    if (!currentSlide) return null
 
     return (
         <div className="w-full bg-white font-sans text-gray-900">
-            {/* 1. SECTION: HERO */}
             <section className="relative flex min-h-screen items-center overflow-hidden px-6 pt-32 pb-20 md:px-16">
                 <div className="absolute inset-0 z-0">
                     <img
@@ -128,10 +127,13 @@ export default function AdsSeoPage() {
                         {heroSlides.map((slide, index) => {
                             const isActive = activeTab === index
                             return (
-                                <div
-                                    key={slide.id}
+                                <button
                                     className="group flex cursor-pointer items-center space-x-3"
-                                    onClick={() => setActiveTab(index)}>
+                                    key={slide.id}
+                                    onClick={() => {
+                                        setActiveTab(index)
+                                    }}
+                                    type="button">
                                     {isActive ? (
                                         <div className="flex items-center space-x-2">
                                             <span className="h-[1.5px] w-6 bg-white"></span>
@@ -144,7 +146,7 @@ export default function AdsSeoPage() {
                                             {slide.id}
                                         </span>
                                     )}
-                                </div>
+                                </button>
                             )
                         })}
                     </div>
@@ -254,7 +256,6 @@ export default function AdsSeoPage() {
                 </div>
             </section>
 
-            {/* 2. SECTION: DİJİTAL REKLAM VE SEO'NUN ÖNEMİ */}
             <section className="text-gray-900">
                 <div className="bg-[#F2F4F5] px-6 py-20 md:px-16">
                     <div className="mx-auto max-w-7xl">
@@ -301,7 +302,6 @@ export default function AdsSeoPage() {
                     </div>
                 </div>
 
-                {/* 5'li Avantaj Kartları (Markanızı Büyüten Avantajlarımız) */}
                 <div className="bg-white px-6 py-20 md:px-16">
                     <div className="mx-auto max-w-7xl space-y-12">
                         <div className="text-center">
@@ -317,7 +317,6 @@ export default function AdsSeoPage() {
                         </div>
 
                         <div className="relative grid grid-cols-1 items-stretch gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-0">
-                            {/* Kart 1 */}
                             <div className="relative flex flex-col items-center justify-between space-y-4 px-4 text-center lg:border-r lg:border-[#F2D065]/60">
                                 <div className="flex h-20 w-20 shrink-0 items-center justify-center text-gray-900">
                                     <svg
@@ -347,7 +346,6 @@ export default function AdsSeoPage() {
                                 </div>
                             </div>
 
-                            {/* Kart 2 */}
                             <div className="relative flex flex-col items-center justify-between space-y-4 px-4 text-center lg:border-r lg:border-[#F2D065]/60">
                                 <div className="flex h-20 w-20 shrink-0 items-center justify-center text-gray-900">
                                     <svg
@@ -377,7 +375,6 @@ export default function AdsSeoPage() {
                                 </div>
                             </div>
 
-                            {/* Kart 3 */}
                             <div className="relative flex flex-col items-center justify-between space-y-4 px-4 text-center lg:border-r lg:border-[#F2D065]/60">
                                 <div className="flex h-20 w-20 shrink-0 items-center justify-center text-gray-900">
                                     <svg
@@ -407,7 +404,6 @@ export default function AdsSeoPage() {
                                 </div>
                             </div>
 
-                            {/* Kart 4 */}
                             <div className="relative flex flex-col items-center justify-between space-y-4 px-4 text-center lg:border-r lg:border-[#F2D065]/60">
                                 <div className="flex h-20 w-20 shrink-0 items-center justify-center text-gray-900">
                                     <svg
@@ -453,7 +449,6 @@ export default function AdsSeoPage() {
                                 </div>
                             </div>
 
-                            {/* Kart 5 */}
                             <div className="relative flex flex-col items-center justify-between space-y-4 px-4 text-center">
                                 <div className="flex h-20 w-20 shrink-0 items-center justify-center text-gray-900">
                                     <svg
@@ -487,7 +482,6 @@ export default function AdsSeoPage() {
                 </div>
             </section>
 
-            {/* 3. SECTION: NEDEN ACW İSTANBUL (5'li Kart Yapısı) */}
             <section className="w-full bg-white px-6 py-10 font-sans text-gray-900 md:px-16">
                 <div className="mx-auto max-w-7xl space-y-16">
                     <div className="space-y-2 text-center">
@@ -508,7 +502,6 @@ export default function AdsSeoPage() {
                         </h2>
                     </div>
 
-                    {/* 5'li grid sistemine güncellendi */}
                     <div className="grid grid-cols-1 items-stretch gap-8 sm:grid-cols-2 lg:grid-cols-5">
                         <div className="flex items-start space-x-4">
                             <div className="flex h-20 w-20 shrink-0 items-center justify-center bg-[#F4F6F8] p-[5px] text-gray-900 sm:h-[65px] sm:w-[65px]">
@@ -629,7 +622,6 @@ export default function AdsSeoPage() {
                 </div>
             </section>
 
-            {/* HİZMETLERİMİZ (6'lı Kartlar) */}
             <section className="w-full bg-[#F2F4F5] px-6 py-18 font-sans text-gray-900 md:px-16">
                 <div className="mx-auto max-w-[110rem] space-y-16">
                     <div className="space-y-3 text-center">
@@ -796,64 +788,11 @@ export default function AdsSeoPage() {
                             </div>
                         </div>
 
-                        {/* Kaydırma Butonları */}
-                        <div className="mt-6 flex items-center justify-center gap-4 2xl:hidden">
-                            <button
-                                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-gray-800 shadow-md transition-all hover:bg-gray-100"
-                                onClick={() => {
-                                    const container = document.getElementById(
-                                        'services-scroll-container'
-                                    )
-                                    if (container)
-                                        container.scrollBy({
-                                            behavior: 'smooth',
-                                            left: -280,
-                                        })
-                                }}>
-                                <svg
-                                    className="h-5 w-5"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path
-                                        d="M15.75 19.5L8.25 12l7.5-7.5"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
-                            </button>
-                            <button
-                                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-gray-800 shadow-md transition-all hover:bg-gray-100"
-                                onClick={() => {
-                                    const container = document.getElementById(
-                                        'services-scroll-container'
-                                    )
-                                    if (container)
-                                        container.scrollBy({
-                                            behavior: 'smooth',
-                                            left: 280,
-                                        })
-                                }}>
-                                <svg
-                                    className="h-5 w-5"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path
-                                        d="M8.25 4.5l7.5 7.5-7.5 7.5"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
-                            </button>
-                        </div>
+                        <ScrollNav containerId="services-scroll-container" />
                     </div>
                 </div>
             </section>
 
-            {/* 4. SECTION: PROJE SÜRECİMİZ & PORTFOLYO */}
             <section className="mb-[-30px] w-full bg-white font-sans text-gray-900">
                 <div className="w-full overflow-hidden bg-[#141414] px-6 py-20 text-white md:px-16">
                     <div className="mx-auto max-w-7xl space-y-16">
@@ -1014,7 +953,6 @@ export default function AdsSeoPage() {
                     </div>
                 </div>
 
-                {/* Portfolyo Örnekleri Grid */}
                 <div className="w-full bg-white px-6 py-14 font-sans text-gray-900 md:px-16">
                     <div className="mx-auto max-w-7xl space-y-16">
                         <div className="space-y-2 text-center">
@@ -1039,17 +977,18 @@ export default function AdsSeoPage() {
 
                         <div className="mb-[30px] grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
                             {portfolioItems.map((item, index) => (
-                                <div
-                                    key={index}
+                                <button
                                     className="group flex cursor-pointer flex-col overflow-hidden rounded-none border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
-                                    onClick={() =>
+                                    key={index}
+                                    onClick={() => {
                                         setActiveImage({
                                             src: item.src,
                                             title: tImportance(item.key, {
                                                 default: item.default,
                                             }),
                                         })
-                                    }>
+                                    }}
+                                    type="button">
                                     <div className="h-48 w-full overflow-hidden bg-gray-100">
                                         <img
                                             alt={item.alt}
@@ -1071,7 +1010,7 @@ export default function AdsSeoPage() {
                                             &gt;&gt;
                                         </span>
                                     </div>
-                                </div>
+                                </button>
                             ))}
                         </div>
 
@@ -1089,17 +1028,24 @@ export default function AdsSeoPage() {
                         </div>
                     </div>
 
-                    {/* Lightbox Modal (En Önde) */}
                     {activeImage && (
-                        <div
+                        <button
                             className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
-                            onClick={() => setActiveImage(null)}>
-                            <div
+                            onClick={() => {
+                                setActiveImage(null)
+                            }}
+                            type="button">
+                            <button
                                 className="relative flex max-h-[90vh] max-w-5xl flex-col items-center overflow-hidden rounded-2xl bg-white p-4 shadow-2xl"
-                                onClick={e => e.stopPropagation()}>
+                                onClick={e => {
+                                    e.stopPropagation()
+                                }}
+                                type="button">
                                 <button
                                     className="absolute top-4 right-4 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white transition-all hover:bg-black"
-                                    onClick={() => setActiveImage(null)}>
+                                    onClick={() => {
+                                        setActiveImage(null)
+                                    }}>
                                     ✕
                                 </button>
                                 <img
@@ -1110,13 +1056,12 @@ export default function AdsSeoPage() {
                                 <h3 className="text-center text-lg font-bold text-gray-900">
                                     {activeImage.title}
                                 </h3>
-                            </div>
-                        </div>
+                            </button>
+                        </button>
                     )}
                 </div>
             </section>
 
-            {/* 5. SECTION: GLOBAL CTA */}
             <section className="w-full border-t border-gray-100 bg-white px-6 py-6 font-sans text-gray-900 md:px-16">
                 <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-10 lg:flex-row">
                     <div className="flex w-full flex-col items-start gap-6 md:flex-row md:items-center lg:w-auto">

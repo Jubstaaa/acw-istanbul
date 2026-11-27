@@ -1,7 +1,6 @@
-import { NextResponse } from 'next/server'
-
 import config from '@payload-config'
 import { render } from '@react-email/render'
+import { NextResponse } from 'next/server'
 import { getPayload } from 'payload'
 import { z } from 'zod'
 
@@ -16,8 +15,6 @@ import { verifyTurnstile } from '@/lib/security/turnstile'
 
 const MAX_BODY_BYTES = 32 * 1024
 
-// Generous cap on challenge attempts, checked before every siteverify call
-// (same budget as /api/turnstile); the send quota below applies once it passes.
 const challengeAttempts = createLimiter({ duration: 60, points: 10 })
 const perIp = createLimiter({ duration: 60, points: 5 })
 
@@ -39,7 +36,7 @@ export async function POST(request: Request) {
     if (!read.ok) return read.response
     const body = read.body
 
-    const token = (body as { turnstileToken?: unknown } | null)?.turnstileToken
+    const token = (body as null | { turnstileToken?: unknown })?.turnstileToken
     if (!(await verifyTurnstile(token, clientIp(request)))) {
         return NextResponse.json(
             { error: 'forbidden', ok: false },
@@ -47,8 +44,6 @@ export async function POST(request: Request) {
         )
     }
 
-    // The send quota is charged only for a passed challenge, so failed bot
-    // attempts cannot use up a real visitor's quota on a shared IP.
     const limit = await consume(perIp, clientIp(request) ?? 'unknown')
     if (!limit.ok) return tooMany(limit.retryAfter)
 
@@ -65,8 +60,7 @@ export async function POST(request: Request) {
     }
 
     const data = parsed.data
-    // Answered exactly like a delivery so a bot cannot tell it was caught; the
-    // log line is the only trace if a real visitor's browser ever fills it.
+
     if (data.website) {
         console.error('[contact] honeypot filled, mail not sent')
         return NextResponse.json({ delivered: true, ok: true })

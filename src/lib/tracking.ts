@@ -9,7 +9,7 @@ export function trackMetaEvent(eventName: MetaEventName) {
     const eventId =
         `${eventName.toLowerCase()}_` +
         `${Date.now()}_` +
-        `${Math.random().toString(36).slice(2, 10)}`
+        Math.random().toString(36).slice(2, 10)
 
     window.fbq?.('track', eventName, {}, { eventID: eventId })
 

@@ -3,8 +3,6 @@ import { Feed } from 'feed'
 import { getAllPosts } from '@/lib/blog/blog'
 import { siteConfig } from '@/lib/site-config'
 
-// Read on each request: the build has an empty database; getAllPosts is a
-// cached read, invalidated by the posts hook.
 export const dynamic = 'force-dynamic'
 
 export async function GET() {

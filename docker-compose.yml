@@ -1,24 +1,10 @@
-# Runtime stack on the droplet (/opt/acw). The app is published only on
-# localhost:3000; a shared Caddy in /opt/proxy terminates TLS and reverse-proxies
-# to it, so this droplet can host other apps behind the same 80/443. The image is
-# pulled from GHCR by the deploy workflow.
 services:
     app:
-        # The deploy job sets IMAGE_TAG to the commit SHA it releases; :latest moves
-        # only after a healthy deploy, so the fallback is the last good release.
         image: ghcr.io/jubstaaa/acw-istanbul:${IMAGE_TAG:-latest}
         container_name: acw
         restart: unless-stopped
         mem_limit: 512m
-        # Probes /api/health, which reads the database and checks that every
-        # migration is applied (Dockerfile HEALTHCHECK has the same command).
-        # next-server binds the container's own address rather than loopback, so
-        # the probe resolves $HOSTNAME (doubled so Compose passes it through to the
-        # container's shell); wget is BusyBox, -T is its timeout.
         #
-        # Docker does not restart an unhealthy container, and Beszel cannot alert
-        # per container, so this fills the Health column and gates deploys: they
-        # wait on it (`compose up --wait`) and roll back when it never passes.
         healthcheck:
             test:
                 [
@@ -29,13 +15,7 @@ services:
             timeout: 5s
             retries: 3
             start_period: 40s
-            # Probe quickly while starting so a deploy's `compose up --wait` returns as
-            # soon as the app answers instead of after the first 30s interval.
             start_interval: 2s
-        # The app needs no Linux capability (it runs as uid 1001 on port 3000)
-        # and never escalates. The root filesystem stays writable: Next writes the
-        # pages it renders on first request under .next/server/app, inside the
-        # image's own build output, so read_only would turn that cache off.
         cap_drop: [ALL]
         security_opt: ['no-new-privileges:true']
         pids_limit: 256
@@ -45,26 +25,10 @@ services:
                 max-size: 10m
                 max-file: '3'
         env_file: .env
-        # Portainer access control, applied on every recreate. Setting this from
-        # the Portainer UI instead would tie the permission to the container ID
-        # and lose it on the next deploy. Team names come from PORTAINER_TEAMS in
-        # .env (compose interpolates at parse time) to keep them out of git.
-        # Manage it here only — Portainer ignores label updates once a resource
-        # control exists for a container (portainer#6635).
         labels:
             io.portainer.accesscontrol.teams: ${PORTAINER_TEAMS}
         ports:
             - '127.0.0.1:3000:3000'
-        # The host paths default to the droplet's; CI points them at temporary
-        # directories to run this same file against the candidate image.
         volumes:
             - ${ACW_DATA_DIR:-/opt/acw/data/payload-data}:/app/payload-data
-            # The whole cache directory, not just cache/images. Mounting only the
-            # subdirectory made Docker create the parent inside the container, and
-            # it creates it as root — the app runs as uid 1001, so Next could not
-            # add its own subdirectories and every request logged
-            # "EACCES: permission denied, mkdir '/app/.next/cache/fetch-cache'".
-            # The data cache was therefore off and ISR refetched everything.
-            # Mounting the parent gives it the host directory's 1001 ownership,
-            # and the fetch cache now survives redeploys alongside the image cache.
             - ${ACW_CACHE_DIR:-/opt/acw/cache}:/app/.next/cache

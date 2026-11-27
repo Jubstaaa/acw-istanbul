@@ -6,14 +6,12 @@ export const MAX_FILE_BYTES = 8 * 1024 * 1024
 
 export const TURNSTILE_HEADER = 'x-turnstile-token'
 
-// The client schema above runs in the browser, so the route re-checks the same
-// fields on its own — locale-free, since nobody reads these messages.
 export const careerServerSchema = z.object({
     ad: z.string().min(2).max(120),
-    email: z.string().email(),
+    email: z.email(),
     maas: z.string().max(60),
     not: z.string().max(2000),
-    portfolioLink: z.union([z.literal(''), z.string().url().max(300)]),
+    portfolioLink: z.union([z.literal(''), z.url().max(300)]),
     pozisyon: z.string().min(1).max(120),
     sehir: z.string().max(60),
     telefon: z.string().min(7).max(30),
@@ -21,9 +19,6 @@ export const careerServerSchema = z.object({
 
 type FileTypes = Record<string, string[]>
 
-// Mirrors the form's accept="" list. That attribute is a file-picker hint, not
-// a control: without this check any file type could be relayed into the hiring
-// inbox as an attachment.
 export const CV_TYPES: FileTypes = {
     '.doc': ['application/msword'],
     '.docx': [
@@ -52,30 +47,12 @@ export function isAcceptedFile(file: File, types: FileTypes) {
     )
     if (!extension) return false
 
-    // Some clients send an empty type; a mismatched one is a forgery.
-    return !file.type || types[extension].includes(file.type)
+    return !file.type || (types[extension]?.includes(file.type) ?? false)
 }
 
 const MAX_FILE_NAME = 120
 
-export function safeFileName(name: string, fallback: string) {
-    const base = name.split(/[/\\]/).pop() ?? ''
-    const cleaned = [...base]
-        .filter(
-            char =>
-                char >= ' ' && char !== '\u007f' && !'<>:"|?*'.includes(char)
-        )
-        .join('')
-        .trim()
-
-    if (cleaned.length <= MAX_FILE_NAME) return cleaned || fallback
-
-    // Truncate the stem, not the extension the mail client opens the file by.
-    const dot = cleaned.lastIndexOf('.')
-    const extension =
-        dot > 0 && cleaned.length - dot <= 10 ? cleaned.slice(dot) : ''
-    return cleaned.slice(0, MAX_FILE_NAME - extension.length) + extension
-}
+export type CareerInput = z.infer<ReturnType<typeof makeCareerSchema>>
 
 export function makeCareerSchema(locale: Locale) {
     z.config(locale === 'en' ? z.locales.en() : z.locales.tr())
@@ -100,22 +77,33 @@ export function makeCareerSchema(locale: Locale) {
         ad: z.string().min(2),
         cv: z
             .custom<FileList>()
-            .refine(f => f && f.length > 0, t.cvRequired)
-            .refine(
-                f => !f?.[0] || f[0].size <= MAX_FILE_BYTES,
-                t.fileTooLarge
-            ),
-        email: z.string().email(),
+            .refine(f => f.length > 0, t.cvRequired)
+            .refine(f => !f[0] || f[0].size <= MAX_FILE_BYTES, t.fileTooLarge),
+        email: z.email(),
         maas: z.string().max(60).optional(),
         not: z.string().max(2000).optional(),
         portfolioFile: optionalFile,
-        portfolioLink: z
-            .union([z.literal(''), z.string().url().max(300)])
-            .optional(),
+        portfolioLink: z.union([z.literal(''), z.url().max(300)]).optional(),
         pozisyon: z.string().min(1),
         sehir: z.string().max(60).optional(),
         telefon: z.string().min(7).max(30),
     })
 }
 
-export type CareerInput = z.infer<ReturnType<typeof makeCareerSchema>>
+export function safeFileName(name: string, fallback: string) {
+    const base = name.split(/[/\\]/).pop() ?? ''
+    const cleaned = Array.from(base)
+        .filter(
+            char =>
+                char >= ' ' && char !== '\u007f' && !'<>:"|?*'.includes(char)
+        )
+        .join('')
+        .trim()
+
+    if (cleaned.length <= MAX_FILE_NAME) return cleaned || fallback
+
+    const dot = cleaned.lastIndexOf('.')
+    const extension =
+        dot > 0 && cleaned.length - dot <= 10 ? cleaned.slice(dot) : ''
+    return cleaned.slice(0, MAX_FILE_NAME - extension.length) + extension
+}

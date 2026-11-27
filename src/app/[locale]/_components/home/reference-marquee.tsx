@@ -1,11 +1,11 @@
+import { getLocale } from 'next-intl/server'
 import Image from 'next/image'
 
-import { getLocale } from 'next-intl/server'
+import type { Locale } from '@/i18n/routing'
 
 import { LeadParagraphs } from '@/components/ui/lead-paragraphs'
 import { PanelBrand } from '@/components/ui/panel-brand'
 import { Reveal } from '@/components/ui/reveal'
-import type { Locale } from '@/i18n/routing'
 import { getReferences } from '@/lib/cms'
 import { findNav, mainNav } from '@/lib/site-config'
 
@@ -44,16 +44,16 @@ export async function ReferenceMarquee() {
                     <LeadParagraphs
                         className="text-muted mt-4 space-y-4 text-[13px] leading-6 md:max-w-[850px] md:pl-[100px] md:text-base md:leading-6"
                         leadLine={(_lines, i) => INTRO_LEAD_LINES[i] ?? []}
-                        paragraphs={INTRO[locale] ?? INTRO.tr}
+                        paragraphs={INTRO[locale]}
                     />
                 </Reveal>
 
                 <ul className="mt-[35px] grid grid-cols-6 gap-1.5 md:ml-[100px] md:w-[85%] md:grid-cols-3 md:grid-cols-6 md:gap-5">
                     {references.map((logo, i) => (
                         <Reveal
-                            key={logo.name}
                             as="li"
                             delay={(i % 12) * 0.02}
+                            key={logo.name}
                             y={12}>
                             <a
                                 className="group block aspect-square rounded-[5px] border border-transparent bg-white p-1 transition-colors duration-300 hover:border-[#da251c] md:rounded-[18px] md:p-2.5"
@@ -64,9 +64,9 @@ export async function ReferenceMarquee() {
                                 <div className="relative h-full w-full">
                                     {logo.src && (
                                         <Image
-                                            fill
                                             alt={logo.name}
                                             className="object-contain grayscale transition-all duration-300 group-hover:grayscale-0"
+                                            fill
                                             sizes="(max-width: 768px) 30vw, 130px"
                                             src={logo.src}
                                         />

@@ -1,10 +1,9 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-
 import { faXmark } from '@fortawesome/free-solid-svg-icons'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
+import { useEffect, useState } from 'react'
 
 import { CareerForm } from '@/components/career-form/career-form'
 import { FaIcon } from '@/components/ui/fa-icon'
@@ -15,7 +14,7 @@ export function CareerModal() {
 
     useEffect(() => {
         const onClick = (e: MouseEvent) => {
-            const trigger = (e.target as HTMLElement)?.closest?.(
+            const trigger = (e.target as HTMLElement).closest(
                 '[data-modal="insan-kaynaklari"]'
             )
             if (trigger) {
@@ -24,7 +23,9 @@ export function CareerModal() {
             }
         }
         document.addEventListener('click', onClick)
-        return () => document.removeEventListener('click', onClick)
+        return () => {
+            document.removeEventListener('click', onClick)
+        }
     }, [])
 
     useEffect(() => {
@@ -34,13 +35,19 @@ export function CareerModal() {
         }
     }, [open])
 
-    const close = () => setOpen(false)
+    const close = () => {
+        setOpen(false)
+    }
 
     useEffect(() => {
         if (!open) return
-        const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
+        const onKey = (e: KeyboardEvent): void => {
+            if (e.key === 'Escape') close()
+        }
         window.addEventListener('keydown', onKey)
-        return () => window.removeEventListener('keydown', onKey)
+        return () => {
+            window.removeEventListener('keydown', onKey)
+        }
     }, [open])
 
     return (
@@ -51,7 +58,9 @@ export function CareerModal() {
                     className="fixed inset-0 z-[9999] flex items-start justify-center overflow-y-auto bg-black/70 p-4 py-10"
                     exit={{ opacity: 0 }}
                     initial={{ opacity: 0 }}
-                    onClick={e => e.target === e.currentTarget && close()}>
+                    onClick={e => {
+                        if (e.target === e.currentTarget) close()
+                    }}>
                     <motion.div
                         animate={{ scale: 1, y: 0 }}
                         className="relative w-full max-w-4xl rounded-[20px] bg-white p-6 md:p-10"
@@ -68,8 +77,8 @@ export function CareerModal() {
                             <button
                                 aria-label={t('close')}
                                 className="text-ink-500 hover:text-ink-900 -mt-1 shrink-0 transition-colors"
-                                type="button"
-                                onClick={close}>
+                                onClick={close}
+                                type="button">
                                 <FaIcon className="size-6" icon={faXmark} />
                             </button>
                         </div>
