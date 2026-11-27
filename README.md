@@ -100,16 +100,14 @@ load-bearing is here.
   release is healthy — never from CI.
 - **Concurrency**: a newer push supersedes a running pull-request check, but a
   deploy is never cancelled mid-way.
-- **Renovate automerge** covers explicit patch and minor updates once the
-  required check passes. Majors, unknown update types, GitHub Actions and the
-  Docker base image wait for a human, because those run inside the deploy next
-  to its secrets; `scripts/needs-review.sh` also holds Payload and the framework
-  packages, and checks every name of a grouped update. It fails closed: only the
-  script's explicit `safe` exit code lets an update merge, and any other exit,
-  an error included, holds it. A merge made with `GITHUB_TOKEN` starts no
-  workflows, so the job waits for the required checks, merges, and then
-  dispatches the deploy — `workflow_dispatch` being the one event
-  `GITHUB_TOKEN` may start.
+- **Renovate automerge** is Renovate's own, through GitHub's auto-merge: the
+  pull request merges when the branch ruleset's required checks pass, and
+  nothing in this repository has to hold a token to do it. Patch and minor
+  updates merge on their own. Majors, GitHub Actions and the Docker base image
+  wait for a human, because those run inside the deploy next to its secrets, and
+  the shared preset holds Payload, Next, React and Tailwind back as well — a
+  Payload bump can need a schema migration, and the framework packages change
+  prerendering, the RSC runtime and the generated CSS.
 
 ## Database migrations
 
