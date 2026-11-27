@@ -75,7 +75,7 @@
     },
     "devDependencies": {
         "@happy-dom/global-registrator": "^21.0.4",
-        "@jubstaa/config": "^1.3.0",
+        "@jubstaa/config": "^1.6.0",
         "@tailwindcss/postcss": "^4.3.5",
         "@tailwindcss/typography": "^0.5.20",
         "@types/bun": "^1.4.4",
