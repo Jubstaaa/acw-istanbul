@@ -105,10 +105,9 @@ load-bearing is here.
   nothing in this repository has to hold a token to do it. Patch and minor
   updates merge on their own. Majors, GitHub Actions and the Docker base image
   wait for a human, because those run inside the deploy next to its secrets, and
-  `renovate.json` holds Payload, Next, React and Tailwind back as well — a
+  the shared preset holds Payload, Next, React and Tailwind back as well — a
   Payload bump can need a schema migration, and the framework packages change
-  prerendering, the RSC runtime and the generated CSS. A major `typescript` or
-  `graphql` update is not raised at all.
+  prerendering, the RSC runtime and the generated CSS.
 
 ## Database migrations
 
