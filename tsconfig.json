@@ -10,6 +10,8 @@
         "types": ["bun", "node"]
     },
     "include": [
+        "prettier.config.ts",
+        "eslint.config.ts",
         "next-env.d.ts",
         "**/*.ts",
         "**/*.tsx",
