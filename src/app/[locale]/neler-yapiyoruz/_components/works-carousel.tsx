@@ -1,10 +1,8 @@
 'use client'
 
-import { type ReactNode, useCallback, useState } from 'react'
-
-import Image from 'next/image'
-
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import Image from 'next/image'
+import { type ReactNode, useCallback, useState } from 'react'
 
 import { rotate } from './rotate'
 import { type WorkItem, WorkLightbox } from './work-lightbox'
@@ -20,8 +18,10 @@ const navButtonClass =
 
 export function WorksCarousel({ heading, isTr, works }: WorksCarouselProps) {
     const [index, setIndex] = useState(0)
-    const [selected, setSelected] = useState<WorkItem | null>(null)
-    const close = useCallback(() => setSelected(null), [])
+    const [selected, setSelected] = useState<null | WorkItem>(null)
+    const close = useCallback(() => {
+        setSelected(null)
+    }, [])
     const count = works.length
 
     return (
@@ -34,19 +34,19 @@ export function WorksCarousel({ heading, isTr, works }: WorksCarouselProps) {
                         <button
                             aria-label="Previous Work"
                             className={navButtonClass}
-                            type="button"
-                            onClick={() =>
+                            onClick={() => {
                                 setIndex(prev => (prev - 1 + count) % count)
-                            }>
+                            }}
+                            type="button">
                             <ChevronLeft size={18} />
                         </button>
                         <button
                             aria-label="Next Work"
                             className={navButtonClass}
-                            type="button"
-                            onClick={() =>
+                            onClick={() => {
                                 setIndex(prev => (prev + 1) % count)
-                            }>
+                            }}
+                            type="button">
                             <ChevronRight size={18} />
                         </button>
                     </div>
@@ -55,10 +55,10 @@ export function WorksCarousel({ heading, isTr, works }: WorksCarouselProps) {
                 <div className="grid grid-cols-1 gap-x-6 gap-y-10 pt-3 md:grid-cols-3 lg:grid-cols-5">
                     {rotate(works, index).map((work, position) => (
                         <div
-                            key={`work-${index}-${position}`}
                             className={`group relative flex cursor-pointer flex-col justify-between space-y-3 ${
                                 position > 0 ? 'hidden lg:flex' : 'flex'
                             }`}
+                            key={`work-${index}-${position}`}
                             style={{
                                 animation:
                                     'fadeInSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
@@ -67,14 +67,16 @@ export function WorksCarousel({ heading, isTr, works }: WorksCarouselProps) {
                                 aria-haspopup="dialog"
                                 aria-label={work.title}
                                 className="absolute inset-0 z-10 cursor-pointer rounded-xl"
+                                onClick={() => {
+                                    setSelected(work)
+                                }}
                                 type="button"
-                                onClick={() => setSelected(work)}
                             />
                             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-gray-200">
                                 <Image
-                                    fill
                                     alt={work.title}
                                     className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                                    fill
                                     sizes="(min-width: 1280px) 220px, (min-width: 1024px) 18vw, (min-width: 768px) 33vw, 100vw"
                                     src={work.image}
                                 />
@@ -96,7 +98,7 @@ export function WorksCarousel({ heading, isTr, works }: WorksCarouselProps) {
             </div>
 
             {selected && (
-                <WorkLightbox isTr={isTr} work={selected} onClose={close} />
+                <WorkLightbox isTr={isTr} onClose={close} work={selected} />
             )}
         </>
     )

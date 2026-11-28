@@ -1,10 +1,12 @@
-import { revalidatePath, revalidateTag } from 'next/cache'
-
 import type {
     CollectionAfterChangeHook,
     CollectionAfterDeleteHook,
     CollectionConfig,
 } from 'payload'
+
+import { revalidatePath, revalidateTag } from 'next/cache'
+
+import type { Post } from '@/payload-types'
 
 import { POSTS_TAG } from '@/lib/blog/blog-cache'
 
@@ -22,13 +24,13 @@ function revalidateBlog(slug?: string) {
     } catch {}
 }
 
-const afterChange: CollectionAfterChangeHook = ({ doc }) => {
-    revalidateBlog(doc?.slug as string | undefined)
+const afterChange: CollectionAfterChangeHook<Post> = ({ doc }) => {
+    revalidateBlog(doc.slug)
     return doc
 }
 
-const afterDelete: CollectionAfterDeleteHook = ({ doc }) => {
-    revalidateBlog(doc?.slug as string | undefined)
+const afterDelete: CollectionAfterDeleteHook<Post> = ({ doc }) => {
+    revalidateBlog(doc.slug)
     return doc
 }
 

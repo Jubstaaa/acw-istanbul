@@ -11,7 +11,6 @@ import {
     test,
 } from 'bun:test'
 
-// next/image resolves image URLs against the page location.
 beforeAll(() => GlobalRegistrator.register({ url: 'http://localhost/' }))
 afterAll(() => GlobalRegistrator.unregister())
 
@@ -20,20 +19,8 @@ afterEach(async () => {
     for (const unmount of unmounts.splice(0)) await unmount()
 })
 
-async function render(node: ReactNode) {
-    Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
-    const { act } = await import('react')
-    const { createRoot } = await import('react-dom/client')
-    const container = document.body.appendChild(document.createElement('div'))
-    const root = createRoot(container)
-    await act(async () => root.render(node))
-    const unmount = () => act(async () => root.unmount())
-    unmounts.push(unmount)
-    return { act, container, unmount }
-}
-
 function intervals() {
-    const started: { id: number; callback: () => void; ms: number }[] = []
+    const started: { callback: () => void; id: number; ms: number }[] = []
     const cleared: number[] = []
     let next = 1000
     const set = spyOn(globalThis, 'setInterval').mockImplementation(((
@@ -55,6 +42,18 @@ function intervals() {
     })
     const live = () => started.filter(t => !cleared.includes(t.id))
     return { live }
+}
+
+async function render(node: ReactNode) {
+    Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
+    const { act } = await import('react')
+    const { createRoot } = await import('react-dom/client')
+    const container = document.body.appendChild(document.createElement('div'))
+    const root = createRoot(container)
+    await act(async () => root.render(node))
+    const unmount = () => act(async () => root.unmount())
+    unmounts.push(unmount)
+    return { act, container, unmount }
 }
 
 const slides = [
@@ -173,7 +172,7 @@ describe('WorksCarousel', () => {
     test('opens a work from its button in a modal dialog that Escape closes', async () => {
         const { WorksCarousel } = await import('./works-carousel')
         const { act, container } = await render(
-            <WorksCarousel isTr heading={<h2>Works</h2>} works={works} />
+            <WorksCarousel heading={<h2>Works</h2>} isTr works={works} />
         )
         const open = container.querySelector<HTMLButtonElement>(
             'button[aria-haspopup="dialog"]'
@@ -194,7 +193,7 @@ describe('WorksCarousel', () => {
     test('keeps each work title out of the button so it stays a heading', async () => {
         const { WorksCarousel } = await import('./works-carousel')
         const { container } = await render(
-            <WorksCarousel isTr heading={<h2>Works</h2>} works={works} />
+            <WorksCarousel heading={<h2>Works</h2>} isTr works={works} />
         )
 
         expect(container.querySelectorAll('h3')).toHaveLength(3)
@@ -205,7 +204,7 @@ describe('WorksCarousel', () => {
     test('the next button keeps every work on screen, rotated', async () => {
         const { WorksCarousel } = await import('./works-carousel')
         const { act, container } = await render(
-            <WorksCarousel isTr heading={<h2>Works</h2>} works={works} />
+            <WorksCarousel heading={<h2>Works</h2>} isTr works={works} />
         )
         const titles = () =>
             [...container.querySelectorAll('h3')].map(h => h.textContent)
@@ -233,8 +232,8 @@ describe('TestimonialsCarousel', () => {
         const { TestimonialsCarousel } = await import('./testimonials-carousel')
         const { act, container, unmount } = await render(
             <TestimonialsCarousel
-                isTr
                 heading={<h2>Testimonials</h2>}
+                isTr
                 items={testimonials}
             />
         )

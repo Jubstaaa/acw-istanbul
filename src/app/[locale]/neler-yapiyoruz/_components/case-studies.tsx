@@ -96,8 +96,8 @@ export function CaseStudies({ isTr }: { isTr: boolean }) {
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:col-span-8">
                         {CASE_STUDIES.map((caseItem, index) => (
                             <div
-                                key={index}
-                                className="flex flex-col justify-between space-y-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-md">
+                                className="flex flex-col justify-between space-y-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-md"
+                                key={index}>
                                 <div className="space-y-2">
                                     <h3 className="text-lg font-extrabold text-[#111111]">
                                         {caseItem.title}
@@ -111,7 +111,7 @@ export function CaseStudies({ isTr }: { isTr: boolean }) {
 
                                 <div className="space-y-4 border-t border-gray-100 pt-4">
                                     {caseItem.stats.map((stat, sIdx) => (
-                                        <div key={sIdx} className="space-y-0.5">
+                                        <div className="space-y-0.5" key={sIdx}>
                                             <div className="text-2xl font-black text-[#111111]">
                                                 {stat.value}
                                             </div>

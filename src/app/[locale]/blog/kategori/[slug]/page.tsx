@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
 
+import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 
-import { getTranslations, setRequestLocale } from 'next-intl/server'
+import type { Locale } from '@/i18n/routing'
 
 import { CategoryIndex } from '@/app/[locale]/blog/_components/category-index'
 import { JsonLd } from '@/components/json-ld/json-ld'
-import { type Locale } from '@/i18n/routing'
+import { applyRequestLocale } from '@/i18n/locale'
 import {
     getAllPosts,
     getCategoriesWithCounts,
@@ -17,27 +18,6 @@ import {
 import { breadcrumbSchema } from '@/lib/schema'
 import { blogAlternates } from '@/lib/seo'
 
-// Rendered on first request, like every page under [locale] (see its layout).
-export function generateStaticParams() {
-    return []
-}
-
-export async function generateMetadata({
-    params,
-}: {
-    params: Promise<{ locale: string; slug: string }>
-}): Promise<Metadata> {
-    const { slug } = await params
-    const cat = (await getCategoriesWithCounts()).find(c => c.slug === slug)
-    if (!cat) return {}
-    return {
-        alternates: blogAlternates(`/blog/kategori/${slug}`),
-        description:
-            cat.description || `${cat.name} kategorisindeki blog yazıları.`,
-        title: `${cat.name} Yazıları`,
-    }
-}
-
 export default async function CategoryPage({
     params,
 }: {
@@ -47,7 +27,7 @@ export default async function CategoryPage({
     const locale = raw as Locale
     const cat = (await getCategoriesWithCounts()).find(c => c.slug === slug)
     if (!cat) notFound()
-    setRequestLocale(locale)
+    applyRequestLocale(locale)
     const t = await getTranslations('blog')
     const tCommon = await getTranslations('common')
 
@@ -91,4 +71,24 @@ export default async function CategoryPage({
             </section>
         </>
     )
+}
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ locale: string; slug: string }>
+}): Promise<Metadata> {
+    const { slug } = await params
+    const cat = (await getCategoriesWithCounts()).find(c => c.slug === slug)
+    if (!cat) return {}
+    return {
+        alternates: blogAlternates(`/blog/kategori/${slug}`),
+        description:
+            cat.description || `${cat.name} kategorisindeki blog yazıları.`,
+        title: `${cat.name} Yazıları`,
+    }
+}
+
+export function generateStaticParams() {
+    return []
 }

@@ -4,8 +4,6 @@ import { TestimonialsCarousel } from './testimonials-carousel'
 export function Testimonials({ isTr }: { isTr: boolean }) {
     return (
         <TestimonialsCarousel
-            isTr={isTr}
-            items={FEATURED_BRANDS}
             heading={
                 <>
                     <span className="mb-1 text-xs font-bold tracking-[0.2em] text-[#FFB800] uppercase">
@@ -18,6 +16,8 @@ export function Testimonials({ isTr }: { isTr: boolean }) {
                     </h2>
                 </>
             }
+            isTr={isTr}
+            items={FEATURED_BRANDS}
         />
     )
 }

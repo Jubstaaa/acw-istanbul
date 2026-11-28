@@ -22,17 +22,27 @@ export function InnerHeader() {
             if (e.key === 'Escape') setMobileOpen(false)
         }
         window.addEventListener('keydown', onKeyDown)
-        return () => window.removeEventListener('keydown', onKeyDown)
+        return () => {
+            window.removeEventListener('keydown', onKeyDown)
+        }
     }, [mobileOpen])
 
     return (
         <header className="fixed inset-x-0 top-0 z-[100] bg-black">
-            <InnerNavDesktop onOpenMobile={() => setMobileOpen(true)} />
+            <InnerNavDesktop
+                onOpenMobile={() => {
+                    setMobileOpen(true)
+                }}
+            />
             <InnerNavMobile
+                onClose={() => {
+                    setMobileOpen(false)
+                }}
+                onToggleServices={() => {
+                    setMobileServicesOpen(v => !v)
+                }}
                 open={mobileOpen}
                 servicesOpen={mobileServicesOpen}
-                onClose={() => setMobileOpen(false)}
-                onToggleServices={() => setMobileServicesOpen(v => !v)}
             />
         </header>
     )

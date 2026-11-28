@@ -1,11 +1,19 @@
-import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test'
+import {
+    afterEach,
+    beforeEach,
+    describe,
+    expect,
+    mock,
+    spyOn,
+    test,
+} from 'bun:test'
 
 const sendEmail = mock(async () => {})
 const getSiteSettings = mock(async () => ({ contact: { email: '' } }))
 
-mock.module('@payload-config', () => ({ default: {} }))
-mock.module('payload', () => ({ getPayload: async () => ({ sendEmail }) }))
-mock.module('@/lib/cms', () => ({ getSiteSettings }))
+void mock.module('@payload-config', () => ({ default: {} }))
+void mock.module('payload', () => ({ getPayload: async () => ({ sendEmail }) }))
+void mock.module('@/lib/cms', () => ({ getSiteSettings }))
 
 process.env.NEXT_PUBLIC_SITE_URL = 'https://www.acwistanbul.com'
 
@@ -157,5 +165,64 @@ describe('POST /api/contact', () => {
         )
         expect(res.status).toBe(200)
         expect(sendEmail).toHaveBeenCalledTimes(1)
+    })
+})
+
+describe('POST /api/contact outcomes', () => {
+    let logged: ReturnType<typeof spyOn<Console, 'error'>>
+    beforeEach(() => {
+        logged = spyOn(console, 'error').mockImplementation(() => {})
+    })
+    afterEach(() => {
+        logged.mockRestore()
+    })
+
+    test('answers a filled honeypot like a delivery, sends nothing and logs it', async () => {
+        process.env.FORM_TO_EMAIL = 'sales@example.com'
+        const res = await POST(
+            post(JSON.stringify({ ...validLead, website: 'spam.example' }), {
+                'x-real-ip': '198.51.100.40',
+            })
+        )
+        expect(res.status).toBe(200)
+        expect(await res.json()).toEqual({ delivered: true, ok: true })
+        expect(sendEmail).not.toHaveBeenCalled()
+        expect(logged).toHaveBeenCalledWith(
+            '[contact] honeypot filled, mail not sent'
+        )
+    })
+
+    test('answers 502 send_failed without leaking the mail error', async () => {
+        process.env.FORM_TO_EMAIL = 'sales@example.com'
+        sendEmail.mockImplementationOnce(async () => {
+            throw new Error('smtp auth rejected for noreply')
+        })
+        const res = await POST(
+            post(JSON.stringify(validLead), { 'x-real-ip': '198.51.100.41' })
+        )
+        expect(res.status).toBe(502)
+        expect(await res.json()).toEqual({ error: 'send_failed', ok: false })
+        expect(logged).toHaveBeenCalledWith(
+            '[contact] send failed',
+            expect.objectContaining({
+                message: 'smtp auth rejected for noreply',
+            })
+        )
+    })
+
+    test('tells a throttled sender when to retry and sends nothing more', async () => {
+        process.env.FORM_TO_EMAIL = 'sales@example.com'
+        const send = () =>
+            POST(
+                post(JSON.stringify(validLead), {
+                    'x-real-ip': '198.51.100.42',
+                })
+            )
+        for (let i = 0; i < 5; i++) expect((await send()).status).toBe(200)
+        const res = await send()
+        expect(res.status).toBe(429)
+        expect(Number(res.headers.get('retry-after'))).toBeGreaterThan(0)
+        expect(await res.json()).toEqual({ error: 'rate_limited', ok: false })
+        expect(sendEmail).toHaveBeenCalledTimes(5)
     })
 })

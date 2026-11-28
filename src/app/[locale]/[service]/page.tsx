@@ -2,19 +2,13 @@ import type { Metadata } from 'next'
 
 import { notFound } from 'next/navigation'
 
-import { setRequestLocale } from 'next-intl/server'
-
 import { LandingView } from '@/app/[locale]/[service]/_components/landing'
 import { ServiceView } from '@/app/[locale]/[service]/_components/service'
+import { applyRequestLocale } from '@/i18n/locale'
 import { type Locale, routing } from '@/i18n/routing'
 import { getLandingBySlug, getServiceBySlug } from '@/lib/cms'
 import { blogAlternates, localizedAlternates, localizedPath } from '@/lib/seo'
 import { serviceBySlug } from '@/lib/site-config'
-
-// Rendered on first request, like every page under [locale] (see its layout).
-export function generateStaticParams() {
-    return []
-}
 
 export async function generateMetadata({
     params,
@@ -67,13 +61,17 @@ export async function generateMetadata({
     }
 }
 
+export function generateStaticParams() {
+    return []
+}
+
 export default async function ServicePage({
     params,
 }: {
     params: Promise<{ locale: string; service: string }>
 }) {
     const { locale, service } = await params
-    setRequestLocale(locale as Locale)
+    applyRequestLocale(locale)
 
     if (serviceBySlug(service)) return <ServiceView service={service} />
     if (locale !== routing.defaultLocale) notFound()

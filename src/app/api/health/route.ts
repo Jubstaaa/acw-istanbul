@@ -1,13 +1,11 @@
-import { NextResponse } from 'next/server'
-
 import config from '@payload-config'
+import { NextResponse } from 'next/server'
 import { getPayload } from 'payload'
 
 import { migrations } from '@/migrations'
 
 import { isHealthy } from './health'
 
-// Every probe must reach the database; a cached answer would hide an outage.
 export const dynamic = 'force-dynamic'
 
 const expectedMigrations = migrations.map(migration => migration.name)

@@ -1,5 +1,6 @@
-import { findNav, mainNav, serviceBySlug } from '@/lib/site-config'
 import type { NavItem } from '@/lib/site-config'
+
+import { findNav, mainNav, serviceBySlug } from '@/lib/site-config'
 
 export const menuLabel = { en: 'Menu', tr: 'Menü' }
 export const closeLabel = { en: 'Close menu', tr: 'Menüyü kapat' }
@@ -28,7 +29,9 @@ const whatWeDoSlugs = [
     'pr-ve-organizasyon',
 ]
 
-export const whatWeDoItems: NavItem[] = whatWeDoSlugs.map(slug => ({
-    href: `/${slug}`,
-    label: serviceBySlug(slug)!.title,
-}))
+export const whatWeDoItems: NavItem[] = whatWeDoSlugs.map(slug => {
+    const service = serviceBySlug(slug)
+    if (!service) throw new Error(`services has no ${slug} entry`)
+
+    return { href: `/${slug}`, label: service.title }
+})

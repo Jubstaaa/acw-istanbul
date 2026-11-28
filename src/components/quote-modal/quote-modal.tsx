@@ -1,14 +1,14 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-
 import { faXmark } from '@fortawesome/free-solid-svg-icons'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useLocale } from 'next-intl'
+import { useEffect, useState } from 'react'
+
+import type { Locale } from '@/i18n/routing'
 
 import { ContactForm } from '@/components/contact-form/contact-form'
 import { FaIcon } from '@/components/ui/fa-icon'
-import type { Locale } from '@/i18n/routing'
 
 const copy = {
     en: { close: 'Close', title: 'Get a Quote' },
@@ -18,11 +18,11 @@ const copy = {
 export function QuoteModal() {
     const locale = useLocale() as Locale
     const [open, setOpen] = useState(false)
-    const t = copy[locale] ?? copy.tr
+    const t = copy[locale]
 
     useEffect(() => {
         const onClick = (e: MouseEvent) => {
-            const trigger = (e.target as HTMLElement)?.closest?.(
+            const trigger = (e.target as HTMLElement).closest(
                 '[data-modal="teklif-al"]'
             )
             if (trigger) {
@@ -31,7 +31,9 @@ export function QuoteModal() {
             }
         }
         document.addEventListener('click', onClick)
-        return () => document.removeEventListener('click', onClick)
+        return () => {
+            document.removeEventListener('click', onClick)
+        }
     }, [])
 
     useEffect(() => {
@@ -41,13 +43,19 @@ export function QuoteModal() {
         }
     }, [open])
 
-    const close = () => setOpen(false)
+    const close = () => {
+        setOpen(false)
+    }
 
     useEffect(() => {
         if (!open) return
-        const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
+        const onKey = (e: KeyboardEvent): void => {
+            if (e.key === 'Escape') close()
+        }
         window.addEventListener('keydown', onKey)
-        return () => window.removeEventListener('keydown', onKey)
+        return () => {
+            window.removeEventListener('keydown', onKey)
+        }
     }, [open])
 
     return (
@@ -58,7 +66,9 @@ export function QuoteModal() {
                     className="fixed inset-0 z-[9999] flex items-start justify-center overflow-y-auto bg-black/70 p-4 py-10"
                     exit={{ opacity: 0 }}
                     initial={{ opacity: 0 }}
-                    onClick={e => e.target === e.currentTarget && close()}>
+                    onClick={e => {
+                        if (e.target === e.currentTarget) close()
+                    }}>
                     <motion.div
                         animate={{ scale: 1, y: 0 }}
                         className="relative w-full max-w-2xl"
@@ -71,8 +81,8 @@ export function QuoteModal() {
                         <button
                             aria-label={t.close}
                             className="absolute -top-9 right-0 z-10 text-white/80 transition-colors hover:text-white"
-                            type="button"
-                            onClick={close}>
+                            onClick={close}
+                            type="button">
                             <FaIcon className="size-7" icon={faXmark} />
                         </button>
                         <ContactForm />

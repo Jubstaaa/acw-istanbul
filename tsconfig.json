@@ -1,29 +1,17 @@
 {
+    "extends": "@jubstaa/config/tsconfig/next",
     "compilerOptions": {
         "target": "ES2017",
-        "lib": ["dom", "dom.iterable", "esnext"],
-        "allowJs": true,
-        "skipLibCheck": true,
-        "strict": true,
-        "noEmit": true,
-        "esModuleInterop": true,
-        "module": "esnext",
-        "moduleResolution": "bundler",
-        "resolveJsonModule": true,
-        "isolatedModules": true,
         "jsx": "react-jsx",
-        "incremental": true,
-        "plugins": [
-            {
-                "name": "next"
-            }
-        ],
         "paths": {
             "@/*": ["./src/*"],
             "@payload-config": ["./src/payload.config.ts"]
-        }
+        },
+        "types": ["bun", "node"]
     },
     "include": [
+        "prettier.config.ts",
+        "eslint.config.ts",
         "next-env.d.ts",
         "**/*.ts",
         "**/*.tsx",
@@ -31,5 +19,5 @@
         ".next/dev/types/**/*.ts",
         "**/*.mts"
     ],
-    "exclude": ["node_modules", "deploy", "**/*.test.ts", "**/*.test.tsx"]
+    "exclude": ["node_modules", "deploy"]
 }

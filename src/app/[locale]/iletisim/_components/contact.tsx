@@ -1,8 +1,9 @@
 import { getTranslations } from 'next-intl/server'
 
+import type { Locale } from '@/i18n/routing'
+
 import { ContactSection } from '@/components/contact-section/contact-section'
 import { PageHero } from '@/components/page-hero/page-hero'
-import type { Locale } from '@/i18n/routing'
 
 export async function ContactView({ locale }: { locale: Locale }) {
     const t = await getTranslations('contact')

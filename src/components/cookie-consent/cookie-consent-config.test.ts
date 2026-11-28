@@ -2,9 +2,8 @@ import { beforeEach, describe, expect, mock, test } from 'bun:test'
 
 let accepted: string[] = []
 const eraseCookies = mock((cookies: unknown) => cookies)
-// Bun shares module mocks across test files, so every mock of this module
-// exposes the same exports.
-mock.module('vanilla-cookieconsent', () => ({
+
+void mock.module('vanilla-cookieconsent', () => ({
     acceptedCategory: (name: string) => accepted.includes(name),
     eraseCookies,
     getUserPreferences: () => ({ acceptedCategories: accepted }),

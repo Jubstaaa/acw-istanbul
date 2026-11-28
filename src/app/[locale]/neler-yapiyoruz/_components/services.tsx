@@ -156,8 +156,8 @@ export function Services({ isTr }: { isTr: boolean }) {
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
                     {SERVICES.map((service, index) => (
                         <div
-                            key={index}
-                            className="group flex h-full flex-col justify-between rounded-2xl border border-gray-100 bg-white p-6 text-center shadow-sm transition-all duration-300 hover:shadow-md">
+                            className="group flex h-full flex-col justify-between rounded-2xl border border-gray-100 bg-white p-6 text-center shadow-sm transition-all duration-300 hover:shadow-md"
+                            key={index}>
                             <div className="flex flex-col items-center space-y-4 text-center">
                                 <div className="flex h-18 w-18 items-center justify-center text-[#111111] transition-colors group-hover:text-[#FFB800]">
                                     <svg
@@ -165,8 +165,8 @@ export function Services({ isTr }: { isTr: boolean }) {
                                         viewBox="0 0 384 384">
                                         {service.svgPaths.map((pathD, pIdx) => (
                                             <path
-                                                key={pIdx}
                                                 d={pathD}
+                                                key={pIdx}
                                                 strokeLinecap="round"
                                                 strokeLinejoin="round"
                                             />

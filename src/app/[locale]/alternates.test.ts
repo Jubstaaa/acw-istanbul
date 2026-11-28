@@ -1,12 +1,9 @@
+import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
-import { describe, expect, test } from 'bun:test'
-
 const LOCALE_ROOT = import.meta.dir
 
-// Each localized page names its own path in its metadata; a typo there sends
-// the canonical and hreflang links to a URL that 404s.
 const ALTERNATES_CALL =
     /(?:localizedAlternates\(\s*\w+\s*,|blogAlternates\()\s*(['`])(.*?)\1/g
 

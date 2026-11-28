@@ -1,9 +1,9 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import React, { useState } from 'react'
 
-import { useTranslations } from 'next-intl'
-
+import { ScrollNav } from '@/components/scroll-nav/scroll-nav'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/i18n/navigation'
 
@@ -13,10 +13,10 @@ export default function SosyalMedyaYonetimiPage() {
     const tCommon = useTranslations('Common')
     const [activeTab, setActiveTab] = useState(0)
 
-    const [activeImage, setActiveImage] = useState<{
+    const [activeImage, setActiveImage] = useState<null | {
         src: string
         title: string
-    } | null>(null)
+    }>(null)
 
     const portfolioItems = [
         {
@@ -109,10 +109,10 @@ export default function SosyalMedyaYonetimiPage() {
     ]
 
     const currentSlide = heroSlides[activeTab]
+    if (!currentSlide) return null
 
     return (
         <div className="w-full bg-white font-sans text-gray-900">
-            {/* 1. SECTION: HERO */}
             <section className="relative flex min-h-screen items-center overflow-hidden px-6 pt-32 pb-20 md:px-16">
                 <div className="absolute inset-0 z-0">
                     <img
@@ -127,10 +127,13 @@ export default function SosyalMedyaYonetimiPage() {
                         {heroSlides.map((slide, index) => {
                             const isActive = activeTab === index
                             return (
-                                <div
-                                    key={slide.id}
+                                <button
                                     className="group flex cursor-pointer items-center space-x-3"
-                                    onClick={() => setActiveTab(index)}>
+                                    key={slide.id}
+                                    onClick={() => {
+                                        setActiveTab(index)
+                                    }}
+                                    type="button">
                                     {isActive ? (
                                         <div className="flex items-center space-x-2">
                                             <span className="h-[1.5px] w-6 bg-white"></span>
@@ -143,7 +146,7 @@ export default function SosyalMedyaYonetimiPage() {
                                             {slide.id}
                                         </span>
                                     )}
-                                </div>
+                                </button>
                             )
                         })}
                     </div>
@@ -253,7 +256,6 @@ export default function SosyalMedyaYonetimiPage() {
                 </div>
             </section>
 
-            {/* 2. SECTION: SOSYAL MEDYANIN ÖNEMİ */}
             <section className="text-gray-900">
                 <div className="bg-[#F2F4F5] px-6 py-20 md:px-16">
                     <div className="mx-auto max-w-7xl">
@@ -452,8 +454,6 @@ export default function SosyalMedyaYonetimiPage() {
                 </div>
             </section>
 
-            {/* 3. SECTION: 03.png (Neden ACW İstanbul & Sosyal Medya Hizmetlerimiz) */}
-
             <section className="w-full bg-white px-6 py-10 font-sans text-gray-900 md:px-16">
                 <div className="mx-auto max-w-7xl space-y-16">
                     <div className="space-y-2 text-center">
@@ -571,10 +571,8 @@ export default function SosyalMedyaYonetimiPage() {
                 </div>
             </section>
 
-            {/* 3. SECTION - 2. KISIM: Sosyal Medya Hizmetlerimiz (6'lı Kartlar - 03.png) */}
             <section className="w-full bg-[#F2F4F5] px-6 py-18 font-sans text-gray-900 md:px-16">
                 <div className="mx-auto max-w-[110rem] space-y-16">
-                    {/* Üst Başlık Alanı */}
                     <div className="space-y-3 text-center">
                         <span className="text-sm font-semibold tracking-wide text-gray-500 uppercase">
                             {tImportance('services.subtitle', {
@@ -588,12 +586,10 @@ export default function SosyalMedyaYonetimiPage() {
                         </h2>
                     </div>
 
-                    {/* Hizmetler Konteynerı (1680px üstü 6'lı grid, altı yatay kaydırmalı slider) */}
                     <div className="group relative">
                         <div
                             className="flex scrollbar-none gap-6 overflow-x-auto scroll-smooth pb-6 2xl:grid 2xl:grid-cols-6 2xl:overflow-visible 2xl:pb-0"
                             id="services-scroll-container">
-                            {/* Hizmet 1: Sosyal Medya Stratejisi */}
                             <div className="flex w-[260px] shrink-0 flex-col items-center space-y-5 rounded-2xl bg-white p-8 text-center shadow-sm 2xl:w-auto">
                                 <div className="flex h-16 w-16 items-center justify-center text-gray-900 sm:h-[70px] sm:w-[70px]">
                                     <img
@@ -617,7 +613,6 @@ export default function SosyalMedyaYonetimiPage() {
                                 </div>
                             </div>
 
-                            {/* Hizmet 2: İçerik Üretimi */}
                             <div className="flex w-[260px] shrink-0 flex-col items-center space-y-5 rounded-2xl bg-white p-8 text-center shadow-sm 2xl:w-auto">
                                 <div className="flex h-16 w-16 items-center justify-center text-gray-900 sm:h-[70px] sm:w-[70px]">
                                     <img
@@ -641,7 +636,6 @@ export default function SosyalMedyaYonetimiPage() {
                                 </div>
                             </div>
 
-                            {/* Hizmet 3: Sosyal Medya Tasarımı */}
                             <div className="flex w-[260px] shrink-0 flex-col items-center space-y-5 rounded-2xl bg-white p-8 text-center shadow-sm 2xl:w-auto">
                                 <div className="flex h-16 w-16 items-center justify-center text-gray-900 sm:h-[70px] sm:w-[70px]">
                                     <img
@@ -665,7 +659,6 @@ export default function SosyalMedyaYonetimiPage() {
                                 </div>
                             </div>
 
-                            {/* Hizmet 4: Reklam Yönetimi */}
                             <div className="flex w-[260px] shrink-0 flex-col items-center space-y-5 rounded-2xl bg-white p-8 text-center shadow-sm 2xl:w-auto">
                                 <div className="flex h-16 w-16 items-center justify-center text-gray-900 sm:h-[70px] sm:w-[70px]">
                                     <img
@@ -689,7 +682,6 @@ export default function SosyalMedyaYonetimiPage() {
                                 </div>
                             </div>
 
-                            {/* Hizmet 5: Topluluk Yönetimi */}
                             <div className="flex w-[260px] shrink-0 flex-col items-center space-y-5 rounded-2xl bg-white p-8 text-center shadow-sm 2xl:w-auto">
                                 <div className="flex h-16 w-16 items-center justify-center text-gray-900 sm:h-[70px] sm:w-[70px]">
                                     <img
@@ -713,7 +705,6 @@ export default function SosyalMedyaYonetimiPage() {
                                 </div>
                             </div>
 
-                            {/* Hizmet 6: Raporlama & Analiz */}
                             <div className="flex w-[260px] shrink-0 flex-col items-center space-y-5 rounded-2xl bg-white p-8 text-center shadow-sm 2xl:w-auto">
                                 <div className="flex h-16 w-16 items-center justify-center text-gray-900 sm:h-[70px] sm:w-[70px]">
                                     <img
@@ -738,69 +729,14 @@ export default function SosyalMedyaYonetimiPage() {
                             </div>
                         </div>
 
-                        {/* Kaydırma Butonları */}
-                        <div className="mt-6 flex items-center justify-center gap-4 2xl:hidden">
-                            <button
-                                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-gray-800 shadow-md transition-all hover:bg-gray-100"
-                                onClick={() => {
-                                    const container = document.getElementById(
-                                        'services-scroll-container'
-                                    )
-                                    if (container)
-                                        container.scrollBy({
-                                            behavior: 'smooth',
-                                            left: -280,
-                                        })
-                                }}>
-                                <svg
-                                    className="h-5 w-5"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path
-                                        d="M15.75 19.5L8.25 12l7.5-7.5"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
-                            </button>
-                            <button
-                                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-gray-800 shadow-md transition-all hover:bg-gray-100"
-                                onClick={() => {
-                                    const container = document.getElementById(
-                                        'services-scroll-container'
-                                    )
-                                    if (container)
-                                        container.scrollBy({
-                                            behavior: 'smooth',
-                                            left: 280,
-                                        })
-                                }}>
-                                <svg
-                                    className="h-5 w-5"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path
-                                        d="M8.25 4.5l7.5 7.5-7.5 7.5"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
-                            </button>
-                        </div>
+                        <ScrollNav containerId="services-scroll-container" />
                     </div>
                 </div>
             </section>
 
-            {/* 4. SECTION: Tasarım Sürecimiz & Portfolyo Örnekleri (Sosyal Medya Uyumlu) */}
             <section className="mb-[-30px] w-full bg-white font-sans text-gray-900">
-                {/* 1. Kısım: Siyah Arkaplanlı Tasarım Sürecimiz */}
                 <div className="w-full overflow-hidden bg-[#141414] px-6 py-20 text-white md:px-16">
                     <div className="mx-auto max-w-7xl space-y-16">
-                        {/* Başlık */}
                         <div className="text-center">
                             <h2 className="text-3xl font-extrabold tracking-tight md:text-5xl">
                                 {tImportance('process.title', {
@@ -809,13 +745,10 @@ export default function SosyalMedyaYonetimiPage() {
                             </h2>
                         </div>
 
-                        {/* 5 Adımlı Süreç Akışı */}
                         <div className="relative">
-                            {/* Arka Bağlantı Çizgisi (Desktop) */}
                             <div className="absolute top-[28px] right-[10%] left-[10%] z-0 hidden h-[2px] bg-[#fff] lg:block"></div>
 
                             <div className="relative z-10 grid grid-cols-1 gap-10 md:grid-cols-3 lg:grid-cols-5">
-                                {/* Adım 1: Keşif */}
                                 <div className="flex flex-col items-center space-y-4 text-center">
                                     <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#FFDE00] text-xl font-extrabold text-black shadow-lg">
                                         1
@@ -842,7 +775,6 @@ export default function SosyalMedyaYonetimiPage() {
                                     </div>
                                 </div>
 
-                                {/* Adım 2: Fikir */}
                                 <div className="flex flex-col items-center space-y-4 text-center">
                                     <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#FFDE00] text-xl font-extrabold text-black shadow-lg">
                                         2
@@ -869,7 +801,6 @@ export default function SosyalMedyaYonetimiPage() {
                                     </div>
                                 </div>
 
-                                {/* Adım 3: Tasarım */}
                                 <div className="flex flex-col items-center space-y-4 text-center">
                                     <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#FFDE00] text-xl font-extrabold text-black shadow-lg">
                                         3
@@ -896,7 +827,6 @@ export default function SosyalMedyaYonetimiPage() {
                                     </div>
                                 </div>
 
-                                {/* Adım 4: Revizyon */}
                                 <div className="flex flex-col items-center space-y-4 text-center">
                                     <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#FFDE00] text-xl font-extrabold text-black shadow-lg">
                                         4
@@ -923,7 +853,6 @@ export default function SosyalMedyaYonetimiPage() {
                                     </div>
                                 </div>
 
-                                {/* Adım 5: Teslim */}
                                 <div className="flex flex-col items-center space-y-4 text-center">
                                     <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#FFDE00] text-xl font-extrabold text-black shadow-lg">
                                         5
@@ -954,22 +883,22 @@ export default function SosyalMedyaYonetimiPage() {
                     </div>
                 </div>
 
-                {/* 2. Kısım: Beyaz Arkaplanlı Portfolyo Örnekleri (Keskin Köşeli Kartlar ve Büyük Ok İkonu) */}
                 <div className="w-full bg-white px-6 py-14 font-sans text-gray-900 md:px-16">
                     <div className="mx-auto max-w-7xl space-y-16">
                         <div className="mb-[30px] grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
                             {portfolioItems.map((item, index) => (
-                                <div
-                                    key={index}
+                                <button
                                     className="group flex cursor-pointer flex-col overflow-hidden rounded-none border border-gray-100 bg-white shadow-sm transition-all hover:shadow-md"
-                                    onClick={() =>
+                                    key={index}
+                                    onClick={() => {
                                         setActiveImage({
                                             src: item.src,
                                             title: tImportance(item.key, {
                                                 default: item.default,
                                             }),
                                         })
-                                    }>
+                                    }}
+                                    type="button">
                                     <div className="h-48 w-full overflow-hidden bg-gray-100">
                                         <img
                                             alt={item.alt}
@@ -1000,7 +929,7 @@ export default function SosyalMedyaYonetimiPage() {
                                             />
                                         </svg>
                                     </div>
-                                </div>
+                                </button>
                             ))}
                         </div>
 
@@ -1019,15 +948,23 @@ export default function SosyalMedyaYonetimiPage() {
                     </div>
 
                     {activeImage && (
-                        <div
+                        <button
                             className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
-                            onClick={() => setActiveImage(null)}>
-                            <div
+                            onClick={() => {
+                                setActiveImage(null)
+                            }}
+                            type="button">
+                            <button
                                 className="relative flex max-h-[90vh] max-w-5xl flex-col items-center overflow-hidden rounded-2xl bg-white p-4 shadow-2xl"
-                                onClick={e => e.stopPropagation()}>
+                                onClick={e => {
+                                    e.stopPropagation()
+                                }}
+                                type="button">
                                 <button
                                     className="absolute top-4 right-4 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white transition-all hover:bg-black"
-                                    onClick={() => setActiveImage(null)}>
+                                    onClick={() => {
+                                        setActiveImage(null)
+                                    }}>
                                     ✕
                                 </button>
                                 <img
@@ -1038,18 +975,15 @@ export default function SosyalMedyaYonetimiPage() {
                                 <h3 className="text-center text-lg font-bold text-gray-900">
                                     {activeImage.title}
                                 </h3>
-                            </div>
-                        </div>
+                            </button>
+                        </button>
                     )}
                 </div>
             </section>
 
-            {/* 5. SECTION: Global CTA / İletişim ve Teklif Banner Alanı */}
             <section className="w-full border-t border-gray-100 bg-white px-6 py-6 font-sans text-gray-900 md:px-16">
                 <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-10 lg:flex-row">
-                    {/* Sol Bölüm: Sarı Çizgi, Kalın Başlık ve Dikey Çizgili Açıklama */}
                     <div className="flex w-full flex-col items-start gap-6 md:flex-row md:items-center lg:w-auto">
-                        {/* Sol Sarı Dikine Çizgi + İki Satır Başlık */}
                         <div className="flex items-center space-x-5">
                             <div className="h-16 w-1.5 shrink-0 bg-[#FFDE00]"></div>
                             <h3 className="text-2xl leading-tight font-extrabold tracking-tight text-gray-900 md:text-3xl">
@@ -1063,10 +997,8 @@ export default function SosyalMedyaYonetimiPage() {
                             </h3>
                         </div>
 
-                        {/* İnce Dikey Ayırıcı Çizgi (Desktop) */}
                         <div className="mx-4 hidden h-14 w-[1px] bg-gray-200 xl:block"></div>
 
-                        {/* Açıklama Metni */}
                         <p className="max-w-xs text-xs leading-relaxed text-gray-600 md:text-sm">
                             {tCommon('ctaSection.description', {
                                 default:
@@ -1075,9 +1007,7 @@ export default function SosyalMedyaYonetimiPage() {
                         </p>
                     </div>
 
-                    {/* Sağ Bölüm: Sarı Buton, Telefon ve E-posta */}
                     <div className="flex w-full flex-col items-start justify-end gap-8 sm:flex-row sm:items-center lg:w-auto">
-                        {/* Teklif Al Butonu */}
                         <Button
                             className="w-full cursor-pointer rounded-none bg-[#FFDE00] px-8 py-4 text-center text-sm font-bold text-black shadow-sm transition-all hover:bg-[#e6c800] sm:w-auto"
                             data-modal="teklif-al">
@@ -1086,9 +1016,7 @@ export default function SosyalMedyaYonetimiPage() {
                             })}
                         </Button>
 
-                        {/* İletişim Bilgileri (T. ve M.) */}
                         <div className="flex flex-col items-start gap-4 text-sm text-gray-900 sm:flex-row sm:items-center sm:gap-6 lg:flex-col xl:flex-row">
-                            {/* Telefon */}
                             <div className="flex items-center space-x-2">
                                 <span className="font-bold text-black">T.</span>
                                 <a
@@ -1100,7 +1028,6 @@ export default function SosyalMedyaYonetimiPage() {
                                 </a>
                             </div>
 
-                            {/* E-posta */}
                             <div className="flex items-center space-x-2">
                                 <span className="font-bold text-black">M.</span>
                                 <a

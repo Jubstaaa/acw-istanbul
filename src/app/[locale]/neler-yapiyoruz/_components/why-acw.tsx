@@ -87,8 +87,8 @@ export function WhyAcw({ isTr }: { isTr: boolean }) {
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
                     {REASONS.map((item, index) => (
                         <div
-                            key={index}
-                            className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#141414] p-8 transition-all duration-300 hover:border-[#FFDE00]/40">
+                            className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#141414] p-8 transition-all duration-300 hover:border-[#FFDE00]/40"
+                            key={index}>
                             <div className="space-y-6">
                                 <div className="flex h-14 w-full items-center justify-start text-[#FFDE00]">
                                     <svg
@@ -98,7 +98,7 @@ export function WhyAcw({ isTr }: { isTr: boolean }) {
                                             item.viewBox || '0 0 1441.3 272.18'
                                         }>
                                         {item.svgPaths.map((pathD, pIdx) => (
-                                            <path key={pIdx} d={pathD} />
+                                            <path d={pathD} key={pIdx} />
                                         ))}
                                     </svg>
                                 </div>

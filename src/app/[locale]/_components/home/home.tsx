@@ -1,9 +1,10 @@
 import { getLocale, getTranslations } from 'next-intl/server'
 
+import type { Locale } from '@/i18n/routing'
+
 import { FaqAccordion } from '@/components/faq-accordion/faq-accordion'
 import { JsonLd } from '@/components/json-ld/json-ld'
 import { TeamGrid } from '@/components/team-grid/team-grid'
-import type { Locale } from '@/i18n/routing'
 import { getFaq, getSiteSettings } from '@/lib/cms'
 import { videoSchema } from '@/lib/schema'
 
@@ -35,12 +36,12 @@ export async function HomeView() {
             />
 
             <video
+                aria-hidden="true"
                 autoPlay
+                className="pointer-events-none fixed inset-0 -z-10 h-full w-full object-cover"
                 loop
                 muted
                 playsInline
-                aria-hidden="true"
-                className="pointer-events-none fixed inset-0 -z-10 h-full w-full object-cover"
                 poster="https://acw.fra1.cdn.digitaloceanspaces.com/static/media/video/istanbul-reklam-ajanslari.webp"
                 preload="none">
                 <source
@@ -49,8 +50,6 @@ export async function HomeView() {
                 />
             </video>
 
-            {/* Source order is the display order on every breakpoint — the
-                order-* overrides are gone so mobile and desktop stay identical. */}
             <div className="flex flex-col">
                 <div>
                     <Hero

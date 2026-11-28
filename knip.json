@@ -2,9 +2,6 @@
     "$schema": "https://unpkg.com/knip@6/schema.json",
     "workspaces": {
         ".": {},
-        "deploy/email-relay": {
-            "ignoreBinaries": ["wrangler"],
-            "ignoreDependencies": ["wrangler"]
-        }
+        "deploy/email-relay": {}
     }
 }

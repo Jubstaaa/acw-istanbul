@@ -8,7 +8,46 @@ interface BlogPaginationProps {
     totalPages: number
 }
 
-type PageToken = number | 'dots'
+type PageToken = 'dots' | number
+
+export function BlogPagination({
+    hrefFor,
+    label,
+    page,
+    totalPages,
+}: BlogPaginationProps) {
+    if (totalPages <= 1) return null
+    const tokens = paginationRange(page, totalPages)
+
+    return (
+        <nav
+            aria-label={label}
+            className="mt-10 flex flex-wrap items-center justify-start gap-2.5">
+            {tokens.map((token, i) =>
+                token === 'dots' ? (
+                    <span
+                        className="text-ink-400 px-1.5 text-sm select-none"
+                        key={`dots-${i}`}>
+                        …
+                    </span>
+                ) : (
+                    <Link
+                        aria-current={token === page ? 'page' : undefined}
+                        className={cn(
+                            'flex size-10 items-center justify-center rounded-full border text-sm transition-colors',
+                            token === page
+                                ? 'border-brand bg-brand text-ink-900'
+                                : 'border-ink-900/10 bg-ink-50 text-ink-600 hover:bg-brand hover:text-ink-900'
+                        )}
+                        href={hrefFor(token)}
+                        key={token}>
+                        {token}
+                    </Link>
+                )
+            )}
+        </nav>
+    )
+}
 
 function paginationRange(
     current: number,
@@ -30,43 +69,4 @@ function paginationRange(
     }
 
     return tokens
-}
-
-export function BlogPagination({
-    hrefFor,
-    label,
-    page,
-    totalPages,
-}: BlogPaginationProps) {
-    if (totalPages <= 1) return null
-    const tokens = paginationRange(page, totalPages)
-
-    return (
-        <nav
-            aria-label={label}
-            className="mt-10 flex flex-wrap items-center justify-start gap-2.5">
-            {tokens.map((token, i) =>
-                token === 'dots' ? (
-                    <span
-                        key={`dots-${i}`}
-                        className="text-ink-400 px-1.5 text-sm select-none">
-                        …
-                    </span>
-                ) : (
-                    <Link
-                        key={token}
-                        aria-current={token === page ? 'page' : undefined}
-                        href={hrefFor(token)}
-                        className={cn(
-                            'flex size-10 items-center justify-center rounded-full border text-sm transition-colors',
-                            token === page
-                                ? 'border-brand bg-brand text-ink-900'
-                                : 'border-ink-900/10 bg-ink-50 text-ink-600 hover:bg-brand hover:text-ink-900'
-                        )}>
-                        {token}
-                    </Link>
-                )
-            )}
-        </nav>
-    )
 }

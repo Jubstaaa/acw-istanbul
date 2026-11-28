@@ -3,9 +3,9 @@
 import { type ReactNode, useState } from 'react'
 
 export interface HeroSlide {
-    id: string
     descriptionEn: string
     descriptionTr: string
+    id: string
     titleLine1En: string
     titleLine1Tr: string
     titleLine2En: string
@@ -32,11 +32,13 @@ export function HeroSlides({ children, isTr, slides }: HeroSlidesProps) {
                     const isActive = activeIndex === index
                     return (
                         <button
-                            key={item.id}
                             aria-pressed={isActive}
                             className="group flex cursor-pointer items-center space-x-3 transition-all"
-                            type="button"
-                            onClick={() => setActiveIndex(index)}>
+                            key={item.id}
+                            onClick={() => {
+                                setActiveIndex(index)
+                            }}
+                            type="button">
                             {isActive ? (
                                 <span className="flex items-center space-x-2">
                                     <span className="h-[2px] w-6 bg-[#FFDE00]"></span>

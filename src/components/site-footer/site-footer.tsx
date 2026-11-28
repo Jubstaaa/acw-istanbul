@@ -1,22 +1,24 @@
+import { getLocale, getTranslations } from 'next-intl/server'
 import Image from 'next/image'
 
-import { getLocale, getTranslations } from 'next-intl/server'
+import type { Locale } from '@/i18n/routing'
+import type { SiteSettings } from '@/lib/cms'
 
 import { CookieSettingsButton } from '@/components/cookie-consent/cookie-settings-button'
 import { Link } from '@/i18n/navigation'
-import type { Locale } from '@/i18n/routing'
-import type { SiteSettings } from '@/lib/cms'
 import { moreNav, presentationPdf } from '@/lib/site-config'
 
-import { FooterNavRow } from './footer-nav-row'
 import type { FooterNavLink } from './site-footer.types'
+
+import { FooterNavRow } from './footer-nav-row'
 
 export async function SiteFooter({ settings }: { settings: SiteSettings }) {
     const locale = (await getLocale()) as Locale
     const t = await getTranslations('footer')
     const tn = await getTranslations('nav')
 
-    const careers = moreNav.find(item => item.href === '/insan-kaynaklari')!
+    const careers = moreNav.find(item => item.href === '/insan-kaynaklari')
+    if (!careers) throw new Error('moreNav has no careers entry')
 
     const legalLinks: FooterNavLink[] = [
         {

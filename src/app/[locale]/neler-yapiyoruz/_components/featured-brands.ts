@@ -7,7 +7,6 @@ export interface FeaturedBrand {
     quoteTr: string
 }
 
-// Rendered size of every reference logo on the page; all of them are square.
 export const FEATURED_LOGO_SIZE = 110
 
 export const FEATURED_BRANDS: FeaturedBrand[] = [

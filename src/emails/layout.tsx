@@ -80,7 +80,13 @@ export function EmailLayout({
     )
 }
 
-export function Field({ label, value }: { label: string; value?: string }) {
+export function Field({
+    label,
+    value,
+}: {
+    label: string
+    value?: string | undefined
+}) {
     if (!value) return null
     return (
         <Text

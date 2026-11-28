@@ -1,6 +1,7 @@
 import { CDN_BASE } from '@/lib/cdn'
 
 import type { WorkItem } from './work-lightbox'
+
 import { WorksCarousel } from './works-carousel'
 
 const WORKS: WorkItem[] = [
@@ -90,8 +91,6 @@ export function Works({ isTr }: { isTr: boolean }) {
     return (
         <section className="relative w-full overflow-hidden bg-[#f4f5f5] py-8 text-black">
             <WorksCarousel
-                isTr={isTr}
-                works={WORKS}
                 heading={
                     <>
                         <span className="mb-1 text-xs font-bold tracking-[0.2em] text-[#FFB800] uppercase">
@@ -109,6 +108,8 @@ export function Works({ isTr }: { isTr: boolean }) {
                         </p>
                     </>
                 }
+                isTr={isTr}
+                works={WORKS}
             />
         </section>
     )

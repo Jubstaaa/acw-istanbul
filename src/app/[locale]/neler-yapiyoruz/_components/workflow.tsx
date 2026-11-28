@@ -57,8 +57,8 @@ export function Workflow({ isTr }: { isTr: boolean }) {
                     <div className="relative z-10 grid grid-cols-1 gap-8 md:grid-cols-3 lg:grid-cols-5">
                         {STEPS.map((item, index) => (
                             <div
-                                key={index}
-                                className="flex flex-col items-center space-y-4 text-center">
+                                className="flex flex-col items-center space-y-4 text-center"
+                                key={index}>
                                 <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#FFDE00] bg-[#141414] text-sm font-extrabold text-[#FFDE00] shadow-md">
                                     {item.step}
                                 </div>

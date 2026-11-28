@@ -20,8 +20,8 @@ The legacy PHP (CodeIgniter) marketing site **and** the separate WordPress blog,
 bun install
 cp .env.example .env.local   # add keys; most are optional for local dev
 bun dev                      # http://localhost:3000
-bun run test                 # bun test
-bun run lint && bun run type-check
+bun run test                 # bun test --isolate --coverage (fails under the floor in bunfig.toml)
+bun run lint && bun run typecheck
 ```
 
 Pages that read the CMS render on their first request, so a build needs no content: `NODE_ENV=production bun run migrate` (under Node 26) on an empty `DATABASE_URI`, then `bun run build`. Migrate first: the build's workers otherwise race to apply the same migration.
@@ -51,7 +51,7 @@ src/
 └── messages/{tr,en}.json      # UI strings
 ```
 
-Tests sit next to the code they cover (`*.test.ts`).
+Tests sit next to the code they cover (`*.test.ts`). Each test file runs in its own module registry (`--isolate`), so a `mock.module` in one file never leaks into another. `bun run test` enforces the per-file coverage floor in `bunfig.toml`; Bun counts only files some test imports, so the aggregate it prints is not a share of the codebase.
 
 ## API protection
 
@@ -62,13 +62,52 @@ All public endpoints are same-origin only, rate-limited per client IP in process
 A Docker image behind the shared Caddy (`/opt/proxy`) on the DigitalOcean droplet; the SQLite file lives on the host (`/opt/acw/data/payload-data`).
 
 - **CI** (`.github/workflows/ci.yml`, required on every pull request, branches must be up to date):
-    - `check`: format, lint (`--max-warnings 104`), type-check, tests, knip, dependency-cruiser, jscpd, `migrate:check`, `generated:check`, dependency audit, Trivy (dependencies, secrets, Dockerfile), gitleaks, actionlint.
-    - `email-relay`: type-check and audit of the Worker in `deploy/email-relay`.
+    - `check`: format, lint (`--max-warnings 104`; every TypeScript file, scripts and root config included, `.only`/`.skip` banned in tests), typecheck, tests with the coverage floor, knip, dependency-cruiser, jscpd, `migrate:check`, `generated:check`, dependency audit, Trivy (dependencies, secrets, Dockerfile), gitleaks, actionlint.
+    - `email-relay`: typecheck, tests and audit of the Worker in `deploy/email-relay`.
     - `image`: builds the production image (no live data, no live secret: it migrates an empty database and uses a throwaway secret), runs it with the production `docker-compose.yml`, runs `bun run smoke` against it and scans it with Trivy. On `main` it pushes exactly that image as `ghcr.io/jubstaaa/acw-istanbul:<sha>`.
 - **Deploy** (`.github/workflows/deploy.yml`, on push to `main`, `production` environment): the push skips `check` (its pull request ran it on the same tree) and runs `image`; then `Jubstaaa/deploy-actions/compose` snapshots `acw.db`, runs `docker compose up --wait`, gates on `/api/health`, rolls back image and database together if the release never turns healthy, and finally requests every sitemap URL once so visitors get cached pages.
 - **Rollback**: see `deploy/RUNBOOK.md`. In short: run the Deploy workflow with `image_tag=<full commit sha>`, and add `restore_snapshot=true` when that release predates a migration.
 
 See `deploy/README.md` for the droplet bootstrap.
+
+### Why the pipeline looks the way it does
+
+The workflows carry no comments, by the same rule as the code; what was
+load-bearing is here.
+
+- **Thresholds are ratchets, not opinions.** `--max-warnings 104` holds the
+  `no-img-element` warnings of the five landing views at today's count until
+  those views move to `next/image`; jscpd's 17 % sits just above today's figure.
+  Both only ever go down.
+- **`NEXT_PUBLIC_SITE_URL` is a literal in the workflow**, not a repository
+  variable, so a run triggered by a bot with restricted access still builds the
+  same image.
+- **Payload's CLI runs on Node, not Bun** — its `tsx` loader hooks do not work
+  under Bun — and on 26, which is what the Dockerfile's runner image uses.
+- **`migrate:check`** fails when a collection or a Payload upgrade changes the
+  schema without a committed migration; production never pushes schema, so that
+  change would otherwise reach the live database only as errors.
+  **`generated:check`** fails when `src/payload-types.ts` or the admin import
+  map is stale.
+- **gitleaks** scans each commit of a pull request, so a secret added and
+  removed again within the branch is still caught; anything else scans the whole
+  history. It runs with `safe.directory`, because the container's root does not
+  own the checkout and git would otherwise refuse and scan nothing.
+- **No CMS page may be rendered at build.** A page baked at build time would
+  serve the build's empty database until someone edited that content, so the
+  image job fails when it finds one.
+- **The image is pushed by SHA only**, and `:latest` moves on the host after the
+  release is healthy — never from CI.
+- **Concurrency**: a newer push supersedes a running pull-request check, but a
+  deploy is never cancelled mid-way.
+- **Renovate automerge** is Renovate's own, through GitHub's auto-merge: the
+  pull request merges when the branch ruleset's required checks pass, and
+  nothing in this repository has to hold a token to do it. Patch and minor
+  updates merge on their own. Majors, GitHub Actions and the Docker base image
+  wait for a human, because those run inside the deploy next to its secrets, and
+  the shared preset holds Payload, Next, React and Tailwind back as well — a
+  Payload bump can need a schema migration, and the framework packages change
+  prerendering, the RSC runtime and the generated CSS.
 
 ## Database migrations
 

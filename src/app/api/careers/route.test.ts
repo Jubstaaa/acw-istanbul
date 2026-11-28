@@ -3,9 +3,9 @@ import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test'
 const sendEmail = mock(async () => {})
 const getSiteSettings = mock(async () => ({ contact: { email: '' } }))
 
-mock.module('@payload-config', () => ({ default: {} }))
-mock.module('payload', () => ({ getPayload: async () => ({ sendEmail }) }))
-mock.module('@/lib/cms', () => ({ getSiteSettings }))
+void mock.module('@payload-config', () => ({ default: {} }))
+void mock.module('payload', () => ({ getPayload: async () => ({ sendEmail }) }))
+void mock.module('@/lib/cms', () => ({ getSiteSettings }))
 
 process.env.NEXT_PUBLIC_SITE_URL = 'https://www.acwistanbul.com'
 
@@ -154,9 +154,9 @@ describe('POST /api/careers delivery', () => {
             })
         )
         expect(res.status).toBe(200)
-        expect(String(siteverify.mock.calls[0]?.[1]?.body)).toContain(
-            'response=widget-token'
-        )
+        expect(
+            (siteverify.mock.calls[0]?.[1]?.body as URLSearchParams).toString()
+        ).toContain('response=widget-token')
         expect(sendEmail).toHaveBeenCalledTimes(1)
         siteverify.mockRestore()
     })
@@ -195,5 +195,142 @@ describe('POST /api/careers delivery', () => {
         expect(res.status).toBe(502)
         expect(logged).toHaveBeenCalled()
         logged.mockRestore()
+    })
+})
+
+describe('POST /api/careers application handling', () => {
+    let lastIp = 40
+    const submit = (form: FormData, init: RequestInit = {}) =>
+        POST(
+            new Request(`${SITE}/api/careers`, {
+                body: form,
+                method: 'POST',
+                ...init,
+                headers: {
+                    'origin': SITE,
+                    'x-real-ip': `198.51.100.${lastIp++}`,
+                    ...(init.headers as Record<string, string> | undefined),
+                },
+            })
+        )
+    const withCv = (file: File) => {
+        const form = application()
+        form.set('cv', file)
+        return form
+    }
+
+    test('answers 400 to a body that is not valid multipart', async () => {
+        process.env.FORM_TO_EMAIL = 'hr@example.com'
+        const res = await POST(
+            new Request(`${SITE}/api/careers`, {
+                body: 'not multipart',
+                headers: {
+                    'content-type': 'multipart/form-data; boundary=x',
+                    'origin': SITE,
+                    'x-real-ip': '198.51.100.60',
+                },
+                method: 'POST',
+            })
+        )
+        expect(res.status).toBe(400)
+        expect(await res.json()).toEqual({ error: 'invalid_form', ok: false })
+        expect(sendEmail).not.toHaveBeenCalled()
+    })
+
+    test('answers 422 to an invalid field without sending mail', async () => {
+        process.env.FORM_TO_EMAIL = 'hr@example.com'
+        const form = application()
+        form.set('email', 'not-an-email')
+        const res = await submit(form)
+        expect(res.status).toBe(422)
+        expect(await res.json()).toEqual({ error: 'validation', ok: false })
+        expect(sendEmail).not.toHaveBeenCalled()
+    })
+
+    test('refuses a single attachment over the per-file cap with 413', async () => {
+        process.env.FORM_TO_EMAIL = 'hr@example.com'
+        const big = new File([new Uint8Array(8 * 1024 * 1024 + 1)], 'cv.pdf', {
+            type: 'application/pdf',
+        })
+        const res = await submit(withCv(big))
+        expect(res.status).toBe(413)
+        expect(await res.json()).toEqual({
+            error: 'file_too_large',
+            ok: false,
+        })
+        expect(sendEmail).not.toHaveBeenCalled()
+    })
+
+    test('refuses an executable extension with 415', async () => {
+        process.env.FORM_TO_EMAIL = 'hr@example.com'
+        const res = await submit(
+            withCv(new File(['x'], 'cv.exe', { type: 'application/pdf' }))
+        )
+        expect(res.status).toBe(415)
+        expect(await res.json()).toEqual({
+            error: 'unsupported_file_type',
+            ok: false,
+        })
+        expect(sendEmail).not.toHaveBeenCalled()
+    })
+
+    test('relays the CV as a base64 attachment under a sanitised name', async () => {
+        process.env.FORM_TO_EMAIL = 'hr@example.com'
+        const cv = new File(['%PDF-1.4'], '../../tmp/Ada CV.pdf', {
+            type: 'application/pdf',
+        })
+        const res = await submit(withCv(cv))
+        expect(res.status).toBe(200)
+        expect(await res.json()).toEqual({ delivered: true, ok: true })
+        const [message] = sendEmail.mock.calls[0] as unknown as [
+            Record<string, unknown>,
+        ]
+        expect(message).toMatchObject({
+            attachments: [
+                {
+                    content: Buffer.from('%PDF-1.4').toString('base64'),
+                    encoding: 'base64',
+                    filename: 'Ada CV.pdf',
+                },
+            ],
+            replyTo: 'ada@example.com',
+            to: 'hr@example.com',
+        })
+    })
+
+    test('answers 502 send_failed without leaking the mail error', async () => {
+        process.env.FORM_TO_EMAIL = 'hr@example.com'
+        const logged = spyOn(console, 'error').mockImplementation(() => {})
+        try {
+            sendEmail.mockImplementationOnce(async () => {
+                throw new Error('smtp auth rejected for noreply')
+            })
+            const res = await submit(application())
+            expect(res.status).toBe(502)
+            expect(await res.json()).toEqual({
+                error: 'send_failed',
+                ok: false,
+            })
+            expect(logged).toHaveBeenCalledWith(
+                '[careers] send failed',
+                expect.objectContaining({
+                    message: 'smtp auth rejected for noreply',
+                })
+            )
+        } finally {
+            logged.mockRestore()
+        }
+    })
+
+    test('tells a throttled sender when to retry and sends nothing more', async () => {
+        process.env.FORM_TO_EMAIL = 'hr@example.com'
+        const send = () =>
+            submit(application(), { headers: { 'x-real-ip': '198.51.100.61' } })
+        for (let i = 0; i < 3; i++) expect((await send()).status).toBe(200)
+        const res = await send()
+        expect(res.status).toBe(429)
+        expect(Number(res.headers.get('retry-after'))).toBeGreaterThan(0)
+        expect(await res.json()).toEqual({ error: 'rate_limited', ok: false })
+        expect(sendEmail).toHaveBeenCalledTimes(3)
     })
 })

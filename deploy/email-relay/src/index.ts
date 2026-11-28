@@ -7,9 +7,7 @@ interface Env {
     SMTP_HOST: string
     SMTP_PASS: string
     SMTP_PORT: string
-    // mail.acwistanbul.com'un TLS sertifikası geçersiz ve Workers TLS
-    // doğrulaması kapatılamıyor; sunucuya geçerli sertifika kurulana dek
-    // 'false' — kurulunca bu var'ı silip STARTTLS'e dönülecek.
+
     SMTP_STARTTLS?: string
     SMTP_USER: string
 }
@@ -29,10 +27,6 @@ interface RelayMessage {
     to: string | string[]
 }
 
-// worker-mailer tüm MIME gövdesini tek writer.write() ile basıyor;
-// mail.acwistanbul.com ~32KB üzeri tek yazmada bağlantıyı kesiyor
-// ("Network connection lost"), ekli mailler bu yüzden gidemiyordu.
-// Yazmayı 16KB parçalara bölüp araya küçük nefes payı koyuyoruz.
 const WRITE_CHUNK = 16 * 1024
 
 function patchChunkedWrite(mailer: WorkerMailer) {
@@ -51,28 +45,6 @@ function patchChunkedWrite(mailer: WorkerMailer) {
     }
 }
 
-async function debugEhlo(env: Env): Promise<Response> {
-    const { connect } = await import('cloudflare:sockets')
-    const socket = connect({
-        hostname: env.SMTP_HOST,
-        port: Number(env.SMTP_PORT || 587),
-    })
-    const reader = socket.readable.getReader()
-    const writer = socket.writable.getWriter()
-    const decoder = new TextDecoder()
-    let log = ''
-    const read = async () => {
-        const { value } = await reader.read()
-        log += decoder.decode(value)
-    }
-    await read()
-    await writer.write(new TextEncoder().encode('EHLO relay.test\r\n'))
-    await read()
-    await writer.write(new TextEncoder().encode('QUIT\r\n'))
-    socket.close()
-    return new Response(log)
-}
-
 const relay = {
     async fetch(request: Request, env: Env): Promise<Response> {
         const auth = request.headers.get('authorization')
@@ -83,23 +55,17 @@ const relay = {
             )
         }
 
-        if (
-            request.method === 'GET' &&
-            new URL(request.url).pathname === '/debug-ehlo'
-        ) {
-            return debugEhlo(env)
-        }
-
         if (request.method !== 'POST') {
             return Response.json(
-                { error: 'method_not_allowed', ok: false },
-                { status: 405 }
+                { error: 'not_found', ok: false },
+                { status: 404 }
             )
         }
 
         let message: RelayMessage
         try {
-            message = await request.json()
+            const payload: unknown = await request.json()
+            message = payload as RelayMessage
         } catch {
             return Response.json(
                 { error: 'invalid_json', ok: false },
@@ -119,8 +85,9 @@ const relay = {
         }
 
         const port = Number(env.SMTP_PORT || 587)
+        let mailer: undefined | WorkerMailer
         try {
-            const mailer = await WorkerMailer.connect({
+            mailer = await WorkerMailer.connect({
                 authType: ['plain', 'login'],
                 credentials: {
                     password: env.SMTP_PASS,
@@ -141,14 +108,17 @@ const relay = {
                 text: message.text,
                 to: message.to,
             })
-            await mailer.close()
             return Response.json({ ok: true })
         } catch (error) {
             console.error('relay send failed', error)
             return Response.json(
-                { detail: String(error), error: 'send_failed', ok: false },
+                { error: 'send_failed', ok: false },
                 { status: 502 }
             )
+        } finally {
+            await mailer?.close().catch((error: unknown) => {
+                console.error('relay close failed', error)
+            })
         }
     },
 }

@@ -5,7 +5,7 @@ export function MarkedText({ text }: { text: string }) {
         <>
             {parts.map((part, i) =>
                 i % 2 ? (
-                    <strong key={i} className="text-brand font-bold">
+                    <strong className="text-brand font-bold" key={i}>
                         {part}
                     </strong>
                 ) : (

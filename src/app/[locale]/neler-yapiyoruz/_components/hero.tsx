@@ -109,34 +109,15 @@ const HIGHLIGHTS = [
     },
 ]
 
-function ArrowIcon() {
-    return (
-        <svg
-            className="lucide lucide-arrow-right transition-transform group-hover:translate-x-1"
-            fill="none"
-            height="14"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2.5"
-            viewBox="0 0 24 24"
-            width="14"
-            xmlns="http://www.w3.org/2000/svg">
-            <path d="M5 12h14"></path>
-            <path d="m12 5 7 7-7 7"></path>
-        </svg>
-    )
-}
-
 export function Hero({ isTr }: { isTr: boolean }) {
     return (
         <section className="relative flex min-h-[92vh] items-center overflow-hidden px-6 pt-32 pb-20 md:px-16">
             <div className="absolute inset-0 z-0">
                 <Image
-                    fill
                     alt="Background"
                     className="object-cover object-center brightness-[30%] transition-all duration-700 ease-in-out"
                     fetchPriority="high"
+                    fill
                     loading="eager"
                     sizes="100vw"
                     src={`${CDN_BASE}/media/bg-neler-yapiyoruz.png`}
@@ -172,12 +153,12 @@ export function Hero({ isTr }: { isTr: boolean }) {
                     <div className="grid max-w-3xl grid-cols-2 gap-x-8 gap-y-6 border-t border-white/0 pt-10 sm:flex sm:items-center sm:justify-start">
                         {HIGHLIGHTS.map((feat, idx) => (
                             <div
-                                key={idx}
                                 className={`relative flex flex-col items-center gap-2 text-center sm:items-start sm:text-left ${
                                     idx !== 3
                                         ? 'sm:border-r sm:border-white/10 sm:pr-8'
                                         : ''
-                                }`}>
+                                }`}
+                                key={idx}>
                                 <div className="flex h-12 w-12 shrink-0 items-center justify-center text-[#FFDE00]">
                                     <svg
                                         className="h-8 w-8 fill-none stroke-current stroke-[1.8]"
@@ -207,5 +188,24 @@ export function Hero({ isTr }: { isTr: boolean }) {
                 </HeroSlides>
             </div>
         </section>
+    )
+}
+
+function ArrowIcon() {
+    return (
+        <svg
+            className="lucide lucide-arrow-right transition-transform group-hover:translate-x-1"
+            fill="none"
+            height="14"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2.5"
+            viewBox="0 0 24 24"
+            width="14"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+        </svg>
     )
 }

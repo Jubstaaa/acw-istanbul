@@ -1,10 +1,12 @@
-import { revalidatePath, revalidateTag } from 'next/cache'
-
 import type {
     CollectionAfterChangeHook,
     CollectionAfterDeleteHook,
     CollectionConfig,
 } from 'payload'
+
+import { revalidatePath, revalidateTag } from 'next/cache'
+
+import type { Team as TeamDoc } from '@/payload-types'
 
 import { TEAM_TAG } from '@/lib/cms-cache'
 
@@ -17,12 +19,12 @@ function revalidate() {
     } catch {}
 }
 
-const afterChange: CollectionAfterChangeHook = ({ doc }) => {
+const afterChange: CollectionAfterChangeHook<TeamDoc> = ({ doc }) => {
     revalidate()
     return doc
 }
 
-const afterDelete: CollectionAfterDeleteHook = ({ doc }) => {
+const afterDelete: CollectionAfterDeleteHook<TeamDoc> = ({ doc }) => {
     revalidate()
     return doc
 }

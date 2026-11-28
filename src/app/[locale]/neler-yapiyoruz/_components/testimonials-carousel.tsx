@@ -1,10 +1,8 @@
 'use client'
 
-import { type ReactNode, useCallback, useState } from 'react'
-
-import Image from 'next/image'
-
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import Image from 'next/image'
+import { type ReactNode, useCallback, useState } from 'react'
 
 import { FEATURED_LOGO_SIZE, type FeaturedBrand } from './featured-brands'
 import { rotate } from './rotate'
@@ -28,10 +26,9 @@ export function TestimonialsCarousel({
 }: TestimonialsCarouselProps) {
     const [index, setIndex] = useState(0)
     const count = items.length
-    const next = useCallback(
-        () => setIndex(prev => (prev + 1) % count),
-        [count]
-    )
+    const next = useCallback(() => {
+        setIndex(prev => (prev + 1) % count)
+    }, [count])
     const pauseHandlers = useAutoAdvance(next, 6000)
 
     return (
@@ -46,17 +43,17 @@ export function TestimonialsCarousel({
                         <button
                             aria-label="Previous Testimonial"
                             className={navButtonClass}
-                            type="button"
-                            onClick={() =>
+                            onClick={() => {
                                 setIndex(prev => (prev - 1 + count) % count)
-                            }>
+                            }}
+                            type="button">
                             <ChevronLeft size={18} />
                         </button>
                         <button
                             aria-label="Next Testimonial"
                             className={navButtonClass}
-                            type="button"
-                            onClick={next}>
+                            onClick={next}
+                            type="button">
                             <ChevronRight size={18} />
                         </button>
                     </div>
@@ -67,10 +64,10 @@ export function TestimonialsCarousel({
                         .slice(0, VISIBLE_TESTIMONIALS)
                         .map((item, position) => (
                             <div
-                                key={`slide-${index}-${position}`}
                                 className={`group relative flex flex-col justify-between space-y-8 rounded-2xl border border-gray-200/60 bg-white p-8 shadow-sm ${
                                     position > 0 ? 'hidden lg:flex' : 'flex'
                                 }`}
+                                key={`slide-${index}-${position}`}
                                 style={{
                                     animation:
                                         'fadeInSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',

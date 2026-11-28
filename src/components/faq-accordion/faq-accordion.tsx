@@ -1,31 +1,31 @@
 'use client'
 
-import { useState } from 'react'
-
 import { AnimatePresence, motion } from 'framer-motion'
 import { Minus, Plus } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
+import { useState } from 'react'
+
+import type { Locale } from '@/i18n/routing'
 
 import { PanelBrand } from '@/components/ui/panel-brand'
 import { Reveal } from '@/components/ui/reveal'
-import type { Locale } from '@/i18n/routing'
 import { findNav, moreNav } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
-
-interface FaqItem {
-    a: string
-    q: string
-}
 
 interface FaqAccordionProps {
     items: FaqItem[]
     variant?: 'light' | 'panel' | 'standalone'
 }
 
+interface FaqItem {
+    a: string
+    q: string
+}
+
 export function FaqAccordion({ items, variant = 'light' }: FaqAccordionProps) {
     const locale = useLocale() as Locale
     const t = useTranslations('faq')
-    const [open, setOpen] = useState<number | null>(null)
+    const [open, setOpen] = useState<null | number>(null)
     const dark = variant === 'panel'
 
     if (variant === 'standalone') {
@@ -49,7 +49,7 @@ export function FaqAccordion({ items, variant = 'light' }: FaqAccordionProps) {
                         {items.map((item, i) => {
                             const isOpen = open === i
                             return (
-                                <Reveal key={i} delay={(i % 6) * 0.04} y={12}>
+                                <Reveal delay={(i % 6) * 0.04} key={i} y={12}>
                                     <div
                                         className={cn(
                                             'rounded-[20px] border bg-white/[0.03] backdrop-blur-xl transition-colors duration-300',
@@ -60,9 +60,9 @@ export function FaqAccordion({ items, variant = 'light' }: FaqAccordionProps) {
                                         <button
                                             aria-expanded={isOpen}
                                             className="flex w-full items-center justify-between gap-5 px-6 py-6 text-left md:px-8"
-                                            onClick={() =>
+                                            onClick={() => {
                                                 setOpen(isOpen ? null : i)
-                                            }>
+                                            }}>
                                             <span
                                                 className={cn(
                                                     'text-base font-bold transition-colors md:text-lg',
@@ -83,11 +83,11 @@ export function FaqAccordion({ items, variant = 'light' }: FaqAccordionProps) {
                                         <AnimatePresence initial={false}>
                                             {isOpen && (
                                                 <motion.div
-                                                    className="overflow-hidden"
                                                     animate={{
                                                         height: 'auto',
                                                         opacity: 1,
                                                     }}
+                                                    className="overflow-hidden"
                                                     exit={{
                                                         height: 0,
                                                         opacity: 0,
@@ -121,7 +121,7 @@ export function FaqAccordion({ items, variant = 'light' }: FaqAccordionProps) {
             {items.map((item, i) => {
                 const isOpen = open === i
                 return (
-                    <div key={i} className="border-b border-[#e5e5e5]/60">
+                    <div className="border-b border-[#e5e5e5]/60" key={i}>
                         <button
                             aria-expanded={isOpen}
                             className={cn(
@@ -130,7 +130,9 @@ export function FaqAccordion({ items, variant = 'light' }: FaqAccordionProps) {
                                     ? 'text-brand'
                                     : 'hover:text-brand text-muted'
                             )}
-                            onClick={() => setOpen(isOpen ? null : i)}>
+                            onClick={() => {
+                                setOpen(isOpen ? null : i)
+                            }}>
                             {item.q}
                             <span
                                 className={cn(
@@ -180,7 +182,9 @@ export function FaqAccordion({ items, variant = 'light' }: FaqAccordionProps) {
                         <button
                             aria-expanded={isOpen}
                             className="group flex w-full items-center justify-between gap-6 py-6 text-left transition-colors"
-                            onClick={() => setOpen(isOpen ? null : i)}>
+                            onClick={() => {
+                                setOpen(isOpen ? null : i)
+                            }}>
                             <span className="text-ink-900 text-lg font-semibold">
                                 {item.q}
                             </span>

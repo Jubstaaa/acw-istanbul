@@ -1,9 +1,5 @@
 'use client'
 
-import { useState } from 'react'
-
-import Image from 'next/image'
-
 import {
     faArrowRight,
     faChevronDown,
@@ -11,10 +7,13 @@ import {
 } from '@fortawesome/free-solid-svg-icons'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useLocale } from 'next-intl'
+import Image from 'next/image'
+import { useState } from 'react'
+
+import type { Locale } from '@/i18n/routing'
 
 import { FaIcon } from '@/components/ui/fa-icon'
 import { Link, usePathname } from '@/i18n/navigation'
-import type { Locale } from '@/i18n/routing'
 import { cn } from '@/lib/utils'
 
 import {
@@ -29,17 +28,17 @@ import {
 } from './inner-header.constants'
 
 interface InnerNavMobileProps {
-    open: boolean
-    servicesOpen: boolean
     onClose: () => void
     onToggleServices: () => void
+    open: boolean
+    servicesOpen: boolean
 }
 
 export function InnerNavMobile({
-    open,
-    servicesOpen,
     onClose,
     onToggleServices,
+    open,
+    servicesOpen,
 }: InnerNavMobileProps) {
     const locale = useLocale() as Locale
     const pathname = usePathname()
@@ -99,9 +98,6 @@ export function InnerNavMobile({
                             <div className="flex items-center gap-3">
                                 <div className="flex items-center gap-2 text-sm font-bold uppercase">
                                     <Link
-                                        replace
-                                        href={pathname}
-                                        locale="tr"
                                         aria-current={
                                             locale === 'tr' ? 'true' : undefined
                                         }
@@ -109,14 +105,14 @@ export function InnerNavMobile({
                                             locale === 'tr'
                                                 ? 'text-brand'
                                                 : 'font-normal text-white'
-                                        )}>
+                                        )}
+                                        href={pathname}
+                                        locale="tr"
+                                        replace>
                                         TR
                                     </Link>
                                     <span className="text-white/40">|</span>
                                     <Link
-                                        replace
-                                        href={pathname}
-                                        locale="en"
                                         aria-current={
                                             locale === 'en' ? 'true' : undefined
                                         }
@@ -124,15 +120,18 @@ export function InnerNavMobile({
                                             locale === 'en'
                                                 ? 'text-brand'
                                                 : 'font-normal text-white'
-                                        )}>
+                                        )}
+                                        href={pathname}
+                                        locale="en"
+                                        replace>
                                         EN
                                     </Link>
                                 </div>
                                 <button
                                     aria-label={closeLabel[locale]}
                                     className="text-white"
-                                    type="button"
-                                    onClick={onClose}>
+                                    onClick={onClose}
+                                    type="button">
                                     <FaIcon
                                         className="h-6 w-6"
                                         icon={faXmark}
@@ -142,22 +141,20 @@ export function InnerNavMobile({
                         </div>
 
                         <ul className="flex flex-col gap-1 px-5 py-4">
-                            {/* Anasayfa */}
                             <li>
                                 <Link
-                                    href="/"
                                     className={cn(
                                         'block py-2 text-sm font-bold uppercase',
                                         isActive('/')
                                             ? 'text-brand'
                                             : 'text-white'
                                     )}
+                                    href="/"
                                     onClick={onClose}>
                                     {locale === 'tr' ? 'Anasayfa' : 'Home'}
                                 </Link>
                             </li>
 
-                            {/* Hizmetlerimiz (Açılır Menü) */}
                             <li>
                                 <div className="flex items-center justify-between">
                                     <span
@@ -174,27 +171,27 @@ export function InnerNavMobile({
                                     <button
                                         aria-label="Toggle services"
                                         className="text-brand cursor-pointer p-2"
-                                        type="button"
-                                        onClick={onToggleServices}>
+                                        onClick={onToggleServices}
+                                        type="button">
                                         <FaIcon
-                                            icon={faChevronDown}
                                             className={cn(
                                                 'h-4 w-4 transition-transform duration-300',
                                                 servicesOpen && 'rotate-180'
                                             )}
+                                            icon={faChevronDown}
                                         />
                                     </button>
                                 </div>
                                 <AnimatePresence initial={false}>
                                     {servicesOpen && (
                                         <motion.ul
-                                            className="border-brand/20 ml-3 flex flex-col gap-1 overflow-hidden border-l pl-4"
-                                            exit={{ height: 0, opacity: 0 }}
-                                            initial={{ height: 0, opacity: 0 }}
                                             animate={{
                                                 height: 'auto',
                                                 opacity: 1,
-                                            }}>
+                                            }}
+                                            className="border-brand/20 ml-3 flex flex-col gap-1 overflow-hidden border-l pl-4"
+                                            exit={{ height: 0, opacity: 0 }}
+                                            initial={{ height: 0, opacity: 0 }}>
                                             {whatWeDoItems.map(item => (
                                                 <li key={item.href}>
                                                     <Link
@@ -210,7 +207,6 @@ export function InnerNavMobile({
                                 </AnimatePresence>
                             </li>
 
-                            {/* Kurumsal (Açılır Menü) */}
                             <li>
                                 <div className="flex items-center justify-between">
                                     <span
@@ -227,29 +223,29 @@ export function InnerNavMobile({
                                     <button
                                         aria-label="Toggle corporate"
                                         className="text-brand cursor-pointer p-2"
-                                        type="button"
-                                        onClick={() =>
+                                        onClick={() => {
                                             setCorporateOpen(v => !v)
-                                        }>
+                                        }}
+                                        type="button">
                                         <FaIcon
-                                            icon={faChevronDown}
                                             className={cn(
                                                 'h-4 w-4 transition-transform duration-300',
                                                 corporateOpen && 'rotate-180'
                                             )}
+                                            icon={faChevronDown}
                                         />
                                     </button>
                                 </div>
                                 <AnimatePresence initial={false}>
                                     {corporateOpen && (
                                         <motion.ul
-                                            className="border-brand/20 ml-3 flex flex-col gap-1 overflow-hidden border-l pl-4"
-                                            exit={{ height: 0, opacity: 0 }}
-                                            initial={{ height: 0, opacity: 0 }}
                                             animate={{
                                                 height: 'auto',
                                                 opacity: 1,
-                                            }}>
+                                            }}
+                                            className="border-brand/20 ml-3 flex flex-col gap-1 overflow-hidden border-l pl-4"
+                                            exit={{ height: 0, opacity: 0 }}
+                                            initial={{ height: 0, opacity: 0 }}>
                                             <li>
                                                 <Link
                                                     className="hover:text-brand block py-1.5 text-xs font-semibold text-white/80 uppercase"
@@ -272,8 +268,8 @@ export function InnerNavMobile({
                                                 <Link
                                                     className="hover:text-brand block py-1.5 text-xs font-semibold text-white/80 uppercase"
                                                     href="https://acw.fra1.cdn.digitaloceanspaces.com/static/acw-sunum.pdf"
-                                                    target="_blank"
-                                                    onClick={onClose}>
+                                                    onClick={onClose}
+                                                    target="_blank">
                                                     {locale === 'tr'
                                                         ? 'Sunum Kataloğu'
                                                         : 'Presentation Catalog'}
@@ -314,68 +310,48 @@ export function InnerNavMobile({
                                 </AnimatePresence>
                             </li>
 
-                            {/* Çalışmalarımız (Gelecekte açılmak üzere gizlendi) */}
-                            {/* 
                             <li>
                                 <Link
-                                    href="/calismalarimiz"
-                                    title={locale === 'tr' ? 'Çalışmalarımız' : 'Works'}
-                                    className={cn(
-                                        'block py-2 text-sm font-bold uppercase',
-                                        isActive('/calismalarimiz') ? 'text-brand' : 'text-white'
-                                    )}
-                                    onClick={onClose}>
-                                    {locale === 'tr' ? 'Çalışmalarımız' : 'Works'}
-                                </Link>
-                            </li> 
-                            */}
-
-                            {/* Referanslar */}
-                            <li>
-                                <Link
-                                    href={referanslarNav.href}
                                     className={cn(
                                         'block py-2 text-sm font-bold uppercase',
                                         isActive(referanslarNav.href)
                                             ? 'text-brand'
                                             : 'text-white'
                                     )}
+                                    href={referanslarNav.href}
                                     onClick={onClose}>
                                     {referanslarNav.label[locale]}
                                 </Link>
                             </li>
 
-                            {/* Blog */}
                             <li>
                                 <Link
-                                    href={blogNav.href}
                                     className={cn(
                                         'block py-2 text-sm font-bold uppercase',
                                         isActive(blogNav.href)
                                             ? 'text-brand'
                                             : 'text-white'
                                     )}
+                                    href={blogNav.href}
                                     onClick={onClose}>
                                     {blogNav.label[locale]}
                                 </Link>
                             </li>
 
-                            {/* İletişim */}
                             <li>
                                 <Link
-                                    href={iletisimNav.href}
                                     className={cn(
                                         'block py-2 text-sm font-bold uppercase',
                                         isActive(iletisimNav.href)
                                             ? 'text-brand'
                                             : 'text-white'
                                     )}
+                                    href={iletisimNav.href}
                                     onClick={onClose}>
                                     {iletisimNav.label[locale]}
                                 </Link>
                             </li>
 
-                            {/* Teklif Al Butonu */}
                             <li className="pt-4">
                                 <button
                                     className="flex w-full cursor-pointer items-center justify-center gap-2 bg-[#FFDE00] px-4 py-3 text-xs font-bold tracking-wider text-black uppercase transition-all hover:bg-[#e6c800]"

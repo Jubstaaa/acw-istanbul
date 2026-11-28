@@ -1,8 +1,8 @@
 import type { PayloadEmailAdapter, SendEmailOptions } from 'payload'
 
-// DigitalOcean droplet'tan dışarıya SMTP (25/465/587) hesap seviyesinde
-// engelli; mail bu yüzden HTTPS ile Cloudflare Worker'a gidip oradan
-// mail.acwistanbul.com'a SMTP ile aktarılıyor (deploy/email-relay).
+interface AddressLike {
+    address?: unknown
+}
 
 interface EmailRelayArgs {
     defaultFromAddress: string
@@ -11,39 +11,17 @@ interface EmailRelayArgs {
     url: string
 }
 
-type AddressLike = { address?: string } | string
-
-function toEmails(value: unknown): string[] {
-    const list = Array.isArray(value) ? value : [value]
-    return list
-        .map(item =>
-            typeof item === 'string'
-                ? item
-                : ((item as AddressLike as { address?: string })?.address ?? '')
-        )
-        .filter(Boolean)
-}
-
-function toBase64(content: unknown, encoding?: string): string | null {
-    if (typeof content === 'string') {
-        if (encoding === 'base64') return content
-        return Buffer.from(content).toString('base64')
-    }
-    if (Buffer.isBuffer(content)) return content.toString('base64')
-    return null
-}
-
 export function emailRelayAdapter(args: EmailRelayArgs): PayloadEmailAdapter {
     return () => ({
         defaultFromAddress: args.defaultFromAddress,
         defaultFromName: args.defaultFromName,
         name: 'email-relay',
         sendEmail: async (message: SendEmailOptions) => {
-            const raw: {
+            const raw = (message.attachments ?? []) as {
                 content?: unknown
                 encoding?: string
-                filename?: string | false
-            }[] = message.attachments ?? []
+                filename?: false | string
+            }[]
             const attachments = raw
                 .map(a => ({
                     content: toBase64(a.content, a.encoding),
@@ -55,10 +33,10 @@ export function emailRelayAdapter(args: EmailRelayArgs): PayloadEmailAdapter {
             const res = await fetch(args.url, {
                 body: JSON.stringify({
                     attachments: attachments.length ? attachments : undefined,
-                    html: message.html?.toString(),
+                    html: asText(message.html),
                     replyTo,
                     subject: message.subject,
-                    text: message.text?.toString(),
+                    text: asText(message.text),
                     to: toEmails(message.to),
                 }),
                 headers: {
@@ -66,15 +44,42 @@ export function emailRelayAdapter(args: EmailRelayArgs): PayloadEmailAdapter {
                     'Content-Type': 'application/json',
                 },
                 method: 'POST',
-                // Büyük CV ekleri SMTP'ye yavaş aktarılıyor (worker,
-                // sunucunun burst korumasına takılmamak için 16KB/50ms
-                // parçalarla yazar; 8MB ≈ 45sn) — timeout buna göre geniş.
+
                 signal: AbortSignal.timeout(120000),
             })
             if (!res.ok) {
                 throw new Error(`email relay failed with status ${res.status}`)
             }
-            return res.json()
+            return res.json() as Promise<unknown>
         },
     })
+}
+
+function asText(value: unknown): string | undefined {
+    if (typeof value === 'string') return value
+    if (Buffer.isBuffer(value)) return value.toString('utf8')
+
+    return undefined
+}
+
+function toBase64(content: unknown, encoding?: string): null | string {
+    if (typeof content === 'string') {
+        if (encoding === 'base64') return content
+        return Buffer.from(content).toString('base64')
+    }
+    if (Buffer.isBuffer(content)) return content.toString('base64')
+    return null
+}
+
+function toEmails(value: unknown): string[] {
+    const list: unknown[] = Array.isArray(value) ? value : [value]
+
+    return list
+        .map(item => {
+            if (typeof item === 'string') return item
+            const address = (item as AddressLike | null | undefined)?.address
+
+            return typeof address === 'string' ? address : ''
+        })
+        .filter(Boolean)
 }

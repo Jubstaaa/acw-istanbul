@@ -1,24 +1,23 @@
+import { beforeEach, describe, expect, mock, spyOn, test } from 'bun:test'
 import { NextRequest } from 'next/server'
-
-import { beforeEach, describe, expect, mock, test } from 'bun:test'
 
 const actualAi = await import('ai')
 const generateText = mock(async () => ({ text: 'Answer' }))
 const warmDocVectors = mock(async () => {})
 
-mock.module('ai', () => ({ ...actualAi, generateText }))
-mock.module('@/lib/chat/ai-model', () => ({
+void mock.module('ai', () => ({ ...actualAi, generateText }))
+void mock.module('@/lib/chat/ai-model', () => ({
     chatAvailable: () => true,
     resolveChatModel: () => ({}),
 }))
-mock.module('@/lib/chat/semantic-search', () => ({
+void mock.module('@/lib/chat/semantic-search', () => ({
     retrieveRelevantPosts: async () => [],
     warmDocVectors,
 }))
-mock.module('@/lib/chat/chatbot-knowledge', () => ({
+void mock.module('@/lib/chat/chatbot-knowledge', () => ({
     buildChatSystemPrompt: async () => 'system',
 }))
-mock.module('@/lib/chat/chat-suggestions', () => ({
+void mock.module('@/lib/chat/chat-suggestions', () => ({
     suggestFollowUps: async () => [],
 }))
 
@@ -157,5 +156,29 @@ describe('GET /api/chat (boot warm-up)', () => {
         )
         expect(res.status).toBe(404)
         expect(warmDocVectors).not.toHaveBeenCalled()
+    })
+})
+
+describe('POST /api/chat model failure', () => {
+    test('answers 502 with a plain error and logs the cause', async () => {
+        const logged = spyOn(console, 'error').mockImplementation(() => {})
+        try {
+            generateText.mockImplementationOnce(async () => {
+                throw new Error('upstream 500 at https://inference.internal/v1')
+            })
+            const res = await POST(post(ask('What do you do?')))
+            expect(res.status).toBe(502)
+            const body = await res.text()
+            expect(JSON.parse(body)).toEqual({ error: 'chat_failed' })
+            expect(body).not.toContain('inference.internal')
+            expect(logged).toHaveBeenCalledWith(
+                '[chat] reply failed',
+                expect.objectContaining({
+                    message: expect.stringContaining('upstream 500'),
+                })
+            )
+        } finally {
+            logged.mockRestore()
+        }
     })
 })

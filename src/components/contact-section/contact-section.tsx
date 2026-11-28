@@ -1,5 +1,3 @@
-import Image from 'next/image'
-
 import {
     faBehance,
     faFacebookF,
@@ -11,10 +9,12 @@ import {
     faXTwitter,
     faYoutube,
 } from '@fortawesome/free-brands-svg-icons'
+import Image from 'next/image'
+
+import type { Locale } from '@/i18n/routing'
 
 import { ContactForm } from '@/components/contact-form/contact-form'
 import { FaIcon } from '@/components/ui/fa-icon'
-import type { Locale } from '@/i18n/routing'
 import { CDN_BASE } from '@/lib/cdn'
 
 const SOCIAL_LINKS = [
@@ -66,9 +66,8 @@ const SOCIAL_LINKS = [
 ]
 
 interface ContactSectionProps {
-    // Width of the content column; each page keeps its own grid.
     contentClassName?: string
-    // h1 on the contact page, where this block is the page's subject.
+
     headingLevel: 'h1' | 'h2'
     locale: Locale
 }
@@ -79,18 +78,17 @@ export function ContactSection({
     locale,
 }: ContactSectionProps) {
     const isTr = locale === 'tr'
-    // As the contact page's h1 the section sits right under the page hero, so
-    // its background is part of the first screen.
+
     const isPageSubject = Heading === 'h1'
 
     return (
         <section className="relative bg-black py-16 text-white md:py-24">
             <div className="absolute inset-0 z-0">
                 <Image
-                    fill
                     alt="Background"
                     className="object-cover object-center"
                     fetchPriority={isPageSubject ? 'high' : 'auto'}
+                    fill
                     loading={isPageSubject ? 'eager' : 'lazy'}
                     sizes="100vw"
                     src={`${CDN_BASE}/media/bg-acw-istanbul-reklam-ajansi.png`}
@@ -260,10 +258,10 @@ export function ContactSection({
                             <div className="flex flex-wrap items-center gap-2 pt-1">
                                 {SOCIAL_LINKS.map(social => (
                                     <a
-                                        key={social.label}
                                         aria-label={social.label}
                                         className="grid size-9 shrink-0 place-items-center rounded-none border border-white/65 bg-[#141414] text-white transition-colors hover:border-[#FFDE00] hover:text-[#FFDE00]"
                                         href={social.url}
+                                        key={social.label}
                                         rel="noopener noreferrer nofollow"
                                         target="_blank">
                                         <FaIcon

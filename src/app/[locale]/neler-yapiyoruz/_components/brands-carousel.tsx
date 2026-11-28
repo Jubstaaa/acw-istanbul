@@ -1,12 +1,11 @@
 'use client'
 
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+import Image from 'next/image'
 import { useCallback, useState } from 'react'
 
-import Image from 'next/image'
-
-import { ChevronLeft, ChevronRight } from 'lucide-react'
-
 import type { BrandLogo } from './brand-order'
+
 import { FEATURED_LOGO_SIZE } from './featured-brands'
 import { useAutoAdvance } from './use-auto-advance'
 
@@ -22,11 +21,12 @@ export function BrandsCarousel({ brands, title }: BrandsCarouselProps) {
     const [index, setIndex] = useState(0)
     const positions = Math.max(1, brands.length - VISIBLE_LOGOS)
 
-    const next = useCallback(
-        () => setIndex(prev => (prev + 1) % positions),
-        [positions]
-    )
-    const previous = () => setIndex(prev => (prev - 1 + positions) % positions)
+    const next = useCallback(() => {
+        setIndex(prev => (prev + 1) % positions)
+    }, [positions])
+    const previous = () => {
+        setIndex(prev => (prev - 1 + positions) % positions)
+    }
     const pauseHandlers = useAutoAdvance(next, 3500)
 
     return (
@@ -44,8 +44,8 @@ export function BrandsCarousel({ brands, title }: BrandsCarouselProps) {
                     <button
                         aria-label="Previous Brand"
                         className="absolute left-[-30px] z-10 cursor-pointer rounded border border-gray-200 bg-white p-2 text-gray-400 shadow-sm transition-all hover:bg-gray-50 hover:text-black active:scale-95 md:left-[-45px]"
-                        type="button"
-                        onClick={previous}>
+                        onClick={previous}
+                        type="button">
                         <ChevronLeft size={20} />
                     </button>
 
@@ -57,8 +57,8 @@ export function BrandsCarousel({ brands, title }: BrandsCarouselProps) {
                             }}>
                             {brands.map(brand => (
                                 <div
-                                    key={brand.name}
-                                    className="flex h-[60px] w-[150px] shrink-0 items-center justify-center opacity-60 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0">
+                                    className="flex h-[60px] w-[150px] shrink-0 items-center justify-center opacity-60 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0"
+                                    key={brand.name}>
                                     {brand.src && (
                                         <Image
                                             alt={brand.name}
@@ -77,8 +77,8 @@ export function BrandsCarousel({ brands, title }: BrandsCarouselProps) {
                     <button
                         aria-label="Next Brand"
                         className="absolute right-[-30px] z-10 cursor-pointer rounded border border-gray-200 bg-white p-2 text-gray-400 shadow-sm transition-all hover:bg-gray-50 hover:text-black active:scale-95 md:right-[-45px]"
-                        type="button"
-                        onClick={next}>
+                        onClick={next}
+                        type="button">
                         <ChevronRight size={20} />
                     </button>
                 </div>

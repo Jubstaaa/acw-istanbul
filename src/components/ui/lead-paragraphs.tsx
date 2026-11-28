@@ -3,7 +3,7 @@ type LeadLine = number | number[]
 interface LeadParagraphsProps {
     className?: string
     leadClassName?: string
-    leadLine?: LeadLine | ((lines: string[], index: number) => LeadLine)
+    leadLine?: ((lines: string[], index: number) => LeadLine) | LeadLine
     paragraphs: string[]
 }
 
@@ -31,11 +31,11 @@ export function LeadParagraphs({
                     <p key={i}>
                         {lines.map((line, j) =>
                             leadSet.has(j) ? (
-                                <strong key={j} className={leadClassName}>
+                                <strong className={leadClassName} key={j}>
                                     {line}
                                 </strong>
                             ) : (
-                                <span key={j} className="block">
+                                <span className="block" key={j}>
                                     {line}
                                 </span>
                             )
