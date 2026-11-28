@@ -70,13 +70,13 @@ jobs:
                   persist-credentials: false
                   sparse-checkout: docker-compose.yml
                   sparse-checkout-cone-mode: false
-            - uses: Jubstaaa/deploy-actions/ssh@fc838276e9a31bd2d7726ad0d2b1f6df8e62b1a8 # v2.4.0
+            - uses: Jubstaaa/deploy-actions/ssh@8ee51da13cf7b97f4434c8fe03082f108606dbd5 # v2.5.0
               with:
                   host: ${{ secrets.DROPLET_HOST }}
                   user: ${{ secrets.DROPLET_USER }}
                   key: ${{ secrets.DROPLET_SSH_KEY }}
                   known-hosts: ${{ secrets.DROPLET_KNOWN_HOSTS }}
-            - uses: Jubstaaa/deploy-actions/compose@fc838276e9a31bd2d7726ad0d2b1f6df8e62b1a8 # v2.4.0
+            - uses: Jubstaaa/deploy-actions/compose@8ee51da13cf7b97f4434c8fe03082f108606dbd5 # v2.5.0
               with:
                   app-dir: /opt/acw
                   container: acw
