@@ -73,7 +73,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
                                     {i > 0 && ' | '}
                                     <a
                                         className="text-brand hover:underline"
-                                        href={`tel:${phone.replace(/[^0-9+]/g, '')}`}>
+                                        href={`tel:${phone.replaceAll(/[^0-9+]/g, '')}`}>
                                         {phone}
                                     </a>
                                 </span>

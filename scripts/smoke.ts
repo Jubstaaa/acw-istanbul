@@ -68,7 +68,7 @@ async function firstAdmin(): Promise<string> {
         throw new Error(`first-register answered ${response.status}`)
     }
     const { token } = await json(response)
-    if (typeof token !== 'string') throw new Error('first-register gave no token')
+    if (typeof token !== 'string') throw new TypeError('first-register gave no token')
     return token
 }
 

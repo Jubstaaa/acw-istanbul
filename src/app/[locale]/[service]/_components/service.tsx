@@ -41,7 +41,7 @@ export async function ServiceView({ service }: { service: string }) {
         <>
             <JsonLd
                 data={serviceSchema(locale, {
-                    description: intro.replace(/\s+/g, ' ').slice(0, 300),
+                    description: intro.replaceAll(/\s+/g, ' ').slice(0, 300),
                     name: title,
                     slug: service,
                 })}

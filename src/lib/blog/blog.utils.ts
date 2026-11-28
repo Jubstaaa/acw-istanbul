@@ -26,8 +26,8 @@ export function slugifyTag(name: string): string {
         .replaceAll('ş', 's')
         .replaceAll('ö', 'o')
         .replaceAll('ç', 'c')
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '')
+        .replaceAll(/[^a-z0-9]+/g, '-')
+        .replaceAll(/^-+|-+$/g, '')
 }
 
 export function toMeta(doc: PostDoc): PostMeta {

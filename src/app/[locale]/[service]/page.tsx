@@ -23,7 +23,7 @@ export async function generateMetadata({
         const c = await getServiceBySlug(service, l)
         const title = c?.title || meta.title[l]
         const description = (c?.subtitle || c?.intro || '')
-            .replace(/\s+/g, ' ')
+            .replaceAll(/\s+/g, ' ')
             .slice(0, 155)
         return {
             alternates: localizedAlternates(l, `/${service}`),
@@ -44,7 +44,7 @@ export async function generateMetadata({
     const landing = await getLandingBySlug(service, l)
     if (!landing) return {}
     const description = (landing.seoDescription || landing.intro || '')
-        .replace(/\s+/g, ' ')
+        .replaceAll(/\s+/g, ' ')
         .slice(0, 155)
     const title = landing.seoTitle || landing.heroTitle
     return {

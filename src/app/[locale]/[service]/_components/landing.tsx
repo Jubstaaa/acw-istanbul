@@ -24,7 +24,7 @@ export async function LandingView({ slug }: { slug: string }) {
         <>
             <JsonLd
                 data={serviceSchema(locale, {
-                    description: c.intro.replace(/\s+/g, ' ').slice(0, 300),
+                    description: c.intro.replaceAll(/\s+/g, ' ').slice(0, 300),
                     name: c.heroTitle,
                     slug,
                 })}
