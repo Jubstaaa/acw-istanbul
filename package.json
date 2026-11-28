@@ -13,7 +13,7 @@
         "dev": "next dev",
         "build": "next build",
         "start": "next start",
-        "lint": "next typegen && eslint . --max-warnings 96",
+        "lint": "next typegen && eslint . --max-warnings 7",
         "knip": "knip",
         "depcruise": "depcruise src --config .dependency-cruiser.cjs",
         "jscpd": "jscpd",
