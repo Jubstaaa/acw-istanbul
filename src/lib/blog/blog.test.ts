@@ -60,13 +60,13 @@ const find = mock(async ({ collection, limit, page, where }: FindArgs) => {
     }
     return { docs: posts }
 })
-mock.module('payload', () => ({ getPayload: async () => ({ find }) }))
-mock.module('@payload-config', () => ({ default: {} }))
+void mock.module('payload', () => ({ getPayload: async () => ({ find }) }))
+void mock.module('@payload-config', () => ({ default: {} }))
 const actualCache = await import('next/cache')
 const unstableCache = mock<
     (fn: unknown, key: string[], options: { tags: string[] }) => unknown
 >(fn => fn)
-mock.module('next/cache', () => ({
+void mock.module('next/cache', () => ({
     ...actualCache,
     unstable_cache: unstableCache,
 }))

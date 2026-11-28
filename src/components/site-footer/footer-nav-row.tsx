@@ -11,7 +11,7 @@ export function FooterNavRow({ links }: FooterNavRowProps) {
     return (
         <nav className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-semibold tracking-wide uppercase">
             {links.map((item, i) => (
-                <span key={item.href} className="flex items-center gap-x-3">
+                <span className="flex items-center gap-x-3" key={item.href}>
                     {i > 0 && (
                         <span aria-hidden="true" className="text-[#444]">
                             |

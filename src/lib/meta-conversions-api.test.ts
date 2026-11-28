@@ -53,10 +53,10 @@ describe('sendMetaEvent', () => {
         })
         expect(sent).toBe(true)
         const [url, init] = graph.mock.calls[0] ?? []
-        expect(String(url)).toStartWith(
+        expect(url as string).toStartWith(
             'https://graph.facebook.com/v25.0/123/events?access_token=secret%20token'
         )
-        expect(JSON.parse(String(init?.body))).toEqual({
+        expect(JSON.parse(init?.body as string)).toEqual({
             data: [
                 {
                     action_source: 'website',

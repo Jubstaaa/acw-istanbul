@@ -1,6 +1,5 @@
-import { type NextRequest, NextResponse } from 'next/server'
-
 import { convertToModelMessages, generateText } from 'ai'
+import { type NextRequest, NextResponse } from 'next/server'
 
 import { chatAvailable, resolveChatModel } from '@/lib/chat/ai-model'
 import { injectionRefusal, isInjectionAttempt } from '@/lib/chat/chat-guard'
@@ -22,21 +21,15 @@ import { parseChatRequest } from './chat-request'
 
 export const maxDuration = 30
 
-// Room for a full 24-turn history of capped answers.
 const MAX_BODY_BYTES = 256 * 1024
 const DAY = 24 * 60 * 60
 
 const perIpBurst = createLimiter({ duration: 60, points: 12 })
-// One visitor alone must not be able to use up the shared daily budget.
+
 const perIpDaily = createLimiter({ duration: DAY, points: 100 })
-// Hard ceiling on paid inference calls across all visitors, so a scripted
-// abuser rotating addresses still cannot run up the bill.
+
 const globalDaily = createLimiter({ duration: DAY, points: 500 })
 
-// Embedding every post takes several seconds, so instrumentation calls this
-// in-container at boot to keep the first visitor after a deploy from paying
-// for it. Caddy sets X-Real-IP on every proxied request, so its presence means
-// the call came from the internet, which gets nothing to retry against.
 export async function GET(req: NextRequest) {
     if (req.headers.has('x-real-ip')) {
         return new Response(null, { status: 404 })
@@ -93,10 +86,10 @@ export async function POST(req: NextRequest) {
         const relevant = await retrieveRelevantPosts(question, 3)
 
         const { text } = await generateText({
+            instructions: await buildChatSystemPrompt(relevant),
             maxOutputTokens: 1500,
             messages: await convertToModelMessages(messages),
             model: resolveChatModel(),
-            system: await buildChatSystemPrompt(relevant),
         })
 
         const suggestions = await suggestFollowUps({
@@ -107,8 +100,6 @@ export async function POST(req: NextRequest) {
 
         return chatReply(text, { suggestions })
     } catch (error) {
-        // The widget shows its own retry message for any failed reply; the
-        // cause stays in the server log.
         console.error('[chat] reply failed', error)
         return NextResponse.json({ error: 'chat_failed' }, { status: 502 })
     }

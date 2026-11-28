@@ -1,5 +1,6 @@
-import { afterEach, describe, expect, spyOn, test } from 'bun:test'
 import type { Payload } from 'payload'
+
+import { afterEach, describe, expect, spyOn, test } from 'bun:test'
 
 import { emailRelayAdapter } from './email-relay'
 
@@ -20,7 +21,7 @@ const stubRelay = (answer: () => Promise<Response>) => {
 }
 
 const sentBody = () =>
-    JSON.parse(String(fetchSpy?.mock.calls[0]?.[1]?.body)) as Record<
+    JSON.parse(fetchSpy?.mock.calls[0]?.[1]?.body as string) as Record<
         string,
         unknown
     >

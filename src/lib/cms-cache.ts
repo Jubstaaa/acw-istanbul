@@ -1,15 +1,13 @@
-import { revalidateTag } from 'next/cache'
-
 import type {
     CollectionAfterChangeHook,
     CollectionAfterDeleteHook,
     GlobalAfterChangeHook,
     PayloadRequest,
+    TypeWithID,
 } from 'payload'
 
-// One tag per CMS source. The readers in lib/cms.ts and lib/blog/blog.ts attach
-// them to their cached results, and the collection and global hooks expire
-// them; Next then re-renders every cached page whose render read that tag.
+import { revalidateTag } from 'next/cache'
+
 export const CMS_TAGS = {
     categories: 'categories',
     faq: 'faq',
@@ -23,43 +21,26 @@ export const CMS_TAGS = {
 
 export type CmsTag = (typeof CMS_TAGS)[keyof typeof CMS_TAGS]
 
-// One post's own page. Saving a post expires only this tag at once; the lists
-// that also show it carry `posts`, which is marked stale instead, so a save
-// does not turn every blog page into a blocking render.
 export const postTag = (slug: string) => `post:${slug}`
 
-// Expired rather than marked stale: an editor who saves expects the next view
-// of the page to show the change.
 const EXPIRE_NOW = { expire: 0 }
 
-// The next view still gets the old content while Next re-renders it.
 const STALE = 'max'
+
+type PostDoc = PostState & TypeWithID
+
+interface PostState {
+    _status?: 'draft' | 'published' | null
+    slug?: null | string
+}
 
 type Profile = typeof EXPIRE_NOW | typeof STALE
 
-function expire(
-    tags: readonly string[],
-    req: PayloadRequest,
-    profile: Profile = EXPIRE_NOW
-) {
-    // Bulk imports and seed scripts run outside Next, where there is no cache
-    // to reach; they set DISABLE_REVALIDATE instead of logging every write.
-    if (process.env.DISABLE_REVALIDATE) return
-    for (const tag of tags) {
-        try {
-            revalidateTag(tag, profile)
-        } catch (err) {
-            req.payload.logger.error(
-                { err, tag },
-                'CMS cache revalidation failed: pages that read this tag keep showing the old content'
-            )
-        }
-    }
-}
-
-export function revalidateCollection(tags: readonly CmsTag[]): {
-    afterChange: CollectionAfterChangeHook[]
-    afterDelete: CollectionAfterDeleteHook[]
+export function revalidateCollection<T extends TypeWithID = TypeWithID>(
+    tags: readonly CmsTag[]
+): {
+    afterChange: CollectionAfterChangeHook<T>[]
+    afterDelete: CollectionAfterDeleteHook<T>[]
 } {
     return {
         afterChange: [
@@ -77,12 +58,24 @@ export function revalidateCollection(tags: readonly CmsTag[]): {
     }
 }
 
-// A new upload is referenced by nothing yet, and a replaced file rarely needs
-// to show up on the very next view; its readers cover most of the site, so
-// they are marked stale rather than expired.
-export function revalidateMedia(tags: readonly CmsTag[]): {
-    afterChange: CollectionAfterChangeHook[]
-    afterDelete: CollectionAfterDeleteHook[]
+export function revalidateGlobal(tags: readonly CmsTag[]): {
+    afterChange: GlobalAfterChangeHook[]
+} {
+    return {
+        afterChange: [
+            ({ doc, req }) => {
+                expire(tags, req)
+                return doc as Record<string, unknown>
+            },
+        ],
+    }
+}
+
+export function revalidateMedia<T extends TypeWithID = TypeWithID>(
+    tags: readonly CmsTag[]
+): {
+    afterChange: CollectionAfterChangeHook<T>[]
+    afterDelete: CollectionAfterDeleteHook<T>[]
 } {
     return {
         afterChange: [
@@ -100,35 +93,16 @@ export function revalidateMedia(tags: readonly CmsTag[]): {
     }
 }
 
-interface PostState {
-    _status?: 'draft' | 'published' | null
-    slug?: string | null
-}
-
-function expirePost(
-    doc: PostState,
-    previousDoc: PostState | undefined,
-    req: PayloadRequest
-) {
-    const slugs = new Set([doc.slug, previousDoc?.slug].filter(Boolean))
-    expire(
-        [...slugs].map(slug => postTag(slug as string)),
-        req
-    )
-    expire([CMS_TAGS.posts], req, STALE)
-}
-
 export function revalidatePosts(): {
-    afterChange: CollectionAfterChangeHook[]
-    afterDelete: CollectionAfterDeleteHook[]
+    afterChange: CollectionAfterChangeHook<PostDoc>[]
+    afterDelete: CollectionAfterDeleteHook<PostDoc>[]
 } {
     return {
         afterChange: [
             ({ doc, previousDoc, req }) => {
-                const neverPublished =
-                    doc._status === 'draft' &&
-                    previousDoc?._status !== 'published'
-                if (!neverPublished) expirePost(doc, previousDoc, req)
+                if (!isUnpublishedDraft(doc, previousDoc)) {
+                    expirePost(doc, previousDoc, req)
+                }
                 return doc
             },
         ],
@@ -141,15 +115,40 @@ export function revalidatePosts(): {
     }
 }
 
-export function revalidateGlobal(tags: readonly CmsTag[]): {
-    afterChange: GlobalAfterChangeHook[]
-} {
-    return {
-        afterChange: [
-            ({ doc, req }) => {
-                expire(tags, req)
-                return doc
-            },
-        ],
+function expire(
+    tags: readonly string[],
+    req: PayloadRequest,
+    profile: Profile = EXPIRE_NOW
+) {
+    if (process.env.DISABLE_REVALIDATE) return
+    for (const tag of tags) {
+        try {
+            revalidateTag(tag, profile)
+        } catch (err) {
+            req.payload.logger.error(
+                { err, tag },
+                'CMS cache revalidation failed: pages that read this tag keep showing the old content'
+            )
+        }
     }
+}
+
+function expirePost(
+    doc: PostState,
+    previousDoc: PostState | undefined,
+    req: PayloadRequest
+) {
+    const slugs = new Set<string>()
+    for (const slug of [doc.slug, previousDoc?.slug]) {
+        if (slug) slugs.add(slug)
+    }
+    expire([...slugs].map(postTag), req)
+    expire([CMS_TAGS.posts], req, STALE)
+}
+
+function isUnpublishedDraft(
+    doc: PostState,
+    previousDoc: PostState | undefined
+): boolean {
+    return doc._status === 'draft' && previousDoc?._status !== 'published'
 }

@@ -1,8 +1,8 @@
-import { describe, expect, test } from 'bun:test'
 import type { CollectionConfig, GlobalConfig } from 'payload'
 
-import { SiteSettings } from '../globals/site-settings'
+import { describe, expect, test } from 'bun:test'
 
+import { SiteSettings } from '../globals/site-settings'
 import { Categories } from './categories'
 import { Faq } from './faq'
 import { Landings } from './landings'
@@ -27,8 +27,6 @@ describe('read access', () => {
         expect(canRead(config, null)).toBe(true)
     })
 
-    // Posts keep drafts and versions: the public pages read them through the
-    // local API with a published filter, never through the REST API.
     test.each([Posts, Categories].map(c => [c.slug, c] as const))(
         '%s is readable only when signed in',
         (_slug, config) => {

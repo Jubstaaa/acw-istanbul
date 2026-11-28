@@ -1,12 +1,11 @@
+import config from '@payload-config'
+import { unstable_cache } from 'next/cache'
+import { getPayload } from 'payload'
 import { cache } from 'react'
 
-import { unstable_cache } from 'next/cache'
-
-import config from '@payload-config'
-import { getPayload } from 'payload'
+import type { Post as PostDoc } from '@/payload-types'
 
 import { CMS_TAGS, postTag } from '@/lib/cms-cache'
-import type { Post as PostDoc } from '@/payload-types'
 
 import type {
     Category,
@@ -17,6 +16,7 @@ import type {
     PostsPage,
     TagCount,
 } from './blog.types'
+
 import { slugifyTag, toMeta, toSearchDoc } from './blog.utils'
 
 const POSTS_PER_PAGE = 10
@@ -33,10 +33,6 @@ export type {
 export { slugifyTag } from './blog.utils'
 
 let cached: Awaited<ReturnType<typeof getPayload>> | null = null
-async function db() {
-    return (cached ??= await getPayload({ config }))
-}
-
 async function allDocs(depth: number): Promise<PostDoc[]> {
     const payload = await db()
     const res = await payload.find({
@@ -48,6 +44,10 @@ async function allDocs(depth: number): Promise<PostDoc[]> {
         where: { _status: { equals: 'published' } },
     })
     return res.docs
+}
+
+async function db() {
+    return (cached ??= await getPayload({ config }))
 }
 
 const loadAllMeta = unstable_cache(
@@ -84,15 +84,15 @@ const cachedPostsPage = unstable_cache(loadPostsPage, ['blog-posts-page'], {
     tags: [CMS_TAGS.posts],
 })
 
-export async function getPostsPage(page: number): Promise<PostsPage> {
-    return cachedPostsPage(page)
-}
-
 export async function getPostSlugs(): Promise<string[]> {
     return (await loadAllMeta()).map(p => p.slug)
 }
 
-async function loadPost(slug: string): Promise<Post | null> {
+export async function getPostsPage(page: number): Promise<PostsPage> {
+    return cachedPostsPage(page)
+}
+
+async function loadPost(slug: string): Promise<null | Post> {
     const payload = await db()
     const res = await payload.find({
         collection: 'posts',
@@ -105,36 +105,12 @@ async function loadPost(slug: string): Promise<Post | null> {
     return { ...toMeta(doc), content: doc.content ?? null }
 }
 
-// Tagged with the post's own tag, which its hook expires at once, and with
-// `posts`, which media and category edits expire.
 export const getPost = cache(
     async (slug: string): Promise<Post | undefined> =>
         (await unstable_cache(loadPost, ['blog-post'], {
             tags: [CMS_TAGS.posts, postTag(slug)],
         })(slug)) ?? undefined
 )
-
-async function getPostsByCategory(categorySlug: string): Promise<PostMeta[]> {
-    return (await getAllPosts()).filter(p =>
-        p.categories.includes(categorySlug)
-    )
-}
-
-async function getPostsByTag(tagSlug: string): Promise<PostMeta[]> {
-    return (await getAllPosts()).filter(p =>
-        p.tags.some(t => slugifyTag(t) === tagSlug)
-    )
-}
-
-export async function getTagBySlug(
-    tagSlug: string
-): Promise<string | undefined> {
-    for (const p of await getAllPosts()) {
-        const match = p.tags.find(t => slugifyTag(t) === tagSlug)
-        if (match) return match
-    }
-    return undefined
-}
 
 export async function getPostsByCategoryPage(
     categorySlug: string,
@@ -145,6 +121,10 @@ export async function getPostsByCategoryPage(
     const totalPages = Math.max(1, Math.ceil(totalDocs / POSTS_PER_PAGE))
     const posts = all.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE)
     return { page, posts, totalDocs, totalPages }
+}
+
+export async function getRecentPosts(limit = 5): Promise<PostMeta[]> {
+    return (await getAllPosts()).slice(0, limit)
 }
 
 export async function getRelatedPosts(
@@ -169,8 +149,14 @@ export async function getRelatedPosts(
         .map(s => s.post)
 }
 
-export async function getRecentPosts(limit = 5): Promise<PostMeta[]> {
-    return (await getAllPosts()).slice(0, limit)
+export async function getTagBySlug(
+    tagSlug: string
+): Promise<string | undefined> {
+    for (const p of await getAllPosts()) {
+        const match = p.tags.find(t => slugifyTag(t) === tagSlug)
+        if (match) return match
+    }
+    return undefined
 }
 
 export async function getTagCloud(limit = 40): Promise<TagCount[]> {
@@ -185,6 +171,18 @@ export async function getTagCloud(limit = 40): Promise<TagCount[]> {
         .sort((a, b) => b.count - a.count)
         .slice(0, limit)
         .sort((a, b) => a.tag.localeCompare(b.tag, 'tr'))
+}
+
+async function getPostsByCategory(categorySlug: string): Promise<PostMeta[]> {
+    return (await getAllPosts()).filter(p =>
+        p.categories.includes(categorySlug)
+    )
+}
+
+async function getPostsByTag(tagSlug: string): Promise<PostMeta[]> {
+    return (await getAllPosts()).filter(p =>
+        p.tags.some(t => slugifyTag(t) === tagSlug)
+    )
 }
 
 const loadCategories = unstable_cache(
@@ -244,6 +242,17 @@ export const getSearchDocs = unstable_cache(
     { tags: [CMS_TAGS.posts] }
 )
 
+export async function getPostsByTagPage(
+    tagSlug: string,
+    page: number
+): Promise<CategoryPostsPage> {
+    const all = await getPostsByTag(tagSlug)
+    const totalDocs = all.length
+    const totalPages = Math.max(1, Math.ceil(totalDocs / POSTS_PER_PAGE))
+    const posts = all.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE)
+    return { page, posts, totalDocs, totalPages }
+}
+
 export async function searchPosts(
     query: string,
     limit = 3
@@ -280,15 +289,4 @@ export async function searchPosts(
             text: s.d.body.slice(0, 1800),
             title: s.d.title,
         }))
-}
-
-export async function getPostsByTagPage(
-    tagSlug: string,
-    page: number
-): Promise<CategoryPostsPage> {
-    const all = await getPostsByTag(tagSlug)
-    const totalDocs = all.length
-    const totalPages = Math.max(1, Math.ceil(totalDocs / POSTS_PER_PAGE))
-    const posts = all.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE)
-    return { page, posts, totalDocs, totalPages }
 }

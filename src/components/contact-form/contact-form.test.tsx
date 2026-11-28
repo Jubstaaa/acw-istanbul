@@ -17,17 +17,29 @@ import {
 
 import messages from '../../../messages/tr.json'
 
-mock.module('@marsidev/react-turnstile', () => ({ Turnstile: FakeTurnstile }))
+void mock.module('@marsidev/react-turnstile', () => ({
+    Turnstile: FakeTurnstile,
+}))
 
 process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = 'site-key'
 
-beforeAll(() => GlobalRegistrator.register())
+beforeAll(() => GlobalRegistrator.register({ url: 'http://localhost/' }))
 afterAll(() => GlobalRegistrator.unregister())
 
 const unmounts: (() => Promise<void>)[] = []
 afterEach(async () => {
     for (const unmount of unmounts.splice(0)) await unmount()
 })
+
+function fill(element: HTMLInputElement | HTMLSelectElement, value: string) {
+    const prototype = Object.getPrototypeOf(element) as object
+    Object.getOwnPropertyDescriptor(prototype, 'value')?.set?.call(
+        element,
+        value
+    )
+    element.dispatchEvent(new Event('input', { bubbles: true }))
+    element.dispatchEvent(new Event('change', { bubbles: true }))
+}
 
 async function renderForm() {
     Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
@@ -47,16 +59,6 @@ async function renderForm() {
     )
     unmounts.push(() => act(async () => root.unmount()))
     return { act, container }
-}
-
-function fill(element: HTMLInputElement | HTMLSelectElement, value: string) {
-    const prototype = Object.getPrototypeOf(element) as object
-    Object.getOwnPropertyDescriptor(prototype, 'value')?.set?.call(
-        element,
-        value
-    )
-    element.dispatchEvent(new Event('input', { bubbles: true }))
-    element.dispatchEvent(new Event('change', { bubbles: true }))
 }
 
 async function submitValidLead(
@@ -146,7 +148,7 @@ describe('ContactForm', () => {
         const tokens = request.mock.calls.map(
             call =>
                 (
-                    JSON.parse(String(call[1]?.body)) as {
+                    JSON.parse(call[1]?.body as string) as {
                         turnstileToken: string
                     }
                 ).turnstileToken

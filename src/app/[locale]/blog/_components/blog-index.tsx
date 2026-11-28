@@ -1,6 +1,7 @@
+import { getTranslations } from 'next-intl/server'
 import Image from 'next/image'
 
-import { getTranslations } from 'next-intl/server'
+import type { Category, PostMeta, TagCount } from '@/lib/blog/blog'
 
 import { BlogPagination } from '@/app/[locale]/blog/_components/blog-pagination'
 import { BlogSidebar } from '@/app/[locale]/blog/_components/blog-sidebar'
@@ -8,7 +9,6 @@ import { FeaturedCarousel } from '@/app/[locale]/blog/_components/featured-carou
 import { PostCard } from '@/app/[locale]/blog/_components/post-card'
 import { Reveal } from '@/components/ui/reveal'
 import { Link } from '@/i18n/navigation'
-import type { Category, PostMeta, TagCount } from '@/lib/blog/blog'
 
 interface BlogIndexProps {
     activeSlug?: string
@@ -52,8 +52,8 @@ export async function BlogIndex({
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
                         {posts.slice(0, 6).map((post, i) => (
                             <Reveal
-                                key={post.slug}
                                 delay={(i % 3) * 0.05}
+                                key={post.slug}
                                 y={16}>
                                 <PostCard post={post} />
                             </Reveal>
@@ -67,8 +67,8 @@ export async function BlogIndex({
                     <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
                         {posts.slice(6).map((post, i) => (
                             <Reveal
-                                key={post.slug}
                                 delay={(i % 3) * 0.05}
+                                key={post.slug}
                                 y={16}>
                                 <PostCard post={post} />
                             </Reveal>

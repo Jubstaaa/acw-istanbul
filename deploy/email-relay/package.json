@@ -4,7 +4,7 @@
     "scripts": {
         "deploy": "wrangler deploy",
         "dev": "wrangler dev",
-        "type-check": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+        "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
         "test": "bun test"
     },
     "dependencies": {

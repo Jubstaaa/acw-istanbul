@@ -3,9 +3,9 @@ import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test'
 const sendEmail = mock(async () => {})
 const getSiteSettings = mock(async () => ({ contact: { email: '' } }))
 
-mock.module('@payload-config', () => ({ default: {} }))
-mock.module('payload', () => ({ getPayload: async () => ({ sendEmail }) }))
-mock.module('@/lib/cms', () => ({ getSiteSettings }))
+void mock.module('@payload-config', () => ({ default: {} }))
+void mock.module('payload', () => ({ getPayload: async () => ({ sendEmail }) }))
+void mock.module('@/lib/cms', () => ({ getSiteSettings }))
 
 process.env.NEXT_PUBLIC_SITE_URL = 'https://www.acwistanbul.com'
 
@@ -154,9 +154,9 @@ describe('POST /api/careers delivery', () => {
             })
         )
         expect(res.status).toBe(200)
-        expect(String(siteverify.mock.calls[0]?.[1]?.body)).toContain(
-            'response=widget-token'
-        )
+        expect(
+            (siteverify.mock.calls[0]?.[1]?.body as URLSearchParams).toString()
+        ).toContain('response=widget-token')
         expect(sendEmail).toHaveBeenCalledTimes(1)
         siteverify.mockRestore()
     })
@@ -261,10 +261,6 @@ describe('POST /api/careers application handling', () => {
         expect(sendEmail).not.toHaveBeenCalled()
     })
 
-    // A MIME type that contradicts the extension is covered in
-    // career-schema.test.ts: Bun's multipart parser re-derives a part's type
-    // from its file name, so that case cannot reach the route under bun test
-    // (Node, which runs production, keeps the sent type).
     test('refuses an executable extension with 415', async () => {
         process.env.FORM_TO_EMAIL = 'hr@example.com'
         const res = await submit(

@@ -32,13 +32,8 @@ const INJECTION_PATTERNS: RegExp[] = [
     /(rol\s*yap|act\s+as|you\s+are\s+now|artik\s+sen\s+bir)/,
 ]
 
-function normalize(text: string): string {
-    return text
-        .toLocaleLowerCase('tr')
-        .normalize('NFD')
-        .replace(/[̀-ͯ]/g, '')
-        .replace(/ı/g, 'i')
-        .replace(/\s+/g, ' ')
+export function injectionRefusal(locale: Locale): Response {
+    return chatReply(REFUSAL[locale], { id: 'guard-refusal' })
 }
 
 export function isInjectionAttempt(question: string): boolean {
@@ -46,6 +41,11 @@ export function isInjectionAttempt(question: string): boolean {
     return INJECTION_PATTERNS.some(pattern => pattern.test(normalized))
 }
 
-export function injectionRefusal(locale: Locale): Response {
-    return chatReply(REFUSAL[locale], { id: 'guard-refusal' })
+function normalize(text: string): string {
+    return text
+        .toLocaleLowerCase('tr')
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .replace(/ı/g, 'i')
+        .replace(/\s+/g, ' ')
 }

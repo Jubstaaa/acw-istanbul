@@ -1,9 +1,5 @@
 'use client'
 
-import { useState } from 'react'
-
-import { useForm } from 'react-hook-form'
-
 import {
     faBriefcase,
     faBriefcase as faBriefcaseIcon,
@@ -21,11 +17,15 @@ import {
 } from '@fortawesome/free-solid-svg-icons'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useLocale, useTranslations } from 'next-intl'
-//import { z } from 'zod'
+import Image from 'next/image'
+import { useState } from 'react'
+import { useForm } from 'react-hook-form'
+
+import type { Locale } from '@/i18n/routing'
 
 import { Turnstile } from '@/components/turnstile/turnstile'
 import { FaIcon } from '@/components/ui/fa-icon'
-import type { Locale } from '@/i18n/routing'
+import { CDN_BASE } from '@/lib/cdn'
 import { type ContactInput, contactSchema } from '@/lib/contact-schema'
 import { trackMetaEvent } from '@/lib/tracking'
 import { cn } from '@/lib/utils'
@@ -34,7 +34,7 @@ export function ContactForm() {
     const locale = useLocale() as Locale
     const isTr = locale === 'tr'
     const t = useTranslations('contact')
-    const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
+    const [turnstileToken, setTurnstileToken] = useState<null | string>(null)
     const [turnstileResets, setTurnstileResets] = useState(0)
     const [selectedModel, setSelectedModel] = useState<
         'B2B' | 'B2C' | 'Her İkisi'
@@ -74,7 +74,6 @@ export function ContactForm() {
             return
         }
 
-        // BAŞARILI FORM GÖNDERİMİ (Success Callback / Event Tetikleme)
         if (typeof window !== 'undefined') {
             const w = window as Window & {
                 gtag?: (...args: unknown[]) => void
@@ -112,13 +111,14 @@ export function ContactForm() {
 
     return (
         <div className="rounded-[30px] bg-white p-8 text-gray-900 shadow-[0_30px_60px_rgba(0,0,0,0.5)] md:p-12">
-            {/* Form Üst Bilgi Kartı */}
             <div className="mb-8 flex items-center gap-4 border-b border-gray-100 pb-6">
                 <div className="flex h-15 w-15 shrink-0 items-center justify-center">
-                    <img
+                    <Image
                         alt="Form Icon"
                         className="h-full w-full rounded-full object-cover"
-                        src="https://fra1.digitaloceanspaces.com/acw/media/form-icon.png"
+                        height={60}
+                        src={`${CDN_BASE}/media/form-icon.png`}
+                        width={60}
                     />
                 </div>
                 <div>
@@ -137,7 +137,9 @@ export function ContactForm() {
 
             <form
                 className="grid gap-6 sm:grid-cols-2"
-                onSubmit={handleSubmit(onSubmit)}>
+                onSubmit={e => {
+                    void handleSubmit(onSubmit)(e)
+                }}>
                 <input
                     autoComplete="off"
                     className="hidden"
@@ -146,7 +148,6 @@ export function ContactForm() {
                     {...register('website')}
                 />
 
-                {/* Ad Soyad */}
                 <Field
                     error={errors.name}
                     label={isTr ? 'Ad Soyad' : 'Full Name'}>
@@ -164,7 +165,6 @@ export function ContactForm() {
                     </div>
                 </Field>
 
-                {/* Firma Adı */}
                 <Field
                     error={errors.company}
                     label={isTr ? 'Firma Adı' : 'Company Name'}>
@@ -184,7 +184,6 @@ export function ContactForm() {
                     </div>
                 </Field>
 
-                {/* Telefon / WhatsApp */}
                 <Field
                     error={errors.phone}
                     label={isTr ? 'Telefon / WhatsApp' : 'Phone / WhatsApp'}>
@@ -201,7 +200,6 @@ export function ContactForm() {
                     </div>
                 </Field>
 
-                {/* E-posta */}
                 <Field error={errors.email} label={isTr ? 'E-posta' : 'Email'}>
                     <div className="relative">
                         <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
@@ -216,7 +214,6 @@ export function ContactForm() {
                     </div>
                 </Field>
 
-                {/* Sektörünüz */}
                 <Field
                     className="sm:col-span-2"
                     error={errors.sector}
@@ -235,7 +232,6 @@ export function ContactForm() {
                     </div>
                 </Field>
 
-                {/* İş Modeliniz (Sol Kolon) */}
                 <div>
                     <span className="mb-2 block text-sm font-bold text-gray-800">
                         {isTr ? 'İş Modeliniz' : 'Business Model'}{' '}
@@ -262,27 +258,27 @@ export function ContactForm() {
                             const isSelected = selectedModel === item.value
                             return (
                                 <button
-                                    key={item.name}
-                                    type="button"
                                     className={cn(
                                         'flex cursor-pointer items-center justify-between rounded-xl border px-1.5 py-3 text-xs font-bold transition-all',
                                         isSelected
                                             ? 'border-[#FFDE00] bg-white text-gray-900 shadow-sm ring-1 ring-[#FFDE00]'
                                             : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300'
                                     )}
+                                    key={item.name}
                                     onClick={() => {
                                         setSelectedModel(item.value)
                                         setValue('businessModel', item.value)
-                                    }}>
+                                    }}
+                                    type="button">
                                     <div className="flex items-center gap-1">
                                         <FaIcon
-                                            icon={item.icon}
                                             className={cn(
                                                 'size-3.5 shrink-0',
                                                 isSelected
                                                     ? 'text-gray-900'
                                                     : 'text-gray-400'
                                             )}
+                                            icon={item.icon}
                                         />
                                         <span className="text-[11px] font-semibold">
                                             {item.name}
@@ -306,7 +302,6 @@ export function ContactForm() {
                     )}
                 </div>
 
-                {/* Öncelikli Hedefiniz (Sağ Kolon - Yeni Liste) */}
                 <div className="flex flex-col gap-2">
                     <span className="text-sm font-bold text-gray-800">
                         {isTr ? 'Öncelikli Hedefiniz' : 'Primary Goal'}{' '}
@@ -367,7 +362,6 @@ export function ContactForm() {
                     )}
                 </div>
 
-                {/* Bilgilendirme Sarı Kutu */}
                 <div className="grid items-center gap-4 rounded-2xl border border-[#F2D065]/40 bg-[#FFFDF0] p-5 sm:col-span-2 sm:grid-cols-2">
                     <div className="flex items-start gap-3">
                         <div className="mt-0.5 text-[#D4AF37]">
@@ -416,11 +410,10 @@ export function ContactForm() {
                     </div>
                 </div>
 
-                {/* Turnstile ve Gönder Butonu */}
                 <div className="pt-2 sm:col-span-2">
                     <Turnstile
-                        resetKey={turnstileResets}
                         onVerify={setTurnstileToken}
+                        resetKey={turnstileResets}
                     />
                     <button
                         className="mt-4 flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-[#FFDE00] px-6 py-4 text-base font-extrabold tracking-wide text-gray-900 uppercase shadow-lg transition-all hover:bg-[#e6c800] hover:shadow-xl disabled:opacity-60"
@@ -465,7 +458,7 @@ function Field({
 }: {
     children: React.ReactNode
     className?: string
-    error?: { message?: string }
+    error?: undefined | { message?: string | undefined }
     label: string
 }) {
     return (

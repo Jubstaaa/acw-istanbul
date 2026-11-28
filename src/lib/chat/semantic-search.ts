@@ -1,7 +1,8 @@
 import { cosineSimilarity, embed, embedMany } from 'ai'
 
-import { getSearchDocs, searchPosts } from '@/lib/blog/blog'
 import type { PostSearchResult } from '@/lib/blog/blog.types'
+
+import { getSearchDocs, searchPosts } from '@/lib/blog/blog'
 
 import { doInference } from './do-inference'
 import { createFailureLog } from './failure-log'
@@ -22,67 +23,11 @@ interface VectorCache {
     vectors: DocVector[]
 }
 
-let cache: VectorCache | null = null
+let cache: null | VectorCache = null
 
 const reportEmbeddingFailure = createFailureLog(
     'chat: embedding search failed, falling back to keyword search'
 )
-
-async function getDocVectors(): Promise<DocVector[]> {
-    const docs = await getSearchDocs()
-    if (!docs.length) return []
-
-    const signature = docs.map(d => `${d.slug}:${d.updatedAt}`).join('|')
-    if (cache?.signature === signature) return cache.vectors
-
-    const { embeddings } = await embedMany({
-        model: doInference.textEmbeddingModel(EMBEDDING_MODEL),
-        values: docs.map(d =>
-            `${d.title}\n${d.excerpt}\n${d.body}`.slice(0, MAX_EMBED_CHARS)
-        ),
-    })
-
-    const vectors = docs.map((d, i) => ({
-        body: d.body,
-        slug: d.slug,
-        title: d.title,
-        vector: embeddings[i],
-    }))
-
-    cache = { signature, vectors }
-    return vectors
-}
-
-export async function warmDocVectors(): Promise<void> {
-    try {
-        await getDocVectors()
-    } catch (error) {
-        reportEmbeddingFailure(error)
-    }
-}
-
-async function semanticSearch(
-    query: string,
-    limit: number
-): Promise<PostSearchResult[]> {
-    const docs = await getDocVectors()
-    if (!docs.length) return []
-
-    const { embedding } = await embed({
-        model: doInference.textEmbeddingModel(EMBEDDING_MODEL),
-        value: query,
-    })
-
-    return docs
-        .map(d => ({ d, score: cosineSimilarity(embedding, d.vector) }))
-        .sort((a, b) => b.score - a.score)
-        .slice(0, limit)
-        .map(({ d }) => ({
-            slug: d.slug,
-            text: d.body.slice(0, TEXT_SLICE),
-            title: d.title,
-        }))
-}
 
 export async function retrieveRelevantPosts(
     query: string,
@@ -99,4 +44,60 @@ export async function retrieveRelevantPosts(
     }
 
     return searchPosts(q, limit)
+}
+
+export async function warmDocVectors(): Promise<void> {
+    try {
+        await getDocVectors()
+    } catch (error) {
+        reportEmbeddingFailure(error)
+    }
+}
+
+async function getDocVectors(): Promise<DocVector[]> {
+    const docs = await getSearchDocs()
+    if (!docs.length) return []
+
+    const signature = docs.map(d => `${d.slug}:${d.updatedAt}`).join('|')
+    if (cache?.signature === signature) return cache.vectors
+
+    const { embeddings } = await embedMany({
+        model: doInference.embeddingModel(EMBEDDING_MODEL),
+        values: docs.map(d =>
+            `${d.title}\n${d.excerpt}\n${d.body}`.slice(0, MAX_EMBED_CHARS)
+        ),
+    })
+
+    const vectors = docs.map((d, i) => ({
+        body: d.body,
+        slug: d.slug,
+        title: d.title,
+        vector: embeddings[i] ?? [],
+    }))
+
+    cache = { signature, vectors }
+    return vectors
+}
+
+async function semanticSearch(
+    query: string,
+    limit: number
+): Promise<PostSearchResult[]> {
+    const docs = await getDocVectors()
+    if (!docs.length) return []
+
+    const { embedding } = await embed({
+        model: doInference.embeddingModel(EMBEDDING_MODEL),
+        value: query,
+    })
+
+    return docs
+        .map(d => ({ d, score: cosineSimilarity(embedding, d.vector) }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, limit)
+        .map(({ d }) => ({
+            slug: d.slug,
+            text: d.body.slice(0, TEXT_SLICE),
+            title: d.title,
+        }))
 }

@@ -1,27 +1,25 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
-
-import ReactMarkdown from 'react-markdown'
-
-import Image from 'next/image'
-
 import { useChat } from '@ai-sdk/react'
 import { DefaultChatTransport } from 'ai'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Send, X } from 'lucide-react'
 import { useLocale } from 'next-intl'
+import Image from 'next/image'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+
+import type { Locale } from '@/i18n/routing'
+import type { ChatUIMessage } from '@/lib/chat/chat.types'
 
 import { Turnstile } from '@/components/turnstile/turnstile'
 import { Link } from '@/i18n/navigation'
-import type { Locale } from '@/i18n/routing'
 import {
     buildChatLinkPolicy,
     type ChatLinkPolicy,
     isSafeChatLink,
 } from '@/lib/chat/chat-links'
-import type { ChatUIMessage } from '@/lib/chat/chat.types'
 import { cn } from '@/lib/utils'
 
 import assistantRobot from './assistant-robot.webp'
@@ -56,41 +54,6 @@ const copy = {
     },
 }
 
-function MarkdownMessage({
-    policy,
-    text,
-}: {
-    policy: ChatLinkPolicy
-    text: string
-}) {
-    return (
-        <div className="[&_a]:text-ink-900 [&_pre]:bg-ink-900/5 space-y-2 [&_a]:font-semibold [&_a]:underline [&_li]:ml-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:p-2 [&_pre]:text-xs [&_pre]:break-words [&_pre]:whitespace-pre-wrap [&_strong]:font-bold [&_ul]:list-disc [&_ul]:pl-5">
-            <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                components={{
-                    a: ({ children, href }) => {
-                        if (!isSafeChatLink(href, policy))
-                            return <>{children}</>
-                        const url = href as string
-                        if (url.startsWith('/')) {
-                            return <Link href={url}>{children}</Link>
-                        }
-                        return (
-                            <a
-                                href={url}
-                                rel="noopener noreferrer"
-                                target="_blank">
-                                {children}
-                            </a>
-                        )
-                    },
-                }}>
-                {text}
-            </ReactMarkdown>
-        </div>
-    )
-}
-
 export function ChatWidget({
     contactEmail,
     socialUrls,
@@ -108,7 +71,7 @@ export function ChatWidget({
         !process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
     )
 
-    const startSession = (token: string | null) => {
+    const startSession = (token: null | string) => {
         if (!token) return
         fetch('/api/turnstile', {
             body: JSON.stringify({ token }),
@@ -120,21 +83,19 @@ export function ChatWidget({
             })
             .catch(() => {})
     }
-    // The session cookie lives two hours; once it lapses the server answers 403,
-    // and remounting Turnstile fetches a fresh token instead of leaving the
-    // widget stuck on an error until the page is reloaded.
+
     const [challenge, setChallenge] = useState(0)
     const [transport] = useState(
         () =>
             new DefaultChatTransport<ChatUIMessage>({
-                fetch: async (input, init) => {
+                fetch: (async (input, init) => {
                     const res = await fetch(input, init)
                     if (res.status === 403) {
                         setVerified(false)
                         setChallenge(n => n + 1)
                     }
                     return res
-                },
+                }) as typeof fetch,
             })
     )
     const [input, setInput] = useState('')
@@ -163,7 +124,7 @@ export function ChatWidget({
     const submit = (text: string) => {
         const value = text.trim()
         if (!value || busy || !verified) return
-        sendMessage({ text: value }, { body: { locale } })
+        void sendMessage({ text: value }, { body: { locale } })
         setInput('')
     }
     const assistantLabel = locale === 'tr' ? 'ACW Asistan' : 'ACW Asistant'
@@ -183,7 +144,6 @@ export function ChatWidget({
                 }
             `}</style>
             <div className="fixed right-5 bottom-[152px] z-[1200] flex flex-col items-end">
-                {/* Sohbet kapalıyken balon biçimli tanıtım etiketi */}
                 {!open && (
                     <div className="animate-fade-in relative mr-1 mb-4 rounded-2xl border border-black/5 bg-white px-4 py-1.5 text-center shadow-[0_8px_24px_-6px_rgba(0,0,0,0.24)] transition-all duration-300 select-none">
                         <div className="text-[12px] font-extrabold tracking-wide text-gray-900">
@@ -205,7 +165,9 @@ export function ChatWidget({
                         !open &&
                             'animate-[chatWidgetFloat_2.4s_ease-in-out_infinite]'
                     )}
-                    onClick={() => setOpen(v => !v)}>
+                    onClick={() => {
+                        setOpen(v => !v)
+                    }}>
                     {open ? (
                         <X className="size-6" />
                     ) : (
@@ -252,9 +214,9 @@ export function ChatWidget({
                         </div>
 
                         <div
-                            ref={scrollRef}
-                            className="flex-1 space-y-4 overflow-y-auto p-4">
-                            <Bubble role="assistant">
+                            className="flex-1 space-y-4 overflow-y-auto p-4"
+                            ref={scrollRef}>
+                            <Bubble speaker="assistant">
                                 {copy.welcome[locale]}
                             </Bubble>
 
@@ -273,7 +235,7 @@ export function ChatWidget({
                                 return (
                                     <Bubble
                                         key={m.id}
-                                        role={isUser ? 'user' : 'assistant'}>
+                                        speaker={isUser ? 'user' : 'assistant'}>
                                         {isUser ? (
                                             text
                                         ) : (
@@ -289,7 +251,7 @@ export function ChatWidget({
                             {busy &&
                                 messages[messages.length - 1]?.role ===
                                     'user' && (
-                                    <Bubble role="assistant">
+                                    <Bubble speaker="assistant">
                                         <span className="inline-flex gap-1">
                                             <Dot /> <Dot d={0.15} />{' '}
                                             <Dot d={0.3} />
@@ -298,7 +260,7 @@ export function ChatWidget({
                                 )}
 
                             {error && (
-                                <Bubble role="assistant">
+                                <Bubble speaker="assistant">
                                     {copy.error[locale]}
                                 </Bubble>
                             )}
@@ -307,9 +269,11 @@ export function ChatWidget({
                                 <div className="flex flex-wrap gap-2 pt-2">
                                     {chips.map(s => (
                                         <button
-                                            key={s}
                                             className="border-ink-900/15 text-ink-700 hover:border-ink-900 hover:bg-paper rounded-full border px-3 py-1.5 text-xs transition-colors"
-                                            onClick={() => submit(s)}>
+                                            key={s}
+                                            onClick={() => {
+                                                submit(s)
+                                            }}>
                                             {s}
                                         </button>
                                     ))}
@@ -325,13 +289,15 @@ export function ChatWidget({
                             }}>
                             <input
                                 className="text-ink-900 placeholder:text-ink-400 flex-1 bg-transparent px-2 text-sm outline-none"
-                                value={input}
+                                onChange={e => {
+                                    setInput(e.target.value)
+                                }}
                                 placeholder={
                                     (verified
                                         ? copy.placeholder
                                         : copy.verifying)[locale]
                                 }
-                                onChange={e => setInput(e.target.value)}
+                                value={input}
                             />
                             <button
                                 aria-label="Send"
@@ -350,21 +316,21 @@ export function ChatWidget({
 
 function Bubble({
     children,
-    role,
+    speaker,
 }: {
     children: React.ReactNode
-    role: 'user' | 'assistant'
+    speaker: 'assistant' | 'user'
 }) {
     return (
         <div
             className={cn(
                 'flex',
-                role === 'user' ? 'justify-end' : 'justify-start'
+                speaker === 'user' ? 'justify-end' : 'justify-start'
             )}>
             <div
                 className={cn(
                     'max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed [overflow-wrap:anywhere] break-words whitespace-pre-wrap',
-                    role === 'user'
+                    speaker === 'user'
                         ? 'bg-ink-900 text-white'
                         : 'bg-paper-200 text-ink-800'
                 )}>
@@ -380,5 +346,40 @@ function Dot({ d = 0 }: { d?: number }) {
             className="bg-ink-400 inline-block size-1.5 animate-bounce rounded-full"
             style={{ animationDelay: `${d}s` }}
         />
+    )
+}
+
+function MarkdownMessage({
+    policy,
+    text,
+}: {
+    policy: ChatLinkPolicy
+    text: string
+}) {
+    return (
+        <div className="[&_a]:text-ink-900 [&_pre]:bg-ink-900/5 space-y-2 [&_a]:font-semibold [&_a]:underline [&_li]:ml-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:p-2 [&_pre]:text-xs [&_pre]:break-words [&_pre]:whitespace-pre-wrap [&_strong]:font-bold [&_ul]:list-disc [&_ul]:pl-5">
+            <ReactMarkdown
+                components={{
+                    a: ({ children, href }) => {
+                        if (!isSafeChatLink(href, policy))
+                            return <>{children}</>
+                        const url = href ?? ''
+                        if (url.startsWith('/')) {
+                            return <Link href={url}>{children}</Link>
+                        }
+                        return (
+                            <a
+                                href={url}
+                                rel="noopener noreferrer"
+                                target="_blank">
+                                {children}
+                            </a>
+                        )
+                    },
+                }}
+                remarkPlugins={[remarkGfm]}>
+                {text}
+            </ReactMarkdown>
+        </div>
     )
 }

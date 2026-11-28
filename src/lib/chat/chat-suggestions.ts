@@ -15,8 +15,38 @@ const PROMPT = {
     tr: 'Ziyaretçinin sırada sorması en olası 3 kısa takip sorusunu Türkçe yaz.',
 }
 
-// The model is chatty by nature, so anything that is not a plain question line
-// (numbering, bullets, quotes, a stray preamble) is stripped rather than trusted.
+export async function suggestFollowUps(options: {
+    answer: string
+    locale: string
+    question: string
+}): Promise<string[]> {
+    const lang = options.locale === 'en' ? 'en' : 'tr'
+
+    try {
+        const { text } = await generateText({
+            instructions: [
+                'You suggest follow-up questions for a visitor chatting with the ACW İstanbul advertising agency assistant.',
+                PROMPT[lang],
+                'Each question must be answerable by the agency (services, prices, process, references, team, contact, blog).',
+                'Output only the questions, one per line, no numbering, no quotes, max 8 words each.',
+                'Never repeat the question that was just asked.',
+            ].join(' '),
+            maxOutputTokens: 150,
+            model: resolveChatModel(),
+            prompt: [
+                `Question: ${options.question.slice(0, MAX_CHARS)}`,
+                `Answer: ${options.answer.slice(0, MAX_CHARS)}`,
+            ].join('\n\n'),
+            temperature: 0.8,
+        })
+
+        return parseSuggestions(text)
+    } catch (error) {
+        reportSuggestionFailure(error)
+        return []
+    }
+}
+
 function parseSuggestions(raw: string): string[] {
     return raw
         .split('\n')
@@ -29,39 +59,4 @@ function parseSuggestions(raw: string): string[] {
         .filter(line => line.length > 0 && line.length <= MAX_CHIP_CHARS)
         .filter(line => !line.includes('](') && !line.includes('http'))
         .slice(0, 3)
-}
-
-// The chips travel with the answer they belong to, so this runs after the reply
-// is already in hand: a failure here costs the visitor the chips, never the
-// answer.
-export async function suggestFollowUps(options: {
-    answer: string
-    locale: string
-    question: string
-}): Promise<string[]> {
-    const lang = options.locale === 'en' ? 'en' : 'tr'
-
-    try {
-        const { text } = await generateText({
-            maxOutputTokens: 150,
-            model: resolveChatModel(),
-            prompt: [
-                `Question: ${options.question.slice(0, MAX_CHARS)}`,
-                `Answer: ${options.answer.slice(0, MAX_CHARS)}`,
-            ].join('\n\n'),
-            system: [
-                'You suggest follow-up questions for a visitor chatting with the ACW İstanbul advertising agency assistant.',
-                PROMPT[lang],
-                'Each question must be answerable by the agency (services, prices, process, references, team, contact, blog).',
-                'Output only the questions, one per line, no numbering, no quotes, max 8 words each.',
-                'Never repeat the question that was just asked.',
-            ].join(' '),
-            temperature: 0.8,
-        })
-
-        return parseSuggestions(text)
-    } catch (error) {
-        reportSuggestionFailure(error)
-        return []
-    }
 }

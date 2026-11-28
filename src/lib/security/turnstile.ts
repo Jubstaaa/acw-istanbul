@@ -1,32 +1,14 @@
 const VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
 
-// Cloudflare's documented dummy secrets (always pass / always fail / token
-// already spent). Accepting one in production would switch bot protection off.
 const TEST_SECRET = /^[123]x0+AA$/
 
-// Cloudflare documents 2048 characters as the maximum token length.
 const MAX_TOKEN_LENGTH = 2048
 
 const CONFIG_ERRORS = new Set(['invalid-input-secret', 'missing-input-secret'])
 
-function secret(): string | null {
-    const value = process.env.TURNSTILE_SECRET
-    if (process.env.NODE_ENV === 'production') {
-        if (!value || TEST_SECRET.test(value)) {
-            console.error(
-                '[turnstile] TURNSTILE_SECRET is missing or a test key; refusing all challenges'
-            )
-            return null
-        }
-    }
-    return value || null
-}
-
-// Takes the raw client value so malformed tokens are refused here, before any
-// outbound call, whatever route they came through.
 export async function verifyTurnstile(
     token: unknown,
-    remoteip: string | null
+    remoteip: null | string
 ): Promise<boolean> {
     const key = secret()
     if (!key) return process.env.NODE_ENV !== 'production'
@@ -55,7 +37,7 @@ export async function verifyTurnstile(
             'error-codes'?: string[]
             'success'?: boolean
         }
-        // A bad key makes every visitor look like a bot, so it must be visible.
+
         const codes = result['error-codes'] ?? []
         if (codes.some(code => CONFIG_ERRORS.has(code))) {
             console.error('[turnstile] siteverify rejected the secret', codes)
@@ -65,4 +47,17 @@ export async function verifyTurnstile(
         console.error('[turnstile] siteverify failed', error)
         return false
     }
+}
+
+function secret(): null | string {
+    const value = process.env.TURNSTILE_SECRET
+    if (process.env.NODE_ENV === 'production') {
+        if (!value || TEST_SECRET.test(value)) {
+            console.error(
+                '[turnstile] TURNSTILE_SECRET is missing or a test key; refusing all challenges'
+            )
+            return null
+        }
+    }
+    return value || null
 }

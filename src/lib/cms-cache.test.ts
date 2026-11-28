@@ -1,7 +1,3 @@
-import { readdirSync } from 'node:fs'
-import path from 'node:path'
-
-import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
 import type {
     CollectionConfig,
     GlobalConfig,
@@ -10,37 +6,25 @@ import type {
     SanitizedGlobalConfig,
 } from 'payload'
 
+import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
+import { readdirSync } from 'node:fs'
+import path from 'node:path'
+
 const actualCache = await import('next/cache')
 const revalidateTag = mock<(tag: string, profile: unknown) => void>(() => {})
-mock.module('next/cache', () => ({ ...actualCache, revalidateTag }))
+void mock.module('next/cache', () => ({ ...actualCache, revalidateTag }))
 
 const { CMS_TAGS, postTag, revalidateCollection, revalidateGlobal } =
     await import('./cms-cache')
 const { Media } = await import('../collections/media')
 const { Posts } = await import('../collections/posts')
 
-// Collections no page or chat answer reads.
 const NOT_RENDERED = new Set(['users'])
 
 const logError = mock<(...args: unknown[]) => void>(() => {})
 const req = {
     payload: { logger: { error: logError } },
 } as unknown as PayloadRequest
-
-function isConfig(value: unknown): value is CollectionConfig | GlobalConfig {
-    return typeof value === 'object' && value !== null && 'slug' in value
-}
-
-async function configsIn(folder: string) {
-    const dir = path.join(import.meta.dir, '..', folder)
-    const files = readdirSync(dir).filter(
-        f => f.endsWith('.ts') && !f.endsWith('.test.ts')
-    )
-    const modules = await Promise.all(
-        files.map(f => import(path.join(dir, f)) as Promise<object>)
-    )
-    return modules.flatMap(m => Object.values(m).filter(isConfig))
-}
 
 async function changeTags(config: CollectionConfig | GlobalConfig) {
     revalidateTag.mockClear()
@@ -57,6 +41,17 @@ async function changeTags(config: CollectionConfig | GlobalConfig) {
     return revalidateTag.mock.calls.map(([tag]) => tag)
 }
 
+async function configsIn(folder: string) {
+    const dir = path.join(import.meta.dir, '..', folder)
+    const files = readdirSync(dir).filter(
+        f => f.endsWith('.ts') && !f.endsWith('.test.ts')
+    )
+    const modules = await Promise.all(
+        files.map(f => import(path.join(dir, f)) as Promise<object>)
+    )
+    return modules.flatMap(m => Object.values(m).filter(isConfig))
+}
+
 async function deleteTags(config: CollectionConfig) {
     revalidateTag.mockClear()
     for (const hook of config.hooks?.afterDelete ?? []) {
@@ -70,6 +65,10 @@ async function deleteTags(config: CollectionConfig) {
     return revalidateTag.mock.calls.map(([tag]) => tag)
 }
 
+function isConfig(value: unknown): value is CollectionConfig | GlobalConfig {
+    return typeof value === 'object' && value !== null && 'slug' in value
+}
+
 beforeEach(() => {
     revalidateTag.mockReset()
     logError.mockClear()
@@ -80,9 +79,10 @@ afterEach(() => {
     delete process.env.DISABLE_REVALIDATE
 })
 
-describe('revalidation hooks on every rendered collection', async () => {
-    const collections = (await configsIn('collections')) as CollectionConfig[]
-    const globals = (await configsIn('globals')) as GlobalConfig[]
+const collections = (await configsIn('collections')) as CollectionConfig[]
+const globals = (await configsIn('globals')) as GlobalConfig[]
+
+describe('revalidation hooks on every rendered collection', () => {
     const knownTags = new Set<string>(Object.values(CMS_TAGS))
     const isKnown = (tag: string) =>
         knownTags.has(tag) || tag.startsWith(postTag(''))

@@ -1,16 +1,17 @@
 import { getTranslations } from 'next-intl/server'
 
+import type { Category, PostMeta, TagCount } from '@/lib/blog/blog'
+
 import { Link } from '@/i18n/navigation'
 import { slugifyTag } from '@/lib/blog/blog'
-import type { Category, PostMeta, TagCount } from '@/lib/blog/blog'
 import { cn } from '@/lib/utils'
 
 interface BlogSidebarProps {
-    activeSlug?: string
+    activeSlug?: string | undefined
     categories: Category[]
     recentPosts: PostMeta[]
     tags: TagCount[]
-    totalPosts?: number
+    totalPosts?: number | undefined
 }
 
 export async function BlogSidebar({
@@ -34,10 +35,10 @@ export async function BlogSidebar({
                     />
                     {categories.map(c => (
                         <CategoryRow
-                            key={c.slug}
                             active={c.slug === activeSlug}
                             count={c.count}
                             href={`/blog/kategori/${c.slug}`}
+                            key={c.slug}
                             name={c.name}
                         />
                     ))}
@@ -48,8 +49,8 @@ export async function BlogSidebar({
                 <ul className="divide-ink-900/10 divide-y">
                     {recentPosts.map(post => (
                         <li
-                            key={post.slug}
-                            className="py-2.5 first:pt-0 last:pb-0">
+                            className="py-2.5 first:pt-0 last:pb-0"
+                            key={post.slug}>
                             <Link
                                 className="text-ink-600 hover:text-ink-900 block text-xs leading-normal transition-colors"
                                 href={`/blog/${post.slug}`}>
@@ -65,9 +66,9 @@ export async function BlogSidebar({
                     <div className="flex flex-wrap gap-1.5">
                         {tags.map(({ tag }) => (
                             <Link
-                                key={tag}
                                 className="border-ink-900/10 bg-ink-50 text-ink-700 hover:border-brand hover:bg-brand hover:text-ink-900 rounded-lg border px-2 py-0.5 text-xs transition-colors"
-                                href={`/blog/etiket/${slugifyTag(tag)}`}>
+                                href={`/blog/etiket/${slugifyTag(tag)}`}
+                                key={tag}>
                                 #{tag}
                             </Link>
                         ))}

@@ -22,12 +22,10 @@ const staticPaths = [
     'blog',
 ]
 
-function abs(locale: 'tr' | 'en', path: string) {
+function abs(locale: 'en' | 'tr', path: string) {
     return `${siteConfig.domain}${localizedPath(locale, path)}`
 }
 
-// Read on each request: the build has an empty database, and the post and
-// landing lists come from cached reads (unstable_cache), so this stays cheap.
 export const dynamic = 'force-dynamic'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -63,7 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
                     : { en: abs('en', path), tr: abs('tr', path) },
             },
             changeFrequency: isPost ? 'monthly' : 'weekly',
-            lastModified: isPost ? postDates.get(slug!) : new Date(),
+            lastModified: isPost ? postDates.get(slug) : new Date(),
             priority: path === '' ? 1 : isPost ? 0.6 : 0.8,
             url: abs('tr', path),
         }

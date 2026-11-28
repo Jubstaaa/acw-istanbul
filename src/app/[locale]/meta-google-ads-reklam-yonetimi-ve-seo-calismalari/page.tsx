@@ -1,11 +1,23 @@
 import type { Metadata } from 'next'
 
-import { setRequestLocale } from 'next-intl/server'
-
 import type { Locale } from '@/i18n/routing'
+
+import { applyRequestLocale } from '@/i18n/locale'
 import { localizedAlternates } from '@/lib/seo'
 
 import AdsSeoView from './ads-seo-view'
+
+export default async function AdsSeoPage({
+    params,
+}: {
+    params: Promise<{ locale: string }>
+}) {
+    const { locale } = await params
+    const l = locale as Locale
+    applyRequestLocale(l)
+
+    return <AdsSeoView />
+}
 
 export async function generateMetadata({
     params,
@@ -28,16 +40,4 @@ export async function generateMetadata({
             ? 'Google Ads, Meta Ads ve SEO Yönetimi'
             : 'Google Ads, Meta Ads & SEO Management',
     }
-}
-
-export default async function AdsSeoPage({
-    params,
-}: {
-    params: Promise<{ locale: string }>
-}) {
-    const { locale } = await params
-    const l = locale as Locale
-    setRequestLocale(l)
-
-    return <AdsSeoView />
 }

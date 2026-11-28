@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 
-import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
+
+import type { Locale } from '@/i18n/routing'
 
 import { ReferencesView } from '@/app/[locale]/referanslar/_components/references'
-import type { Locale } from '@/i18n/routing'
+import { applyRequestLocale } from '@/i18n/locale'
 import { localizedAlternates } from '@/lib/seo'
 
 export async function generateMetadata({
@@ -27,7 +29,7 @@ export default async function ReferencesPage({
     params: Promise<{ locale: string }>
 }) {
     const { locale } = await params
-    setRequestLocale(locale as Locale)
+    applyRequestLocale(locale)
 
     return <ReferencesView />
 }

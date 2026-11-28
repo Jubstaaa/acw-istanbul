@@ -1,24 +1,23 @@
-import { NextRequest } from 'next/server'
-
 import { beforeEach, describe, expect, mock, spyOn, test } from 'bun:test'
+import { NextRequest } from 'next/server'
 
 const actualAi = await import('ai')
 const generateText = mock(async () => ({ text: 'Answer' }))
 const warmDocVectors = mock(async () => {})
 
-mock.module('ai', () => ({ ...actualAi, generateText }))
-mock.module('@/lib/chat/ai-model', () => ({
+void mock.module('ai', () => ({ ...actualAi, generateText }))
+void mock.module('@/lib/chat/ai-model', () => ({
     chatAvailable: () => true,
     resolveChatModel: () => ({}),
 }))
-mock.module('@/lib/chat/semantic-search', () => ({
+void mock.module('@/lib/chat/semantic-search', () => ({
     retrieveRelevantPosts: async () => [],
     warmDocVectors,
 }))
-mock.module('@/lib/chat/chatbot-knowledge', () => ({
+void mock.module('@/lib/chat/chatbot-knowledge', () => ({
     buildChatSystemPrompt: async () => 'system',
 }))
-mock.module('@/lib/chat/chat-suggestions', () => ({
+void mock.module('@/lib/chat/chat-suggestions', () => ({
     suggestFollowUps: async () => [],
 }))
 

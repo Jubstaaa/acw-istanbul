@@ -1,5 +1,4 @@
 import { type NextRequest, NextResponse } from 'next/server'
-
 import { z } from 'zod'
 
 import { acceptedCategories, CONSENT_COOKIE } from '@/lib/consent'
@@ -15,7 +14,7 @@ const ALLOWED_HOSTNAMES = new Set(['acwistanbul.com', 'www.acwistanbul.com'])
 const MAX_BODY_BYTES = 2048
 
 const perIp = createLimiter({ duration: 60, points: 20 })
-// Meta dedupes on event_id too, but only after the Graph call has been spent.
+
 const seenEventIds = createLimiter({ duration: 60 * 60, points: 1 })
 
 const eventSchema = z.object({
@@ -28,18 +27,6 @@ const eventSchema = z.object({
     eventSourceUrl: z.string().max(2048).optional(),
 })
 
-function safeEventUrl(value: string | undefined): string {
-    if (!value) return SITE_ROOT
-    try {
-        const url = new URL(value)
-        return url.protocol === 'https:' && ALLOWED_HOSTNAMES.has(url.hostname)
-            ? url.toString()
-            : SITE_ROOT
-    } catch {
-        return SITE_ROOT
-    }
-}
-
 export async function POST(request: NextRequest) {
     if (!sameOrigin(request)) {
         return NextResponse.json(
@@ -48,8 +35,6 @@ export async function POST(request: NextRequest) {
         )
     }
 
-    // The pixel only runs after marketing consent, but the endpoint is public:
-    // check the visitor's stored choice before forwarding IP, UA and _fbp.
     const consent = acceptedCategories(
         request.cookies.get(CONSENT_COOKIE)?.value
     )
@@ -105,4 +90,16 @@ export async function POST(request: NextRequest) {
     }
 
     return NextResponse.json({ ok: true })
+}
+
+function safeEventUrl(value: string | undefined): string {
+    if (!value) return SITE_ROOT
+    try {
+        const url = new URL(value)
+        return url.protocol === 'https:' && ALLOWED_HOSTNAMES.has(url.hostname)
+            ? url.toString()
+            : SITE_ROOT
+    } catch {
+        return SITE_ROOT
+    }
 }

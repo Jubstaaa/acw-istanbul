@@ -2,11 +2,12 @@
 
 import { useLocale } from 'next-intl'
 
+import type { Locale } from '@/i18n/routing'
+
 import { LeadParagraphs } from '@/components/ui/lead-paragraphs'
 import { PanelBrand } from '@/components/ui/panel-brand'
 import { Reveal } from '@/components/ui/reveal'
 import { Link } from '@/i18n/navigation'
-import type { Locale } from '@/i18n/routing'
 import { whatWeDoIntroParagraphs, whatWeDoLeadLines } from '@/lib/content'
 import { findNav, mainNav } from '@/lib/site-config'
 
@@ -107,14 +108,13 @@ export function ServicesGrid() {
                     />
                 </div>
 
-                {/* Sonsuz Akışkan Slider Alanı */}
                 <div className="relative mt-[40px] w-full overflow-hidden lg:ml-[100px]">
                     <div className="animate-infinite-scroll flex w-max hover:[animation-play-state:paused]">
                         {[...WORK_LIST, ...WORK_LIST].map(
                             ({ label, slug }, index) => (
                                 <div
-                                    key={`${slug}-${index}`}
                                     className="border-brand shrink-0 border-l-2 px-6 py-2 transition-colors hover:bg-white/5"
+                                    key={`${slug}-${index}`}
                                     style={{ width: '240px' }}>
                                     <Link
                                         className="block text-sm leading-[22px] font-medium text-[#ccc] transition-colors hover:text-white md:text-base md:leading-[26px]"

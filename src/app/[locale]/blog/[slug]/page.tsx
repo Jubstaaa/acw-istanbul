@@ -1,16 +1,17 @@
 import type { Metadata } from 'next'
 
+import { getTranslations } from 'next-intl/server'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 
-import { getTranslations, setRequestLocale } from 'next-intl/server'
+import type { Locale } from '@/i18n/routing'
 
 import { BlogSidebar } from '@/app/[locale]/blog/_components/blog-sidebar'
 import { PostBody } from '@/app/[locale]/blog/_components/post-body'
 import { PostShare } from '@/app/[locale]/blog/_components/post-share'
 import { RelatedCarousel } from '@/app/[locale]/blog/_components/related-carousel'
 import { JsonLd } from '@/components/json-ld/json-ld'
-import { type Locale } from '@/i18n/routing'
+import { applyRequestLocale } from '@/i18n/locale'
 import {
     getAllPosts,
     getCategoriesWithCounts,
@@ -23,11 +24,6 @@ import { blogPostingSchema, breadcrumbSchema } from '@/lib/schema'
 import { blogAlternates, localizedPath, metaDescription } from '@/lib/seo'
 import { siteConfig } from '@/lib/site-config'
 import { formatDate } from '@/lib/utils'
-
-// Rendered on first request, like every page under [locale] (see its layout).
-export function generateStaticParams() {
-    return []
-}
 
 export async function generateMetadata({
     params,
@@ -56,6 +52,10 @@ export async function generateMetadata({
     }
 }
 
+export function generateStaticParams() {
+    return []
+}
+
 export default async function PostPage({
     params,
 }: {
@@ -65,7 +65,7 @@ export default async function PostPage({
     const locale = raw as Locale
     const post = await getPost(slug)
     if (!post) notFound()
-    setRequestLocale(locale)
+    applyRequestLocale(locale)
     const tCommon = await getTranslations('common')
     const tBlog = await getTranslations('blog')
     const [related, categories, recentPosts, tags, allPosts] =
@@ -105,10 +105,10 @@ export default async function PostPage({
                         {post.cover && (
                             <div className="bg-ink-100 relative mt-6 aspect-[2/1] overflow-hidden rounded-2xl">
                                 <Image
-                                    fill
-                                    priority
                                     alt={post.title}
                                     className="object-cover"
+                                    fill
+                                    priority
                                     sizes="(max-width: 1024px) 100vw, 820px"
                                     src={post.cover}
                                 />
@@ -146,8 +146,8 @@ export default async function PostPage({
                                         </span>
                                         {post.categoryNames.map(name => (
                                             <span
-                                                key={name}
-                                                className="border-ink-900/10 text-ink-600 rounded-lg border px-2 text-sm leading-6">
+                                                className="border-ink-900/10 text-ink-600 rounded-lg border px-2 text-sm leading-6"
+                                                key={name}>
                                                 {name}
                                             </span>
                                         ))}
@@ -160,8 +160,8 @@ export default async function PostPage({
                                         </span>
                                         {post.tags.map(tag => (
                                             <span
-                                                key={tag}
-                                                className="border-ink-900/10 text-ink-600 rounded-lg border px-2 text-sm leading-6">
+                                                className="border-ink-900/10 text-ink-600 rounded-lg border px-2 text-sm leading-6"
+                                                key={tag}>
                                                 {tag}
                                             </span>
                                         ))}

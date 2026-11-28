@@ -1,7 +1,8 @@
 import { z } from 'zod'
 
-import data from '@/content/site-content.json'
 import type { Locale } from '@/i18n/routing'
+
+import data from '@/content/site-content.json'
 
 const l = z.object({ en: z.string(), tr: z.string() })
 const lList = z.object({ en: z.array(z.string()), tr: z.array(z.string()) })
@@ -16,12 +17,12 @@ export function pick(value: L | undefined, locale: Locale): string {
 export function pickList(value: LList | undefined, locale: Locale): string[] {
     if (!value) return []
     const primary = value[locale]
-    if (primary && primary.length) return primary
-    return value.tr?.length ? value.tr : value.en || []
+    if (primary.length) return primary
+    if (value.tr.length) return value.tr
+
+    return value.en
 }
 
-// Validated at build time, so a malformed edit to the JSON fails the build
-// instead of rendering empty sections.
 export const content = z
     .object({
         about: z.object({ badge: l, paragraphs: lList, title: l }),

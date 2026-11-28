@@ -1,6 +1,6 @@
 const META_API_VERSION = 'v25.0'
 
-type MetaUserData = {
+interface MetaUserData {
     client_ip_address?: string
     client_user_agent?: string
     em?: string[]
@@ -9,7 +9,7 @@ type MetaUserData = {
     ph?: string[]
 }
 
-type SendMetaEventOptions = {
+interface SendMetaEventOptions {
     customData?: Record<string, unknown>
     eventId: string
     eventName: string
@@ -26,8 +26,6 @@ export async function sendMetaEvent({
     testEventCode,
     userData = {},
 }: SendMetaEventOptions) {
-    // Read inside the call, not at module scope: the container gets its env from
-    // /opt/acw/.env at runtime, while this module can be imported during build.
     const pixelId = process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID
     const accessToken = process.env.META_ACCESS_TOKEN
 
@@ -37,7 +35,7 @@ export async function sendMetaEvent({
     }
 
     const payload: {
-        data: Array<Record<string, unknown>>
+        data: Record<string, unknown>[]
         test_event_code?: string
     } = {
         data: [

@@ -11,9 +11,9 @@ import {
 const sendEmail = mock(async () => {})
 const getSiteSettings = mock(async () => ({ contact: { email: '' } }))
 
-mock.module('@payload-config', () => ({ default: {} }))
-mock.module('payload', () => ({ getPayload: async () => ({ sendEmail }) }))
-mock.module('@/lib/cms', () => ({ getSiteSettings }))
+void mock.module('@payload-config', () => ({ default: {} }))
+void mock.module('payload', () => ({ getPayload: async () => ({ sendEmail }) }))
+void mock.module('@/lib/cms', () => ({ getSiteSettings }))
 
 process.env.NEXT_PUBLIC_SITE_URL = 'https://www.acwistanbul.com'
 

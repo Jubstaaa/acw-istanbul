@@ -1,12 +1,11 @@
 import type { MigrateUpArgs } from '@payloadcms/db-sqlite'
+
 import { sql } from '@payloadcms/db-sqlite'
 import { drizzle } from '@payloadcms/db-sqlite/drizzle/libsql'
 import { describe, expect, it } from 'bun:test'
 
 import { migrations } from './migrations'
 
-// Kept outside src/migrations: Payload's CLI treats every .ts file there as a
-// migration.
 const [baseline, localesParentIdIndexes] = migrations
 
 const LOCALES_PARENT_ID_INDEXES = [
@@ -17,13 +16,6 @@ const LOCALES_PARENT_ID_INDEXES = [
 ]
 
 type Db = ReturnType<typeof drizzle>
-
-async function tableNames(db: Db) {
-    const rows = await db.all<{ name: string }>(
-        sql`SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name`
-    )
-    return rows.map(row => row.name)
-}
 
 async function indexNames(db: Db) {
     const rows = await db.all<{ name: string }>(
@@ -43,6 +35,13 @@ function run(migration: (typeof migrations)[number] | undefined, db: Db) {
 
 function runBaseline(db: Db) {
     return run(baseline, db)
+}
+
+async function tableNames(db: Db) {
+    const rows = await db.all<{ name: string }>(
+        sql`SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name`
+    )
+    return rows.map(row => row.name)
 }
 
 describe('baseline migration', () => {

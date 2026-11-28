@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
-import { setRequestLocale } from 'next-intl/server'
-
 import type { Locale } from '@/i18n/routing'
+
+import { applyRequestLocale } from '@/i18n/locale'
 import { localizedAlternates } from '@/lib/seo'
 
 import WebYazilimView from './web-yazilim-view'
@@ -34,7 +34,7 @@ export default async function WebYazilimPage({
 }) {
     const { locale } = await params
     const l = locale as Locale
-    setRequestLocale(l)
+    applyRequestLocale(l)
 
     return <WebYazilimView />
 }

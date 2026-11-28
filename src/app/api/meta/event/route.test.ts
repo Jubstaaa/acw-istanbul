@@ -1,9 +1,8 @@
+import { beforeEach, describe, expect, mock, test } from 'bun:test'
 import { NextRequest } from 'next/server'
 
-import { beforeEach, describe, expect, mock, test } from 'bun:test'
-
 const sendMetaEvent = mock(async (event: unknown) => Boolean(event))
-mock.module('@/lib/meta-conversions-api', () => ({ sendMetaEvent }))
+void mock.module('@/lib/meta-conversions-api', () => ({ sendMetaEvent }))
 
 process.env.NEXT_PUBLIC_SITE_URL = 'https://www.acwistanbul.com'
 

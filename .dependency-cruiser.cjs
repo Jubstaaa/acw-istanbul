@@ -1,23 +1,20 @@
-/** @type {import('dependency-cruiser').IConfiguration} */
 module.exports = {
     forbidden: [
         {
+            from: {},
             name: 'no-circular',
             severity: 'error',
-            from: {},
             to: { circular: true },
         },
         {
-            name: 'no-orphans',
             comment:
                 'A module nothing imports is dead code, unless a framework loads it by its file name.',
-            severity: 'error',
             from: {
                 orphan: true,
                 pathNot: [
                     '\\.d\\.ts$',
                     '\\.test\\.tsx?$',
-                    // Next.js route and metadata special files, loaded by name.
+
                     '^src/app/.*/(page|layout|not-found|error|global-error|route|loading|template|default)\\.tsx?$',
                     '^src/app/(page|layout|not-found|error|global-error|robots|sitemap|manifest|opengraph-image|icon|apple-icon)\\.tsx?$',
                     '^src/app/.*/(opengraph-image|icon|apple-icon)\\.tsx?$',
@@ -26,16 +23,18 @@ module.exports = {
                     '^src/migrations/',
                 ],
             },
+            name: 'no-orphans',
+            severity: 'error',
             to: {},
         },
         {
-            name: 'not-to-dev-dep',
             comment: 'Production code must not import a devDependency.',
-            severity: 'error',
             from: {
                 path: '^src/',
                 pathNot: ['\\.test\\.tsx?$', '^src/test/'],
             },
+            name: 'not-to-dev-dep',
+            severity: 'error',
             to: {
                 dependencyTypes: ['npm-dev'],
                 dependencyTypesNot: ['type-only'],
@@ -43,21 +42,17 @@ module.exports = {
             },
         },
         {
+            from: {},
             name: 'not-to-unresolvable',
             severity: 'error',
-            from: {},
             to: { couldNotResolve: true },
         },
     ],
     options: {
         doNotFollow: { path: ['node_modules'] },
-        exclude: { path: ['^\\.next/', '^node_modules/'] },
-        tsPreCompilationDeps: true,
-        tsConfig: { fileName: 'tsconfig.json' },
         enhancedResolveOptions: {
-            exportsFields: ['exports'],
             conditionNames: ['import', 'require', 'node', 'default', 'types'],
-            mainFields: ['module', 'main', 'types', 'typings'],
+            exportsFields: ['exports'],
             extensions: [
                 '.ts',
                 '.tsx',
@@ -67,6 +62,10 @@ module.exports = {
                 '.json',
                 '.d.ts',
             ],
+            mainFields: ['module', 'main', 'types', 'typings'],
         },
+        exclude: { path: ['^\\.next/', '^node_modules/'] },
+        tsConfig: { fileName: 'tsconfig.json' },
+        tsPreCompilationDeps: true,
     },
 }

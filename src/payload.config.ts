@@ -1,13 +1,12 @@
-import path from 'path'
-import { fileURLToPath } from 'url'
-
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { s3Storage } from '@payloadcms/storage-s3'
 import { tr } from '@payloadcms/translations/languages/tr'
+import path from 'path'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
+import { fileURLToPath } from 'url'
 
 import { Categories } from './collections/categories'
 import { Faq } from './collections/faq'
@@ -19,6 +18,7 @@ import { Services } from './collections/services'
 import { Team } from './collections/team'
 import { Users } from './collections/users'
 import { SiteSettings } from './globals/site-settings'
+import { CDN_BASE } from './lib/cdn'
 import { emailRelayAdapter } from './lib/email-relay'
 import { migrations } from './migrations'
 
@@ -26,21 +26,10 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
 
 const serverURL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 
-// Uploads live in a DigitalOcean Spaces bucket and are served straight from its
-// CDN edge, so the droplet never streams image bytes. Bucket and region are
-// fixed deployment constants — the CDN hostname derived from them is also
-// hardcoded in next.config.ts (remotePatterns and the CSP), so change them
-// together.
 const S3_REGION = 'fra1'
 const S3_BUCKET = 'acw'
 const S3_MEDIA_PREFIX = 'media'
-const CDN_BASE = `https://${S3_BUCKET}.${S3_REGION}.cdn.digitaloceanspaces.com`
 
-// Keyed off NODE_ENV rather than the credentials, so the URL shape cannot depend
-// on whether a process happens to hold them: gating on the credentials would
-// give `/api/media/file/...` URLs instead of CDN ones wherever they are absent.
-// The S3 client is created lazily, so being "enabled" without credentials is
-// harmless. Local dev keeps writing uploads to disk.
 const s3Enabled = process.env.NODE_ENV === 'production'
 
 export default buildConfig({
@@ -78,10 +67,7 @@ export default buildConfig({
         client: {
             url: process.env.DATABASE_URI || 'file:./payload-data/acw.db',
         },
-        // Production never pushes schema, so pending migrations run when Payload
-        // initialises there: at server start (src/instrumentation.ts), before
-        // any request. The deploy snapshots the database first and restores it
-        // if the release never turns healthy (deploy.yml).
+
         prodMigrations: migrations,
     }),
     editor: lexicalEditor(),
@@ -108,9 +94,7 @@ export default buildConfig({
               },
           }),
     globals: [SiteSettings],
-    // Nothing consumes it: the admin panel talks to the REST API and the site
-    // reads through the Local API, so this only ever exposed a second query
-    // surface — and one that can nest arbitrarily deep — to the internet.
+
     graphQL: { disable: true },
     i18n: {
         fallbackLanguage: 'tr',
@@ -127,9 +111,7 @@ export default buildConfig({
     plugins: [
         s3Storage({
             acl: 'public-read',
-            // Production runs with NODE_ENV=production, where the SQLite adapter
-            // never pushes schema — so the injected `prefix` column has to exist
-            // in every environment, plugin enabled or not.
+
             alwaysInsertFields: true,
             bucket: S3_BUCKET,
             collections: {
@@ -142,8 +124,8 @@ export default buildConfig({
             },
             config: {
                 credentials: {
-                    accessKeyId: process.env.S3_ACCESS_KEY_ID as string,
-                    secretAccessKey: process.env.S3_SECRET_ACCESS_KEY as string,
+                    accessKeyId: process.env.S3_ACCESS_KEY_ID ?? '',
+                    secretAccessKey: process.env.S3_SECRET_ACCESS_KEY ?? '',
                 },
                 endpoint: `https://${S3_REGION}.digitaloceanspaces.com`,
                 forcePathStyle: false,

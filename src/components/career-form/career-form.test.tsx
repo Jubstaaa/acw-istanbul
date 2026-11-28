@@ -18,7 +18,9 @@ import { TURNSTILE_HEADER } from '@/lib/career-schema'
 
 import messages from '../../../messages/tr.json'
 
-mock.module('@marsidev/react-turnstile', () => ({ Turnstile: FakeTurnstile }))
+void mock.module('@marsidev/react-turnstile', () => ({
+    Turnstile: FakeTurnstile,
+}))
 
 process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = 'site-key'
 
@@ -29,6 +31,16 @@ const unmounts: (() => Promise<void>)[] = []
 afterEach(async () => {
     for (const unmount of unmounts.splice(0)) await unmount()
 })
+
+function fill(element: HTMLInputElement | HTMLSelectElement, value: string) {
+    const prototype = Object.getPrototypeOf(element) as object
+    Object.getOwnPropertyDescriptor(prototype, 'value')?.set?.call(
+        element,
+        value
+    )
+    element.dispatchEvent(new Event('input', { bubbles: true }))
+    element.dispatchEvent(new Event('change', { bubbles: true }))
+}
 
 async function renderForm() {
     Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
@@ -50,27 +62,17 @@ async function renderForm() {
     return { act, container }
 }
 
-function fill(element: HTMLInputElement | HTMLSelectElement, value: string) {
-    const prototype = Object.getPrototypeOf(element) as object
-    Object.getOwnPropertyDescriptor(prototype, 'value')?.set?.call(
-        element,
-        value
-    )
-    element.dispatchEvent(new Event('input', { bubbles: true }))
-    element.dispatchEvent(new Event('change', { bubbles: true }))
-}
-
 async function submitApplication(
     container: HTMLElement,
     act: (cb: () => Promise<void>) => Promise<void>
 ) {
-    const field = <T extends HTMLElement = HTMLInputElement>(name: string) =>
-        container.querySelector<T>(`[name="${name}"]`)!
+    const field = (name: string) =>
+        container.querySelector<HTMLInputElement>(`[name="${name}"]`)!
     await act(async () => {
         fill(field('ad'), 'Ada Lovelace')
         fill(field('telefon'), '05551234567')
         fill(field('email'), 'ada@example.com')
-        fill(field<HTMLSelectElement>('pozisyon'), 'Grafiker')
+        fill(field('pozisyon'), 'Grafiker')
         const cv = field('cv')
         Object.defineProperty(cv, 'files', {
             configurable: true,
@@ -79,7 +81,7 @@ async function submitApplication(
         cv.dispatchEvent(new Event('change', { bubbles: true }))
     })
     await act(async () => {
-        field<HTMLFormElement>('ad')
+        field('ad')
             .closest('form')!
             .dispatchEvent(
                 new Event('submit', { bubbles: true, cancelable: true })

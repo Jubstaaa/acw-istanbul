@@ -20,7 +20,6 @@ const doc = (
     updatedAt,
 })
 
-// Fixed 2-D vectors keyed by document slug, so ranking is pure cosine math.
 const DOC_VECTORS: Record<string, number[]> = {
     seo: [1, 0],
     social: [0, 1],
@@ -41,8 +40,8 @@ const searchPosts = mock(async (q: string, limit: number) => [
 ])
 
 const actualAi = await import('ai')
-mock.module('ai', () => ({ ...actualAi, embed, embedMany }))
-mock.module('@/lib/blog/blog', () => ({
+void mock.module('ai', () => ({ ...actualAi, embed, embedMany }))
+void mock.module('@/lib/blog/blog', () => ({
     getSearchDocs: async () => docs,
     searchPosts,
 }))

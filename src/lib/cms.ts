@@ -1,41 +1,13 @@
-import { cache } from 'react'
-
-import { unstable_cache } from 'next/cache'
-import { notFound } from 'next/navigation'
-
 import config from '@payload-config'
 import { hasLocale } from 'next-intl'
+import { unstable_cache } from 'next/cache'
+import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
+import { cache } from 'react'
 
 import { type Locale, routing } from '@/i18n/routing'
 import { mediaPath } from '@/lib/blog/blog.utils'
 import { CMS_TAGS, type CmsTag } from '@/lib/cms-cache'
-
-export interface TeamMemberCms {
-    bio: string
-    code: string
-    name: string
-    photo: string | null
-    role: string
-}
-
-export interface ReferenceCms {
-    href: string | null
-    name: string
-    src: string | null
-}
-
-export interface ServiceCms {
-    features: string[]
-    intro: string
-    listIcon: string
-    picto: string | null
-    sections: { body: string; heading: string }[]
-    slug: string
-    subtitle: string
-    summary: string
-    title: string
-}
 
 export interface FaqItemCms {
     a: string
@@ -53,16 +25,34 @@ export interface LandingCms {
     slug: string
 }
 
-let cached: Awaited<ReturnType<typeof getPayload>> | null = null
-async function db() {
-    return (cached ??= await getPayload({ config }))
+export interface ReferenceCms {
+    href: null | string
+    name: string
+    src: null | string
 }
 
-// Cached across requests under the tag the source's hook expires, so a page
-// that read it is re-rendered after an edit, and deduplicated within one render.
-// The locale is checked first: a dotted first segment skips the proxy and
-// reaches [locale] unvalidated, and every distinct string would otherwise be
-// stored as its own cache entry.
+export interface ServiceCms {
+    features: string[]
+    intro: string
+    listIcon: string
+    picto: null | string
+    sections: { body: string; heading: string }[]
+    slug: string
+    subtitle: string
+    summary: string
+    title: string
+}
+
+export interface TeamMemberCms {
+    bio: string
+    code: string
+    name: string
+    photo: null | string
+    role: string
+}
+
+let cached: Awaited<ReturnType<typeof getPayload>> | null = null
+
 function cachedRead<Args extends [] | [Locale], Result>(
     key: string,
     tag: CmsTag,
@@ -76,6 +66,10 @@ function cachedRead<Args extends [] | [Locale], Result>(
         }
         return cached(...args)
     }
+}
+
+async function db() {
+    return (cached ??= await getPayload({ config }))
 }
 
 export const getTeam = cachedRead(
@@ -215,12 +209,6 @@ export const getFaq = cachedRead(
     }
 )
 
-interface SocialLinkCms {
-    icon: string | null
-    label: string
-    url: string
-}
-
 export interface SiteSettings {
     contact: {
         address: string
@@ -235,6 +223,12 @@ export interface SiteSettings {
     socials: SocialLinkCms[]
 }
 
+interface SocialLinkCms {
+    icon: null | string
+    label: string
+    url: string
+}
+
 export const getSiteSettings = cachedRead(
     'cms-site-settings',
     CMS_TAGS.siteSettings,
@@ -244,26 +238,23 @@ export const getSiteSettings = cachedRead(
             depth: 1,
             slug: 'site-settings',
         })
-        // Fallback YOK — DB'de ne varsa o. Boş/eksik alan frontend'de render
-        // edilmez; müşteri panelden ekler/çıkarır, ikonu da kendi yükler.
+
         return {
             contact: {
-                address: g.contact?.address ?? '',
-                email: g.contact?.email ?? '',
-                mapEmbedUrl: g.contact?.mapEmbedUrl ?? '',
-                mapLat: g.contact?.mapLat ?? 0,
-                mapLng: g.contact?.mapLng ?? 0,
-                mapUrl: g.contact?.mapUrl ?? '',
-                phones: (g.contact?.phones ?? [])
-                    .map(p => p.number ?? '')
-                    .filter(Boolean),
-                whatsapp: g.contact?.whatsapp ?? '',
+                address: g.contact.address,
+                email: g.contact.email,
+                mapEmbedUrl: g.contact.mapEmbedUrl ?? '',
+                mapLat: g.contact.mapLat ?? 0,
+                mapLng: g.contact.mapLng ?? 0,
+                mapUrl: g.contact.mapUrl ?? '',
+                phones: g.contact.phones.map(p => p.number).filter(Boolean),
+                whatsapp: g.contact.whatsapp ?? '',
             },
             socials: (g.socials ?? [])
                 .map(s => ({
                     icon: mediaPath(s.icon),
-                    label: s.label ?? '',
-                    url: s.url ?? '',
+                    label: s.label,
+                    url: s.url,
                 }))
                 .filter(s => s.url && s.icon),
         }

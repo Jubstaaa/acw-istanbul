@@ -51,12 +51,12 @@ const findGlobal = mock(async () => ({
         { icon: null, label: 'No icon', url: 'https://y.example' },
     ],
 }))
-mock.module('payload', () => ({
+void mock.module('payload', () => ({
     getPayload: async () => ({ find, findGlobal }),
 }))
-mock.module('@payload-config', () => ({ default: {} }))
+void mock.module('@payload-config', () => ({ default: {} }))
 const actualCache = await import('next/cache')
-mock.module('next/cache', () => ({
+void mock.module('next/cache', () => ({
     ...actualCache,
     unstable_cache: <T>(fn: T) => fn,
 }))
@@ -77,8 +77,6 @@ describe('locale-keyed CMS reads', () => {
     test.each(Object.entries(localeReaders))(
         '%s refuses a locale the site does not serve, before any query',
         async (_name, read) => {
-            // A dotted first segment skips the proxy and reaches [locale] as is;
-            // each such string would otherwise become its own cache entry.
             await expect(read('x1.y' as Locale)).rejects.toThrow()
             expect(find).not.toHaveBeenCalled()
         }
