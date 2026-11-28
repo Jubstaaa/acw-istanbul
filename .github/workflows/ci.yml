@@ -152,8 +152,6 @@ jobs:
               env:
                   SMOKE_BASE_URL: http://127.0.0.1:3000
               run: bun run smoke
-            # The smoke test filled the data cache; after a restart it must be
-            # gone, or an edit made just before a deploy could stay invisible.
             - name: Data cache does not survive a restart
               env:
                   IMAGE_TAG: candidate
