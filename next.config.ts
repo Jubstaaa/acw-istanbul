@@ -3,9 +3,9 @@ import type { NextConfig } from 'next'
 import { withPayload } from '@payloadcms/next/withPayload'
 import createNextIntlPlugin from 'next-intl/plugin'
 
-const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
+import { CDN_BASE } from './src/lib/cdn'
 
-const CDN_BASE = 'https://acw.fra1.cdn.digitaloceanspaces.com'
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 
 const csp = [
     "default-src 'self'",
@@ -22,7 +22,7 @@ const csp = [
     "connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://ad.doubleclick.net https://googleads.g.doubleclick.net https://www.google.com https://www.googleadservices.com https://www.googletagmanager.com https://*.clarity.ms https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.com https://connect.facebook.net https://www.facebook.com https://*.conversionsapigateway.com https://mpc2-prod-28-is5qnl632q-ue.a.run.app",
     "frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com https://mc.yandex.com",
 
-    "media-src 'self' https://acw.fra1.cdn.digitaloceanspaces.com",
+    `media-src 'self' ${CDN_BASE}`,
     "worker-src 'self' blob:",
     'upgrade-insecure-requests',
 ].join('; ')
@@ -60,7 +60,7 @@ const nextConfig: NextConfig = {
     images: {
         remotePatterns: [
             {
-                hostname: 'acw.fra1.cdn.digitaloceanspaces.com',
+                hostname: new URL(CDN_BASE).hostname,
                 protocol: 'https',
             },
         ],

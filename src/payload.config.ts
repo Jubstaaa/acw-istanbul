@@ -18,6 +18,7 @@ import { Services } from './collections/services'
 import { Team } from './collections/team'
 import { Users } from './collections/users'
 import { SiteSettings } from './globals/site-settings'
+import { CDN_BASE } from './lib/cdn'
 import { emailRelayAdapter } from './lib/email-relay'
 import { migrations } from './migrations'
 
@@ -28,7 +29,6 @@ const serverURL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 const S3_REGION = 'fra1'
 const S3_BUCKET = 'acw'
 const S3_MEDIA_PREFIX = 'media'
-const CDN_BASE = `https://${S3_BUCKET}.${S3_REGION}.cdn.digitaloceanspaces.com`
 
 const s3Enabled = process.env.NODE_ENV === 'production'
 

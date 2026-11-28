@@ -23,7 +23,7 @@ void mock.module('@marsidev/react-turnstile', () => ({
 
 process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = 'site-key'
 
-beforeAll(() => GlobalRegistrator.register())
+beforeAll(() => GlobalRegistrator.register({ url: 'http://localhost/' }))
 afterAll(() => GlobalRegistrator.unregister())
 
 const unmounts: (() => Promise<void>)[] = []

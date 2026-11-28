@@ -2,7 +2,17 @@ import type { Metadata } from 'next'
 
 import type { Locale } from '@/i18n/routing'
 
-import WhatWeDoView from '@/app/[locale]/neler-yapiyoruz/_components/what-we-do'
+import { brandLogos } from '@/app/[locale]/neler-yapiyoruz/_components/brand-order'
+import { BrandsCarousel } from '@/app/[locale]/neler-yapiyoruz/_components/brands-carousel'
+import { CaseStudies } from '@/app/[locale]/neler-yapiyoruz/_components/case-studies'
+import { ClosingCta } from '@/app/[locale]/neler-yapiyoruz/_components/closing-cta'
+import { Hero } from '@/app/[locale]/neler-yapiyoruz/_components/hero'
+import { Services } from '@/app/[locale]/neler-yapiyoruz/_components/services'
+import { Testimonials } from '@/app/[locale]/neler-yapiyoruz/_components/testimonials'
+import { WhyAcw } from '@/app/[locale]/neler-yapiyoruz/_components/why-acw'
+import { Workflow } from '@/app/[locale]/neler-yapiyoruz/_components/workflow'
+import { Works } from '@/app/[locale]/neler-yapiyoruz/_components/works'
+import { ContactSection } from '@/components/contact-section/contact-section'
 import { applyRequestLocale } from '@/i18n/locale'
 import { getReferences } from '@/lib/cms'
 import { localizedAlternates } from '@/lib/seo'
@@ -37,13 +47,39 @@ export default async function WhatWeDoPage({
     const l = locale as Locale
     applyRequestLocale(l)
 
-    const rawReferences = await getReferences(l)
+    const isTr = l === 'tr'
+    const references = await getReferences(l)
+    if (references.length === 0) {
+        console.error(
+            JSON.stringify({
+                event: 'references.empty',
+                path: '/neler-yapiyoruz',
+            })
+        )
+    }
+    const brands = brandLogos(
+        references.map(ref => ({
+            href: ref.href ?? undefined,
+            name: ref.name,
+            src: ref.src ?? undefined,
+        }))
+    )
 
-    const references = rawReferences.map(ref => ({
-        ...ref,
-        href: ref.href ?? undefined,
-        src: ref.src ?? undefined,
-    }))
-
-    return <WhatWeDoView references={references} />
+    return (
+        <div className="w-full bg-[#0d0d0d] font-sans text-white">
+            <Hero isTr={isTr} />
+            <BrandsCarousel
+                brands={brands}
+                title={isTr ? 'BİZE GÜVENEN MARKALAR' : 'BRANDS TRUSTING US'}
+            />
+            <Services isTr={isTr} />
+            <WhyAcw isTr={isTr} />
+            <Works isTr={isTr} />
+            <CaseStudies isTr={isTr} />
+            <Workflow isTr={isTr} />
+            <Testimonials isTr={isTr} />
+            <ContactSection headingLevel="h2" locale={l} />
+            <ClosingCta isTr={isTr} />
+        </div>
+    )
 }
