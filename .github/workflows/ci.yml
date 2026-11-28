@@ -152,6 +152,20 @@ jobs:
               env:
                   SMOKE_BASE_URL: http://127.0.0.1:3000
               run: bun run smoke
+            # The smoke test filled the data cache; after a restart it must be
+            # gone, or an edit made just before a deploy could stay invisible.
+            - name: Data cache does not survive a restart
+              env:
+                  IMAGE_TAG: candidate
+                  ACW_DATA_DIR: ${{ runner.temp }}/payload-data
+                  ACW_CACHE_DIR: ${{ runner.temp }}/next-cache
+              run: |
+                  [[ -n "$(ls -A "$ACW_CACHE_DIR/fetch-cache" 2>/dev/null)" ]] \
+                      || { echo "::error::the smoke test left no data cache to check"; exit 1; }
+                  docker compose restart app
+                  docker compose up -d --wait --wait-timeout 120 app
+                  left=$(ls -A "$ACW_CACHE_DIR/fetch-cache" 2>/dev/null || true)
+                  [[ -z "$left" ]] || { echo "::error::data cache entries survived the restart:"; echo "$left"; exit 1; }
             - name: Candidate logs
               if: failure()
               env:

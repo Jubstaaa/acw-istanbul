@@ -1,8 +1,11 @@
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
 import { getPayload } from 'payload'
+import { cache } from 'react'
 
 import type { Post as PostDoc } from '@/payload-types'
+
+import { CMS_TAGS, postTag } from '@/lib/cms-cache'
 
 import type {
     Category,
@@ -14,8 +17,7 @@ import type {
     TagCount,
 } from './blog.types'
 
-import { POSTS_TAG } from './blog-cache'
-import { plaintext, slugifyTag, toMeta } from './blog.utils'
+import { slugifyTag, toMeta, toSearchDoc } from './blog.utils'
 
 const POSTS_PER_PAGE = 10
 
@@ -52,7 +54,7 @@ const loadAllMeta = unstable_cache(
     async () => (await allDocs(1)).map(toMeta),
     ['blog-all-meta'],
     {
-        tags: [POSTS_TAG],
+        tags: [CMS_TAGS.posts],
     }
 )
 
@@ -79,53 +81,18 @@ async function loadPostsPage(page: number): Promise<PostsPage> {
 }
 
 const cachedPostsPage = unstable_cache(loadPostsPage, ['blog-posts-page'], {
-    tags: [POSTS_TAG],
+    tags: [CMS_TAGS.posts],
 })
 
-export async function getCategoriesWithCounts(): Promise<Category[]> {
-    const payload = await db()
-    const [cats, posts] = await Promise.all([
-        payload.find({
-            collection: 'categories',
-            limit: 1000,
-            pagination: false,
-        }),
-        getAllPosts(),
-    ])
-    return cats.docs
-        .map(c => ({
-            count: posts.filter(p => p.categories.includes(c.slug)).length,
-            description: c.description ?? '',
-            name: c.name,
-            slug: c.slug,
-        }))
-        .filter(c => c.count > 0)
-        .sort((a, b) => a.name.localeCompare(b.name, 'tr'))
+export async function getPostSlugs(): Promise<string[]> {
+    return (await loadAllMeta()).map(p => p.slug)
 }
 
-export async function getFeaturedByCategory(): Promise<PostMeta[]> {
-    const [categories, posts] = await Promise.all([
-        getCategoriesWithCounts(),
-        getAllPosts(),
-    ])
-    const used = new Set<string>()
-    const featured: PostMeta[] = []
-    for (const category of categories) {
-        const post = posts.find(
-            p =>
-                p.cover &&
-                p.categories.includes(category.slug) &&
-                !used.has(p.slug)
-        )
-        if (post) {
-            used.add(post.slug)
-            featured.push(post)
-        }
-    }
-    return featured
+export async function getPostsPage(page: number): Promise<PostsPage> {
+    return cachedPostsPage(page)
 }
 
-export async function getPost(slug: string): Promise<Post | undefined> {
+async function loadPost(slug: string): Promise<null | Post> {
     const payload = await db()
     const res = await payload.find({
         collection: 'posts',
@@ -134,9 +101,16 @@ export async function getPost(slug: string): Promise<Post | undefined> {
         where: { _status: { equals: 'published' }, slug: { equals: slug } },
     })
     const doc = res.docs[0]
-    if (!doc) return undefined
+    if (!doc) return null
     return { ...toMeta(doc), content: doc.content ?? null }
 }
+
+export const getPost = cache(
+    async (slug: string): Promise<Post | undefined> =>
+        (await unstable_cache(loadPost, ['blog-post'], {
+            tags: [CMS_TAGS.posts, postTag(slug)],
+        })(slug)) ?? undefined
+)
 
 export async function getPostsByCategoryPage(
     categorySlug: string,
@@ -147,14 +121,6 @@ export async function getPostsByCategoryPage(
     const totalPages = Math.max(1, Math.ceil(totalDocs / POSTS_PER_PAGE))
     const posts = all.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE)
     return { page, posts, totalDocs, totalPages }
-}
-
-export async function getPostSlugs(): Promise<string[]> {
-    return (await loadAllMeta()).map(p => p.slug)
-}
-
-export async function getPostsPage(page: number): Promise<PostsPage> {
-    return cachedPostsPage(page)
 }
 
 export async function getRecentPosts(limit = 5): Promise<PostMeta[]> {
@@ -219,17 +185,61 @@ async function getPostsByTag(tagSlug: string): Promise<PostMeta[]> {
     )
 }
 
+const loadCategories = unstable_cache(
+    async () => {
+        const payload = await db()
+        const res = await payload.find({
+            collection: 'categories',
+            limit: 1000,
+            pagination: false,
+        })
+        return res.docs.map(c => ({
+            description: c.description ?? '',
+            name: c.name,
+            slug: c.slug,
+        }))
+    },
+    ['blog-categories'],
+    { tags: [CMS_TAGS.categories] }
+)
+
+export async function getCategoriesWithCounts(): Promise<Category[]> {
+    const [cats, posts] = await Promise.all([loadCategories(), getAllPosts()])
+    return cats
+        .map(c => ({
+            ...c,
+            count: posts.filter(p => p.categories.includes(c.slug)).length,
+        }))
+        .filter(c => c.count > 0)
+        .sort((a, b) => a.name.localeCompare(b.name, 'tr'))
+}
+
+export async function getFeaturedByCategory(): Promise<PostMeta[]> {
+    const [categories, posts] = await Promise.all([
+        getCategoriesWithCounts(),
+        getAllPosts(),
+    ])
+    const used = new Set<string>()
+    const featured: PostMeta[] = []
+    for (const category of categories) {
+        const post = posts.find(
+            p =>
+                p.cover &&
+                p.categories.includes(category.slug) &&
+                !used.has(p.slug)
+        )
+        if (post) {
+            used.add(post.slug)
+            featured.push(post)
+        }
+    }
+    return featured
+}
+
 export const getSearchDocs = unstable_cache(
-    async () =>
-        (await allDocs(1)).map(d => ({
-            body: d.content ? plaintext(d.content) : '',
-            excerpt: d.excerpt ?? '',
-            slug: d.slug,
-            tags: (d.tags ?? []).join(' '),
-            title: d.title,
-        })),
+    async () => (await allDocs(1)).map(toSearchDoc),
     ['blog-search-docs'],
-    { tags: [POSTS_TAG] }
+    { tags: [CMS_TAGS.posts] }
 )
 
 export async function getPostsByTagPage(

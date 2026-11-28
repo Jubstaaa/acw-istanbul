@@ -1,10 +1,11 @@
-import { embed, embedMany } from 'ai'
+import { cosineSimilarity, embed, embedMany } from 'ai'
 
 import type { PostSearchResult } from '@/lib/blog/blog.types'
 
 import { getSearchDocs, searchPosts } from '@/lib/blog/blog'
 
 import { doInference } from './do-inference'
+import { createFailureLog } from './failure-log'
 
 const EMBEDDING_MODEL = 'bge-m3'
 const MAX_EMBED_CHARS = 2000
@@ -24,6 +25,10 @@ interface VectorCache {
 
 let cache: null | VectorCache = null
 
+const reportEmbeddingFailure = createFailureLog(
+    'chat: embedding search failed, falling back to keyword search'
+)
+
 export async function retrieveRelevantPosts(
     query: string,
     limit = 3
@@ -34,7 +39,9 @@ export async function retrieveRelevantPosts(
     try {
         const hits = await semanticSearch(q, limit)
         if (hits.length) return hits
-    } catch {}
+    } catch (error) {
+        reportEmbeddingFailure(error)
+    }
 
     return searchPosts(q, limit)
 }
@@ -42,28 +49,16 @@ export async function retrieveRelevantPosts(
 export async function warmDocVectors(): Promise<void> {
     try {
         await getDocVectors()
-    } catch {}
-}
-
-function cosine(a: number[], b: number[]): number {
-    let dot = 0
-    let na = 0
-    let nb = 0
-    for (let i = 0; i < a.length; i++) {
-        const x = a[i] ?? 0
-        const y = b[i] ?? 0
-        dot += x * y
-        na += x * x
-        nb += y * y
+    } catch (error) {
+        reportEmbeddingFailure(error)
     }
-    return na && nb ? dot / (Math.sqrt(na) * Math.sqrt(nb)) : 0
 }
 
 async function getDocVectors(): Promise<DocVector[]> {
     const docs = await getSearchDocs()
     if (!docs.length) return []
 
-    const signature = docs.map(d => `${d.slug}:${d.body.length}`).join('|')
+    const signature = docs.map(d => `${d.slug}:${d.updatedAt}`).join('|')
     if (cache?.signature === signature) return cache.vectors
 
     const { embeddings } = await embedMany({
@@ -97,7 +92,7 @@ async function semanticSearch(
     })
 
     return docs
-        .map(d => ({ d, score: cosine(embedding, d.vector) }))
+        .map(d => ({ d, score: cosineSimilarity(embedding, d.vector) }))
         .sort((a, b) => b.score - a.score)
         .slice(0, limit)
         .map(({ d }) => ({

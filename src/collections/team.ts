@@ -1,33 +1,6 @@
-import type {
-    CollectionAfterChangeHook,
-    CollectionAfterDeleteHook,
-    CollectionConfig,
-} from 'payload'
+import type { CollectionConfig } from 'payload'
 
-import { revalidatePath, revalidateTag } from 'next/cache'
-
-import type { Team as TeamDoc } from '@/payload-types'
-
-import { TEAM_TAG } from '@/lib/cms-cache'
-
-function revalidate() {
-    if (process.env.DISABLE_REVALIDATE) return
-    try {
-        revalidateTag(TEAM_TAG, 'max')
-        revalidatePath('/[locale]/ekip', 'page')
-        revalidatePath('/[locale]', 'page')
-    } catch {}
-}
-
-const afterChange: CollectionAfterChangeHook<TeamDoc> = ({ doc }) => {
-    revalidate()
-    return doc
-}
-
-const afterDelete: CollectionAfterDeleteHook<TeamDoc> = ({ doc }) => {
-    revalidate()
-    return doc
-}
+import { CMS_TAGS, revalidateCollection } from '@/lib/cms-cache'
 
 export const Team: CollectionConfig = {
     access: { read: () => true },
@@ -77,7 +50,7 @@ export const Team: CollectionConfig = {
             type: 'number',
         },
     ],
-    hooks: { afterChange: [afterChange], afterDelete: [afterDelete] },
+    hooks: revalidateCollection([CMS_TAGS.team]),
     labels: {
         plural: 'Ekip',
         singular: 'Ekip Üyesi',

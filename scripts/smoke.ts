@@ -1,3 +1,17 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import process from 'node:process'
 
 const base = process.env.SMOKE_BASE_URL ?? 'http://127.0.0.1:3000'
@@ -66,6 +80,19 @@ async function json(response: Response): Promise<Record<string, unknown>> {
     return body as Record<string, unknown>
 }
 
+async function patch(path: string, token: string, body: unknown) {
+    const response = await request(path, {
+        body: JSON.stringify(body),
+        headers: { authorization: `JWT ${token}` },
+        method: 'PATCH',
+    })
+    if (!response.ok) {
+        throw new Error(
+            `${path} answered ${response.status}: ${await response.text()}`
+        )
+    }
+}
+
 async function request(path: string, init: RequestInit = {}) {
     const headers = new Headers({ 'content-type': 'application/json' })
     for (const [key, value] of new Headers(init.headers)) {
@@ -106,6 +133,7 @@ function setAddress(token: string, address: string) {
     })
 }
 
+
 function sitemapPaths(xml: string) {
     const urls = [
         ...xml.matchAll(/<loc>([^<]+)<\/loc>/g),
@@ -129,8 +157,88 @@ for (const path of ['/', '/en', '/iletisim']) {
     await expectPage(path, 200, after)
 }
 
+
+
+
+const landingSlug = `smoke-landing-${run}`
+const edits: {
+    apply: () => Promise<unknown>
+    expect: [path: string, text: string][]
+    name: string
+}[] = [
+    {
+        apply: () => api('/api/references', token, { name: `Marka ${run}` }),
+        expect: [
+            ['/neler-yapiyoruz', `Marka ${run}`],
+            ['/referanslar', `Marka ${run}`],
+        ],
+        name: 'references',
+    },
+    {
+        apply: () => api('/api/team', token, { name: `Ekip ${run}` }),
+        expect: [['/ekip', `Ekip ${run}`]],
+        name: 'team',
+    },
+    {
+        apply: () =>
+            api('/api/faq', token, {
+                answer: 'Smoke cevabı.',
+                question: `Soru ${run}?`,
+            }),
+        expect: [['/sikca-sorulan-sorular', `Soru ${run}?`]],
+        name: 'faq',
+    },
+    {
+        apply: () =>
+            api('/api/services', token, {
+                slug: 'yapay-zeka',
+                title: `Hizmet ${run}`,
+            }),
+        expect: [['/yapay-zeka', `Hizmet ${run}`]],
+        name: 'services',
+    },
+    {
+        apply: () =>
+            api('/api/landings', token, {
+                heroTitle: `Landing ${run}`,
+                slug: landingSlug,
+            }),
+        expect: [
+            ['/sitemap.xml', landingSlug],
+            [`/${landingSlug}`, `Landing ${run}`],
+        ],
+        name: 'landings',
+    },
+    {
+        
+        
+        apply: () =>
+            patch(`/api/posts?where[slug][equals]=${postSlug}`, token, {
+                _status: 'published',
+                title: `Yazı ${run}`,
+            }),
+        expect: [[`/blog/${postSlug}`, `Yazı ${run}`]],
+        name: 'posts',
+    },
+    {
+        apply: () =>
+            patch(`/api/categories?where[slug][equals]=${categorySlug}`, token, {
+                name: `Kategori ${run}`,
+            }),
+        expect: [[`/blog/kategori/${categorySlug}`, `Kategori ${run}`]],
+        name: 'categories',
+    },
+]
+for (const edit of edits) {
+    for (const [path] of edit.expect) {
+        if (path !== `/${landingSlug}`) await expectPage(path)
+    }
+    await edit.apply()
+    for (const [path, text] of edit.expect) await expectPage(path, 200, text)
+}
+
 await expectPage('/blog', 200, postSlug)
-await expectPage(`/blog/${postSlug}`, 200, 'Smoke yazısı')
+await expectPage(`/blog/${postSlug}`, 200, `Yazı ${run}`)
 await expectPage(`/blog/kategori/${categorySlug}`, 200, postSlug)
 await expectPage(`/blog/etiket/${tag}`, 200, postSlug)
 await expectPage('/blog/rss.xml', 200, postSlug)

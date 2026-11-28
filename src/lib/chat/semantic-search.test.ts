@@ -5,13 +5,19 @@ interface SearchDoc {
     excerpt: string
     slug: string
     title: string
+    updatedAt: string
 }
 
-const doc = (slug: string, body = `${slug} body`): SearchDoc => ({
+const doc = (
+    slug: string,
+    body = `${slug} body`,
+    updatedAt = '2026-01-01T00:00:00.000Z'
+): SearchDoc => ({
     body,
     excerpt: '',
     slug,
     title: slug.toUpperCase(),
+    updatedAt,
 })
 
 const DOC_VECTORS: Record<string, number[]> = {
@@ -33,7 +39,8 @@ const searchPosts = mock(async (q: string, limit: number) => [
     { slug: `keyword:${q}:${limit}`, text: '', title: '' },
 ])
 
-void mock.module('ai', () => ({ embed, embedMany }))
+const actualAi = await import('ai')
+void mock.module('ai', () => ({ ...actualAi, embed, embedMany }))
 void mock.module('@/lib/blog/blog', () => ({
     getSearchDocs: async () => docs,
     searchPosts,
@@ -83,7 +90,10 @@ describe('retrieveRelevantPosts', () => {
         await retrieveRelevantPosts('a', 1)
         expect(embedMany).toHaveBeenCalledTimes(1)
 
-        docs = [doc('seo', 'edited body'), doc('web', 'first')]
+        docs = [
+            doc('seo', 'edited body', '2026-02-01T00:00:00.000Z'),
+            doc('web', 'first'),
+        ]
         await retrieveRelevantPosts('a', 1)
         expect(embedMany).toHaveBeenCalledTimes(2)
     })

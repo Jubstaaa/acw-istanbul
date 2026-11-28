@@ -1,38 +1,6 @@
-import type {
-    CollectionAfterChangeHook,
-    CollectionAfterDeleteHook,
-    CollectionConfig,
-} from 'payload'
+import type { CollectionConfig } from 'payload'
 
-import { revalidatePath, revalidateTag } from 'next/cache'
-
-import type { Post } from '@/payload-types'
-
-import { POSTS_TAG } from '@/lib/blog/blog-cache'
-
-function revalidateBlog(slug?: string) {
-    if (process.env.DISABLE_REVALIDATE) return
-    try {
-        revalidatePath('/blog')
-        revalidatePath('/blog/rss.xml')
-        revalidatePath('/sitemap.xml')
-        revalidatePath('/blog/kategori/[slug]', 'page')
-        if (slug) revalidatePath(`/blog/${slug}`)
-    } catch {}
-    try {
-        revalidateTag(POSTS_TAG, 'max')
-    } catch {}
-}
-
-const afterChange: CollectionAfterChangeHook<Post> = ({ doc }) => {
-    revalidateBlog(doc.slug)
-    return doc
-}
-
-const afterDelete: CollectionAfterDeleteHook<Post> = ({ doc }) => {
-    revalidateBlog(doc.slug)
-    return doc
-}
+import { revalidatePosts } from '@/lib/cms-cache'
 
 export const Posts: CollectionConfig = {
     access: { read: ({ req }) => Boolean(req.user) },
@@ -100,7 +68,7 @@ export const Posts: CollectionConfig = {
             type: 'richText',
         },
     ],
-    hooks: { afterChange: [afterChange], afterDelete: [afterDelete] },
+    hooks: revalidatePosts(),
     labels: {
         plural: 'Yazılar',
         singular: 'Yazı',

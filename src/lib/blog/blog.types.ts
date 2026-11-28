@@ -44,6 +44,15 @@ export interface PostsPage {
     totalPages: number
 }
 
+export interface SearchDoc {
+    body: string
+    excerpt: string
+    slug: string
+    tags: string
+    title: string
+    updatedAt: string
+}
+
 export interface TagCount {
     count: number
     tag: string

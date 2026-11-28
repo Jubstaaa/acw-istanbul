@@ -4,7 +4,7 @@ import { convertLexicalToPlaintext } from '@payloadcms/richtext-lexical/plaintex
 
 import type { Media, Post as PostDoc } from '@/payload-types'
 
-import type { PostMeta } from './blog.types'
+import type { PostMeta, SearchDoc } from './blog.types'
 
 export function mediaPath(
     cover: Media | null | number | undefined
@@ -14,15 +14,6 @@ export function mediaPath(
 
     const { pathname, search } = new URL(url, 'http://relative.invalid')
     return pathname.startsWith('/api/') ? pathname + search : url
-}
-
-export function plaintext(content: DefaultTypedEditorState): string {
-    try {
-        return convertLexicalToPlaintext({ data: content })
-    } catch (error) {
-        console.error('blog: could not convert post content to text', error)
-        return ''
-    }
 }
 
 export function slugifyTag(name: string): string {
@@ -52,5 +43,28 @@ export function toMeta(doc: PostDoc): PostMeta {
         slug: doc.slug,
         tags: doc.tags ?? [],
         title: doc.title,
+    }
+}
+
+export function toSearchDoc(doc: PostDoc): SearchDoc {
+    return {
+        body: doc.content ? plaintext(doc.content, doc.slug) : '',
+        excerpt: doc.excerpt ?? '',
+        slug: doc.slug,
+        tags: (doc.tags ?? []).join(' '),
+        title: doc.title,
+        updatedAt: doc.updatedAt,
+    }
+}
+
+function plaintext(content: DefaultTypedEditorState, slug: string): string {
+    try {
+        return convertLexicalToPlaintext({ data: content })
+    } catch (error) {
+        console.error(
+            `blog: could not convert the content of post "${slug}" to text`,
+            error
+        )
+        return ''
     }
 }

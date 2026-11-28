@@ -1,8 +1,8 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, spyOn, test } from 'bun:test'
 
 import type { Media, Post } from '@/payload-types'
 
-import { mediaPath, slugifyTag, toMeta } from './blog.utils'
+import { mediaPath, slugifyTag, toMeta, toSearchDoc } from './blog.utils'
 
 const media = (url: string) => ({ url }) as unknown as Media
 
@@ -57,5 +57,40 @@ describe('toMeta', () => {
         const meta = toMeta(post)
         expect(meta.categories).toEqual(['tasarim'])
         expect(meta.categoryNames).toEqual(['Tasarım'])
+    })
+})
+
+describe('toSearchDoc', () => {
+    const post = {
+        createdAt: '2026-01-01',
+        excerpt: 'Özet',
+        id: 3,
+        slug: 'yazi',
+        tags: ['seo', 'reklam'],
+        title: 'Yazı',
+        updatedAt: '2026-01-02T10:00:00.000Z',
+    } satisfies Post
+
+    test('carries updatedAt so an edit of any length re-embeds the post', () => {
+        expect(toSearchDoc(post)).toEqual({
+            body: '',
+            excerpt: 'Özet',
+            slug: 'yazi',
+            tags: 'seo reklam',
+            title: 'Yazı',
+            updatedAt: '2026-01-02T10:00:00.000Z',
+        })
+    })
+
+    test('logs the slug of a post whose content cannot become text', () => {
+        const error = spyOn(console, 'error').mockImplementation(() => {})
+        const broken = {
+            ...post,
+            content: { root: { children: [null] } },
+        } as unknown as Post
+
+        expect(toSearchDoc(broken).body).toBe('')
+        expect(String(error.mock.calls[0]?.[0])).toContain('yazi')
+        error.mockRestore()
     })
 })

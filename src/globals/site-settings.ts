@@ -1,17 +1,6 @@
-import type { GlobalAfterChangeHook, GlobalConfig } from 'payload'
+import type { GlobalConfig } from 'payload'
 
-import { revalidatePath } from 'next/cache'
-
-import type { SiteSetting } from '@/payload-types'
-
-const afterChange: GlobalAfterChangeHook = ({ doc }) => {
-    if (!process.env.DISABLE_REVALIDATE) {
-        try {
-            revalidatePath('/[locale]', 'layout')
-        } catch {}
-    }
-    return doc as SiteSetting
-}
+import { CMS_TAGS, revalidateGlobal } from '@/lib/cms-cache'
 
 export const SiteSettings: GlobalConfig = {
     access: { read: () => true },
@@ -113,7 +102,7 @@ export const SiteSettings: GlobalConfig = {
             type: 'array',
         },
     ],
-    hooks: { afterChange: [afterChange] },
+    hooks: revalidateGlobal([CMS_TAGS.siteSettings]),
     label: 'Site Ayarları',
     slug: 'site-settings',
 }
