@@ -1,11 +1,6 @@
 module.exports = {
+    extends: '@jubstaa/config/dependency-cruiser',
     forbidden: [
-        {
-            from: {},
-            name: 'no-circular',
-            severity: 'error',
-            to: { circular: true },
-        },
         {
             comment:
                 'A module nothing imports is dead code, unless a framework loads it by its file name.',
@@ -41,15 +36,8 @@ module.exports = {
                 pathNot: ['node_modules/@types/'],
             },
         },
-        {
-            from: {},
-            name: 'not-to-unresolvable',
-            severity: 'error',
-            to: { couldNotResolve: true },
-        },
     ],
     options: {
-        doNotFollow: { path: ['node_modules'] },
         enhancedResolveOptions: {
             conditionNames: ['import', 'require', 'node', 'default', 'types'],
             exportsFields: ['exports'],
@@ -65,7 +53,5 @@ module.exports = {
             mainFields: ['module', 'main', 'types', 'typings'],
         },
         exclude: { path: ['^\\.next/', '^node_modules/'] },
-        tsConfig: { fileName: 'tsconfig.json' },
-        tsPreCompilationDeps: true,
     },
 }
