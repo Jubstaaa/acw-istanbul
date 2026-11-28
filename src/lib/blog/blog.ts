@@ -259,7 +259,7 @@ export async function searchPosts(
 ): Promise<PostSearchResult[]> {
     const terms = query
         .toLocaleLowerCase('tr')
-        .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+        .replaceAll(/[^\p{L}\p{N}\s]/gu, ' ')
         .split(/\s+/)
         .filter(w => w.length > 2)
     if (!terms.length) return []

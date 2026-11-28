@@ -45,7 +45,7 @@ function normalize(text: string): string {
     return text
         .toLocaleLowerCase('tr')
         .normalize('NFD')
-        .replace(/[̀-ͯ]/g, '')
-        .replace(/ı/g, 'i')
-        .replace(/\s+/g, ' ')
+        .replaceAll(/[̀-ͯ]/g, '')
+        .replaceAll('ı', 'i')
+        .replaceAll(/\s+/g, ' ')
 }

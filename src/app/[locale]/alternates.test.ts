@@ -8,7 +8,7 @@ const ALTERNATES_CALL =
     /(?:localizedAlternates\(\s*\w+\s*,|blogAlternates\()\s*(['`])(.*?)\1/g
 
 const routePattern = (route: string) =>
-    route.replace(/\[[^\]]+\]/g, '*').replace(/\$\{[^}]+\}/g, '*')
+    route.replaceAll(/\[[^\]]+\]/g, '*').replaceAll(/\$\{[^}]+\}/g, '*')
 
 const files = [
     ...new Bun.Glob('**/{page,layout}.tsx').scanSync({ cwd: LOCALE_ROOT }),

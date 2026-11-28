@@ -72,7 +72,7 @@ async function getKnowledgeBase(): Promise<string> {
     const serviceLines = services
         .map(s => {
             const intro = (introBySlug.get(s.slug) || '')
-                .replace(/\s+/g, ' ')
+                .replaceAll(/\s+/g, ' ')
                 .slice(0, 400)
             return `- ${s.title.tr} (URL: /${s.slug})${intro ? `: ${intro}` : ''}`
         })

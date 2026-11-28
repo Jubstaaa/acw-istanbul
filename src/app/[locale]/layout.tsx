@@ -94,7 +94,7 @@ export default async function LocaleLayout({
     const t = await getTranslations('common')
 
     const settings = await getSiteSettings()
-    const waNumber = settings.contact.whatsapp.replace(/[^0-9]/g, '')
+    const waNumber = settings.contact.whatsapp.replaceAll(/[^0-9]/g, '')
 
     return (
         <html

@@ -53,7 +53,7 @@ function parseSuggestions(raw: string): string[] {
         .map(line =>
             line
                 .replace(/^\s*(?:[-*•]|\d+[.)])\s*/, '')
-                .replace(/^["'“”]+|["'“”]+$/g, '')
+                .replaceAll(/^["'“”]+|["'“”]+$/g, '')
                 .trim()
         )
         .filter(line => line.length > 0 && line.length <= MAX_CHIP_CHARS)

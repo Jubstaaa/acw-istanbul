@@ -39,7 +39,7 @@ export function localizedPath(locale: Locale, path = '/'): string {
 }
 
 export function metaDescription(text: string, max = 155): string {
-    const clean = text.replace(/\s+/g, ' ').trim()
+    const clean = text.replaceAll(/\s+/g, ' ').trim()
     if (clean.length <= max) return clean
     const slice = clean.slice(0, max)
     const cut = slice.slice(0, slice.lastIndexOf(' '))
