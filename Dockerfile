@@ -1,6 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ─── deps ────────────────────────────────────────────────────────────────
+# hadolint ignore=DL3057
 FROM oven/bun:1-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b AS deps
 RUN apk add --no-cache libc6-compat python3 make g++
 WORKDIR /app
@@ -8,6 +9,7 @@ COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 
 # ─── build ───────────────────────────────────────────────────────────────
+# hadolint ignore=DL3057
 FROM oven/bun:1-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b AS build
 RUN apk add --no-cache libc6-compat python3 make g++
 WORKDIR /app
@@ -35,8 +37,9 @@ ENV NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAAD7iv0YVe7UOXg0b
 # migration. Payload's CLI needs Node (its tsx loader hooks fail under Bun), so
 # the binary is copied in off PATH and `bun run build` still runs on Bun.
 COPY --from=node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 /usr/local/bin/node /opt/node/bin/node
-RUN export DATABASE_URI=file:/tmp/build.db \
-        PAYLOAD_SECRET="$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')" \
+SHELL ["/bin/ash", "-o", "pipefail", "-c"]
+RUN PAYLOAD_SECRET="$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')" \
+    && export DATABASE_URI=file:/tmp/build.db PAYLOAD_SECRET \
     && /opt/node/bin/node node_modules/payload/bin.js migrate \
     && bun run build \
     && rm -f /tmp/build.db
@@ -87,7 +90,7 @@ EXPOSE 3000
 # next-server binds the container's own address, not loopback, and wget here is
 # BusyBox (-T is its timeout).
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --start-interval=2s --retries=3 \
-    CMD wget -q -O /dev/null -T 3 "http://$HOSTNAME:3000/api/health" || exit 1
+    CMD ["sh", "-c", "wget -q -O /dev/null -T 3 \"http://$HOSTNAME:3000/api/health\""]
 
 # The data cache (fetch-cache: every CMS read) is emptied on each start. Its
 # tag invalidations live only in the server's memory, so an entry written
