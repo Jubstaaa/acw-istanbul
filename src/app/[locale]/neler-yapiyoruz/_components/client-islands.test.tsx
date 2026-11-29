@@ -201,7 +201,7 @@ describe('WorksCarousel', () => {
         expect(container.querySelector('button h3')).toBeNull()
     })
 
-    test('the next button keeps every work on screen, rotated', async () => {
+    test('keeps every work in the slider and wires both navigation buttons', async () => {
         const { WorksCarousel } = await import('./works-carousel')
         const { act, container } = await render(
             <WorksCarousel heading={<h2>Works</h2>} isTr works={works} />
@@ -209,13 +209,17 @@ describe('WorksCarousel', () => {
         const titles = () =>
             [...container.querySelectorAll('h3')].map(h => h.textContent)
 
-        await act(async () =>
-            container
-                .querySelector<HTMLButtonElement>('[aria-label="Next Work"]')!
-                .click()
-        )
-
-        expect(titles()).toEqual(['W2', 'W3', 'W1'])
+        expect(titles()).toEqual(['W1', 'W2', 'W3'])
+        for (const label of ['Next Work', 'Previous Work']) {
+            await act(async () =>
+                container
+                    .querySelector<HTMLButtonElement>(
+                        `[aria-label="${label}"]`
+                    )!
+                    .click()
+            )
+        }
+        expect(titles()).toEqual(['W1', 'W2', 'W3'])
     })
 })
 
