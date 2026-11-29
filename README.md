@@ -20,7 +20,7 @@ Pages that read the CMS render on their first request, so a build needs no conte
 - **Payload CMS 3** on **SQLite** — blog posts, services, team, references, FAQ, landing pages and site settings, edited at `/admin`; uploads go to a DigitalOcean Spaces bucket (`@payloadcms/storage-s3`)
 - **Tailwind CSS v4** (design tokens in `src/app/globals.css`)
 - **next-intl** — TR (default, no prefix) + EN (`/en`); the blog is Turkish-only
-- **Framer Motion** — hero slider, reveals, mobile menu, chat widget
+- **Framer Motion** — reveals, hero, mobile menu, chat panel · **Embla** — blog and works carousels · **Font Awesome** — the one icon set (CMS icon picker stores its names)
 - **AI SDK** + DigitalOcean inference — on-site chatbot with blog retrieval (`gemma-4-31B-it` chat, `bge-m3` embeddings, `src/lib/chat/`)
 - **react-hook-form + zod** — contact and careers forms; mail goes through the Cloudflare email relay worker in `deploy/email-relay` (SMTP only as a fallback)
 - **Cloudflare Turnstile** on the forms and the chatbot

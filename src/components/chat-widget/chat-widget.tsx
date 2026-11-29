@@ -1,58 +1,20 @@
 'use client'
 
-import { useChat } from '@ai-sdk/react'
-import { DefaultChatTransport } from 'ai'
-import { AnimatePresence, motion } from 'framer-motion'
-import { Send, X } from 'lucide-react'
+import { faXmark } from '@fortawesome/free-solid-svg-icons'
+import { AnimatePresence } from 'framer-motion'
 import { useLocale } from 'next-intl'
 import Image from 'next/image'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import ReactMarkdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
+import { useMemo, useState } from 'react'
 
 import type { Locale } from '@/i18n/routing'
-import type { ChatUIMessage } from '@/lib/chat/chat.types'
 
-import { Turnstile } from '@/components/turnstile/turnstile'
-import { Link } from '@/i18n/navigation'
-import {
-    buildChatLinkPolicy,
-    type ChatLinkPolicy,
-    isSafeChatLink,
-} from '@/lib/chat/chat-links'
+import { FaIcon } from '@/components/ui/fa-icon'
+import { buildChatLinkPolicy } from '@/lib/chat/chat-links'
 import { cn } from '@/lib/utils'
 
 import assistantRobot from './assistant-robot.webp'
-
-const copy = {
-    error: {
-        en: 'The assistant is unavailable right now. Please try again later.',
-        tr: 'Asistan şu an yanıt veremiyor. Lütfen daha sonra tekrar deneyin.',
-    },
-    placeholder: { en: 'Ask something…', tr: 'Bir şey sorun…' },
-    subtitle: {
-        en: 'Usually replies in seconds',
-        tr: 'Genellikle birkaç saniyede yanıtlar',
-    },
-    suggestions: {
-        en: [
-            'What services do you offer?',
-            'How can I get a quote?',
-            'How do I contact you?',
-        ],
-        tr: [
-            'Hangi hizmetleri sunuyorsunuz?',
-            'Nasıl teklif alabilirim?',
-            'Sizinle nasıl iletişime geçerim?',
-        ],
-    },
-    title: { en: 'ACW Assistant', tr: 'ACW Asistan' },
-    verifying: { en: 'Connecting…', tr: 'Bağlanıyor…' },
-    welcome: {
-        en: 'Hi! 👋 I’m the ACW İstanbul assistant. Ask me anything about our services, team, references or blog.',
-        tr: 'Merhaba! 👋 ACW İstanbul asistanıyım. Hizmetlerimiz, ekibimiz, referanslarımız ya da blog içeriklerimiz hakkında dilediğinizi sorabilirsiniz.',
-    },
-}
+import { ChatPanel, copy } from './chat-panel'
+import { useChatSession } from './use-chat-session'
 
 export function ChatWidget({
     contactEmail,
@@ -67,66 +29,7 @@ export function ChatWidget({
         [socialUrls, contactEmail]
     )
     const [open, setOpen] = useState(false)
-    const [verified, setVerified] = useState(
-        !process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
-    )
-
-    const startSession = (token: null | string) => {
-        if (!token) return
-        fetch('/api/turnstile', {
-            body: JSON.stringify({ token }),
-            headers: { 'Content-Type': 'application/json' },
-            method: 'POST',
-        })
-            .then(res => {
-                if (res.ok) setVerified(true)
-            })
-            .catch(() => {})
-    }
-
-    const [challenge, setChallenge] = useState(0)
-    const [transport] = useState(
-        () =>
-            new DefaultChatTransport<ChatUIMessage>({
-                fetch: (async (input, init) => {
-                    const res = await fetch(input, init)
-                    if (res.status === 403) {
-                        setVerified(false)
-                        setChallenge(n => n + 1)
-                    }
-                    return res
-                }) as typeof fetch,
-            })
-    )
-    const [input, setInput] = useState('')
-    const { error, messages, sendMessage, status } = useChat<ChatUIMessage>({
-        transport,
-    })
-    const scrollRef = useRef<HTMLDivElement>(null)
-
-    const busy = status === 'submitted' || status === 'streaming'
-    const followUps = useMemo(() => {
-        const last = messages[messages.length - 1]
-        if (last?.role !== 'assistant') return []
-        return last.parts.flatMap(p =>
-            p.type === 'data-suggestions' ? p.data.items : []
-        )
-    }, [messages])
-    const chips = messages.length === 0 ? copy.suggestions[locale] : followUps
-
-    useEffect(() => {
-        scrollRef.current?.scrollTo({
-            behavior: 'smooth',
-            top: scrollRef.current.scrollHeight,
-        })
-    }, [messages, chips, open])
-
-    const submit = (text: string) => {
-        const value = text.trim()
-        if (!value || busy || !verified) return
-        void sendMessage({ text: value }, { body: { locale } })
-        setInput('')
-    }
+    const session = useChatSession(locale)
     const assistantLabel = locale === 'tr' ? 'ACW Asistan' : 'ACW Asistant'
     const assistantSubtitle =
         locale === 'tr' ? 'Sorunuz mu var?' : 'Have a question?'
@@ -169,7 +72,7 @@ export function ChatWidget({
                         setOpen(v => !v)
                     }}>
                     {open ? (
-                        <X className="size-6" />
+                        <FaIcon className="size-6" icon={faXmark} />
                     ) : (
                         <span className="animate-breathet size-14.2 grid place-items-center rounded-full bg-transparent shadow-sm">
                             <Image
@@ -184,202 +87,13 @@ export function ChatWidget({
             </div>
             <AnimatePresence>
                 {open && (
-                    <motion.div
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        className="border-ink-900/10 fixed right-5 bottom-[224px] z-[1200] flex h-[min(70vh,34rem)] w-[min(92vw,24rem)] flex-col overflow-hidden rounded-2xl border bg-white shadow-2xl"
-                        exit={{ opacity: 0, scale: 0.96, y: 20 }}
-                        initial={{ opacity: 0, scale: 0.96, y: 20 }}
-                        transition={{
-                            duration: 0.25,
-                            ease: [0.16, 1, 0.3, 1],
-                        }}>
-                        <div className="bg-ink-950 flex items-center gap-3 p-4 text-white">
-                            <span className="grid size-10 place-items-center rounded-full bg-white shadow-sm ring-1 ring-black/5">
-                                <Image
-                                    alt="ACW Robot"
-                                    className="size-8 object-contain"
-                                    sizes="32px"
-                                    src={assistantRobot}
-                                />
-                            </span>
-
-                            <div>
-                                <div className="font-display text-sm font-bold">
-                                    {copy.title[locale]}
-                                </div>
-                                <div className="text-ink-400 text-xs">
-                                    {copy.subtitle[locale]}
-                                </div>
-                            </div>
-                        </div>
-
-                        <div
-                            className="flex-1 space-y-4 overflow-y-auto p-4"
-                            ref={scrollRef}>
-                            <Bubble speaker="assistant">
-                                {copy.welcome[locale]}
-                            </Bubble>
-
-                            <Turnstile
-                                key={challenge}
-                                onVerify={startSession}
-                            />
-
-                            {messages.map(m => {
-                                const text = m.parts
-                                    .filter(p => p.type === 'text')
-                                    .map(p => (p as { text: string }).text)
-                                    .join('')
-                                if (!text) return null
-                                const isUser = m.role === 'user'
-                                return (
-                                    <Bubble
-                                        key={m.id}
-                                        speaker={isUser ? 'user' : 'assistant'}>
-                                        {isUser ? (
-                                            text
-                                        ) : (
-                                            <MarkdownMessage
-                                                policy={linkPolicy}
-                                                text={text}
-                                            />
-                                        )}
-                                    </Bubble>
-                                )
-                            })}
-
-                            {busy &&
-                                messages[messages.length - 1]?.role ===
-                                    'user' && (
-                                    <Bubble speaker="assistant">
-                                        <span className="inline-flex gap-1">
-                                            <Dot /> <Dot d={0.15} />{' '}
-                                            <Dot d={0.3} />
-                                        </span>
-                                    </Bubble>
-                                )}
-
-                            {error && (
-                                <Bubble speaker="assistant">
-                                    {copy.error[locale]}
-                                </Bubble>
-                            )}
-
-                            {chips.length > 0 && (
-                                <div className="flex flex-wrap gap-2 pt-2">
-                                    {chips.map(s => (
-                                        <button
-                                            className="border-ink-900/15 text-ink-700 hover:border-ink-900 hover:bg-paper rounded-full border px-3 py-1.5 text-xs transition-colors"
-                                            key={s}
-                                            onClick={() => {
-                                                submit(s)
-                                            }}>
-                                            {s}
-                                        </button>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
-
-                        <form
-                            className="border-ink-900/10 flex items-center gap-2 border-t p-3"
-                            onSubmit={e => {
-                                e.preventDefault()
-                                submit(input)
-                            }}>
-                            <input
-                                className="text-ink-900 placeholder:text-ink-400 flex-1 bg-transparent px-2 text-sm outline-none"
-                                onChange={e => {
-                                    setInput(e.target.value)
-                                }}
-                                placeholder={
-                                    (verified
-                                        ? copy.placeholder
-                                        : copy.verifying)[locale]
-                                }
-                                value={input}
-                            />
-                            <button
-                                aria-label="Send"
-                                className="bg-ink-900 hover:bg-ink-800 grid size-9 shrink-0 place-items-center rounded-full text-white transition-colors disabled:opacity-40"
-                                disabled={!input.trim() || busy || !verified}
-                                type="submit">
-                                <Send className="size-4" />
-                            </button>
-                        </form>
-                    </motion.div>
+                    <ChatPanel
+                        linkPolicy={linkPolicy}
+                        locale={locale}
+                        session={session}
+                    />
                 )}
             </AnimatePresence>
         </>
-    )
-}
-
-function Bubble({
-    children,
-    speaker,
-}: {
-    children: React.ReactNode
-    speaker: 'assistant' | 'user'
-}) {
-    return (
-        <div
-            className={cn(
-                'flex',
-                speaker === 'user' ? 'justify-end' : 'justify-start'
-            )}>
-            <div
-                className={cn(
-                    'max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed [overflow-wrap:anywhere] break-words whitespace-pre-wrap',
-                    speaker === 'user'
-                        ? 'bg-ink-900 text-white'
-                        : 'bg-paper-200 text-ink-800'
-                )}>
-                {children}
-            </div>
-        </div>
-    )
-}
-
-function Dot({ d = 0 }: { d?: number }) {
-    return (
-        <span
-            className="bg-ink-400 inline-block size-1.5 animate-bounce rounded-full"
-            style={{ animationDelay: `${d}s` }}
-        />
-    )
-}
-
-function MarkdownMessage({
-    policy,
-    text,
-}: {
-    policy: ChatLinkPolicy
-    text: string
-}) {
-    return (
-        <div className="[&_a]:text-ink-900 [&_pre]:bg-ink-900/5 space-y-2 [&_a]:font-semibold [&_a]:underline [&_li]:ml-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:p-2 [&_pre]:text-xs [&_pre]:break-words [&_pre]:whitespace-pre-wrap [&_strong]:font-bold [&_ul]:list-disc [&_ul]:pl-5">
-            <ReactMarkdown
-                components={{
-                    a: ({ children, href }) => {
-                        if (!isSafeChatLink(href, policy))
-                            return <>{children}</>
-                        const url = href ?? ''
-                        if (url.startsWith('/')) {
-                            return <Link href={url}>{children}</Link>
-                        }
-                        return (
-                            <a
-                                href={url}
-                                rel="noopener noreferrer"
-                                target="_blank">
-                                {children}
-                            </a>
-                        )
-                    },
-                }}
-                remarkPlugins={[remarkGfm]}>
-                {text}
-            </ReactMarkdown>
-        </div>
     )
 }
