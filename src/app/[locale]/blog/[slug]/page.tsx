@@ -21,7 +21,6 @@ import {
     getRelatedPosts,
     getTagCloud,
 } from '@/lib/blog/blog'
-import { cdnStatic } from '@/lib/cdn'
 import { blogPostingSchema, breadcrumbSchema } from '@/lib/seo/json-ld'
 import { blogAlternates, localizedPath, metaDescription } from '@/lib/seo/seo'
 import { formatDate } from '@/lib/utils'
@@ -173,7 +172,7 @@ function PostAuthor() {
                 alt="ACW İstanbul"
                 className="size-[50px] rounded-full object-cover"
                 height={50}
-                src={cdnStatic('assets/images/blog-author.webp')}
+                src="/assets/images/blog-author.webp"
                 width={50}
             />
             <div>

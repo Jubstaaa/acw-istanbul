@@ -15,7 +15,6 @@ import type { Locale } from '@/i18n/routing'
 
 import { ContactForm } from '@/components/contact-form/contact-form'
 import { FaIcon } from '@/components/ui/fa-icon'
-import { CDN_BASE } from '@/lib/cdn'
 
 const SOCIAL_LINKS = [
     {
@@ -91,7 +90,7 @@ export function ContactSection({
                     fill
                     loading={isPageSubject ? 'eager' : 'lazy'}
                     sizes="100vw"
-                    src={`${CDN_BASE}/media/bg-acw-istanbul-reklam-ajansi.png`}
+                    src="/images/bg-acw-istanbul-reklam-ajansi.png"
                 />
             </div>
 

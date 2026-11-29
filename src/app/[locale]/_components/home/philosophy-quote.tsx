@@ -9,7 +9,7 @@ export async function PhilosophyQuote() {
     return (
         <section className="bg-dots py-[100px] text-center text-white">
             <div className="mx-auto max-w-[1000px] px-4">
-                <h2 className="mx-auto table bg-[url('https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/divider.webp')] bg-left bg-repeat-x pt-[15px] text-[32px] leading-[45px]">
+                <h2 className="mx-auto table bg-[url('/assets/images/divider.webp')] bg-left bg-repeat-x pt-[15px] text-[32px] leading-[45px]">
                     {t('philosophyKicker')}
                 </h2>
                 <p className="mt-[15px] text-base leading-[26px]">

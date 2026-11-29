@@ -300,7 +300,7 @@ function HeroNav({
                                 alt=""
                                 className="hover:outline-brand transition-transform hover:scale-110 hover:outline hover:outline-offset-1"
                                 height={20}
-                                src={cdnStatic('assets/images/location.webp')}
+                                src="/assets/images/location.webp"
                                 width={20}
                             />
                         </a>

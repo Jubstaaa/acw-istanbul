@@ -164,7 +164,7 @@ function MobileHeader({
                     alt="ACW İstanbul"
                     className="h-8 w-auto"
                     height={40}
-                    src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/logo-transparent.webp"
+                    src="/assets/images/logo-transparent.webp"
                     width={140}
                 />
             </Link>
