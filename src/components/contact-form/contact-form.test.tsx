@@ -10,11 +10,9 @@ import {
     test,
 } from 'bun:test'
 
-import {
-    FakeTurnstile,
-    fakeWidget,
-} from '@/components/turnstile/fake-turnstile'
+import { FakeTurnstile, fakeWidget } from '@/test/fake-turnstile'
 
+import en from '../../../messages/en.json'
 import messages from '../../../messages/tr.json'
 
 void mock.module('@marsidev/react-turnstile', () => ({
@@ -41,7 +39,7 @@ function fill(element: HTMLInputElement | HTMLSelectElement, value: string) {
     element.dispatchEvent(new Event('change', { bubbles: true }))
 }
 
-async function renderForm() {
+async function renderForm(locale: 'en' | 'tr' = 'tr') {
     Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
     const { act } = await import('react')
     const { createRoot } = await import('react-dom/client')
@@ -52,7 +50,9 @@ async function renderForm() {
     const root = createRoot(container)
     await act(async () =>
         root.render(
-            <NextIntlClientProvider locale="tr" messages={messages}>
+            <NextIntlClientProvider
+                locale={locale}
+                messages={locale === 'en' ? en : messages}>
                 <ContactForm />
             </NextIntlClientProvider>
         )
@@ -155,6 +155,42 @@ describe('ContactForm', () => {
         )
         expect(tokens).toHaveLength(2)
         expect(tokens[0]).not.toBe(tokens[1])
+        request.mockRestore()
+    })
+
+    test('renders the English copy and keeps the Turkish goal values', async () => {
+        const { container } = await renderForm('en')
+
+        expect(container.textContent).toContain(en.contactForm.title)
+        const options = [
+            ...container.querySelectorAll<HTMLOptionElement>(
+                '[name="goal"] option:not([disabled])'
+            ),
+        ]
+        expect(options.map(option => option.textContent)).toEqual(
+            Object.values(en.contactForm.goals)
+        )
+        expect(options.map(option => option.value)).toContain('Diğer')
+    })
+
+    test('sends the chosen business model', async () => {
+        const request = spyOn(globalThis, 'fetch').mockResolvedValue(
+            Response.json({ delivered: true, ok: true })
+        )
+        const { act, container } = await renderForm()
+        const b2c = [...container.querySelectorAll('button')].find(button =>
+            button.textContent.includes('B2C')
+        )!
+        await act(async () => {
+            b2c.click()
+        })
+
+        await submitValidLead(container, act)
+
+        const sent = JSON.parse(request.mock.calls[0]![1]!.body as string) as {
+            businessModel: string
+        }
+        expect(sent.businessModel).toBe('B2C')
         request.mockRestore()
     })
 })

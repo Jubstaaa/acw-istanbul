@@ -11,10 +11,9 @@ import {
     warmDocVectors,
 } from '@/lib/chat/semantic-search'
 import { CHAT_COOKIE, chatSessionValid } from '@/lib/security/chat-session'
-import { clientIp } from '@/lib/security/client-ip'
-import { consume, createLimiter, tooMany } from '@/lib/security/rate-limit'
+import { forbidden, guardRequest } from '@/lib/security/guard'
+import { consume, createLimiter } from '@/lib/security/rate-limit'
 import { readJson } from '@/lib/security/read-json'
-import { sameOrigin } from '@/lib/security/same-origin'
 import { verifyTurnstile } from '@/lib/security/turnstile'
 
 import { parseChatRequest } from './chat-request'
@@ -43,15 +42,11 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: 'chat_unavailable' }, { status: 503 })
     }
 
-    if (!sameOrigin(req)) {
-        return NextResponse.json({ error: 'forbidden' }, { status: 403 })
-    }
-
-    const ip = clientIp(req) ?? 'unknown'
-    for (const limiter of [perIpBurst, perIpDaily]) {
-        const limit = await consume(limiter, ip)
-        if (!limit.ok) return tooMany(limit.retryAfter)
-    }
+    const guard = await guardRequest(req, {
+        forbiddenBody: { error: 'forbidden' },
+        limiters: [perIpBurst, perIpDaily],
+    })
+    if (!guard.ok) return guard.response
 
     const read = await readJson(req, MAX_BODY_BYTES)
     if (!read.ok) return read.response
@@ -68,10 +63,10 @@ export async function POST(req: NextRequest) {
         !(await chatSessionValid(req.cookies.get(CHAT_COOKIE)?.value)) &&
         !(await verifyTurnstile(
             typeof turnstileToken === 'string' ? turnstileToken : undefined,
-            clientIp(req)
+            guard.ip
         ))
     ) {
-        return NextResponse.json({ error: 'forbidden' }, { status: 403 })
+        return forbidden({ error: 'forbidden' })
     }
 
     if (isInjectionAttempt(question)) {

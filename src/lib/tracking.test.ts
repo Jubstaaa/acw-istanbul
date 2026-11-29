@@ -9,7 +9,7 @@ void mock.module('vanilla-cookieconsent', () => ({
     validConsent: () => false,
 }))
 
-const { trackMetaEvent } = await import('./tracking')
+const { trackAdsConversion, trackMetaEvent } = await import('./tracking')
 
 const fetchMock = mock(async () => new Response(null, { status: 200 }))
 const fbq = mock(() => {})
@@ -42,5 +42,60 @@ describe('trackMetaEvent', () => {
         trackMetaEvent('Lead')
         expect(fbq).toHaveBeenCalledTimes(1)
         expect(fetchMock).toHaveBeenCalledTimes(1)
+    })
+})
+
+describe('event ids', () => {
+    test('are unique, prefixed and accepted by the meta route pattern', () => {
+        marketing = true
+        trackMetaEvent('Lead')
+        trackMetaEvent('Lead')
+        const ids = fbq.mock.calls.map(
+            call =>
+                (
+                    call as unknown as [
+                        string,
+                        string,
+                        object,
+                        { eventID: string },
+                    ]
+                )[3].eventID
+        )
+        expect(new Set(ids).size).toBe(2)
+        for (const id of ids) expect(id).toMatch(/^lead_[\w-]{36}$/)
+    })
+})
+
+describe('trackAdsConversion', () => {
+    const gtag = mock(() => {})
+    const env = process.env as Record<string, string | undefined>
+
+    afterEach(() => {
+        Reflect.deleteProperty(env, 'NEXT_PUBLIC_GOOGLE_ADS_ID')
+        Reflect.deleteProperty(env, 'NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL')
+    })
+
+    test('sends the conversion built from the env ids', () => {
+        gtag.mockClear()
+        env.NEXT_PUBLIC_GOOGLE_ADS_ID = 'AW-1'
+        env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL = 'label'
+        Object.assign(globalThis, { window: { gtag } })
+        trackAdsConversion()
+        expect(gtag).toHaveBeenCalledWith('event', 'conversion', {
+            send_to: 'AW-1/label',
+        })
+    })
+
+    test('does nothing without the env ids or gtag', () => {
+        gtag.mockClear()
+        Object.assign(globalThis, { window: { gtag } })
+        trackAdsConversion()
+        expect(gtag).not.toHaveBeenCalled()
+        env.NEXT_PUBLIC_GOOGLE_ADS_ID = 'AW-1'
+        env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL = 'label'
+        Object.assign(globalThis, { window: {} })
+        expect(() => {
+            trackAdsConversion()
+        }).not.toThrow()
     })
 })
