@@ -1,3 +1,5 @@
+import type { UIMessage } from 'ai'
+
 import type { Locale } from '@/i18n/routing'
 
 import { chatReply } from './chat-reply'
@@ -31,6 +33,23 @@ const INJECTION_PATTERNS: RegExp[] = [
     /initial\s+(prompt|instruction|message)/,
     /(rol\s*yap|act\s+as|you\s+are\s+now|artik\s+sen\s+bir)/,
 ]
+
+export function dropFlaggedTurns(messages: UIMessage[]): UIMessage[] {
+    const kept: UIMessage[] = []
+    let skipReply = false
+    for (const message of messages) {
+        if (message.role === 'user') {
+            const text = message.parts
+                .map(p => (p.type === 'text' ? p.text : ''))
+                .join(' ')
+            skipReply = isInjectionAttempt(text)
+            if (!skipReply) kept.push(message)
+        } else if (!skipReply) {
+            kept.push(message)
+        }
+    }
+    return kept
+}
 
 export function injectionRefusal(locale: Locale): Response {
     return chatReply(REFUSAL[locale], { id: 'guard-refusal' })
