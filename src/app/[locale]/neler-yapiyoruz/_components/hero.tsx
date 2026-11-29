@@ -2,7 +2,6 @@ import Image from 'next/image'
 
 import { Button } from '@/components/ui/button'
 import { Link } from '@/i18n/navigation'
-import { CDN_BASE } from '@/lib/cdn'
 
 import { type HeroSlide, HeroSlides } from './hero-slides'
 
@@ -120,7 +119,7 @@ export function Hero({ isTr }: { isTr: boolean }) {
                     fill
                     loading="eager"
                     sizes="100vw"
-                    src={`${CDN_BASE}/media/bg-neler-yapiyoruz.png`}
+                    src="/images/bg-neler-yapiyoruz.png"
                 />
             </div>
 

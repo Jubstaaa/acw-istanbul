@@ -7,7 +7,6 @@ import type { SiteSettings } from '@/lib/cms/cms'
 import { CookieSettingsButton } from '@/components/cookie-consent/cookie-settings-button'
 import { moreNav, presentationPdf } from '@/content/site-config'
 import { Link } from '@/i18n/navigation'
-import { cdnStatic } from '@/lib/cdn'
 
 import type { FooterNavLink } from './site-footer.types'
 
@@ -42,7 +41,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
 
     return (
         <footer
-            className="bg-black bg-[url('https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/bg-neler-yapiyoruz.webp')] bg-cover bg-top pt-[50px] text-[#ccc]"
+            className="bg-black bg-[url('/assets/images/bg-neler-yapiyoruz.webp')] bg-cover bg-top pt-[50px] text-[#ccc]"
             id="iletisim">
             <div className="container">
                 <div className="flex items-end">
@@ -50,7 +49,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
                         alt="ACW İstanbul"
                         className="h-auto w-[168px] shrink-0"
                         height={56}
-                        src={cdnStatic('assets/images/logo-transparent.webp')}
+                        src="/assets/images/logo-transparent.webp"
                         width={168}
                     />
                     <Image
@@ -58,7 +57,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
                         aria-hidden="true"
                         className="ml-[15px] h-[60px] w-auto shrink-0"
                         height={119}
-                        src={cdnStatic('assets/images/logo-seperaator.webp')}
+                        src="/assets/images/logo-seperaator.webp"
                         width={106}
                     />
                 </div>
@@ -88,7 +87,7 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
                 alt="ACW İstanbul Reklam Ajansı"
                 className="mt-[50px] h-auto w-full"
                 height={500}
-                src={cdnStatic('assets/images/resim.webp')}
+                src="/assets/images/resim.webp"
                 width={1920}
             />
             {settings.contact.mapEmbedUrl && (

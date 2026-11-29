@@ -89,7 +89,7 @@ export function ServicesGrid() {
 
     return (
         <section
-            className="panel relative overflow-hidden bg-black bg-[url('https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/bg-neler-yapiyoruz.webp')] text-white md:flex md:items-end"
+            className="panel relative overflow-hidden bg-black bg-[url('/assets/images/bg-neler-yapiyoruz.webp')] text-white md:flex md:items-end"
             id="neler-yapiyoruz">
             <PanelBrand />
 

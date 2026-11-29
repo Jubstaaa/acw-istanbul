@@ -4,7 +4,6 @@ import Image from 'next/image'
 
 import { Reveal } from '@/components/ui/reveal'
 import { Link } from '@/i18n/navigation'
-import { cdnStatic } from '@/lib/cdn'
 import { cn } from '@/lib/utils'
 
 interface SubpagePanelProps {
@@ -23,7 +22,7 @@ export function SubpagePanel({
     headingClassName,
 }: SubpagePanelProps) {
     return (
-        <section className="panel bg-black bg-[url('https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/bg-neler-yapiyoruz.webp')] bg-fixed bg-center py-16 text-white md:py-[100px]">
+        <section className="panel bg-black bg-[url('/assets/images/bg-neler-yapiyoruz.webp')] bg-fixed bg-center py-16 text-white md:py-[100px]">
             <div className="pointer-events-none absolute inset-0 bg-[rgba(13,16,18,0.8)]" />
             <div className="relative container">
                 <Reveal className="mb-10 flex justify-center md:mb-14">
@@ -32,18 +31,14 @@ export function SubpagePanel({
                             alt="ACW İstanbul"
                             className="h-9 w-auto md:h-[56px]"
                             height={56}
-                            src={cdnStatic(
-                                'assets/images/logo-transparent.webp'
-                            )}
+                            src="/assets/images/logo-transparent.webp"
                             width={168}
                         />
                         <Image
                             alt=""
                             className="h-9 w-auto md:h-[50px]"
                             height={119}
-                            src={cdnStatic(
-                                'assets/images/logo-seperaator.webp'
-                            )}
+                            src="/assets/images/logo-seperaator.webp"
                             width={106}
                         />
                     </Link>

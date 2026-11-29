@@ -106,7 +106,7 @@ describe('HeroSlides', () => {
 
 const brands = ['A', 'B', 'C', 'D', 'E', 'F'].map(name => ({
     name,
-    src: `https://acw.fra1.cdn.digitaloceanspaces.com/media/${name}.png`,
+    src: `/images/${name}.png`,
 }))
 
 describe('BrandsCarousel', () => {
@@ -162,7 +162,7 @@ describe('BrandsCarousel', () => {
 const works = ['W1', 'W2', 'W3'].map(title => ({
     descEn: `${title} en`,
     descTr: `${title} tr`,
-    image: `https://acw.fra1.cdn.digitaloceanspaces.com/media/${title}.png`,
+    image: `/images/${title}.png`,
     tagEn: 'Tag',
     tagTr: 'Etiket',
     title,
@@ -224,7 +224,7 @@ describe('WorksCarousel', () => {
 })
 
 const testimonials = ['T1', 'T2', 'T3', 'T4', 'T5'].map(name => ({
-    logo: `https://acw.fra1.cdn.digitaloceanspaces.com/media/${name}.png`,
+    logo: `/images/${name}.png`,
     name,
     quoteEn: `${name} en`,
     quoteTr: `${name} tr`,

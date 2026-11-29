@@ -16,7 +16,7 @@ function render(headingLevel: 'h1' | 'h2', locale: Locale = 'tr') {
 }
 
 const background =
-    '/_next/image?url=https%3A%2F%2Facw.fra1.cdn.digitaloceanspaces.com%2Fmedia%2Fbg-acw-istanbul-reklam-ajansi.png'
+    '/_next/image?url=%2Fimages%2Fbg-acw-istanbul-reklam-ajansi.png'
 
 describe('ContactSection', () => {
     test('is the page heading on the contact page', () => {
@@ -33,7 +33,7 @@ describe('ContactSection', () => {
         expect(html).not.toContain('<h1')
     })
 
-    test('loads its background through the image optimiser from the CDN', () => {
+    test('loads its shipped background through the image optimiser', () => {
         const html = render('h2')
 
         expect(html).not.toContain('fra1.digitaloceanspaces.com/acw/')

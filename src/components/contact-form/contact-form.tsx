@@ -23,7 +23,6 @@ import {
 import { Turnstile } from '@/components/turnstile/turnstile'
 import { useTurnstileSubmit } from '@/components/turnstile/use-turnstile-submit'
 import { FaIcon } from '@/components/ui/fa-icon'
-import { CDN_BASE } from '@/lib/cdn'
 import { type ContactInput, contactSchema } from '@/lib/forms/contact-schema'
 import { trackAdsConversion, trackMetaEvent } from '@/lib/tracking'
 
@@ -148,7 +147,7 @@ function ContactHeader() {
                     alt="Form Icon"
                     className="h-full w-full rounded-full object-cover"
                     height={60}
-                    src={`${CDN_BASE}/media/form-icon.png`}
+                    src="/images/form-icon.png"
                     width={60}
                 />
             </div>

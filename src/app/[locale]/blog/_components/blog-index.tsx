@@ -9,7 +9,6 @@ import { FeaturedCarousel } from '@/app/[locale]/blog/_components/featured-carou
 import { PostCard } from '@/app/[locale]/blog/_components/post-card'
 import { Reveal } from '@/components/ui/reveal'
 import { Link } from '@/i18n/navigation'
-import { cdnStatic } from '@/lib/cdn'
 
 interface BlogIndexProps {
     activeSlug?: string
@@ -106,7 +105,7 @@ async function AcwBanner() {
                 aria-hidden="true"
                 className="pointer-events-none absolute top-1/2 -right-4 h-24 w-auto -translate-y-1/2 opacity-[0.05]"
                 height={56}
-                src={cdnStatic('assets/images/cropped-logo-transparent-1.webp')}
+                src="/assets/images/cropped-logo-transparent-1.webp"
                 width={168}
             />
             <div className="relative flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
