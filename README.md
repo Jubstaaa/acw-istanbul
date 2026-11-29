@@ -140,4 +140,4 @@ load-bearing is here.
 
 ## License
 
-MIT
+The source code is MIT licensed. The ACW İstanbul name, logo, photographs and site content are not part of the license and stay with their owners.
