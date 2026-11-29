@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
-import type { PostMeta } from '@/lib/blog/blog'
+import type { PostMeta } from '@/lib/blog/blog.types'
 
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
