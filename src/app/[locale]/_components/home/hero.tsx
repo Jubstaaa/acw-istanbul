@@ -19,6 +19,7 @@ import {
     services,
 } from '@/content/site-config'
 import { Link } from '@/i18n/navigation'
+import { cdnStatic } from '@/lib/cdn'
 import { cn } from '@/lib/utils'
 
 interface HeroBottomLink extends NavItem {
@@ -27,8 +28,7 @@ interface HeroBottomLink extends NavItem {
     modal?: string
 }
 
-const HERO_POSTER =
-    'https://acw.fra1.cdn.digitaloceanspaces.com/static/media/video/istanbul-reklam-ajanslari.webp'
+const HERO_POSTER = cdnStatic('media/video/istanbul-reklam-ajanslari.webp')
 
 const welcomeLinks: NavItem[] = [
     homeLink,
@@ -113,7 +113,7 @@ function HeroBackdrop({ showVideo }: { showVideo: boolean }) {
                     playsInline
                     preload="none">
                     <source
-                        src="https://acw.fra1.cdn.digitaloceanspaces.com/static/media/video/istanbul.mp4"
+                        src={cdnStatic('media/video/istanbul.mp4')}
                         type="video/mp4"
                     />
                 </video>
@@ -300,7 +300,7 @@ function HeroNav({
                                 alt=""
                                 className="hover:outline-brand transition-transform hover:scale-110 hover:outline hover:outline-offset-1"
                                 height={20}
-                                src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/location.webp"
+                                src={cdnStatic('assets/images/location.webp')}
                                 width={20}
                             />
                         </a>

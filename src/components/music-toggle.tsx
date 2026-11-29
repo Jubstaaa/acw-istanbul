@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 
+import { cdnStatic } from '@/lib/cdn'
 import { cn } from '@/lib/utils'
 
 const MUSIC_OFF = 'acw-music-off'
@@ -110,9 +111,7 @@ export function MusicToggle() {
 function getAudio() {
     if (typeof window === 'undefined') return null
     if (!sharedAudio) {
-        sharedAudio = new Audio(
-            'https://acw.fra1.cdn.digitaloceanspaces.com/static/media/acwistanbul.mp3'
-        )
+        sharedAudio = new Audio(cdnStatic('media/acwistanbul.mp3'))
         sharedAudio.loop = true
         sharedAudio.volume = 0.5
         sharedAudio.preload = 'none'
