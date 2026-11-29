@@ -14,7 +14,7 @@ import {
     FakeTurnstile,
     fakeWidget,
 } from '@/components/turnstile/fake-turnstile'
-import { TURNSTILE_HEADER } from '@/lib/career-schema'
+import { TURNSTILE_HEADER } from '@/lib/forms/career-schema'
 
 import messages from '../../../messages/tr.json'
 

@@ -13,7 +13,7 @@ const getSiteSettings = mock(async () => ({ contact: { email: '' } }))
 
 void mock.module('@payload-config', () => ({ default: {} }))
 void mock.module('payload', () => ({ getPayload: async () => ({ sendEmail }) }))
-void mock.module('@/lib/cms', () => ({ getSiteSettings }))
+void mock.module('@/lib/cms/cms', () => ({ getSiteSettings }))
 
 process.env.NEXT_PUBLIC_SITE_URL = 'https://www.acwistanbul.com'
 

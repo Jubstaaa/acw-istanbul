@@ -5,15 +5,15 @@ import { notFound } from 'next/navigation'
 import type { Locale } from '@/i18n/routing'
 
 import { JsonLd } from '@/components/json-ld/json-ld'
-import { PageHero } from '@/components/page-hero/page-hero'
-import { SubpagePanel } from '@/components/subpage-panel/subpage-panel'
+import { PageHero } from '@/components/page-hero'
+import { SubpagePanel } from '@/components/subpage-panel'
 import { FaIcon } from '@/components/ui/fa-icon'
 import { MarkedText } from '@/components/ui/marked-text'
+import { serviceBySlug } from '@/content/site-config'
 import { Link } from '@/i18n/navigation'
-import { getServiceBySlug } from '@/lib/cms'
-import { breadcrumbSchema, serviceSchema } from '@/lib/schema'
+import { getServiceBySlug } from '@/lib/cms/cms'
+import { breadcrumbSchema, serviceSchema } from '@/lib/seo/json-ld'
 import { listIconByName } from '@/lib/service-icon-map'
-import { serviceBySlug } from '@/lib/site-config'
 
 export async function ServiceView({ service }: { service: string }) {
     const locale = (await getLocale()) as Locale

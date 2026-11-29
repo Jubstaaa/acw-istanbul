@@ -5,7 +5,7 @@ import { cache } from 'react'
 
 import type { Post as PostDoc } from '@/payload-types'
 
-import { CMS_TAGS, postTag } from '@/lib/cms-cache'
+import { CMS_TAGS, postTag } from '@/lib/cms/revalidate'
 
 import type {
     Category,

@@ -1,6 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
-import { CMS_TAGS, revalidateGlobal } from '@/lib/cms-cache'
+import { CMS_TAGS, revalidateGlobal } from '@/lib/cms/revalidate'
 
 export const SiteSettings: GlobalConfig = {
     access: { read: () => true },

@@ -7,7 +7,7 @@ import type { Locale } from '@/i18n/routing'
 import { PrivacyView } from '@/app/[locale]/gizlilik-politikasi/_components/privacy'
 import { applyRequestLocale } from '@/i18n/locale'
 import { content, pick } from '@/lib/content'
-import { localizedAlternates } from '@/lib/seo'
+import { localizedAlternates } from '@/lib/seo/seo'
 
 export async function generateMetadata({
     params,

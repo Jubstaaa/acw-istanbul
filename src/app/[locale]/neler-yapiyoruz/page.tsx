@@ -14,8 +14,8 @@ import { Workflow } from '@/app/[locale]/neler-yapiyoruz/_components/workflow'
 import { Works } from '@/app/[locale]/neler-yapiyoruz/_components/works'
 import { ContactSection } from '@/components/contact-section/contact-section'
 import { applyRequestLocale } from '@/i18n/locale'
-import { getReferences } from '@/lib/cms'
-import { localizedAlternates } from '@/lib/seo'
+import { getReferences } from '@/lib/cms/cms'
+import { localizedAlternates } from '@/lib/seo/seo'
 
 export async function generateMetadata({
     params,

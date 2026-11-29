@@ -15,9 +15,9 @@ const revalidateTag = mock<(tag: string, profile: unknown) => void>(() => {})
 void mock.module('next/cache', () => ({ ...actualCache, revalidateTag }))
 
 const { CMS_TAGS, postTag, revalidateCollection, revalidateGlobal } =
-    await import('./cms-cache')
-const { Media } = await import('../collections/media')
-const { Posts } = await import('../collections/posts')
+    await import('./revalidate')
+const { Media } = await import('../../collections/media')
+const { Posts } = await import('../../collections/posts')
 
 const NOT_RENDERED = new Set(['users'])
 
@@ -42,7 +42,7 @@ async function changeTags(config: CollectionConfig | GlobalConfig) {
 }
 
 async function configsIn(folder: string) {
-    const dir = path.join(import.meta.dir, '..', folder)
+    const dir = path.join(import.meta.dir, '..', '..', folder)
     const files = readdirSync(dir).filter(
         f => f.endsWith('.ts') && !f.endsWith('.test.ts')
     )

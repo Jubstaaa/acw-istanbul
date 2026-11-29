@@ -4,6 +4,7 @@ import { NextResponse } from 'next/server'
 import { getPayload } from 'payload'
 
 import { CareerEmail } from '@/emails/career-email'
+import { getSiteSettings } from '@/lib/cms/cms'
 import {
     careerServerSchema,
     CV_TYPES,
@@ -12,8 +13,7 @@ import {
     PORTFOLIO_TYPES,
     safeFileName,
     TURNSTILE_HEADER,
-} from '@/lib/career-schema'
-import { getSiteSettings } from '@/lib/cms'
+} from '@/lib/forms/career-schema'
 import { clientIp } from '@/lib/security/client-ip'
 import { consume, createLimiter, tooMany } from '@/lib/security/rate-limit'
 import { readBody } from '@/lib/security/read-json'

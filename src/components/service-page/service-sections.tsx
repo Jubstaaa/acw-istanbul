@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 
-import { ScrollNav } from '@/components/scroll-nav/scroll-nav'
+import { ScrollNav } from '@/components/scroll-nav'
 
 import { QuoteMark } from './quote-mark'
 import { type IconShape, IconShapes } from './service-icons'

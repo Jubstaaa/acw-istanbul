@@ -11,6 +11,7 @@ import { PostBody } from '@/app/[locale]/blog/_components/post-body'
 import { PostShare } from '@/app/[locale]/blog/_components/post-share'
 import { RelatedCarousel } from '@/app/[locale]/blog/_components/related-carousel'
 import { JsonLd } from '@/components/json-ld/json-ld'
+import { siteConfig } from '@/content/site-config'
 import { applyRequestLocale } from '@/i18n/locale'
 import {
     getAllPosts,
@@ -20,9 +21,8 @@ import {
     getRelatedPosts,
     getTagCloud,
 } from '@/lib/blog/blog'
-import { blogPostingSchema, breadcrumbSchema } from '@/lib/schema'
-import { blogAlternates, localizedPath, metaDescription } from '@/lib/seo'
-import { siteConfig } from '@/lib/site-config'
+import { blogPostingSchema, breadcrumbSchema } from '@/lib/seo/json-ld'
+import { blogAlternates, localizedPath, metaDescription } from '@/lib/seo/seo'
 import { formatDate } from '@/lib/utils'
 
 export async function generateMetadata({

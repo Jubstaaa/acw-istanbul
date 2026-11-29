@@ -2,11 +2,11 @@ import { getLocale, getTranslations } from 'next-intl/server'
 
 import type { Locale } from '@/i18n/routing'
 
-import { FaqAccordion } from '@/components/faq-accordion/faq-accordion'
+import { FaqAccordion } from '@/components/faq-accordion'
 import { JsonLd } from '@/components/json-ld/json-ld'
-import { PageHero } from '@/components/page-hero/page-hero'
-import { getFaq } from '@/lib/cms'
-import { breadcrumbSchema, faqPageSchema } from '@/lib/schema'
+import { PageHero } from '@/components/page-hero'
+import { getFaq } from '@/lib/cms/cms'
+import { breadcrumbSchema, faqPageSchema } from '@/lib/seo/json-ld'
 
 export async function FaqView() {
     const locale = (await getLocale()) as Locale

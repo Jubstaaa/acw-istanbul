@@ -1,14 +1,14 @@
 import type { MetadataRoute } from 'next'
 
+import { siteConfig } from '@/content/site-config'
+import { services } from '@/content/site-config'
 import {
     getAllPosts,
     getCategoriesWithCounts,
     getPostSlugs,
 } from '@/lib/blog/blog'
-import { getLandings } from '@/lib/cms'
-import { localizedPath } from '@/lib/seo'
-import { siteConfig } from '@/lib/site-config'
-import { services } from '@/lib/site-config'
+import { getLandings } from '@/lib/cms/cms'
+import { localizedPath } from '@/lib/seo/seo'
 
 const staticPaths = [
     '',

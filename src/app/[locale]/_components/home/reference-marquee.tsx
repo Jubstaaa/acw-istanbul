@@ -6,8 +6,8 @@ import type { Locale } from '@/i18n/routing'
 import { LeadParagraphs } from '@/components/ui/lead-paragraphs'
 import { PanelBrand } from '@/components/ui/panel-brand'
 import { Reveal } from '@/components/ui/reveal'
-import { getReferences } from '@/lib/cms'
-import { findNav, mainNav } from '@/lib/site-config'
+import { findNav, mainNav } from '@/content/site-config'
+import { getReferences } from '@/lib/cms/cms'
 
 const INTRO: Record<Locale, string[]> = {
     en: [

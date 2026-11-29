@@ -14,8 +14,8 @@ import {
     getRecentPosts,
     getTagCloud,
 } from '@/lib/blog/blog'
-import { blogListSchema } from '@/lib/schema'
-import { blogAlternates } from '@/lib/seo'
+import { blogListSchema } from '@/lib/seo/json-ld'
+import { blogAlternates } from '@/lib/seo/seo'
 
 export default async function BlogPage({
     params,

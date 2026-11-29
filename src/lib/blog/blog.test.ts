@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, mock, test } from 'bun:test'
 
-import { CMS_TAGS, postTag } from '@/lib/cms-cache'
+import { CMS_TAGS, postTag } from '@/lib/cms/revalidate'
 
 interface FindArgs {
     collection: string

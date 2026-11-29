@@ -4,11 +4,15 @@ import { notFound } from 'next/navigation'
 
 import { LandingView } from '@/app/[locale]/[service]/_components/landing'
 import { ServiceView } from '@/app/[locale]/[service]/_components/service'
+import { serviceBySlug } from '@/content/site-config'
 import { applyRequestLocale } from '@/i18n/locale'
 import { type Locale, routing } from '@/i18n/routing'
-import { getLandingBySlug, getServiceBySlug } from '@/lib/cms'
-import { blogAlternates, localizedAlternates, localizedPath } from '@/lib/seo'
-import { serviceBySlug } from '@/lib/site-config'
+import { getLandingBySlug, getServiceBySlug } from '@/lib/cms/cms'
+import {
+    blogAlternates,
+    localizedAlternates,
+    localizedPath,
+} from '@/lib/seo/seo'
 
 export async function generateMetadata({
     params,

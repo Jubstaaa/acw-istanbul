@@ -2,8 +2,8 @@ import { getLocale, getTranslations } from 'next-intl/server'
 
 import type { Locale } from '@/i18n/routing'
 
-import { PageHero } from '@/components/page-hero/page-hero'
-import { SubpagePanel } from '@/components/subpage-panel/subpage-panel'
+import { PageHero } from '@/components/page-hero'
+import { SubpagePanel } from '@/components/subpage-panel'
 import { content, pick } from '@/lib/content'
 
 interface PolicyBlock {

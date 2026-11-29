@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
+import { siteConfig } from '@/content/site-config'
 import { type Locale, routing } from '@/i18n/routing'
-import { siteConfig } from '@/lib/site-config'
 
 export function absoluteUrl(locale: Locale, path = '/'): string {
     return `${siteConfig.domain}${localizedPath(locale, path)}`

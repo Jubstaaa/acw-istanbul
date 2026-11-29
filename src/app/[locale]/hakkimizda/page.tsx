@@ -7,7 +7,7 @@ import type { Locale } from '@/i18n/routing'
 import { AboutView } from '@/app/[locale]/hakkimizda/_components/about'
 import { applyRequestLocale } from '@/i18n/locale'
 import { content, pickList } from '@/lib/content'
-import { localizedAlternates } from '@/lib/seo'
+import { localizedAlternates } from '@/lib/seo/seo'
 
 export default async function AboutPage({
     params,

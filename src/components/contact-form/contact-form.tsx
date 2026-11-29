@@ -26,7 +26,7 @@ import type { Locale } from '@/i18n/routing'
 import { Turnstile } from '@/components/turnstile/turnstile'
 import { FaIcon } from '@/components/ui/fa-icon'
 import { CDN_BASE } from '@/lib/cdn'
-import { type ContactInput, contactSchema } from '@/lib/contact-schema'
+import { type ContactInput, contactSchema } from '@/lib/forms/contact-schema'
 import { trackMetaEvent } from '@/lib/tracking'
 import { cn } from '@/lib/utils'
 

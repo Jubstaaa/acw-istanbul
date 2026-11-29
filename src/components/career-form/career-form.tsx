@@ -25,6 +25,7 @@ import type { Locale } from '@/i18n/routing'
 
 import { Turnstile } from '@/components/turnstile/turnstile'
 import { FaIcon } from '@/components/ui/fa-icon'
+import { hrPositions } from '@/content/site-config'
 import {
     acceptList,
     type CareerInput,
@@ -32,8 +33,7 @@ import {
     makeCareerSchema,
     PORTFOLIO_TYPES,
     TURNSTILE_HEADER,
-} from '@/lib/career-schema'
-import { hrPositions } from '@/lib/site-config'
+} from '@/lib/forms/career-schema'
 import { cn } from '@/lib/utils'
 
 const inputClass =
