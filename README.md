@@ -41,6 +41,7 @@ src/
 │   ├── [service]/             # data-driven service and landing pages
 │   ├── blog/                  # list, post, category, tag (+ _components/)
 │   └── hakkimizda, ekip, referanslar, neler-yapiyoruz, iletisim, …
+├── app/blog/rss.xml           # outside [locale] on purpose: the blog and its feed are Turkish-only
 ├── app/api/                   # chat, contact, careers, turnstile, meta/event
 ├── app/(payload)/             # Payload admin and REST API (generated)
 ├── collections/, globals/     # Payload schema
