@@ -1,5 +1,5 @@
 export function MarkedText({ text }: { text: string }) {
-    const parts = text.split(/\*\*(.+?)\*\*/g)
+    const parts = text.split(/\*\*(.+?)\*\*/)
     if (parts.length === 1) return <>{text}</>
     return (
         <>

@@ -51,8 +51,6 @@ export interface TeamMemberCms {
     role: string
 }
 
-let cached: Awaited<ReturnType<typeof getPayload>> | null = null
-
 function cachedRead<Args extends [] | [Locale], Result>(
     key: string,
     tag: CmsTag,
@@ -68,15 +66,11 @@ function cachedRead<Args extends [] | [Locale], Result>(
     }
 }
 
-async function db() {
-    return (cached ??= await getPayload({ config }))
-}
-
 export const getTeam = cachedRead(
     'cms-team',
     CMS_TAGS.team,
     async (locale: Locale): Promise<TeamMemberCms[]> => {
-        const payload = await db()
+        const payload = await getPayload({ config })
         const res = await payload.find({
             collection: 'team',
             depth: 1,
@@ -99,7 +93,7 @@ export const getReferences = cachedRead(
     'cms-references',
     CMS_TAGS.references,
     async (locale: Locale): Promise<ReferenceCms[]> => {
-        const payload = await db()
+        const payload = await getPayload({ config })
         const res = await payload.find({
             collection: 'references',
             depth: 1,
@@ -120,7 +114,7 @@ export const getServices = cachedRead(
     'cms-services',
     CMS_TAGS.services,
     async (locale: Locale): Promise<ServiceCms[]> => {
-        const payload = await db()
+        const payload = await getPayload({ config })
         const res = await payload.find({
             collection: 'services',
             depth: 1,
@@ -156,7 +150,7 @@ export const getLandings = cachedRead(
     'cms-landings',
     CMS_TAGS.landings,
     async (locale: Locale): Promise<LandingCms[]> => {
-        const payload = await db()
+        const payload = await getPayload({ config })
         const res = await payload.find({
             collection: 'landings',
             depth: 0,
@@ -191,7 +185,7 @@ export const getFaq = cachedRead(
     'cms-faq',
     CMS_TAGS.faq,
     async (locale: Locale): Promise<FaqItemCms[]> => {
-        const payload = await db()
+        const payload = await getPayload({ config })
         const res = await payload.find({
             collection: 'faq',
             depth: 0,
@@ -233,7 +227,7 @@ export const getSiteSettings = cachedRead(
     'cms-site-settings',
     CMS_TAGS.siteSettings,
     async (): Promise<SiteSettings> => {
-        const payload = await db()
+        const payload = await getPayload({ config })
         const g = await payload.findGlobal({
             depth: 1,
             slug: 'site-settings',
