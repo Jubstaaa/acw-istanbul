@@ -24,6 +24,7 @@ import { useForm, type UseFormRegisterReturn } from 'react-hook-form'
 import type { Locale } from '@/i18n/routing'
 
 import { Turnstile } from '@/components/turnstile/turnstile'
+import { useTurnstileSubmit } from '@/components/turnstile/use-turnstile-submit'
 import { FaIcon } from '@/components/ui/fa-icon'
 import {
     acceptList,
@@ -160,14 +161,7 @@ export function CareerForm() {
         resolver: zodResolver(makeCareerSchema(locale)),
     })
 
-    const [turnstileToken, setTurnstileToken] = useState<null | string>(null)
-    const [turnstileResets, setTurnstileResets] = useState(0)
-
-    const failSubmission = () => {
-        setError('root', { message: t('error') })
-        setTurnstileToken(null)
-        setTurnstileResets(count => count + 1)
-    }
+    const turnstile = useTurnstileSubmit(setError, t('error'))
 
     const onSubmit = async (values: CareerInput) => {
         const fd = new FormData()
@@ -182,20 +176,15 @@ export function CareerForm() {
         if (values.portfolioFile?.[0]) {
             fd.append('portfolioFile', values.portfolioFile[0])
         }
-        let res: Response
-        try {
-            res = await fetch('/api/careers', {
+        await turnstile.send(() =>
+            fetch('/api/careers', {
                 body: fd,
-                headers: turnstileToken
-                    ? { [TURNSTILE_HEADER]: turnstileToken }
+                headers: turnstile.token
+                    ? { [TURNSTILE_HEADER]: turnstile.token }
                     : {},
                 method: 'POST',
             })
-        } catch {
-            failSubmission()
-            return
-        }
-        if (!res.ok) failSubmission()
+        )
     }
 
     if (isSubmitSuccessful && !errors.root) {
@@ -315,8 +304,8 @@ export function CareerForm() {
 
             <div className="sm:col-span-2">
                 <Turnstile
-                    onVerify={setTurnstileToken}
-                    resetKey={turnstileResets}
+                    onVerify={turnstile.setToken}
+                    resetKey={turnstile.resetKey}
                 />
                 <button
                     className="bg-ink-900 hover:bg-ink-800 inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold tracking-wide text-white uppercase transition-colors disabled:opacity-60"
