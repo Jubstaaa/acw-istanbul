@@ -7,7 +7,7 @@ import {
 import { useTranslations } from 'next-intl'
 import { useRef } from 'react'
 
-import type { PostMeta } from '@/lib/blog/blog'
+import type { PostMeta } from '@/lib/blog/blog.types'
 
 import { PostCard } from '@/app/[locale]/blog/_components/post-card'
 import { FaIcon } from '@/components/ui/fa-icon'
