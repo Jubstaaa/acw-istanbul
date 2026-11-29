@@ -22,7 +22,7 @@ const eventSchema = z.object({
         .string()
         .min(8)
         .max(200)
-        .regex(/^[a-zA-Z0-9._:-]+$/),
+        .regex(/^[\w.:-]+$/),
     eventName: z.enum(META_EVENTS),
     eventSourceUrl: z.string().max(2048).optional(),
 })

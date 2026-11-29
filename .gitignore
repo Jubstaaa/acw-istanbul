@@ -68,3 +68,6 @@ server.env
 # agent workflow artifacts — briefs, review diffs, logs. These belong outside
 # the repo; ignored so they can never be committed by accident.
 /.superpowers
+
+.mcp.json
+.claude/
