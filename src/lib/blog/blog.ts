@@ -21,19 +21,8 @@ import { slugifyTag, toMeta, toSearchDoc } from './blog.utils'
 
 const POSTS_PER_PAGE = 10
 
-export type {
-    Category,
-    CategoryPostsPage,
-    Post,
-    PostMeta,
-    PostSearchResult,
-    PostsPage,
-    TagCount,
-} from './blog.types'
-
-let cached: Awaited<ReturnType<typeof getPayload>> | null = null
 async function allDocs(depth: number): Promise<PostDoc[]> {
-    const payload = await db()
+    const payload = await getPayload({ config })
     const res = await payload.find({
         collection: 'posts',
         depth,
@@ -43,10 +32,6 @@ async function allDocs(depth: number): Promise<PostDoc[]> {
         where: { _status: { equals: 'published' } },
     })
     return res.docs
-}
-
-async function db() {
-    return (cached ??= await getPayload({ config }))
 }
 
 const loadAllMeta = unstable_cache(
@@ -62,7 +47,7 @@ export async function getAllPosts(): Promise<PostMeta[]> {
 }
 
 async function loadPostsPage(page: number): Promise<PostsPage> {
-    const payload = await db()
+    const payload = await getPayload({ config })
     const res = await payload.find({
         collection: 'posts',
         depth: 1,
@@ -92,7 +77,7 @@ export async function getPostsPage(page: number): Promise<PostsPage> {
 }
 
 async function loadPost(slug: string): Promise<null | Post> {
-    const payload = await db()
+    const payload = await getPayload({ config })
     const res = await payload.find({
         collection: 'posts',
         depth: 1,
@@ -186,7 +171,7 @@ async function getPostsByTag(tagSlug: string): Promise<PostMeta[]> {
 
 const loadCategories = unstable_cache(
     async () => {
-        const payload = await db()
+        const payload = await getPayload({ config })
         const res = await payload.find({
             collection: 'categories',
             limit: 1000,

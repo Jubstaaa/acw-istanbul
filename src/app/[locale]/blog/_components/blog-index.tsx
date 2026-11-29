@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 import Image from 'next/image'
 
-import type { Category, PostMeta, TagCount } from '@/lib/blog/blog'
+import type { Category, PostMeta, TagCount } from '@/lib/blog/blog.types'
 
 import { BlogPagination } from '@/app/[locale]/blog/_components/blog-pagination'
 import { BlogSidebar } from '@/app/[locale]/blog/_components/blog-sidebar'

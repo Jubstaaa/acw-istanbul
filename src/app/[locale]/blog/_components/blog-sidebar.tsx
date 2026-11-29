@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server'
 
-import type { Category, PostMeta, TagCount } from '@/lib/blog/blog'
+import type { Category, PostMeta, TagCount } from '@/lib/blog/blog.types'
 
 import { Link } from '@/i18n/navigation'
 import { slugifyTag } from '@/lib/blog/blog.utils'
