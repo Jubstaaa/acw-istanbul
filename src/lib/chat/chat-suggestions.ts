@@ -5,6 +5,7 @@ import { createFailureLog } from './failure-log'
 
 const MAX_CHARS = 4000
 const MAX_CHIP_CHARS = 60
+const SUGGESTION_TIMEOUT_MS = 4000
 
 const reportSuggestionFailure = createFailureLog(
     'chat: follow-up suggestions failed'
@@ -24,6 +25,7 @@ export async function suggestFollowUps(options: {
 
     try {
         const { text } = await generateText({
+            abortSignal: AbortSignal.timeout(SUGGESTION_TIMEOUT_MS),
             instructions: [
                 'You suggest follow-up questions for a visitor chatting with the ACW İstanbul advertising agency assistant.',
                 PROMPT[lang],
@@ -32,6 +34,7 @@ export async function suggestFollowUps(options: {
                 'Never repeat the question that was just asked.',
             ].join(' '),
             maxOutputTokens: 150,
+            maxRetries: 0,
             model: resolveChatModel(),
             prompt: [
                 `Question: ${options.question.slice(0, MAX_CHARS)}`,

@@ -21,6 +21,7 @@ import { parseChatRequest } from './chat-request'
 export const maxDuration = 30
 
 const MAX_BODY_BYTES = 256 * 1024
+const ANSWER_TIMEOUT_MS = 20_000
 const DAY = 24 * 60 * 60
 
 const perIpBurst = createLimiter({ duration: 60, points: 12 })
@@ -81,8 +82,10 @@ export async function POST(req: NextRequest) {
         const relevant = await retrieveRelevantPosts(question, 3)
 
         const { text } = await generateText({
+            abortSignal: AbortSignal.timeout(ANSWER_TIMEOUT_MS),
             instructions: await buildChatSystemPrompt(relevant),
             maxOutputTokens: 1500,
+            maxRetries: 1,
             messages: await convertToModelMessages(messages),
             model: resolveChatModel(),
         })
