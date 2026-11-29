@@ -10,10 +10,7 @@ import {
     test,
 } from 'bun:test'
 
-import {
-    FakeTurnstile,
-    fakeWidget,
-} from '@/components/turnstile/fake-turnstile'
+import { FakeTurnstile, fakeWidget } from '@/test/fake-turnstile'
 
 import en from '../../../messages/en.json'
 import messages from '../../../messages/tr.json'
