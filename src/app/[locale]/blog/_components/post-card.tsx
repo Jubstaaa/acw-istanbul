@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 
 import type { Locale } from '@/i18n/routing'
-import type { PostMeta } from '@/lib/blog/blog'
+import type { PostMeta } from '@/lib/blog/blog.types'
 
 import { Link } from '@/i18n/navigation'
 import { formatDate } from '@/lib/utils'
