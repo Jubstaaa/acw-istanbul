@@ -1,14 +1,14 @@
 import type { PostSearchResult } from '@/lib/blog/blog.types'
 
+import { services, siteConfig } from '@/content/site-config'
 import {
     getFaq,
     getReferences,
     getServices,
     getSiteSettings,
     getTeam,
-} from '@/lib/cms'
+} from '@/lib/cms/cms'
 import { content } from '@/lib/content'
-import { services, siteConfig } from '@/lib/site-config'
 
 export async function buildChatSystemPrompt(
     relevantPosts: PostSearchResult[] = []

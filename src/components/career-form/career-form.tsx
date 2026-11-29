@@ -21,6 +21,7 @@ import type { Locale } from '@/i18n/routing'
 import { Turnstile } from '@/components/turnstile/turnstile'
 import { useTurnstileSubmit } from '@/components/turnstile/use-turnstile-submit'
 import { FaIcon } from '@/components/ui/fa-icon'
+import { hrPositions } from '@/content/site-config'
 import {
     acceptList,
     type CareerInput,
@@ -28,9 +29,8 @@ import {
     makeCareerSchema,
     PORTFOLIO_TYPES,
     TURNSTILE_HEADER,
-} from '@/lib/career-schema'
-import { hrPositions } from '@/lib/site-config'
-import { TR_CITIES } from '@/lib/tr-cities'
+} from '@/lib/forms/career-schema'
+import { TR_CITIES } from '@/lib/forms/tr-cities'
 import { cn } from '@/lib/utils'
 
 import { Field, FileDrop, inputClass, Select } from './career-fields'

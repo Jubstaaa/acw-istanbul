@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 
 import { CareerForm } from '@/components/career-form/career-form'
-import { PageHero } from '@/components/page-hero/page-hero'
+import { PageHero } from '@/components/page-hero'
 
 export async function CareersView() {
     const t = await getTranslations('careers')

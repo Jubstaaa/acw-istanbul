@@ -6,7 +6,7 @@ import type { Locale } from '@/i18n/routing'
 import { FaIcon } from '@/components/ui/fa-icon'
 import { PanelBrand } from '@/components/ui/panel-brand'
 import { Reveal } from '@/components/ui/reveal'
-import { findNav, moreNav } from '@/lib/site-config'
+import { findNav, moreNav } from '@/content/site-config'
 import { cn } from '@/lib/utils'
 
 interface FaqAccordionProps {

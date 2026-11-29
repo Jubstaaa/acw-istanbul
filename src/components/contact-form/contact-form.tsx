@@ -19,7 +19,7 @@ import { Turnstile } from '@/components/turnstile/turnstile'
 import { useTurnstileSubmit } from '@/components/turnstile/use-turnstile-submit'
 import { FaIcon } from '@/components/ui/fa-icon'
 import { CDN_BASE } from '@/lib/cdn'
-import { type ContactInput, contactSchema } from '@/lib/contact-schema'
+import { type ContactInput, contactSchema } from '@/lib/forms/contact-schema'
 import { trackAdsConversion, trackMetaEvent } from '@/lib/tracking'
 
 import {

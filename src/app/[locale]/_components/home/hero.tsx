@@ -5,12 +5,11 @@ import { useLocale } from 'next-intl'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
+import type { NavItem } from '@/content/site-config'
 import type { Locale } from '@/i18n/routing'
-import type { SiteSettings } from '@/lib/cms'
-import type { NavItem } from '@/lib/site-config'
+import type { SiteSettings } from '@/lib/cms/cms'
 
-import { Link } from '@/i18n/navigation'
-import { heroQuotes, heroTitle } from '@/lib/site-config'
+import { heroQuotes, heroTitle } from '@/content/site-config'
 import {
     findNav,
     homeLink,
@@ -18,7 +17,8 @@ import {
     moreNav,
     presentationPdf,
     services,
-} from '@/lib/site-config'
+} from '@/content/site-config'
+import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 
 interface HeroBottomLink extends NavItem {

@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { CMS_TAGS, revalidateCollection } from '@/lib/cms-cache'
+import { CMS_TAGS, revalidateCollection } from '@/lib/cms/revalidate'
 import { SERVICE_ICON_OPTIONS } from '@/lib/service-icons'
 
 export const Services: CollectionConfig = {

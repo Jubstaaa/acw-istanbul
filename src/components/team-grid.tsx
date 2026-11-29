@@ -4,8 +4,8 @@ import Image from 'next/image'
 import type { Locale } from '@/i18n/routing'
 
 import { Reveal } from '@/components/ui/reveal'
-import { getTeam } from '@/lib/cms'
-import { findNav, mainNav } from '@/lib/site-config'
+import { findNav, mainNav } from '@/content/site-config'
+import { getTeam } from '@/lib/cms/cms'
 import { cn } from '@/lib/utils'
 
 interface TeamGridProps {

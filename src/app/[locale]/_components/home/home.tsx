@@ -2,11 +2,11 @@ import { getLocale, getTranslations } from 'next-intl/server'
 
 import type { Locale } from '@/i18n/routing'
 
-import { FaqAccordion } from '@/components/faq-accordion/faq-accordion'
+import { FaqAccordion } from '@/components/faq-accordion'
 import { JsonLd } from '@/components/json-ld/json-ld'
-import { TeamGrid } from '@/components/team-grid/team-grid'
-import { getFaq, getSiteSettings } from '@/lib/cms'
-import { videoSchema } from '@/lib/schema'
+import { TeamGrid } from '@/components/team-grid'
+import { getFaq, getSiteSettings } from '@/lib/cms/cms'
+import { videoSchema } from '@/lib/seo/json-ld'
 
 import { Hero } from './hero'
 import { Philosophy } from './philosophy'

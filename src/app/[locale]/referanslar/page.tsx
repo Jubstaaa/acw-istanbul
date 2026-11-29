@@ -6,7 +6,7 @@ import type { Locale } from '@/i18n/routing'
 
 import { ReferencesView } from '@/app/[locale]/referanslar/_components/references'
 import { applyRequestLocale } from '@/i18n/locale'
-import { localizedAlternates } from '@/lib/seo'
+import { localizedAlternates } from '@/lib/seo/seo'
 
 export async function generateMetadata({
     params,

@@ -3,10 +3,10 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
 
 import { JsonLd } from '@/components/json-ld/json-ld'
-import { PageHero } from '@/components/page-hero/page-hero'
-import { TeamGrid } from '@/components/team-grid/team-grid'
-import { getTeam } from '@/lib/cms'
-import { teamSchema } from '@/lib/schema'
+import { PageHero } from '@/components/page-hero'
+import { TeamGrid } from '@/components/team-grid'
+import { getTeam } from '@/lib/cms/cms'
+import { teamSchema } from '@/lib/seo/json-ld'
 
 export async function TeamView() {
     const locale = (await getLocale()) as Locale

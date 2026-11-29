@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToStaticMarkup } from 'react-dom/server'
 
-import messages from '../../../messages/tr.json'
+import messages from '../../messages/tr.json'
 import { FaqAccordion } from './faq-accordion'
 
 const items = [

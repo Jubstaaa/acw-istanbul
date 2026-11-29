@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { revalidatePosts } from '@/lib/cms-cache'
+import { revalidatePosts } from '@/lib/cms/revalidate'
 
 export const Posts: CollectionConfig = {
     access: { read: ({ req }) => Boolean(req.user) },

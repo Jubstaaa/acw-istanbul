@@ -6,7 +6,7 @@ import type { Locale } from '@/i18n/routing'
 
 import { ContactView } from '@/app/[locale]/iletisim/_components/contact'
 import { applyRequestLocale } from '@/i18n/locale'
-import { localizedAlternates } from '@/lib/seo'
+import { localizedAlternates } from '@/lib/seo/seo'
 
 export default async function ContactPage({
     params,

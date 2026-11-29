@@ -6,7 +6,7 @@ import type { Locale } from '@/i18n/routing'
 
 import { CareersView } from '@/app/[locale]/insan-kaynaklari/_components/careers'
 import { applyRequestLocale } from '@/i18n/locale'
-import { localizedAlternates } from '@/lib/seo'
+import { localizedAlternates } from '@/lib/seo/seo'
 
 export default async function CareersPage({
     params,

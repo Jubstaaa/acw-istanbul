@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { services } from '@/lib/site-config'
+import { services } from '@/content/site-config'
 
 import { buildChatLinkPolicy, isSafeChatLink } from './chat-links'
 

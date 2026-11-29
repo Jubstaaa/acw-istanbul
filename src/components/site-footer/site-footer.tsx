@@ -2,11 +2,11 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import Image from 'next/image'
 
 import type { Locale } from '@/i18n/routing'
-import type { SiteSettings } from '@/lib/cms'
+import type { SiteSettings } from '@/lib/cms/cms'
 
 import { CookieSettingsButton } from '@/components/cookie-consent/cookie-settings-button'
+import { moreNav, presentationPdf } from '@/content/site-config'
 import { Link } from '@/i18n/navigation'
-import { moreNav, presentationPdf } from '@/lib/site-config'
 
 import type { FooterNavLink } from './site-footer.types'
 

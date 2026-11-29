@@ -7,7 +7,7 @@ import { cache } from 'react'
 
 import { type Locale, routing } from '@/i18n/routing'
 import { mediaPath } from '@/lib/blog/blog.utils'
-import { CMS_TAGS, type CmsTag } from '@/lib/cms-cache'
+import { CMS_TAGS, type CmsTag } from '@/lib/cms/revalidate'
 
 export interface FaqItemCms {
     a: string

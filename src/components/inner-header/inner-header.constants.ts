@@ -1,11 +1,11 @@
-import type { NavItem } from '@/lib/site-config'
+import type { NavItem } from '@/content/site-config'
 
 import {
     findNav,
     mainNav,
     presentationPdf,
     serviceBySlug,
-} from '@/lib/site-config'
+} from '@/content/site-config'
 
 export const menuLabel = { en: 'Menu', tr: 'Menü' }
 export const closeLabel = { en: 'Close menu', tr: 'Menüyü kapat' }

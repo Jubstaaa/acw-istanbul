@@ -1,4 +1,4 @@
-import { services } from '@/lib/site-config'
+import { services } from '@/content/site-config'
 
 const STATIC_PATHS = new Set([
     '/',

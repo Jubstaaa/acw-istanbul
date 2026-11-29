@@ -27,7 +27,7 @@ const doc = (extra: Partial<ServiceDoc> = {}): ServiceDoc => ({
     ...extra,
 })
 
-void mock.module('@/lib/cms', () => ({
+void mock.module('@/lib/cms/cms', () => ({
     getLandingBySlug: async () => landing,
     getServiceBySlug: async () => current,
 }))
@@ -44,11 +44,11 @@ function LandingView() {
     return null
 }
 void mock.module('./_components/landing', () => ({ LandingView }))
-void mock.module('@/lib/schema', () => ({
+void mock.module('@/lib/seo/json-ld', () => ({
     breadcrumbSchema: () => ({}),
     serviceSchema: () => ({}),
 }))
-void mock.module('@/lib/seo', () => ({
+void mock.module('@/lib/seo/seo', () => ({
     blogAlternates: (path: string) => ({ canonical: path }),
     localizedAlternates: (_locale: string, path: string) => ({
         canonical: path,
@@ -56,7 +56,7 @@ void mock.module('@/lib/seo', () => ({
     localizedPath: (locale: string, path: string) => `/${locale}${path}`,
 }))
 void mock.module('@/i18n/locale', () => ({ applyRequestLocale: () => {} }))
-void mock.module('@/components/page-hero/page-hero', () => ({
+void mock.module('@/components/page-hero', () => ({
     PageHero: ({ title }: { title: string }) => <h1>{title}</h1>,
 }))
 void mock.module('@/components/json-ld/json-ld', () => ({

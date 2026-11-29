@@ -11,8 +11,8 @@ import Image from 'next/image'
 import type { Locale } from '@/i18n/routing'
 
 import { FaIcon } from '@/components/ui/fa-icon'
+import { homeLink } from '@/content/site-config'
 import { Link, usePathname } from '@/i18n/navigation'
-import { homeLink } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
 
 import {

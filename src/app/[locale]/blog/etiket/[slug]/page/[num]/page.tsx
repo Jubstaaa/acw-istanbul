@@ -17,8 +17,8 @@ import {
     getTagBySlug,
     getTagCloud,
 } from '@/lib/blog/blog'
-import { breadcrumbSchema } from '@/lib/schema'
-import { blogAlternates } from '@/lib/seo'
+import { breadcrumbSchema } from '@/lib/seo/json-ld'
+import { blogAlternates } from '@/lib/seo/seo'
 
 export async function generateMetadata({
     params,

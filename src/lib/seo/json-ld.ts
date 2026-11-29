@@ -1,8 +1,8 @@
 import type { Locale } from '@/i18n/routing'
-import type { SiteSettings } from '@/lib/cms'
+import type { SiteSettings } from '@/lib/cms/cms'
 
-import { absoluteUrl } from '@/lib/seo'
-import { siteConfig } from '@/lib/site-config'
+import { siteConfig } from '@/content/site-config'
+import { absoluteUrl } from '@/lib/seo/seo'
 
 const LOGO =
     'https://acw.fra1.cdn.digitaloceanspaces.com/static/media/images/logo.webp'

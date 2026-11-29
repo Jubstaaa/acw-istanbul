@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import type { Locale } from '@/i18n/routing'
 
 import { applyRequestLocale } from '@/i18n/locale'
-import { localizedAlternates } from '@/lib/seo'
+import { localizedAlternates } from '@/lib/seo/seo'
 
 import SosyalMedyaYonetimiView from './sosyal-medya-yonetimi-view'
 

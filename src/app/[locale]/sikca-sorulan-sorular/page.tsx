@@ -6,7 +6,7 @@ import type { Locale } from '@/i18n/routing'
 
 import { FaqView } from '@/app/[locale]/sikca-sorulan-sorular/_components/faq'
 import { applyRequestLocale } from '@/i18n/locale'
-import { localizedAlternates } from '@/lib/seo'
+import { localizedAlternates } from '@/lib/seo/seo'
 
 export default async function FaqPage({
     params,

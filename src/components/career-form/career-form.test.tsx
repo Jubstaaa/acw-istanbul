@@ -10,7 +10,7 @@ import {
     test,
 } from 'bun:test'
 
-import { TURNSTILE_HEADER } from '@/lib/career-schema'
+import { TURNSTILE_HEADER } from '@/lib/forms/career-schema'
 import { FakeTurnstile, fakeWidget } from '@/test/fake-turnstile'
 
 import messages from '../../../messages/tr.json'

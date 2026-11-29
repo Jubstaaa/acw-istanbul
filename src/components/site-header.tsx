@@ -6,14 +6,13 @@ import { useLocale } from 'next-intl'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
+import type { NavItem } from '@/content/site-config'
 import type { Locale } from '@/i18n/routing'
-import type { SiteSettings } from '@/lib/cms'
-import type { NavItem } from '@/lib/site-config'
+import type { SiteSettings } from '@/lib/cms/cms'
 
 import { InnerHeader } from '@/components/inner-header/inner-header'
-import { MusicToggle } from '@/components/music-toggle/music-toggle'
+import { MusicToggle } from '@/components/music-toggle'
 import { FaIcon } from '@/components/ui/fa-icon'
-import { Link, usePathname } from '@/i18n/navigation'
 import {
     findNav,
     homeLink,
@@ -21,7 +20,8 @@ import {
     moreNav,
     presentationPdf,
     services,
-} from '@/lib/site-config'
+} from '@/content/site-config'
+import { Link, usePathname } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 
 interface SlideLink extends NavItem {

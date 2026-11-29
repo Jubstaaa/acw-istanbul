@@ -15,7 +15,7 @@ import {
 import { useTranslations } from 'next-intl'
 
 import { FaIcon } from '@/components/ui/fa-icon'
-import { GOALS } from '@/lib/contact-schema'
+import { GOALS } from '@/lib/forms/contact-schema'
 import { cn } from '@/lib/utils'
 
 type BusinessModel = 'B2B' | 'B2C' | 'Her İkisi'

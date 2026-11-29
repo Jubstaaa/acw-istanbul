@@ -41,14 +41,19 @@ src/
 │   ├── [service]/             # data-driven service and landing pages
 │   ├── blog/                  # list, post, category, tag (+ _components/)
 │   └── hakkimizda, ekip, referanslar, neler-yapiyoruz, iletisim, …
+├── app/blog/rss.xml           # outside [locale] on purpose: the blog and its feed are Turkish-only
 ├── app/api/                   # chat, contact, careers, turnstile, meta/event
 ├── app/(payload)/             # Payload admin and REST API (generated)
 ├── collections/, globals/     # Payload schema
-├── components/                # parts shared by more than one route (header, footer, forms, ui/)
-├── lib/                       # cms, seo, site-config, …
+├── components/                # parts shared by more than one route (single-file parts are components/<name>.tsx)
+├── content/                   # site-config (nav, hero copy, quotes), landings.json, site-content.json
+├── lib/
 │   ├── blog/                  # Payload read path for posts
 │   ├── chat/                  # chatbot model, prompt, retrieval, guards
-│   └── security/              # client IP, rate limiting, origin check, Turnstile, body limits
+│   ├── cms/                   # cached Payload reads and revalidation hooks
+│   ├── forms/                 # contact and careers zod schemas
+│   ├── security/              # client IP, rate limiting, origin check, Turnstile, body limits
+│   └── seo/                   # metadata helpers and JSON-LD builders
 ├── i18n/                      # next-intl routing / navigation / request
 └── messages/{tr,en}.json      # UI strings
 ```
