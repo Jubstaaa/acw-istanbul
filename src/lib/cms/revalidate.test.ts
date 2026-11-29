@@ -16,8 +16,8 @@ void mock.module('next/cache', () => ({ ...actualCache, revalidateTag }))
 
 const { CMS_TAGS, postTag, revalidateCollection, revalidateGlobal } =
     await import('./revalidate')
-const { Media } = await import('../../collections/media')
-const { Posts } = await import('../../collections/posts')
+const { Media } = await import('@/collections/media')
+const { Posts } = await import('@/collections/posts')
 
 const NOT_RENDERED = new Set(['users'])
 

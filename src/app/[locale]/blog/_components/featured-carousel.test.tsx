@@ -1,4 +1,5 @@
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
+import messages from '@messages/tr.json'
 import {
     afterAll,
     afterEach,
@@ -10,8 +11,6 @@ import {
 } from 'bun:test'
 
 import type { PostMeta } from '@/lib/blog/blog.types'
-
-import messages from '../../../../../messages/tr.json'
 
 void mock.module('@/i18n/navigation', () => ({
     Link: ({

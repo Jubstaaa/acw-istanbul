@@ -1,10 +1,10 @@
+import messages from '@messages/tr.json'
 import { describe, expect, test } from 'bun:test'
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToStaticMarkup } from 'react-dom/server'
 
 import type { Locale } from '@/i18n/routing'
 
-import messages from '../../../messages/tr.json'
 import { ContactSection } from './contact-section'
 
 function render(headingLevel: 'h1' | 'h2', locale: Locale = 'tr') {

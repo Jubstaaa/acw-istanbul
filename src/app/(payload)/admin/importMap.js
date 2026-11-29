@@ -21,9 +21,9 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
-import { ServiceIconSelect as ServiceIconSelect_2a99f774368007a103f5157eb334323e } from '../../../components/admin/service-icon-select'
-import { AdminIcon as AdminIcon_be34238cdb4e69296206eeea6bd8a679 } from '../../../components/admin/admin-graphics'
-import { AdminLogo as AdminLogo_be34238cdb4e69296206eeea6bd8a679 } from '../../../components/admin/admin-graphics'
+import { ServiceIconSelect as ServiceIconSelect_b6bb936184113f9adf0725baa0cf1c7c } from '@/components/admin/service-icon-select'
+import { AdminIcon as AdminIcon_bd6f01290325ecb8715c696afc61dc02 } from '@/components/admin/admin-graphics'
+import { AdminLogo as AdminLogo_bd6f01290325ecb8715c696afc61dc02 } from '@/components/admin/admin-graphics'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 
@@ -52,9 +52,9 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
-  "/components/admin/service-icon-select#ServiceIconSelect": ServiceIconSelect_2a99f774368007a103f5157eb334323e,
-  "/components/admin/admin-graphics#AdminIcon": AdminIcon_be34238cdb4e69296206eeea6bd8a679,
-  "/components/admin/admin-graphics#AdminLogo": AdminLogo_be34238cdb4e69296206eeea6bd8a679,
+  "@/components/admin/service-icon-select#ServiceIconSelect": ServiceIconSelect_b6bb936184113f9adf0725baa0cf1c7c,
+  "@/components/admin/admin-graphics#AdminIcon": AdminIcon_bd6f01290325ecb8715c696afc61dc02,
+  "@/components/admin/admin-graphics#AdminLogo": AdminLogo_bd6f01290325ecb8715c696afc61dc02,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }
