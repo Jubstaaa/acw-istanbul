@@ -1,5 +1,18 @@
 import { z } from 'zod'
 
+export const GOALS = [
+    { id: 'sales', value: 'Satışlarımı artırmak' },
+    { id: 'leads', value: 'Yeni müşteriler / lead elde etmek' },
+    { id: 'awareness', value: 'Marka bilinirliğini artırmak' },
+    { id: 'social', value: 'Sosyal medyayı büyütmek' },
+    {
+        id: 'web',
+        value: 'Web sitesi / e-ticaret performansını geliştirmek',
+    },
+    { id: 'reposition', value: 'Markamı yeniden konumlandırmak' },
+    { id: 'other', value: 'Diğer' },
+] as const
+
 export const contactSchema = z.object({
     budget: z.string().max(60).optional(),
     businessModel: z.enum(['B2B', 'B2C', 'Her İkisi'], {
