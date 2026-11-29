@@ -16,14 +16,18 @@ import { Link, usePathname } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 
 import {
-    blogNav,
-    ekipNav,
-    iletisimNav,
+    activeSections,
+    type CorporateItem,
+    corporateItems,
+    corporateLabel,
     menuLabel,
-    nelerYapiyoruzNav,
-    referanslarNav,
+    quoteLabel,
+    quoteTitle,
+    servicesLabel,
+    topLevelItems,
     whatWeDoItems,
 } from './inner-header.constants'
+import { LocaleSwitch } from './locale-switch'
 
 const navLinkClass = (active: boolean) =>
     cn(
@@ -44,18 +48,7 @@ export function InnerNavDesktop({
     const locale = useLocale() as Locale
     const pathname = usePathname()
 
-    const isActive = (href: string) => pathname === href
-    const kurumsalActive =
-        isActive('/hakkimizda') ||
-        isActive(ekipNav.href) ||
-        isActive('/acw-sunum.pdf') ||
-        isActive('/insan-kaynaklari') ||
-        isActive('/bt-hizmetleri') ||
-        isActive('/sikca-sorulan-sorular')
-
-    const whatWeDoActive =
-        isActive(nelerYapiyoruzNav.href) ||
-        whatWeDoItems.some(item => isActive(item.href))
+    const active = activeSections(pathname)
 
     return (
         <nav className="h-20 border-b border-white/10 bg-[rgba(16,20,23,0.9)] bg-[url('https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/hr-yellow.webp')] bg-bottom bg-no-repeat backdrop-blur-[5px]">
@@ -84,179 +77,53 @@ export function InnerNavDesktop({
                 <ul className="hidden items-center gap-1 xl:flex xl:gap-2.5">
                     <li>
                         <Link
-                            className={navLinkClass(isActive('/'))}
+                            className={navLinkClass(pathname === '/')}
                             href="/"
-                            title={locale === 'tr' ? 'Anasayfa' : 'Home'}>
-                            {locale === 'tr' ? 'Anasayfa' : 'Home'}
+                            title={homeLink.label[locale]}>
+                            {homeLink.label[locale]}
                         </Link>
                     </li>
 
-                    <li className="group relative">
-                        <button
-                            className={cn(
-                                navLinkClass(whatWeDoActive),
-                                'inline-flex cursor-pointer items-center gap-1.5'
-                            )}
-                            type="button">
-                            {locale === 'tr'
-                                ? 'Neler Yapıyoruz'
-                                : 'Our Services'}
-                            <FaIcon className="text-xs" icon={faChevronDown} />
-                        </button>
-                        <div className="invisible absolute top-full left-0 z-10 mt-2 min-w-[320px] translate-y-2 rounded-b-lg border border-t-[3px] border-[#9b950a] bg-[#1a1e22] py-3 opacity-0 shadow-2xl transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 before:absolute before:-top-2 before:left-0 before:h-2 before:w-full before:content-['']">
-                            {whatWeDoItems.map(item => (
-                                <Link
-                                    className={dropdownItemClass}
-                                    href={item.href}
-                                    key={item.href}
-                                    title={item.label[locale]}>
-                                    {item.label[locale]}
-                                </Link>
-                            ))}
-                        </div>
-                    </li>
+                    <Dropdown
+                        active={active.services}
+                        items={whatWeDoItems}
+                        label={servicesLabel[locale]}
+                        panelWidth="min-w-[320px]"
+                    />
+                    <Dropdown
+                        active={active.corporate}
+                        items={corporateItems}
+                        label={corporateLabel[locale]}
+                        panelWidth="min-w-[220px]"
+                    />
 
-                    <li className="group relative">
-                        <button
-                            className={cn(
-                                navLinkClass(kurumsalActive),
-                                'inline-flex cursor-pointer items-center gap-1.5'
-                            )}
-                            type="button">
-                            {locale === 'tr' ? 'Kurumsal' : 'Corporate'}
-                            <FaIcon className="text-xs" icon={faChevronDown} />
-                        </button>
-                        <div className="invisible absolute top-full left-0 z-10 mt-2 min-w-[220px] translate-y-2 rounded-b-lg border border-t-[3px] border-[#9b950a] bg-[#1a1e22] py-3 opacity-0 shadow-2xl transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 before:absolute before:-top-2 before:left-0 before:h-2 before:w-full before:content-['']">
+                    {topLevelItems.map(item => (
+                        <li key={item.href}>
                             <Link
-                                className={dropdownItemClass}
-                                href="/hakkimizda"
-                                title={
-                                    locale === 'tr' ? 'Hakkımızda' : 'About Us'
-                                }>
-                                {locale === 'tr' ? 'Hakkımızda' : 'About Us'}
+                                className={navLinkClass(pathname === item.href)}
+                                href={item.href}
+                                title={item.label[locale]}>
+                                {item.label[locale]}
                             </Link>
-                            <Link
-                                className={dropdownItemClass}
-                                href={ekipNav.href}
-                                title={ekipNav.label[locale]}>
-                                {ekipNav.label[locale]}
-                            </Link>
-                            <Link
-                                className={dropdownItemClass}
-                                href="https://acw.fra1.cdn.digitaloceanspaces.com/static/acw-sunum.pdf"
-                                target="_blank"
-                                title={
-                                    locale === 'tr'
-                                        ? 'Sunum Kataloğu'
-                                        : 'Presentation Catalog'
-                                }>
-                                {locale === 'tr'
-                                    ? 'Sunum Kataloğu'
-                                    : 'Presentation Catalog'}
-                            </Link>
-                            <Link
-                                className={dropdownItemClass}
-                                href="/insan-kaynaklari"
-                                title={
-                                    locale === 'tr'
-                                        ? 'İnsan Kaynakları'
-                                        : 'Human Resources'
-                                }>
-                                {locale === 'tr'
-                                    ? 'İnsan Kaynakları'
-                                    : 'Human Resources'}
-                            </Link>
-                            <Link
-                                className={dropdownItemClass}
-                                href="/bt-hizmetleri"
-                                title={
-                                    locale === 'tr'
-                                        ? 'BT Hizmetleri'
-                                        : 'IT Services'
-                                }>
-                                {locale === 'tr'
-                                    ? 'BT Hizmetleri'
-                                    : 'IT Services'}
-                            </Link>
-                            <Link
-                                className={dropdownItemClass}
-                                href="/sikca-sorulan-sorular"
-                                title={locale === 'tr' ? 'S.S.S.' : 'F.A.Q.'}>
-                                {locale === 'tr' ? 'S.S.S.' : 'F.A.Q.'}
-                            </Link>
-                        </div>
-                    </li>
-
-                    <li>
-                        <Link
-                            className={navLinkClass(
-                                isActive(referanslarNav.href)
-                            )}
-                            href={referanslarNav.href}
-                            title={referanslarNav.label[locale]}>
-                            {referanslarNav.label[locale]}
-                        </Link>
-                    </li>
-
-                    <li>
-                        <Link
-                            className={navLinkClass(isActive(blogNav.href))}
-                            href={blogNav.href}
-                            title={blogNav.label[locale]}>
-                            {blogNav.label[locale]}
-                        </Link>
-                    </li>
-
-                    <li>
-                        <Link
-                            className={navLinkClass(isActive(iletisimNav.href))}
-                            href={iletisimNav.href}
-                            title={iletisimNav.label[locale]}>
-                            {iletisimNav.label[locale]}
-                        </Link>
-                    </li>
+                        </li>
+                    ))}
                 </ul>
 
                 <div className="hidden items-center gap-4 xl:flex">
                     <button
                         className="flex cursor-pointer items-center gap-2 bg-[#FFDE00] px-4 py-2 text-xs font-bold tracking-wider text-black uppercase transition-all hover:bg-[#e6c800]"
                         data-modal="teklif-al"
-                        title={locale === 'tr' ? 'Teklif Al' : 'Get a Quote'}>
-                        <span>
-                            {locale === 'tr' ? 'TEKLİF AL' : 'GET A QUOTE'}
-                        </span>
+                        title={quoteTitle[locale]}>
+                        <span>{quoteLabel[locale]}</span>
                         <FaIcon className="size-3.5" icon={faArrowRight} />
                     </button>
 
-                    <div className="flex items-center text-sm font-bold text-white uppercase">
-                        <Link
-                            aria-current={locale === 'tr' ? 'true' : undefined}
-                            className={cn(
-                                locale === 'tr'
-                                    ? 'text-brand'
-                                    : 'font-normal text-white opacity-70 hover:opacity-100'
-                            )}
-                            href={pathname}
-                            locale="tr"
-                            replace
-                            title="Türkçe">
-                            TR
-                        </Link>
-                        <span className="px-1.5 text-white/40">|</span>
-                        <Link
-                            aria-current={locale === 'en' ? 'true' : undefined}
-                            className={cn(
-                                locale === 'en'
-                                    ? 'text-brand'
-                                    : 'font-normal text-white opacity-70 hover:opacity-100'
-                            )}
-                            href={pathname}
-                            locale="en"
-                            replace
-                            title="English">
-                            EN
-                        </Link>
-                    </div>
+                    <LocaleSwitch
+                        className="flex items-center text-sm font-bold text-white uppercase"
+                        inactiveClassName="font-normal text-white opacity-70 hover:opacity-100"
+                        separatorClassName="px-1.5 text-white/40"
+                        titled
+                    />
                 </div>
 
                 <button
@@ -270,5 +137,49 @@ export function InnerNavDesktop({
                 </button>
             </div>
         </nav>
+    )
+}
+
+function Dropdown({
+    active,
+    items,
+    label,
+    panelWidth,
+}: {
+    active: boolean
+    items: CorporateItem[]
+    label: string
+    panelWidth: string
+}) {
+    const locale = useLocale() as Locale
+
+    return (
+        <li className="group relative">
+            <button
+                className={cn(
+                    navLinkClass(active),
+                    'inline-flex cursor-pointer items-center gap-1.5'
+                )}
+                type="button">
+                {label}
+                <FaIcon className="text-xs" icon={faChevronDown} />
+            </button>
+            <div
+                className={cn(
+                    "invisible absolute top-full left-0 z-10 mt-2 translate-y-2 rounded-b-lg border border-t-[3px] border-[#9b950a] bg-[#1a1e22] py-3 opacity-0 shadow-2xl transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 before:absolute before:-top-2 before:left-0 before:h-2 before:w-full before:content-['']",
+                    panelWidth
+                )}>
+                {items.map(item => (
+                    <Link
+                        className={dropdownItemClass}
+                        href={item.href}
+                        key={item.href}
+                        target={item.external ? '_blank' : undefined}
+                        title={item.label[locale]}>
+                        {item.label[locale]}
+                    </Link>
+                ))}
+            </div>
+        </li>
     )
 }

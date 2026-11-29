@@ -17,24 +17,13 @@ import type {
     TagCount,
 } from './blog.types'
 
+import { rankPosts, searchTerms } from './blog.search'
 import { slugifyTag, toMeta, toSearchDoc } from './blog.utils'
 
 const POSTS_PER_PAGE = 10
 
-export type {
-    Category,
-    CategoryPostsPage,
-    Post,
-    PostMeta,
-    PostSearchResult,
-    PostsPage,
-    TagCount,
-} from './blog.types'
-export { slugifyTag } from './blog.utils'
-
-let cached: Awaited<ReturnType<typeof getPayload>> | null = null
 async function allDocs(depth: number): Promise<PostDoc[]> {
-    const payload = await db()
+    const payload = await getPayload({ config })
     const res = await payload.find({
         collection: 'posts',
         depth,
@@ -44,10 +33,6 @@ async function allDocs(depth: number): Promise<PostDoc[]> {
         where: { _status: { equals: 'published' } },
     })
     return res.docs
-}
-
-async function db() {
-    return (cached ??= await getPayload({ config }))
 }
 
 const loadAllMeta = unstable_cache(
@@ -63,7 +48,7 @@ export async function getAllPosts(): Promise<PostMeta[]> {
 }
 
 async function loadPostsPage(page: number): Promise<PostsPage> {
-    const payload = await db()
+    const payload = await getPayload({ config })
     const res = await payload.find({
         collection: 'posts',
         depth: 1,
@@ -93,7 +78,7 @@ export async function getPostsPage(page: number): Promise<PostsPage> {
 }
 
 async function loadPost(slug: string): Promise<null | Post> {
-    const payload = await db()
+    const payload = await getPayload({ config })
     const res = await payload.find({
         collection: 'posts',
         depth: 1,
@@ -187,7 +172,7 @@ async function getPostsByTag(tagSlug: string): Promise<PostMeta[]> {
 
 const loadCategories = unstable_cache(
     async () => {
-        const payload = await db()
+        const payload = await getPayload({ config })
         const res = await payload.find({
             collection: 'categories',
             limit: 1000,
@@ -257,36 +242,8 @@ export async function searchPosts(
     query: string,
     limit = 3
 ): Promise<PostSearchResult[]> {
-    const terms = query
-        .toLocaleLowerCase('tr')
-        .replaceAll(/[^\p{L}\p{N}\s]/gu, ' ')
-        .split(/\s+/)
-        .filter(w => w.length > 2)
+    const terms = searchTerms(query)
     if (!terms.length) return []
 
-    const docs = await getSearchDocs()
-    const scored = docs.map(d => {
-        const title = d.title.toLocaleLowerCase('tr')
-        const tags = d.tags.toLocaleLowerCase('tr')
-        const excerpt = d.excerpt.toLocaleLowerCase('tr')
-        const body = d.body.toLocaleLowerCase('tr')
-        let score = 0
-        for (const term of terms) {
-            if (title.includes(term)) score += 5
-            if (tags.includes(term)) score += 3
-            if (excerpt.includes(term)) score += 2
-            score += Math.min(body.split(term).length - 1, 5)
-        }
-        return { d, score }
-    })
-
-    return scored
-        .filter(s => s.score > 0)
-        .sort((a, b) => b.score - a.score)
-        .slice(0, limit)
-        .map(s => ({
-            slug: s.d.slug,
-            text: s.d.body.slice(0, 1800),
-            title: s.d.title,
-        }))
+    return rankPosts(await getSearchDocs(), terms, limit)
 }

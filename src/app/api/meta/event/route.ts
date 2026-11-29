@@ -3,10 +3,9 @@ import { z } from 'zod'
 
 import { acceptedCategories, CONSENT_COOKIE } from '@/lib/consent'
 import { sendMetaEvent } from '@/lib/meta-conversions-api'
-import { clientIp } from '@/lib/security/client-ip'
-import { consume, createLimiter, tooMany } from '@/lib/security/rate-limit'
+import { guardRequest } from '@/lib/security/guard'
+import { consume, createLimiter } from '@/lib/security/rate-limit'
 import { readJson } from '@/lib/security/read-json'
-import { sameOrigin } from '@/lib/security/same-origin'
 import { META_EVENTS } from '@/lib/tracking.types'
 
 const SITE_ROOT = 'https://www.acwistanbul.com/'
@@ -22,32 +21,26 @@ const eventSchema = z.object({
         .string()
         .min(8)
         .max(200)
-        .regex(/^[a-zA-Z0-9._:-]+$/),
+        .regex(/^[\w.:-]+$/),
     eventName: z.enum(META_EVENTS),
     eventSourceUrl: z.string().max(2048).optional(),
 })
 
 export async function POST(request: NextRequest) {
-    if (!sameOrigin(request)) {
-        return NextResponse.json(
-            { error: 'forbidden', ok: false },
-            { status: 403 }
-        )
-    }
-
-    const consent = acceptedCategories(
-        request.cookies.get(CONSENT_COOKIE)?.value
-    )
-    if (!consent.includes('marketing')) {
-        return NextResponse.json(
-            { error: 'consent_required', ok: false },
-            { status: 403 }
-        )
-    }
-
-    const ip = clientIp(request)
-    const limit = await consume(perIp, ip ?? 'unknown')
-    if (!limit.ok) return tooMany(limit.retryAfter)
+    const guard = await guardRequest(request, {
+        limiters: [perIp],
+        precheck: () =>
+            acceptedCategories(
+                request.cookies.get(CONSENT_COOKIE)?.value
+            ).includes('marketing')
+                ? null
+                : NextResponse.json(
+                      { error: 'consent_required', ok: false },
+                      { status: 403 }
+                  ),
+    })
+    if (!guard.ok) return guard.response
+    const { ip } = guard
 
     const read = await readJson(request, MAX_BODY_BYTES)
     if (!read.ok) return read.response

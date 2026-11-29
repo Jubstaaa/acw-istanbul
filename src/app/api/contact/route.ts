@@ -7,10 +7,9 @@ import { z } from 'zod'
 import { ContactEmail } from '@/emails/contact-email'
 import { getSiteSettings } from '@/lib/cms/cms'
 import { contactSchema } from '@/lib/forms/contact-schema'
-import { clientIp } from '@/lib/security/client-ip'
-import { consume, createLimiter, tooMany } from '@/lib/security/rate-limit'
+import { consumeOrReject, forbidden, guardRequest } from '@/lib/security/guard'
+import { createLimiter } from '@/lib/security/rate-limit'
 import { readJson } from '@/lib/security/read-json'
-import { sameOrigin } from '@/lib/security/same-origin'
 import { verifyTurnstile } from '@/lib/security/turnstile'
 
 const MAX_BODY_BYTES = 32 * 1024
@@ -19,33 +18,18 @@ const challengeAttempts = createLimiter({ duration: 60, points: 10 })
 const perIp = createLimiter({ duration: 60, points: 5 })
 
 export async function POST(request: Request) {
-    if (!sameOrigin(request)) {
-        return NextResponse.json(
-            { error: 'forbidden', ok: false },
-            { status: 403 }
-        )
-    }
-
-    const attempt = await consume(
-        challengeAttempts,
-        clientIp(request) ?? 'unknown'
-    )
-    if (!attempt.ok) return tooMany(attempt.retryAfter)
+    const guard = await guardRequest(request, { limiters: [challengeAttempts] })
+    if (!guard.ok) return guard.response
 
     const read = await readJson(request, MAX_BODY_BYTES)
     if (!read.ok) return read.response
     const body = read.body
 
     const token = (body as null | { turnstileToken?: unknown })?.turnstileToken
-    if (!(await verifyTurnstile(token, clientIp(request)))) {
-        return NextResponse.json(
-            { error: 'forbidden', ok: false },
-            { status: 403 }
-        )
-    }
+    if (!(await verifyTurnstile(token, guard.ip))) return forbidden()
 
-    const limit = await consume(perIp, clientIp(request) ?? 'unknown')
-    if (!limit.ok) return tooMany(limit.retryAfter)
+    const limited = await consumeOrReject(perIp, guard.key)
+    if (limited) return limited
 
     const parsed = contactSchema.safeParse(body)
     if (!parsed.success) {

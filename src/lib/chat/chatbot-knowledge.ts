@@ -1,4 +1,4 @@
-import type { PostSearchResult } from '@/lib/blog/blog'
+import type { PostSearchResult } from '@/lib/blog/blog.types'
 
 import { services, siteConfig } from '@/content/site-config'
 import {

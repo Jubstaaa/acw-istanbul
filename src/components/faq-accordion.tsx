@@ -1,9 +1,5 @@
-'use client'
-
-import { AnimatePresence, motion } from 'framer-motion'
 import { Minus, Plus } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
-import { useState } from 'react'
 
 import type { Locale } from '@/i18n/routing'
 
@@ -22,10 +18,12 @@ interface FaqItem {
     q: string
 }
 
+const summaryReset =
+    'cursor-pointer list-none [&::-webkit-details-marker]:hidden'
+
 export function FaqAccordion({ items, variant = 'light' }: FaqAccordionProps) {
     const locale = useLocale() as Locale
     const t = useTranslations('faq')
-    const [open, setOpen] = useState<null | number>(null)
     const dark = variant === 'panel'
 
     if (variant === 'standalone') {
@@ -46,70 +44,9 @@ export function FaqAccordion({ items, variant = 'light' }: FaqAccordionProps) {
                     </Reveal>
 
                     <div className="flex flex-col gap-4">
-                        {items.map((item, i) => {
-                            const isOpen = open === i
-                            return (
-                                <Reveal delay={(i % 6) * 0.04} key={i} y={12}>
-                                    <div
-                                        className={cn(
-                                            'rounded-[20px] border bg-white/[0.03] backdrop-blur-xl transition-colors duration-300',
-                                            isOpen
-                                                ? 'border-brand bg-white/[0.07] shadow-2xl'
-                                                : 'hover:border-brand/40 border-white/10 hover:bg-white/5'
-                                        )}>
-                                        <button
-                                            aria-expanded={isOpen}
-                                            className="flex w-full items-center justify-between gap-5 px-6 py-6 text-left md:px-8"
-                                            onClick={() => {
-                                                setOpen(isOpen ? null : i)
-                                            }}>
-                                            <span
-                                                className={cn(
-                                                    'text-base font-bold transition-colors md:text-lg',
-                                                    isOpen
-                                                        ? 'text-brand'
-                                                        : 'text-white'
-                                                )}>
-                                                {item.q}
-                                            </span>
-                                            <span className="text-brand shrink-0">
-                                                {isOpen ? (
-                                                    <Minus className="size-5" />
-                                                ) : (
-                                                    <Plus className="size-5" />
-                                                )}
-                                            </span>
-                                        </button>
-                                        <AnimatePresence initial={false}>
-                                            {isOpen && (
-                                                <motion.div
-                                                    animate={{
-                                                        height: 'auto',
-                                                        opacity: 1,
-                                                    }}
-                                                    className="overflow-hidden"
-                                                    exit={{
-                                                        height: 0,
-                                                        opacity: 0,
-                                                    }}
-                                                    initial={{
-                                                        height: 0,
-                                                        opacity: 0,
-                                                    }}
-                                                    transition={{
-                                                        duration: 0.25,
-                                                        ease: [0.16, 1, 0.3, 1],
-                                                    }}>
-                                                    <p className="px-6 pb-6 text-[15px] leading-relaxed text-white/80 md:px-8 md:text-base">
-                                                        {item.a}
-                                                    </p>
-                                                </motion.div>
-                                            )}
-                                        </AnimatePresence>
-                                    </div>
-                                </Reveal>
-                            )
-                        })}
+                        {items.map((item, i) => (
+                            <StandaloneItem index={i} item={item} key={i} />
+                        ))}
                     </div>
                 </div>
             </section>
@@ -118,105 +55,15 @@ export function FaqAccordion({ items, variant = 'light' }: FaqAccordionProps) {
 
     const list = dark ? (
         <div className="text-muted">
-            {items.map((item, i) => {
-                const isOpen = open === i
-                return (
-                    <div className="border-b border-[#e5e5e5]/60" key={i}>
-                        <button
-                            aria-expanded={isOpen}
-                            className={cn(
-                                'group relative block w-full py-[1em] pr-10 text-left text-[1.15rem] font-normal transition-colors',
-                                isOpen
-                                    ? 'text-brand'
-                                    : 'hover:text-brand text-muted'
-                            )}
-                            onClick={() => {
-                                setOpen(isOpen ? null : i)
-                            }}>
-                            {item.q}
-                            <span
-                                className={cn(
-                                    'absolute top-[18px] right-0 grid size-5 place-items-center rounded-full border transition-colors',
-                                    isOpen
-                                        ? 'border-brand text-brand'
-                                        : 'group-hover:border-brand border-current'
-                                )}>
-                                <span className="relative block size-[10px]">
-                                    <span className="absolute top-1/2 left-0 h-[2px] w-full -translate-y-1/2 bg-current" />
-                                    <span
-                                        className={cn(
-                                            'absolute top-0 left-1/2 h-full w-[2px] -translate-x-1/2 bg-current transition-transform duration-200',
-                                            isOpen && 'scale-y-0'
-                                        )}
-                                    />
-                                </span>
-                            </span>
-                        </button>
-                        <AnimatePresence initial={false}>
-                            {isOpen && (
-                                <motion.div
-                                    animate={{ height: 'auto', opacity: 1 }}
-                                    className="overflow-hidden"
-                                    exit={{ height: 0, opacity: 0 }}
-                                    initial={{ height: 0, opacity: 0 }}
-                                    transition={{
-                                        duration: 0.2,
-                                        ease: 'linear',
-                                    }}>
-                                    <p className="pb-[2em] text-base font-light text-white">
-                                        {item.a}
-                                    </p>
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
-                    </div>
-                )
-            })}
+            {items.map((item, i) => (
+                <PanelItem item={item} key={i} />
+            ))}
         </div>
     ) : (
         <div className="divide-ink-900/10 border-ink-900/10 divide-y border-y">
-            {items.map((item, i) => {
-                const isOpen = open === i
-                return (
-                    <div key={i}>
-                        <button
-                            aria-expanded={isOpen}
-                            className="group flex w-full items-center justify-between gap-6 py-6 text-left transition-colors"
-                            onClick={() => {
-                                setOpen(isOpen ? null : i)
-                            }}>
-                            <span className="text-ink-900 text-lg font-semibold">
-                                {item.q}
-                            </span>
-                            <span
-                                className={cn(
-                                    'border-ink-900/15 grid size-8 shrink-0 place-items-center rounded-full border transition-colors',
-                                    isOpen &&
-                                        'border-brand bg-brand text-brand-foreground rotate-45'
-                                )}>
-                                <Plus className="size-4" />
-                            </span>
-                        </button>
-                        <AnimatePresence initial={false}>
-                            {isOpen && (
-                                <motion.div
-                                    animate={{ height: 'auto', opacity: 1 }}
-                                    className="overflow-hidden"
-                                    exit={{ height: 0, opacity: 0 }}
-                                    initial={{ height: 0, opacity: 0 }}
-                                    transition={{
-                                        duration: 0.25,
-                                        ease: [0.16, 1, 0.3, 1],
-                                    }}>
-                                    <p className="text-ink-600 pr-14 pb-6 text-sm leading-relaxed">
-                                        {item.a}
-                                    </p>
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
-                    </div>
-                )
-            })}
+            {items.map((item, i) => (
+                <LightItem item={item} key={i} />
+            ))}
         </div>
     )
 
@@ -242,5 +89,75 @@ export function FaqAccordion({ items, variant = 'light' }: FaqAccordionProps) {
                 <div className="mt-8 md:pl-[100px]">{list}</div>
             </div>
         </section>
+    )
+}
+
+function LightItem({ item }: { item: FaqItem }) {
+    return (
+        <details className="group" name="faq">
+            <summary
+                className={cn(
+                    summaryReset,
+                    'flex w-full items-center justify-between gap-6 py-6 text-left transition-colors'
+                )}>
+                <span className="text-ink-900 text-lg font-semibold">
+                    {item.q}
+                </span>
+                <span className="border-ink-900/15 group-open:border-brand group-open:bg-brand group-open:text-brand-foreground grid size-8 shrink-0 place-items-center rounded-full border transition-colors group-open:rotate-45">
+                    <Plus className="size-4" />
+                </span>
+            </summary>
+            <p className="text-ink-600 pr-14 pb-6 text-sm leading-relaxed">
+                {item.a}
+            </p>
+        </details>
+    )
+}
+
+function PanelItem({ item }: { item: FaqItem }) {
+    return (
+        <details className="group border-b border-[#e5e5e5]/60" name="faq">
+            <summary
+                className={cn(
+                    summaryReset,
+                    'hover:text-brand text-muted group-open:text-brand relative block w-full py-[1em] pr-10 text-left text-[1.15rem] font-normal transition-colors'
+                )}>
+                {item.q}
+                <span className="group-hover:border-brand group-open:border-brand group-open:text-brand absolute top-[18px] right-0 grid size-5 place-items-center rounded-full border border-current transition-colors">
+                    <span className="relative block size-[10px]">
+                        <span className="absolute top-1/2 left-0 h-[2px] w-full -translate-y-1/2 bg-current" />
+                        <span className="absolute top-0 left-1/2 h-full w-[2px] -translate-x-1/2 bg-current transition-transform duration-200 group-open:scale-y-0" />
+                    </span>
+                </span>
+            </summary>
+            <p className="pb-[2em] text-base font-light text-white">{item.a}</p>
+        </details>
+    )
+}
+
+function StandaloneItem({ index, item }: { index: number; item: FaqItem }) {
+    return (
+        <Reveal delay={(index % 6) * 0.04} y={12}>
+            <details
+                className="group hover:border-brand/40 open:border-brand rounded-[20px] border border-white/10 bg-white/[0.03] backdrop-blur-xl transition-colors duration-300 open:bg-white/[0.07] open:shadow-2xl hover:bg-white/5"
+                name="faq">
+                <summary
+                    className={cn(
+                        summaryReset,
+                        'flex w-full items-center justify-between gap-5 px-6 py-6 text-left md:px-8'
+                    )}>
+                    <span className="group-open:text-brand text-base font-bold text-white transition-colors md:text-lg">
+                        {item.q}
+                    </span>
+                    <span className="text-brand shrink-0">
+                        <Plus className="size-5 group-open:hidden" />
+                        <Minus className="hidden size-5 group-open:block" />
+                    </span>
+                </summary>
+                <p className="px-6 pb-6 text-[15px] leading-relaxed text-white/80 md:px-8 md:text-base">
+                    {item.a}
+                </p>
+            </details>
+        </Reveal>
     )
 }

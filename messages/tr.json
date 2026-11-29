@@ -132,6 +132,8 @@
     "contact": {
         "title": "İletişim",
         "metaDescription": "ACW İstanbul reklam ajansına ulaşın — Şişli, İstanbul. Arayın, e-posta gönderin veya projenizi iletin.",
+        "quoteModalTitle": "Teklif Alın",
+        "quoteModalClose": "Kapat",
         "heroTitle": "Teklif Alın",
         "heroSubtitle": "Projenizi birlikte hayata geçirelim.",
         "formTitle": "Hızlı Teklif Formu",
@@ -157,6 +159,39 @@
         "phPhone": "05XX XXX XX XX",
         "phMessage": "Projenizden kısaca bahsedin...",
         "phBudget": "Örn: 20.000 TL"
+    },
+    "contactForm": {
+        "title": "Marka & Proje Değerlendirme Formu",
+        "intro": "Markanızı, hedeflerinizi ve ihtiyaçlarınızı kısaca paylaşın. Ekibimiz başvurunuzu inceleyerek uygun çalışma modeli için sizinle iletişime geçsin.",
+        "name": "Ad Soyad",
+        "namePlaceholder": "Adınız Soyadınız",
+        "company": "Firma Adı",
+        "companyPlaceholder": "Firma / Marka Adınız",
+        "phone": "Telefon / WhatsApp",
+        "email": "E-posta",
+        "sector": "Sektörünüz",
+        "sectorPlaceholder": "Sektörünüzü yazın",
+        "businessModel": "İş Modeliniz",
+        "modelBoth": "Her İkisi",
+        "goal": "Öncelikli Hedefiniz",
+        "goalPlaceholder": "Öncelikli hedefinizi seçiniz",
+        "goals": {
+            "sales": "Satışlarımı artırmak",
+            "leads": "Yeni müşteriler / lead elde etmek",
+            "awareness": "Marka bilinirliğini artırmak",
+            "social": "Sosyal medyayı büyütmek",
+            "web": "Web sitesi / e-ticaret performansını geliştirmek",
+            "reposition": "Markamı yeniden konumlandırmak",
+            "other": "Diğer"
+        },
+        "perksTitle": "Başvurunuz sonrasında:",
+        "sending": "Gönderiliyor...",
+        "submit": "ÜCRETSİZ ÖN GÖRÜŞME TALEP ET",
+        "successTitle": "Ön görüşme talebiniz başarıyla alındı.",
+        "successBody": "En kısa sürede sizinle iletişime geçeceğiz.",
+        "perk1": "Ücretsiz marka ve reklam analizi",
+        "perk2": "Size özel strateji önerisi",
+        "perk3": "Kişiye özel danışmanlık görüşmesi"
     },
     "footer": {
         "cookieSettings": "Çerez Tercihleri",

@@ -1,21 +1,26 @@
 import type { NavItem } from '@/content/site-config'
 
-import { findNav, mainNav, serviceBySlug } from '@/content/site-config'
+import {
+    findNav,
+    mainNav,
+    presentationPdf,
+    serviceBySlug,
+} from '@/content/site-config'
 
 export const menuLabel = { en: 'Menu', tr: 'Menü' }
 export const closeLabel = { en: 'Close menu', tr: 'Menüyü kapat' }
 
-export const ekipNav: NavItem = {
+const ekipNav: NavItem = {
     href: '/ekip',
     label: { en: 'Team', tr: 'Ekip' },
 }
-export const nelerYapiyoruzNav = findNav(mainNav, '/neler-yapiyoruz')
-export const referanslarNav: NavItem = {
+const nelerYapiyoruzNav = findNav(mainNav, '/neler-yapiyoruz')
+const referanslarNav: NavItem = {
     href: '/referanslar',
     label: { en: 'References', tr: 'Referanslar' },
 }
-export const iletisimNav = findNav(mainNav, '/iletisim')
-export const blogNav = findNav(mainNav, '/blog')
+const iletisimNav = findNav(mainNav, '/iletisim')
+const blogNav = findNav(mainNav, '/blog')
 
 const whatWeDoSlugs = [
     'neler-yapiyoruz',
@@ -35,3 +40,45 @@ export const whatWeDoItems: NavItem[] = whatWeDoSlugs.map(slug => {
 
     return { href: `/${slug}`, label: service.title }
 })
+
+export interface CorporateItem extends NavItem {
+    external?: boolean
+}
+
+export const servicesLabel = { en: 'Our Services', tr: 'Neler Yapıyoruz' }
+export const corporateLabel = { en: 'Corporate', tr: 'Kurumsal' }
+export const quoteLabel = { en: 'GET A QUOTE', tr: 'TEKLİF AL' }
+export const quoteTitle = { en: 'Get a Quote', tr: 'Teklif Al' }
+
+export const corporateItems: CorporateItem[] = [
+    { href: '/hakkimizda', label: { en: 'About Us', tr: 'Hakkımızda' } },
+    ekipNav,
+    {
+        external: true,
+        href: presentationPdf.href,
+        label: { en: 'Presentation Catalog', tr: 'Sunum Kataloğu' },
+    },
+    {
+        href: '/insan-kaynaklari',
+        label: { en: 'Human Resources', tr: 'İnsan Kaynakları' },
+    },
+    {
+        href: '/bt-hizmetleri',
+        label: { en: 'IT Services', tr: 'BT Hizmetleri' },
+    },
+    {
+        href: '/sikca-sorulan-sorular',
+        label: { en: 'F.A.Q.', tr: 'S.S.S.' },
+    },
+]
+
+export const topLevelItems: NavItem[] = [referanslarNav, blogNav, iletisimNav]
+
+export function activeSections(pathname: string) {
+    return {
+        corporate: corporateItems.some(item => item.href === pathname),
+        services:
+            pathname === nelerYapiyoruzNav.href ||
+            whatWeDoItems.some(item => item.href === pathname),
+    }
+}

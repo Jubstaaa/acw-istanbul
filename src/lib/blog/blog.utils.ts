@@ -1,6 +1,7 @@
 import type { DefaultTypedEditorState } from '@payloadcms/richtext-lexical'
 
 import { convertLexicalToPlaintext } from '@payloadcms/richtext-lexical/plaintext'
+import slugify from '@sindresorhus/slugify'
 
 import type { Media, Post as PostDoc } from '@/payload-types'
 
@@ -16,18 +17,19 @@ export function mediaPath(
     return pathname.startsWith('/api/') ? pathname + search : url
 }
 
+const TAG_REPLACEMENTS: [string, string][] = [
+    ['&', ' '],
+    ['@', ' '],
+    ['%', ' '],
+    ['$', ' '],
+]
+
 export function slugifyTag(name: string): string {
-    return name
-        .toLowerCase()
-        .replaceAll('ı', 'i')
-        .replaceAll('i̇', 'i')
-        .replaceAll('ğ', 'g')
-        .replaceAll('ü', 'u')
-        .replaceAll('ş', 's')
-        .replaceAll('ö', 'o')
-        .replaceAll('ç', 'c')
-        .replaceAll(/[^a-z0-9]+/g, '-')
-        .replaceAll(/^-+|-+$/g, '')
+    return slugify(name, {
+        customReplacements: TAG_REPLACEMENTS,
+        decamelize: false,
+        locale: 'tr',
+    })
 }
 
 export function toMeta(doc: PostDoc): PostMeta {
