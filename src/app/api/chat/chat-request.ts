@@ -7,7 +7,7 @@ import { routing } from '@/i18n/routing'
 const MODEL_HISTORY = 24
 const MAX_QUESTION_CHARS = 2000
 
-const MAX_ANSWER_CHARS = 8000
+const MAX_ANSWER_CHARS = 1500
 
 const MAX_RAW_MESSAGES = 200
 const MAX_RAW_TEXT = 20_000

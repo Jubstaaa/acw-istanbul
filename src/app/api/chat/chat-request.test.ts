@@ -95,7 +95,7 @@ describe('parseChatRequest', () => {
         if (!result.success) return
         const [first, second] = result.data.messages
         expect(JSON.stringify(first).length).toBeLessThan(2200)
-        expect(JSON.stringify(second).length).toBeLessThan(8200)
+        expect(JSON.stringify(second).length).toBeLessThan(1700)
     })
 
     test('rejects a new question over the length cap', () => {

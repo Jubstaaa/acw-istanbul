@@ -2,7 +2,11 @@ import { convertToModelMessages, generateText } from 'ai'
 import { type NextRequest, NextResponse } from 'next/server'
 
 import { chatAvailable, resolveChatModel } from '@/lib/chat/ai-model'
-import { injectionRefusal, isInjectionAttempt } from '@/lib/chat/chat-guard'
+import {
+    dropFlaggedTurns,
+    injectionRefusal,
+    isInjectionAttempt,
+} from '@/lib/chat/chat-guard'
 import { chatReply } from '@/lib/chat/chat-reply'
 import { suggestFollowUps } from '@/lib/chat/chat-suggestions'
 import { buildChatSystemPrompt } from '@/lib/chat/chatbot-knowledge'
@@ -86,7 +90,7 @@ export async function POST(req: NextRequest) {
             instructions: await buildChatSystemPrompt(relevant),
             maxOutputTokens: 1500,
             maxRetries: 1,
-            messages: await convertToModelMessages(messages),
+            messages: await convertToModelMessages(dropFlaggedTurns(messages)),
             model: resolveChatModel(),
         })
 
