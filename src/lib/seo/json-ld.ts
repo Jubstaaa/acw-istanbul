@@ -2,10 +2,10 @@ import type { Locale } from '@/i18n/routing'
 import type { SiteSettings } from '@/lib/cms/cms'
 
 import { siteConfig } from '@/content/site-config'
+import { cdnStatic } from '@/lib/cdn'
 import { absoluteUrl } from '@/lib/seo/seo'
 
-const LOGO =
-    'https://acw.fra1.cdn.digitaloceanspaces.com/static/media/images/logo.webp'
+const LOGO = cdnStatic('media/images/logo.webp')
 
 function socialSameAs(settings: SiteSettings) {
     return settings.socials
