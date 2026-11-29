@@ -132,6 +132,8 @@
     "contact": {
         "title": "Contact",
         "metaDescription": "Get in touch with ACW İstanbul advertising agency — Şişli, İstanbul. Call, email or send us your project brief.",
+        "quoteModalTitle": "Get a Quote",
+        "quoteModalClose": "Close",
         "heroTitle": "Get a Quote",
         "heroSubtitle": "Let's bring your project to life together.",
         "formTitle": "Quick Quote Form",
