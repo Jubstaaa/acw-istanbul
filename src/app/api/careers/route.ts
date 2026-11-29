@@ -58,30 +58,15 @@ export async function POST(request: Request) {
     const read = await readBody(request, MAX_BODY_BYTES)
     if (!read.ok) return read.response
 
-    let form: FormData
-    try {
-        form = await new Response(read.bytes, {
-            headers: {
-                'content-type': request.headers.get('content-type') ?? '',
-            },
-        }).formData()
-    } catch {
+    const form = await parseForm(read.bytes, request)
+    if (!form) {
         return NextResponse.json(
             { error: 'invalid_form', ok: false },
             { status: 400 }
         )
     }
 
-    const parsed = careerServerSchema.safeParse({
-        ad: text(form, 'ad'),
-        email: text(form, 'email'),
-        maas: text(form, 'maas'),
-        not: text(form, 'not'),
-        portfolioLink: text(form, 'portfolioLink'),
-        pozisyon: text(form, 'pozisyon'),
-        sehir: text(form, 'sehir'),
-        telefon: text(form, 'telefon'),
-    })
+    const parsed = careerServerSchema.safeParse(readFields(form))
 
     if (!parsed.success) {
         return NextResponse.json(
@@ -158,6 +143,29 @@ export async function POST(request: Request) {
     }
 }
 
+async function parseForm(bytes: Uint8Array<ArrayBuffer>, request: Request) {
+    try {
+        return await new Response(bytes, {
+            headers: {
+                'content-type': request.headers.get('content-type') ?? '',
+            },
+        }).formData()
+    } catch {
+        return null
+    }
+}
+
+const FIELD_KEYS = [
+    'ad',
+    'email',
+    'maas',
+    'not',
+    'portfolioLink',
+    'pozisyon',
+    'sehir',
+    'telefon',
+] as const
+
 async function readAttachment(
     entry: FormDataEntryValue | null,
     types: Record<string, string[]>,
@@ -179,4 +187,8 @@ async function readAttachment(
         },
         ok: true,
     }
+}
+
+function readFields(form: FormData) {
+    return Object.fromEntries(FIELD_KEYS.map(key => [key, text(form, key)]))
 }

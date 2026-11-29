@@ -78,34 +78,7 @@ export function InnerNavMobile({
                             duration: 0.4,
                             ease: [0.77, 0.2, 0.05, 1],
                         }}>
-                        <div className="border-brand/10 flex items-center justify-between border-b px-5 py-4">
-                            <Link href="/" onClick={onClose}>
-                                <Image
-                                    alt="ACW İstanbul"
-                                    className="h-8 w-auto"
-                                    height={40}
-                                    src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/logo-transparent.webp"
-                                    width={140}
-                                />
-                            </Link>
-                            <div className="flex items-center gap-3">
-                                <LocaleSwitch
-                                    className="flex items-center gap-2 text-sm font-bold uppercase"
-                                    inactiveClassName="font-normal text-white"
-                                    separatorClassName="text-white/40"
-                                />
-                                <button
-                                    aria-label={closeLabel[locale]}
-                                    className="text-white"
-                                    onClick={onClose}
-                                    type="button">
-                                    <FaIcon
-                                        className="h-6 w-6"
-                                        icon={faXmark}
-                                    />
-                                </button>
-                            </div>
-                        </div>
+                        <MobileHeader locale={locale} onClose={onClose} />
 
                         <ul className="flex flex-col gap-1 px-5 py-4">
                             <li>
@@ -176,6 +149,42 @@ const topLinkClass = (active: boolean) =>
         'block py-2 text-sm font-bold uppercase',
         active ? 'text-brand' : 'text-white'
     )
+
+function MobileHeader({
+    locale,
+    onClose,
+}: {
+    locale: Locale
+    onClose: () => void
+}) {
+    return (
+        <div className="border-brand/10 flex items-center justify-between border-b px-5 py-4">
+            <Link href="/" onClick={onClose}>
+                <Image
+                    alt="ACW İstanbul"
+                    className="h-8 w-auto"
+                    height={40}
+                    src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/logo-transparent.webp"
+                    width={140}
+                />
+            </Link>
+            <div className="flex items-center gap-3">
+                <LocaleSwitch
+                    className="flex items-center gap-2 text-sm font-bold uppercase"
+                    inactiveClassName="font-normal text-white"
+                    separatorClassName="text-white/40"
+                />
+                <button
+                    aria-label={closeLabel[locale]}
+                    className="text-white"
+                    onClick={onClose}
+                    type="button">
+                    <FaIcon className="h-6 w-6" icon={faXmark} />
+                </button>
+            </div>
+        </div>
+    )
+}
 
 function Submenu({
     active,

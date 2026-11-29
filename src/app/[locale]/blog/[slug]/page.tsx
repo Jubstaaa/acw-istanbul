@@ -137,62 +137,17 @@ export default async function PostPage({
                             </div>
                         )}
 
-                        {(post.categoryNames.length > 0 ||
-                            post.tags.length > 0) && (
-                            <div className="mt-10 flex flex-col gap-4">
-                                {post.categoryNames.length > 0 && (
-                                    <div className="flex flex-wrap items-center gap-2">
-                                        <span className="bg-ink-900 rounded-lg px-3 py-1 text-xs font-semibold text-white uppercase">
-                                            {tCommon('categories')}
-                                        </span>
-                                        {post.categoryNames.map(name => (
-                                            <span
-                                                className="border-ink-900/10 text-ink-600 rounded-lg border px-2 text-sm leading-6"
-                                                key={name}>
-                                                {name}
-                                            </span>
-                                        ))}
-                                    </div>
-                                )}
-                                {post.tags.length > 0 && (
-                                    <div className="flex flex-wrap items-center gap-2">
-                                        <span className="bg-ink-900 rounded-lg px-3 py-1 text-xs font-semibold text-white uppercase">
-                                            {tCommon('tags')}
-                                        </span>
-                                        {post.tags.map(tag => (
-                                            <span
-                                                className="border-ink-900/10 text-ink-600 rounded-lg border px-2 text-sm leading-6"
-                                                key={tag}>
-                                                {tag}
-                                            </span>
-                                        ))}
-                                    </div>
-                                )}
-                            </div>
-                        )}
+                        <PostTaxonomy
+                            categories={post.categoryNames}
+                            categoriesLabel={tCommon('categories')}
+                            tags={post.tags}
+                            tagsLabel={tCommon('tags')}
+                        />
 
                         <hr className="border-brand mt-8 border-0 border-t-2" />
 
                         <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-                            <div className="flex items-center gap-4">
-                                <Image
-                                    alt="ACW İstanbul"
-                                    className="size-[50px] rounded-full object-cover"
-                                    height={50}
-                                    src={cdnStatic(
-                                        'assets/images/blog-author.webp'
-                                    )}
-                                    width={50}
-                                />
-                                <div>
-                                    <div className="text-ink-900 text-sm font-bold uppercase">
-                                        ACWİSTANBUL
-                                    </div>
-                                    <div className="text-ink-400 text-xs">
-                                        Copywriter
-                                    </div>
-                                </div>
-                            </div>
+                            <PostAuthor />
                             <PostShare url={shareUrl} />
                         </div>
                     </article>
@@ -208,5 +163,63 @@ export default async function PostPage({
                 {related.length > 0 && <RelatedCarousel posts={related} />}
             </section>
         </>
+    )
+}
+
+function PostAuthor() {
+    return (
+        <div className="flex items-center gap-4">
+            <Image
+                alt="ACW İstanbul"
+                className="size-[50px] rounded-full object-cover"
+                height={50}
+                src={cdnStatic('assets/images/blog-author.webp')}
+                width={50}
+            />
+            <div>
+                <div className="text-ink-900 text-sm font-bold uppercase">
+                    ACWİSTANBUL
+                </div>
+                <div className="text-ink-400 text-xs">Copywriter</div>
+            </div>
+        </div>
+    )
+}
+
+function PostTaxonomy({
+    categories,
+    categoriesLabel,
+    tags,
+    tagsLabel,
+}: {
+    categories: string[]
+    categoriesLabel: string
+    tags: string[]
+    tagsLabel: string
+}) {
+    if (categories.length === 0 && tags.length === 0) return null
+    return (
+        <div className="mt-10 flex flex-col gap-4">
+            <TaxonomyRow items={categories} label={categoriesLabel} />
+            <TaxonomyRow items={tags} label={tagsLabel} />
+        </div>
+    )
+}
+
+function TaxonomyRow({ items, label }: { items: string[]; label: string }) {
+    if (items.length === 0) return null
+    return (
+        <div className="flex flex-wrap items-center gap-2">
+            <span className="bg-ink-900 rounded-lg px-3 py-1 text-xs font-semibold text-white uppercase">
+                {label}
+            </span>
+            {items.map(item => (
+                <span
+                    className="border-ink-900/10 text-ink-600 rounded-lg border px-2 text-sm leading-6"
+                    key={item}>
+                    {item}
+                </span>
+            ))}
+        </div>
     )
 }

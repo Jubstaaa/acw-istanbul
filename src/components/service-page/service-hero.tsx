@@ -93,30 +93,7 @@ export function ServiceHero({
             </div>
 
             <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 md:grid-cols-12">
-                <div className="hidden flex-col space-y-6 text-sm font-semibold select-none md:col-span-1 md:flex">
-                    {SLIDE_IDS.map((id, index) => (
-                        <button
-                            className="group flex cursor-pointer items-center space-x-3"
-                            key={id}
-                            onClick={() => {
-                                setActiveTab(index)
-                            }}
-                            type="button">
-                            {activeTab === index ? (
-                                <div className="flex items-center space-x-2">
-                                    <span className="h-[1.5px] w-6 bg-white"></span>
-                                    <span className="font-bold text-white">
-                                        {id}
-                                    </span>
-                                </div>
-                            ) : (
-                                <span className="pl-8 text-gray-500 transition-colors group-hover:text-gray-300">
-                                    {id}
-                                </span>
-                            )}
-                        </button>
-                    ))}
-                </div>
+                <SlideTabs activeTab={activeTab} onSelect={setActiveTab} />
 
                 <div className="space-y-6 transition-all duration-300 md:col-span-8">
                     <h1 className={HEADLINE[style.headline]}>
@@ -151,24 +128,61 @@ export function ServiceHero({
                         </Link>
                     </div>
 
-                    <div className="flex items-center space-x-6 pt-10 text-gray-400">
-                        {SOCIAL_LINKS.map(link => (
-                            <a
-                                className="transition-colors hover:text-white"
-                                href={link.href}
-                                key={link.href}
-                                rel="noopener noreferrer"
-                                target="_blank">
-                                <svg
-                                    className="h-4 w-4 fill-current"
-                                    viewBox="0 0 24 24">
-                                    <path d={link.d} />
-                                </svg>
-                            </a>
-                        ))}
-                    </div>
+                    <SocialRow />
                 </div>
             </div>
         </section>
+    )
+}
+
+function SlideTabs({
+    activeTab,
+    onSelect,
+}: {
+    activeTab: number
+    onSelect: (index: number) => void
+}) {
+    return (
+        <div className="hidden flex-col space-y-6 text-sm font-semibold select-none md:col-span-1 md:flex">
+            {SLIDE_IDS.map((id, index) => (
+                <button
+                    className="group flex cursor-pointer items-center space-x-3"
+                    key={id}
+                    onClick={() => {
+                        onSelect(index)
+                    }}
+                    type="button">
+                    {activeTab === index ? (
+                        <div className="flex items-center space-x-2">
+                            <span className="h-[1.5px] w-6 bg-white"></span>
+                            <span className="font-bold text-white">{id}</span>
+                        </div>
+                    ) : (
+                        <span className="pl-8 text-gray-500 transition-colors group-hover:text-gray-300">
+                            {id}
+                        </span>
+                    )}
+                </button>
+            ))}
+        </div>
+    )
+}
+
+function SocialRow() {
+    return (
+        <div className="flex items-center space-x-6 pt-10 text-gray-400">
+            {SOCIAL_LINKS.map(link => (
+                <a
+                    className="transition-colors hover:text-white"
+                    href={link.href}
+                    key={link.href}
+                    rel="noopener noreferrer"
+                    target="_blank">
+                    <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24">
+                        <path d={link.d} />
+                    </svg>
+                </a>
+            ))}
+        </div>
     )
 }
