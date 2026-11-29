@@ -1,3 +1,5 @@
+import type { ComponentProps } from 'react'
+
 import { getLocale, getTranslations } from 'next-intl/server'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
@@ -15,6 +17,13 @@ import { breadcrumbSchema, serviceSchema } from '@/lib/schema'
 import { listIconByName } from '@/lib/service-icon-map'
 import { serviceBySlug } from '@/lib/site-config'
 
+const paragraphsOf = (text: string) => text.split('\n\n').filter(Boolean)
+
+interface Section {
+    body: string
+    heading: string
+}
+
 export async function ServiceView({ service }: { service: string }) {
     const locale = (await getLocale()) as Locale
     const t = await getTranslations()
@@ -23,15 +32,9 @@ export async function ServiceView({ service }: { service: string }) {
 
     const c = await getServiceBySlug(service, locale)
     const title = c?.title || meta.title[locale]
-    const subtitle = c?.subtitle ?? ''
     const intro = c?.intro ?? ''
-    const introParagraphs = intro.split('\n\n').filter(Boolean)
-    const sections = c?.sections ?? []
     const features = c?.features ?? []
-    const summary = c?.summary ?? ''
-
     const isBt = service === 'bt-hizmetleri'
-    const picto = c?.picto
     const ListIcon = c?.listIcon ? listIconByName[c.listIcon] : undefined
     const bodyClass = isBt
         ? 'text-[15px] leading-[2] text-white/85 md:text-[17.6px]'
@@ -56,13 +59,13 @@ export async function ServiceView({ service }: { service: string }) {
             <PageHero title={meta.title[locale]} />
 
             <SubpagePanel>
-                {picto && !isBt && (
+                {c?.picto && !isBt && (
                     <Image
                         alt=""
                         aria-hidden="true"
                         className="mb-6 h-auto w-[55px] md:w-[62px]"
                         height={59}
-                        src={picto}
+                        src={c.picto}
                         width={62}
                     />
                 )}
@@ -71,94 +74,37 @@ export async function ServiceView({ service }: { service: string }) {
                     {title}
                 </h2>
 
-                {subtitle && (
+                {c?.subtitle && (
                     <h3 className="mb-6 text-xl leading-snug font-extrabold text-white md:text-[28.8px] md:leading-[37.44px]">
-                        {subtitle}
+                        {c.subtitle}
                     </h3>
                 )}
 
-                <div className={`space-y-5 ${bodyClass}`}>
-                    {introParagraphs.map((p, i) => (
-                        <p className="whitespace-pre-line" key={i}>
-                            <MarkedText text={p} />
-                        </p>
-                    ))}
-                </div>
+                <Paragraphs className={`space-y-5 ${bodyClass}`} text={intro} />
 
-                {sections.map((sec, i) => {
-                    const heading = sec.heading
-                    const body = cleanSectionBody(sec.body, heading)
-                    const paragraphs = body.split('\n\n').filter(Boolean)
-                    return (
-                        <div className={isBt ? 'mt-[45px]' : 'mt-8'} key={i}>
-                            {heading &&
-                                (isBt ? (
-                                    <h3 className="text-brand mb-5 border-b border-[rgba(255,233,0,0.2)] pb-2.5 text-xl font-bold md:text-[25.6px] md:leading-[33px]">
-                                        {heading}
-                                    </h3>
-                                ) : (
-                                    <p
-                                        className={`text-brand mb-3 font-bold ${bodyClass.replace('font-light', '')}`}>
-                                        {heading}
-                                    </p>
-                                ))}
-                            <div className={`space-y-4 ${bodyClass}`}>
-                                {paragraphs.map((p, j) => (
-                                    <p className="whitespace-pre-line" key={j}>
-                                        <MarkedText text={p} />
-                                    </p>
-                                ))}
-                            </div>
-                        </div>
-                    )
-                })}
+                {(c?.sections ?? []).map((sec, i) => (
+                    <ServiceSection
+                        bodyClass={bodyClass}
+                        isBt={isBt}
+                        key={i}
+                        section={sec}
+                    />
+                ))}
 
                 {features.length > 0 &&
                     (isBt ? (
-                        <div className="border-brand mt-10 space-y-3 rounded-[15px] border-l-[3px] bg-[rgba(255,233,0,0.05)] p-5 md:p-6">
-                            {features.map((f, i) => (
-                                <p className={bodyClass} key={i}>
-                                    {i === 0 && (
-                                        <strong className="text-brand font-bold">
-                                            {t('service.inShort')}
-                                        </strong>
-                                    )}
-                                    {f}
-                                </p>
-                            ))}
-                        </div>
+                        <BtFeatures
+                            bodyClass={bodyClass}
+                            features={features}
+                            label={t('service.inShort')}
+                        />
                     ) : (
-                        <ul className="mt-8 space-y-1.5 text-[15px] leading-[2.2] text-[#ccc] md:text-[17px]">
-                            {features.map((f, i) => {
-                                const sep = f.indexOf(':')
-                                const label =
-                                    sep > 0 ? f.slice(0, sep + 1) : null
-                                const rest = sep > 0 ? f.slice(sep + 1) : f
-                                return (
-                                    <li className="flex gap-3" key={i}>
-                                        {ListIcon && (
-                                            <FaIcon
-                                                className="text-brand mt-2 size-4 shrink-0 md:mt-2.5"
-                                                icon={ListIcon}
-                                            />
-                                        )}
-                                        <span>
-                                            {label && (
-                                                <strong className="text-brand font-bold">
-                                                    {label}
-                                                </strong>
-                                            )}
-                                            {rest}
-                                        </span>
-                                    </li>
-                                )
-                            })}
-                        </ul>
+                        <FeatureList features={features} icon={ListIcon} />
                     ))}
 
-                {summary && (
+                {c?.summary && (
                     <p className="border-brand mt-8 border-l-[3px] pl-[15px] text-[15px] text-[#888] italic md:text-base">
-                        {summary}
+                        {c.summary}
                     </p>
                 )}
 
@@ -176,6 +122,31 @@ export async function ServiceView({ service }: { service: string }) {
     )
 }
 
+function BtFeatures({
+    bodyClass,
+    features,
+    label,
+}: {
+    bodyClass: string
+    features: string[]
+    label: string
+}) {
+    return (
+        <div className="border-brand mt-10 space-y-3 rounded-[15px] border-l-[3px] bg-[rgba(255,233,0,0.05)] p-5 md:p-6">
+            {features.map((f, i) => (
+                <p className={bodyClass} key={i}>
+                    {i === 0 && (
+                        <strong className="text-brand font-bold">
+                            {label}
+                        </strong>
+                    )}
+                    {f}
+                </p>
+            ))}
+        </div>
+    )
+}
+
 function cleanSectionBody(body: string, heading: string) {
     const withoutMarker = body.replace(/^@@H@@\s*/, '')
     const lines = withoutMarker.split('\n')
@@ -184,4 +155,84 @@ function cleanSectionBody(body: string, heading: string) {
         if (lines[0] === '') lines.shift()
     }
     return lines.join('\n').trim()
+}
+
+function FeatureList({
+    features,
+    icon,
+}: {
+    features: string[]
+    icon: ComponentProps<typeof FaIcon>['icon'] | undefined
+}) {
+    return (
+        <ul className="mt-8 space-y-1.5 text-[15px] leading-[2.2] text-[#ccc] md:text-[17px]">
+            {features.map((f, i) => {
+                const sep = f.indexOf(':')
+                const label = sep > 0 ? f.slice(0, sep + 1) : null
+                const rest = sep > 0 ? f.slice(sep + 1) : f
+                return (
+                    <li className="flex gap-3" key={i}>
+                        {icon && (
+                            <FaIcon
+                                className="text-brand mt-2 size-4 shrink-0 md:mt-2.5"
+                                icon={icon}
+                            />
+                        )}
+                        <span>
+                            {label && (
+                                <strong className="text-brand font-bold">
+                                    {label}
+                                </strong>
+                            )}
+                            {rest}
+                        </span>
+                    </li>
+                )
+            })}
+        </ul>
+    )
+}
+
+function Paragraphs({ className, text }: { className: string; text: string }) {
+    return (
+        <div className={className}>
+            {paragraphsOf(text).map((p, i) => (
+                <p className="whitespace-pre-line" key={i}>
+                    <MarkedText text={p} />
+                </p>
+            ))}
+        </div>
+    )
+}
+
+function ServiceSection({
+    bodyClass,
+    isBt,
+    section,
+}: {
+    bodyClass: string
+    isBt: boolean
+    section: Section
+}) {
+    const { heading } = section
+
+    return (
+        <div className={isBt ? 'mt-[45px]' : 'mt-8'}>
+            {heading &&
+                (isBt ? (
+                    <h3 className="text-brand mb-5 border-b border-[rgba(255,233,0,0.2)] pb-2.5 text-xl font-bold md:text-[25.6px] md:leading-[33px]">
+                        {heading}
+                    </h3>
+                ) : (
+                    <p
+                        className={`text-brand mb-3 font-bold ${bodyClass.replace('font-light', '')}`}>
+                        {heading}
+                    </p>
+                ))}
+            <Paragraphs
+                className={`space-y-4 ${bodyClass}`}
+                text={cleanSectionBody(section.body, heading)}
+            />
+        </div>
+    )
 }
