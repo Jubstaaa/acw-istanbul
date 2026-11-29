@@ -195,6 +195,29 @@ describe('GET /api/chat (boot warm-up)', () => {
 })
 
 describe('POST /api/chat model failure', () => {
+    test('bounds the model call with a deadline and one retry', async () => {
+        await POST(post(ask('What do you do?')))
+        const call = generateText.mock.calls[0] as unknown as [
+            { abortSignal: AbortSignal; maxRetries: number },
+        ]
+        expect(call[0].maxRetries).toBe(1)
+        expect(call[0].abortSignal).toBeInstanceOf(AbortSignal)
+        expect(call[0].abortSignal.aborted).toBe(false)
+    })
+
+    test('answers 502 when the deadline aborts the model call', async () => {
+        const logged = spyOn(console, 'error').mockImplementation(() => {})
+        try {
+            generateText.mockImplementationOnce(async () => {
+                throw new DOMException('timed out', 'TimeoutError')
+            })
+            const res = await POST(post(ask('What do you do?')))
+            expect(res.status).toBe(502)
+        } finally {
+            logged.mockRestore()
+        }
+    })
+
     test('answers 502 with a plain error and logs the cause', async () => {
         const logged = spyOn(console, 'error').mockImplementation(() => {})
         try {
