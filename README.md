@@ -21,7 +21,7 @@ Pages that read the CMS render on their first request, so a build needs no conte
 - **Tailwind CSS v4** (design tokens in `src/app/globals.css`)
 - **next-intl** — TR (default, no prefix) + EN (`/en`); the blog is Turkish-only
 - **Framer Motion** — reveals, hero, mobile menu, chat panel · **Embla** — blog and works carousels · **Font Awesome** — the one icon set (CMS icon picker stores its names)
-- **AI SDK** + DigitalOcean inference — on-site chatbot with blog retrieval (chat model from `DO_INFERENCE_CHAT_MODEL`, default `qwen3.8-max`, `bge-m3` embeddings, `src/lib/chat/`)
+- **AI SDK** + DigitalOcean inference — on-site chatbot with blog retrieval (chat model from `DO_INFERENCE_CHAT_MODEL`, default `router:general`, DigitalOcean's automatic model router, `bge-m3` embeddings, `src/lib/chat/`)
 - **react-hook-form + zod** — contact and careers forms; mail goes through the Cloudflare email relay worker in `deploy/email-relay` (SMTP only as a fallback)
 - **Cloudflare Turnstile** on the forms and the chatbot
 - **Bun** package manager and test runner · **ESLint + Prettier** (4-space, single quote, no semicolon)

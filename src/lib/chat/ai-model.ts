@@ -2,7 +2,7 @@ import type { LanguageModel } from 'ai'
 
 import { doInference, inferenceConfigured } from './do-inference'
 
-const DEFAULT_CHAT_MODEL = 'qwen3.8-max'
+const DEFAULT_CHAT_MODEL = 'router:general'
 
 export function chatAvailable(): boolean {
     return inferenceConfigured()

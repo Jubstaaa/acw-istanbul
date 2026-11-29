@@ -8,7 +8,7 @@ afterEach(() => {
 
 describe('resolveChatModel', () => {
     test('uses the default model', () => {
-        expect(resolveChatModel()).toMatchObject({ modelId: 'qwen3.8-max' })
+        expect(resolveChatModel()).toMatchObject({ modelId: 'router:general' })
     })
 
     test('uses the model named by DO_INFERENCE_CHAT_MODEL', () => {
