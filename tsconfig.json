@@ -5,6 +5,7 @@
         "jsx": "react-jsx",
         "paths": {
             "@/*": ["./src/*"],
+            "@messages/*": ["./messages/*"],
             "@payload-config": ["./src/payload.config.ts"]
         },
         "types": ["bun", "node"]

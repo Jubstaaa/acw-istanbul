@@ -46,7 +46,7 @@ export const Services: CollectionConfig = {
         {
             admin: {
                 components: {
-                    Field: '/components/admin/service-icon-select#ServiceIconSelect',
+                    Field: '@/components/admin/service-icon-select#ServiceIconSelect',
                 },
                 description: 'Özellik listesi maddelerinin yanındaki ikon',
             },

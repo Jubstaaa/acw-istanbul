@@ -36,8 +36,8 @@ export default buildConfig({
     admin: {
         components: {
             graphics: {
-                Icon: '/components/admin/admin-graphics#AdminIcon',
-                Logo: '/components/admin/admin-graphics#AdminLogo',
+                Icon: '@/components/admin/admin-graphics#AdminIcon',
+                Logo: '@/components/admin/admin-graphics#AdminLogo',
             },
         },
         importMap: { baseDir: path.resolve(dirname) },

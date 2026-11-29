@@ -1,4 +1,5 @@
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
+import messages from '@messages/tr.json'
 import {
     afterAll,
     afterEach,
@@ -12,8 +13,6 @@ import {
 
 import { TURNSTILE_HEADER } from '@/lib/forms/career-schema'
 import { FakeTurnstile, fakeWidget } from '@/test/fake-turnstile'
-
-import messages from '../../../messages/tr.json'
 
 void mock.module('@marsidev/react-turnstile', () => ({
     Turnstile: FakeTurnstile,

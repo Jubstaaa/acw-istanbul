@@ -13,7 +13,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
         ? requested
         : routing.defaultLocale
     const messages = (await import(
-        `../../messages/${locale}.json`
+        `@messages/${locale}.json`
     )) as MessagesModule
 
     return { locale, messages: messages.default }
