@@ -2,6 +2,9 @@
     "name": "acw-istanbul",
     "version": "0.1.0",
     "private": true,
+    "engines": {
+        "node": ">=24"
+    },
     "license": "MIT",
     "repository": {
         "type": "git",
@@ -15,7 +18,7 @@
         "start": "next start",
         "lint": "next typegen && eslint . --max-warnings 7",
         "knip": "knip",
-        "depcruise": "depcruise src --config .dependency-cruiser.cjs",
+        "depcruise": "depcruise --config .dependency-cruiser.ts src",
         "jscpd": "jscpd",
         "format": "prettier . --write",
         "format:check": "prettier . --check",
@@ -75,7 +78,7 @@
     },
     "devDependencies": {
         "@happy-dom/global-registrator": "^21.0.4",
-        "@jubstaa/config": "^3.3.0",
+        "@jubstaa/config": "^3.5.1",
         "@tailwindcss/postcss": "^4.3.5",
         "@tailwindcss/typography": "^0.5.20",
         "@types/bun": "^1.4.4",
