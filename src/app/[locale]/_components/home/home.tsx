@@ -5,6 +5,7 @@ import type { Locale } from '@/i18n/routing'
 import { FaqAccordion } from '@/components/faq-accordion'
 import { JsonLd } from '@/components/json-ld/json-ld'
 import { TeamGrid } from '@/components/team-grid'
+import { cdnStatic } from '@/lib/cdn'
 import { getFaq, getSiteSettings } from '@/lib/cms/cms'
 import { videoSchema } from '@/lib/seo/json-ld'
 
@@ -25,12 +26,12 @@ export async function HomeView() {
         <>
             <JsonLd
                 data={videoSchema({
-                    contentUrl:
-                        'https://acw.fra1.cdn.digitaloceanspaces.com/static/media/video/istanbul.mp4',
+                    contentUrl: cdnStatic('media/video/istanbul.mp4'),
                     description: t('videoDescription'),
                     name: 'ACW İstanbul — Creative Workshop',
-                    thumbnail:
-                        'https://acw.fra1.cdn.digitaloceanspaces.com/static/media/video/istanbul-reklam-ajanslari.webp',
+                    thumbnail: cdnStatic(
+                        'media/video/istanbul-reklam-ajanslari.webp'
+                    ),
                     uploadDate: '2023-01-01T00:00:00+03:00',
                 })}
             />
@@ -42,10 +43,10 @@ export async function HomeView() {
                 loop
                 muted
                 playsInline
-                poster="https://acw.fra1.cdn.digitaloceanspaces.com/static/media/video/istanbul-reklam-ajanslari.webp"
+                poster={cdnStatic('media/video/istanbul-reklam-ajanslari.webp')}
                 preload="none">
                 <source
-                    src="https://acw.fra1.cdn.digitaloceanspaces.com/static/media/video/istanbul.mp4"
+                    src={cdnStatic('media/video/istanbul.mp4')}
                     type="video/mp4"
                 />
             </video>

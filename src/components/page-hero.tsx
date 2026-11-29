@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { getLocale } from 'next-intl/server'
 
 import { Link } from '@/i18n/navigation'
+import { cdnStatic } from '@/lib/cdn'
 import { cn } from '@/lib/utils'
 
 interface PageHeroProps {
@@ -40,10 +41,10 @@ export async function PageHero({
                 loop
                 muted
                 playsInline
-                poster="https://acw.fra1.cdn.digitaloceanspaces.com/static/media/video/istanbul-reklam-ajanslari.webp"
+                poster={cdnStatic('media/video/istanbul-reklam-ajanslari.webp')}
                 preload="none">
                 <source
-                    src="https://acw.fra1.cdn.digitaloceanspaces.com/static/media/video/istanbul.mp4"
+                    src={cdnStatic('media/video/istanbul.mp4')}
                     type="video/mp4"
                 />
             </video>

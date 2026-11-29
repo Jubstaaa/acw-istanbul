@@ -1,5 +1,5 @@
-export const OG_LOGO_URL =
-    'https://acw.fra1.cdn.digitaloceanspaces.com/static/media/images/logo.png'
+import { cdnStatic } from '@/lib/cdn'
+export const OG_LOGO_URL = cdnStatic('media/images/logo.png')
 
 export async function fetchOgLogo(url: string): Promise<string> {
     const res = await fetch(url)

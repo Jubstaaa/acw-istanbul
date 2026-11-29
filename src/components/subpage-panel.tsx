@@ -4,6 +4,7 @@ import Image from 'next/image'
 
 import { Reveal } from '@/components/ui/reveal'
 import { Link } from '@/i18n/navigation'
+import { cdnStatic } from '@/lib/cdn'
 import { cn } from '@/lib/utils'
 
 interface SubpagePanelProps {
@@ -31,14 +32,18 @@ export function SubpagePanel({
                             alt="ACW İstanbul"
                             className="h-9 w-auto md:h-[56px]"
                             height={56}
-                            src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/logo-transparent.webp"
+                            src={cdnStatic(
+                                'assets/images/logo-transparent.webp'
+                            )}
                             width={168}
                         />
                         <Image
                             alt=""
                             className="h-9 w-auto md:h-[50px]"
                             height={119}
-                            src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/logo-seperaator.webp"
+                            src={cdnStatic(
+                                'assets/images/logo-seperaator.webp'
+                            )}
                             width={106}
                         />
                     </Link>

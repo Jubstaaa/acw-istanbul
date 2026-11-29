@@ -4,6 +4,7 @@ import Image from 'next/image'
 
 import { FaIcon } from '@/components/ui/fa-icon'
 import { Link } from '@/i18n/navigation'
+import { cdnStatic } from '@/lib/cdn'
 
 export async function BlogTopbar() {
     const t = await getTranslations('common')
@@ -27,7 +28,9 @@ export async function BlogTopbar() {
                         className="h-10 w-auto md:h-12"
                         height={56}
                         priority
-                        src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/cropped-logo-transparent-1.webp"
+                        src={cdnStatic(
+                            'assets/images/cropped-logo-transparent-1.webp'
+                        )}
                         width={168}
                     />
                 </Link>
