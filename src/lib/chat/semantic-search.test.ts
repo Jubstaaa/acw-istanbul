@@ -98,6 +98,36 @@ describe('retrieveRelevantPosts', () => {
         expect(embedMany).toHaveBeenCalledTimes(2)
     })
 
+    test('shares one embedding run between concurrent requests', async () => {
+        docs = [
+            doc('seo', 'herd', '2026-03-01T00:00:00.000Z'),
+            doc('web', 'herd', '2026-03-01T00:00:00.000Z'),
+        ]
+        await Promise.all([
+            retrieveRelevantPosts('a', 1),
+            retrieveRelevantPosts('b', 1),
+            retrieveRelevantPosts('c', 1),
+        ])
+        expect(embedMany).toHaveBeenCalledTimes(1)
+    })
+
+    test('falls back instead of caching an empty vector from a short response', async () => {
+        docs = [
+            doc('seo', 'short', '2026-04-01T00:00:00.000Z'),
+            doc('web', 'short', '2026-04-01T00:00:00.000Z'),
+        ]
+        embedMany.mockImplementationOnce(async () => ({
+            embeddings: [[1, 0]],
+        }))
+        expect(slugs(await retrieveRelevantPosts('seo', 2))).toEqual([
+            'keyword:seo:2',
+        ])
+        expect(slugs(await retrieveRelevantPosts('seo', 2))).toEqual([
+            'seo',
+            'web',
+        ])
+    })
+
     test('ignores an empty question', async () => {
         expect(await retrieveRelevantPosts('   ')).toEqual([])
         expect(embed).not.toHaveBeenCalled()

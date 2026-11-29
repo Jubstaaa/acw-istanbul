@@ -24,6 +24,7 @@ interface VectorCache {
 }
 
 let cache: null | VectorCache = null
+let inflight: null | { promise: Promise<DocVector[]>; signature: string } = null
 
 const reportEmbeddingFailure = createFailureLog(
     'chat: embedding search failed, falling back to keyword search'
@@ -54,19 +55,25 @@ export async function warmDocVectors(): Promise<void> {
     }
 }
 
-async function getDocVectors(): Promise<DocVector[]> {
-    const docs = await getSearchDocs()
-    if (!docs.length) return []
-
-    const signature = docs.map(d => `${d.slug}:${d.updatedAt}`).join('|')
-    if (cache?.signature === signature) return cache.vectors
-
+async function buildVectors(
+    docs: Awaited<ReturnType<typeof getSearchDocs>>,
+    signature: string
+): Promise<DocVector[]> {
     const { embeddings } = await embedMany({
         model: doInference.embeddingModel(EMBEDDING_MODEL),
         values: docs.map(d =>
             `${d.title}\n${d.excerpt}\n${d.body}`.slice(0, MAX_EMBED_CHARS)
         ),
     })
+
+    const dimension = embeddings[0]?.length ?? 0
+    if (
+        embeddings.length !== docs.length ||
+        dimension === 0 ||
+        embeddings.some(e => e.length !== dimension)
+    ) {
+        throw new Error('chat: embedding response does not match the posts')
+    }
 
     const vectors = docs.map((d, i) => ({
         body: d.body,
@@ -77,6 +84,25 @@ async function getDocVectors(): Promise<DocVector[]> {
 
     cache = { signature, vectors }
     return vectors
+}
+
+async function getDocVectors(): Promise<DocVector[]> {
+    const docs = await getSearchDocs()
+    if (!docs.length) return []
+
+    const signature = docs.map(d => `${d.slug}:${d.updatedAt}`).join('|')
+    if (cache?.signature === signature) return cache.vectors
+
+    if (inflight?.signature === signature) return inflight.promise
+
+    const promise = buildVectors(docs, signature)
+    const entry = { promise, signature }
+    inflight = entry
+    try {
+        return await promise
+    } finally {
+        if (inflight === entry) inflight = null
+    }
 }
 
 async function semanticSearch(
