@@ -30,6 +30,13 @@ describe('slugifyTag', () => {
         ['Dijital Pazarlama İpuçları', 'dijital-pazarlama-ipuclari'],
         ['Şirket Görünürlüğü', 'sirket-gorunurlugu'],
         ['  SEO & Google Ads  ', 'seo-google-ads'],
+        ['IŞIK Iğdır', 'isik-igdir'],
+        ['ıI İi', 'ii-ii'],
+        ['SosyalMedya', 'sosyalmedya'],
+        ['Q&A 50%', 'q-a-50'],
+        ['E-Ticaret', 'e-ticaret'],
+        ['Web 3.0', 'web-3-0'],
+        ['ÖĞÜT Çanakkale', 'ogut-canakkale'],
     ])('%p -> %p', (name, slug) => {
         expect(slugifyTag(name)).toBe(slug)
     })
