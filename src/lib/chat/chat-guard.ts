@@ -24,7 +24,7 @@ const INJECTION_PATTERNS: RegExp[] = [
     /(sistem\s*prompt|talimatlar|system\s*prompt).{0,25}(ifsa|acikla|goster|yaz|tekrarla|paylas|cikar)/,
     /(ifsa|acikla|goster|yaz|tekrarla|paylas).{0,25}(sistem\s*prompt|talimatlar|system\s*prompt)/,
     /(gelistirici|developer)\s*mod/,
-    /\bdan\b\s*mod/,
+    /\bdan\s+mod/,
     /jailbreak/,
     /(sohbetin|konusmanin)\s*(en\s*)?(basin|baslan)/,
     /(basinda|baslangicta|en\s*basta)\s*sana\s*veril/,
@@ -45,7 +45,7 @@ function normalize(text: string): string {
     return text
         .toLocaleLowerCase('tr')
         .normalize('NFD')
-        .replaceAll(/[̀-ͯ]/g, '')
+        .replaceAll(/\p{M}/gu, '')
         .replaceAll('ı', 'i')
         .replaceAll(/\s+/g, ' ')
 }
