@@ -1,5 +1,7 @@
 import type { Locale } from '@/i18n/routing'
 
+import { cdnStatic } from '@/lib/cdn'
+
 type L = Record<Locale, string>
 
 const siteUrl =
@@ -198,7 +200,7 @@ export const moreNav: NavItem[] = [
 ]
 
 export const presentationPdf = {
-    href: 'https://acw.fra1.cdn.digitaloceanspaces.com/static/acw-sunum.pdf',
+    href: cdnStatic('acw-sunum.pdf'),
     label: { en: 'Presentation', tr: 'Sunum Kataloğu' },
 }
 

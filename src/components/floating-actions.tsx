@@ -7,6 +7,7 @@ import { useLocale } from 'next-intl'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
+import { cdnStatic } from '@/lib/cdn'
 import { trackMetaEvent } from '@/lib/tracking'
 
 interface FloatingActionsProps {
@@ -59,7 +60,7 @@ export function FloatingActions({ waNumber }: FloatingActionsProps) {
                             alt=""
                             className="h-auto w-10 drop-shadow-[0_2px_5px_rgba(0,0,0,0.3)]"
                             height={53}
-                            src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/arrow3.webp"
+                            src={cdnStatic('assets/images/arrow3.webp')}
                             width={40}
                         />
                     </motion.button>

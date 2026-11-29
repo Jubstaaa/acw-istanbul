@@ -21,6 +21,7 @@ import {
     getRelatedPosts,
     getTagCloud,
 } from '@/lib/blog/blog'
+import { cdnStatic } from '@/lib/cdn'
 import { blogPostingSchema, breadcrumbSchema } from '@/lib/seo/json-ld'
 import { blogAlternates, localizedPath, metaDescription } from '@/lib/seo/seo'
 import { formatDate } from '@/lib/utils'
@@ -178,7 +179,9 @@ export default async function PostPage({
                                     alt="ACW İstanbul"
                                     className="size-[50px] rounded-full object-cover"
                                     height={50}
-                                    src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/blog-author.webp"
+                                    src={cdnStatic(
+                                        'assets/images/blog-author.webp'
+                                    )}
                                     width={50}
                                 />
                                 <div>
