@@ -24,6 +24,8 @@ interface Section {
     heading: string
 }
 
+type ServiceContent = NonNullable<Awaited<ReturnType<typeof getServiceBySlug>>>
+
 export async function ServiceView({ service }: { service: string }) {
     const locale = (await getLocale()) as Locale
     const t = await getTranslations()
@@ -33,9 +35,7 @@ export async function ServiceView({ service }: { service: string }) {
     const c = await getServiceBySlug(service, locale)
     const title = c?.title || meta.title[locale]
     const intro = c?.intro ?? ''
-    const features = c?.features ?? []
     const isBt = service === 'bt-hizmetleri'
-    const ListIcon = c?.listIcon ? listIconByName[c.listIcon] : undefined
     const bodyClass = isBt
         ? 'text-[15px] leading-[2] text-white/85 md:text-[17.6px]'
         : 'text-[15px] leading-[1.8] font-light text-white/90 md:text-[19px]'
@@ -59,26 +59,7 @@ export async function ServiceView({ service }: { service: string }) {
             <PageHero title={meta.title[locale]} />
 
             <SubpagePanel>
-                {c?.picto && !isBt && (
-                    <Image
-                        alt=""
-                        aria-hidden="true"
-                        className="mb-6 h-auto w-[55px] md:w-[62px]"
-                        height={59}
-                        src={c.picto}
-                        width={62}
-                    />
-                )}
-
-                <h2 className="text-brand font-display mb-6 text-2xl font-extrabold md:text-[32px] md:leading-[42px]">
-                    {title}
-                </h2>
-
-                {c?.subtitle && (
-                    <h3 className="mb-6 text-xl leading-snug font-extrabold text-white md:text-[28.8px] md:leading-[37.44px]">
-                        {c.subtitle}
-                    </h3>
-                )}
+                <ServiceHeading content={c} isBt={isBt} title={title} />
 
                 <Paragraphs className={`space-y-5 ${bodyClass}`} text={intro} />
 
@@ -91,16 +72,12 @@ export async function ServiceView({ service }: { service: string }) {
                     />
                 ))}
 
-                {features.length > 0 &&
-                    (isBt ? (
-                        <BtFeatures
-                            bodyClass={bodyClass}
-                            features={features}
-                            label={t('service.inShort')}
-                        />
-                    ) : (
-                        <FeatureList features={features} icon={ListIcon} />
-                    ))}
+                <ServiceFeatures
+                    bodyClass={bodyClass}
+                    content={c}
+                    isBt={isBt}
+                    label={t('service.inShort')}
+                />
 
                 {c?.summary && (
                     <p className="border-brand mt-8 border-l-[3px] pl-[15px] text-[15px] text-[#888] italic md:text-base">
@@ -202,6 +179,68 @@ function Paragraphs({ className, text }: { className: string; text: string }) {
                 </p>
             ))}
         </div>
+    )
+}
+
+function ServiceFeatures({
+    bodyClass,
+    content,
+    isBt,
+    label,
+}: {
+    bodyClass: string
+    content: null | ServiceContent | undefined
+    isBt: boolean
+    label: string
+}) {
+    const features = content?.features ?? []
+    if (features.length === 0) return null
+    if (isBt)
+        return (
+            <BtFeatures
+                bodyClass={bodyClass}
+                features={features}
+                label={label}
+            />
+        )
+    const icon = content?.listIcon
+        ? listIconByName[content.listIcon]
+        : undefined
+    return <FeatureList features={features} icon={icon} />
+}
+
+function ServiceHeading({
+    content,
+    isBt,
+    title,
+}: {
+    content: null | ServiceContent | undefined
+    isBt: boolean
+    title: string
+}) {
+    return (
+        <>
+            {content?.picto && !isBt && (
+                <Image
+                    alt=""
+                    aria-hidden="true"
+                    className="mb-6 h-auto w-[55px] md:w-[62px]"
+                    height={59}
+                    src={content.picto}
+                    width={62}
+                />
+            )}
+
+            <h2 className="text-brand font-display mb-6 text-2xl font-extrabold md:text-[32px] md:leading-[42px]">
+                {title}
+            </h2>
+
+            {content?.subtitle && (
+                <h3 className="mb-6 text-xl leading-snug font-extrabold text-white md:text-[28.8px] md:leading-[37.44px]">
+                    {content.subtitle}
+                </h3>
+            )}
+        </>
     )
 }
 

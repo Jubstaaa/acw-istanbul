@@ -80,12 +80,21 @@ export function Hero({ mapUrl, socials }: HeroProps) {
 
     const quote = heroQuotes[i]
     if (!quote) return null
-    const [brand, rest] = heroTitle[locale].split('♥')
 
     return (
         <section
             className="bg-ink-950 relative flex min-h-screen flex-col overflow-hidden text-white"
             id="top">
+            <HeroBackdrop showVideo={showVideo} />
+            <HeroCopy index={i} locale={locale} quote={quote} />
+            <HeroNav locale={locale} mapUrl={mapUrl} socials={socials} />
+        </section>
+    )
+}
+
+function HeroBackdrop({ showVideo }: { showVideo: boolean }) {
+    return (
+        <>
             <Image
                 alt=""
                 className="pointer-events-none object-cover"
@@ -111,149 +120,193 @@ export function Hero({ mapUrl, socials }: HeroProps) {
             )}
             <div className="bg-dots pointer-events-none absolute inset-0" />
             <div className="from-ink-950/70 via-ink-950/30 to-ink-950/80 pointer-events-none absolute inset-0 bg-gradient-to-b" />
+        </>
+    )
+}
 
-            <div className="relative z-10 container flex h-[85vh] flex-col items-center justify-center px-4 text-center">
-                <motion.h1
-                    animate={{ opacity: 1, y: 0 }}
-                    className="mx-auto inline-block border-b-0 text-[18px] leading-[30px] tracking-[2px] uppercase min-[600px]:border-b min-[600px]:border-white min-[600px]:text-base min-[600px]:leading-[42px]"
-                    initial={{ opacity: 0, y: 20 }}
-                    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
-                    {brand}
-
-                    {rest}
-                </motion.h1>
-                <p className="pt-[10px] text-sm leading-relaxed text-gray-300 md:text-base">
-                    {locale === 'tr' ? (
-                        <>
-                            Sosyal medya, Google & Meta Ads, SEO, web, kreatif
-                            tasarım ve prodüksiyonu
-                            <br />
-                            tek strateji, tek ekip altında yönetiyoruz.
-                        </>
-                    ) : (
-                        <>
-                            We manage social media, Google & Meta Ads, SEO, web,
-                            creative design and production
-                            <br />
-                            under a single strategy and team.
-                        </>
+function HeroBottomLinkItem({
+    item,
+    locale,
+}: {
+    item: HeroBottomLink
+    locale: Locale
+}) {
+    if (item.modal)
+        return (
+            <li>
+                <button
+                    className="text-base text-white/90 uppercase hover:text-white hover:underline"
+                    data-modal={item.modal}
+                    type="button">
+                    {item.label[locale]}
+                </button>
+            </li>
+        )
+    if (item.external)
+        return (
+            <li>
+                <a
+                    className={cn(
+                        'text-base text-white/90 uppercase hover:text-white hover:underline',
+                        item.bold && 'font-bold'
                     )}
-                </p>
-                <div className="mt-8 flex min-h-[7rem] max-w-4xl flex-col items-center justify-center md:mt-10 md:min-h-[11rem]">
-                    <AnimatePresence mode="wait">
-                        <motion.div
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            initial={{ opacity: 0 }}
-                            key={i}
-                            transition={{ duration: 0.6, ease: 'easeInOut' }}>
-                            <p className="text-2xl leading-tight text-white min-[600px]:text-[64px] min-[600px]:leading-[64px]">
-                                {quote.text[locale]}
-                            </p>
-                            <span className="text-brand-gold mt-2 block text-[18px] min-[600px]:text-[32px] min-[600px]:leading-[64px]">
-                                {`"${quote.author[locale]}"`}
-                            </span>
-                        </motion.div>
-                    </AnimatePresence>
-                </div>
-            </div>
+                    href={item.href}
+                    rel="noopener noreferrer"
+                    target="_blank">
+                    {item.label[locale]}
+                </a>
+            </li>
+        )
+    return (
+        <li>
+            <Link
+                className="text-base text-white/90 uppercase hover:text-white hover:underline"
+                href={item.href}>
+                {item.label[locale]}
+            </Link>
+        </li>
+    )
+}
 
-            <nav
-                aria-label="ACW İstanbul"
-                className="absolute inset-x-0 bottom-[25px] z-10 max-[599px]:hidden">
-                <ul className="mx-auto flex w-fit items-center gap-x-5">
-                    {welcomeLinks.map(item => (
-                        <li key={item.href}>
-                            <Link
-                                className="text-base leading-[25.6px] text-white/90 uppercase hover:text-white hover:underline"
-                                href={item.href}>
-                                {item.label[locale]}
-                            </Link>
+function HeroCopy({
+    index,
+    locale,
+    quote,
+}: {
+    index: number
+    locale: Locale
+    quote: (typeof heroQuotes)[number]
+}) {
+    const [brand, rest] = heroTitle[locale].split('♥')
+
+    return (
+        <div className="relative z-10 container flex h-[85vh] flex-col items-center justify-center px-4 text-center">
+            <motion.h1
+                animate={{ opacity: 1, y: 0 }}
+                className="mx-auto inline-block border-b-0 text-[18px] leading-[30px] tracking-[2px] uppercase min-[600px]:border-b min-[600px]:border-white min-[600px]:text-base min-[600px]:leading-[42px]"
+                initial={{ opacity: 0, y: 20 }}
+                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
+                {brand}
+
+                {rest}
+            </motion.h1>
+            <p className="pt-[10px] text-sm leading-relaxed text-gray-300 md:text-base">
+                {locale === 'tr' ? (
+                    <>
+                        Sosyal medya, Google & Meta Ads, SEO, web, kreatif
+                        tasarım ve prodüksiyonu
+                        <br />
+                        tek strateji, tek ekip altında yönetiyoruz.
+                    </>
+                ) : (
+                    <>
+                        We manage social media, Google & Meta Ads, SEO, web,
+                        creative design and production
+                        <br />
+                        under a single strategy and team.
+                    </>
+                )}
+            </p>
+            <div className="mt-8 flex min-h-[7rem] max-w-4xl flex-col items-center justify-center md:mt-10 md:min-h-[11rem]">
+                <AnimatePresence mode="wait">
+                    <motion.div
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        initial={{ opacity: 0 }}
+                        key={index}
+                        transition={{ duration: 0.6, ease: 'easeInOut' }}>
+                        <p className="text-2xl leading-tight text-white min-[600px]:text-[64px] min-[600px]:leading-[64px]">
+                            {quote.text[locale]}
+                        </p>
+                        <span className="text-brand-gold mt-2 block text-[18px] min-[600px]:text-[32px] min-[600px]:leading-[64px]">
+                            {`"${quote.author[locale]}"`}
+                        </span>
+                    </motion.div>
+                </AnimatePresence>
+            </div>
+        </div>
+    )
+}
+
+function HeroNav({
+    locale,
+    mapUrl,
+    socials,
+}: {
+    locale: Locale
+    mapUrl: string
+    socials: SiteSettings['socials']
+}) {
+    return (
+        <nav
+            aria-label="ACW İstanbul"
+            className="absolute inset-x-0 bottom-[25px] z-10 max-[599px]:hidden">
+            <ul className="mx-auto flex w-fit items-center gap-x-5">
+                {welcomeLinks.map(item => (
+                    <li key={item.href}>
+                        <Link
+                            className="text-base leading-[25.6px] text-white/90 uppercase hover:text-white hover:underline"
+                            href={item.href}>
+                            {item.label[locale]}
+                        </Link>
+                    </li>
+                ))}
+            </ul>
+            <hr className="mt-2.5 border-white/60" />
+
+            <div className="mt-3 grid grid-cols-4 items-center gap-4 px-[15px]">
+                <ul className="col-span-1 flex items-center gap-5">
+                    {socials.map(social => (
+                        <li key={social.label}>
+                            <a
+                                aria-label={social.label}
+                                className="block"
+                                href={social.url}
+                                rel="noopener noreferrer nofollow"
+                                target="_blank">
+                                {social.icon && (
+                                    <Image
+                                        alt={social.label}
+                                        className="hover:outline-brand transition-transform hover:scale-110 hover:outline hover:outline-offset-1"
+                                        height={20}
+                                        src={social.icon}
+                                        width={20}
+                                    />
+                                )}
+                            </a>
                         </li>
                     ))}
                 </ul>
-                <hr className="mt-2.5 border-white/60" />
 
-                <div className="mt-3 grid grid-cols-4 items-center gap-4 px-[15px]">
-                    <ul className="col-span-1 flex items-center gap-5">
-                        {socials.map(social => (
-                            <li key={social.label}>
-                                <a
-                                    aria-label={social.label}
-                                    className="block"
-                                    href={social.url}
-                                    rel="noopener noreferrer nofollow"
-                                    target="_blank">
-                                    {social.icon && (
-                                        <Image
-                                            alt={social.label}
-                                            className="hover:outline-brand transition-transform hover:scale-110 hover:outline hover:outline-offset-1"
-                                            height={20}
-                                            src={social.icon}
-                                            width={20}
-                                        />
-                                    )}
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
+                <ul className="col-span-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+                    {bottomMiddleLinks.map(item => (
+                        <HeroBottomLinkItem
+                            item={item}
+                            key={item.href}
+                            locale={locale}
+                        />
+                    ))}
+                </ul>
 
-                    <ul className="col-span-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
-                        {bottomMiddleLinks.map(item =>
-                            item.modal ? (
-                                <li key={item.href}>
-                                    <button
-                                        className="text-base text-white/90 uppercase hover:text-white hover:underline"
-                                        data-modal={item.modal}
-                                        type="button">
-                                        {item.label[locale]}
-                                    </button>
-                                </li>
-                            ) : item.external ? (
-                                <li key={item.href}>
-                                    <a
-                                        className={cn(
-                                            'text-base text-white/90 uppercase hover:text-white hover:underline',
-                                            item.bold && 'font-bold'
-                                        )}
-                                        href={item.href}
-                                        rel="noopener noreferrer"
-                                        target="_blank">
-                                        {item.label[locale]}
-                                    </a>
-                                </li>
-                            ) : (
-                                <li key={item.href}>
-                                    <Link
-                                        className="text-base text-white/90 uppercase hover:text-white hover:underline"
-                                        href={item.href}>
-                                        {item.label[locale]}
-                                    </Link>
-                                </li>
-                            )
-                        )}
-                    </ul>
-
-                    <ul className="col-span-1 flex justify-end">
-                        <li>
-                            <a
-                                aria-label="Location"
-                                className="block"
-                                href={mapUrl}
-                                rel="noopener noreferrer nofollow"
-                                target="_blank">
-                                <Image
-                                    alt=""
-                                    className="hover:outline-brand transition-transform hover:scale-110 hover:outline hover:outline-offset-1"
-                                    height={20}
-                                    src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/location.webp"
-                                    width={20}
-                                />
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </nav>
-        </section>
+                <ul className="col-span-1 flex justify-end">
+                    <li>
+                        <a
+                            aria-label="Location"
+                            className="block"
+                            href={mapUrl}
+                            rel="noopener noreferrer nofollow"
+                            target="_blank">
+                            <Image
+                                alt=""
+                                className="hover:outline-brand transition-transform hover:scale-110 hover:outline hover:outline-offset-1"
+                                height={20}
+                                src="https://acw.fra1.cdn.digitaloceanspaces.com/static/assets/images/location.webp"
+                                width={20}
+                            />
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
     )
 }

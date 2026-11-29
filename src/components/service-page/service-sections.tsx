@@ -23,44 +23,10 @@ export function ImportanceSection({
     namespace: string
 }) {
     const t = useTranslations(namespace)
-    const columnBase = compact
-        ? 'relative flex flex-col items-center space-y-4 px-4 text-center'
-        : 'relative flex flex-col items-center justify-between space-y-4 px-4 text-center'
 
     return (
         <section className="text-gray-900">
-            <div className="bg-[#F2F4F5] px-6 py-20 md:px-16">
-                <div className="mx-auto max-w-7xl">
-                    <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-                        <div className="space-y-8 lg:col-span-7">
-                            <div className="space-y-4">
-                                <h2 className="text-3xl font-extrabold tracking-tight text-gray-900 md:text-5xl">
-                                    {t('importanceSection.mainTitle')}
-                                </h2>
-                                <p className="text-sm leading-relaxed text-gray-600 md:text-base">
-                                    {t('importanceSection.mainDesc')}
-                                </p>
-                            </div>
-                            <div className="space-y-4 pt-2">
-                                <h3 className="text-2xl font-bold text-gray-900 md:text-3xl">
-                                    {t('importanceSection.subTitle')}
-                                </h3>
-                                <p className="text-sm leading-relaxed text-gray-600 md:text-base">
-                                    {t('importanceSection.subDesc')}
-                                </p>
-                            </div>
-                        </div>
-                        <div className="flex flex-col justify-center space-y-6 lg:col-span-5 lg:border-l lg:border-gray-300 lg:pl-12">
-                            <div>
-                                <QuoteMark className="h-12 w-14 fill-current text-[#FFDE00]" />
-                            </div>
-                            <blockquote className="max-w-md text-xl leading-snug font-normal text-gray-800 md:text-2xl">
-                                {t('importanceSection.quote')}
-                            </blockquote>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <ImportanceIntro namespace={namespace} />
 
             <div className="bg-white px-6 py-20 md:px-16">
                 <div
@@ -84,51 +50,14 @@ export function ImportanceSection({
                                 : 'relative grid grid-cols-1 items-stretch gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-0'
                         }>
                         {icons.map((icon, index) => (
-                            <div
-                                className={
-                                    index < icons.length - 1
-                                        ? `${columnBase} lg:border-r lg:border-[#F2D065]/60`
-                                        : columnBase
-                                }
-                                key={index}>
-                                <div
-                                    className={
-                                        compact
-                                            ? 'flex h-20 w-20 items-center justify-center text-gray-900'
-                                            : 'flex h-20 w-20 shrink-0 items-center justify-center text-gray-900'
-                                    }>
-                                    <svg
-                                        className="h-18 w-18"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="1.2"
-                                        viewBox="0 0 24 24">
-                                        <IconShapes shapes={icon} />
-                                    </svg>
-                                </div>
-                                <div
-                                    className={
-                                        compact
-                                            ? 'space-y-1.5'
-                                            : 'flex flex-grow flex-col justify-start space-y-1.5'
-                                    }>
-                                    <h4
-                                        className={
-                                            compact
-                                                ? 'text-base font-bold text-gray-900'
-                                                : 'flex min-h-[48px] items-center justify-center text-base font-bold text-gray-900'
-                                        }>
-                                        {t(
-                                            `importanceSection.card${index + 1}Title`
-                                        )}
-                                    </h4>
-                                    <p className="text-xs leading-relaxed text-gray-600">
-                                        {t(
-                                            `importanceSection.card${index + 1}Desc`
-                                        )}
-                                    </p>
-                                </div>
-                            </div>
+                            <ImportanceCard
+                                compact={compact}
+                                icon={icon}
+                                index={index}
+                                isLast={index === icons.length - 1}
+                                key={index}
+                                namespace={namespace}
+                            />
                         ))}
                     </div>
                 </div>
@@ -366,5 +295,106 @@ export function WhyAcwSection({
                 </div>
             </div>
         </section>
+    )
+}
+
+function ImportanceCard({
+    compact,
+    icon,
+    index,
+    isLast,
+    namespace,
+}: {
+    compact: boolean
+    icon: IconShape[]
+    index: number
+    isLast: boolean
+    namespace: string
+}) {
+    const t = useTranslations(namespace)
+    const columnBase = compact
+        ? 'relative flex flex-col items-center space-y-4 px-4 text-center'
+        : 'relative flex flex-col items-center justify-between space-y-4 px-4 text-center'
+
+    return (
+        <div
+            className={
+                !isLast
+                    ? `${columnBase} lg:border-r lg:border-[#F2D065]/60`
+                    : columnBase
+            }>
+            <div
+                className={
+                    compact
+                        ? 'flex h-20 w-20 items-center justify-center text-gray-900'
+                        : 'flex h-20 w-20 shrink-0 items-center justify-center text-gray-900'
+                }>
+                <svg
+                    className="h-18 w-18"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                    viewBox="0 0 24 24">
+                    <IconShapes shapes={icon} />
+                </svg>
+            </div>
+            <div
+                className={
+                    compact
+                        ? 'space-y-1.5'
+                        : 'flex flex-grow flex-col justify-start space-y-1.5'
+                }>
+                <h4
+                    className={
+                        compact
+                            ? 'text-base font-bold text-gray-900'
+                            : 'flex min-h-[48px] items-center justify-center text-base font-bold text-gray-900'
+                    }>
+                    {t(`importanceSection.card${index + 1}Title`)}
+                </h4>
+                <p className="text-xs leading-relaxed text-gray-600">
+                    {t(`importanceSection.card${index + 1}Desc`)}
+                </p>
+            </div>
+        </div>
+    )
+}
+
+function ImportanceIntro({ namespace }: { namespace: string }) {
+    const t = useTranslations(namespace)
+
+    return (
+        <div className="bg-[#F2F4F5] px-6 py-20 md:px-16">
+            <div className="mx-auto max-w-7xl">
+                <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+                    <div className="space-y-8 lg:col-span-7">
+                        <div className="space-y-4">
+                            <h2 className="text-3xl font-extrabold tracking-tight text-gray-900 md:text-5xl">
+                                {t('importanceSection.mainTitle')}
+                            </h2>
+                            <p className="text-sm leading-relaxed text-gray-600 md:text-base">
+                                {t('importanceSection.mainDesc')}
+                            </p>
+                        </div>
+                        <div className="space-y-4 pt-2">
+                            <h3 className="text-2xl font-bold text-gray-900 md:text-3xl">
+                                {t('importanceSection.subTitle')}
+                            </h3>
+                            <p className="text-sm leading-relaxed text-gray-600 md:text-base">
+                                {t('importanceSection.subDesc')}
+                            </p>
+                        </div>
+                    </div>
+                    <div className="flex flex-col justify-center space-y-6 lg:col-span-5 lg:border-l lg:border-gray-300 lg:pl-12">
+                        <div>
+                            <QuoteMark className="h-12 w-14 fill-current text-[#FFDE00]" />
+                        </div>
+                        <blockquote className="max-w-md text-xl leading-snug font-normal text-gray-800 md:text-2xl">
+                            {t('importanceSection.quote')}
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </div>
     )
 }

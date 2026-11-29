@@ -67,73 +67,20 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
                         <h2 className="text-[24px] leading-[36px] text-[#ccc]">
                             &quot;{t('callUs')}&quot;
                         </h2>
-                        <p className="mt-2 text-base leading-[26px]">
-                            {settings.contact.phones.map((phone, i) => (
-                                <span key={phone}>
-                                    {i > 0 && ' | '}
-                                    <a
-                                        className="text-brand hover:underline"
-                                        href={`tel:${phone.replaceAll(/[^0-9+]/g, '')}`}>
-                                        {phone}
-                                    </a>
-                                </span>
-                            ))}
-                            <br />
-                            {settings.contact.address}
-                            <br />
-                            <a
-                                className="text-brand hover:underline"
-                                href={`mailto:${settings.contact.email}`}>
-                                {settings.contact.email}
-                            </a>
-                        </p>
+                        <FooterContact contact={settings.contact} />
 
                         <FooterNavRow links={legalLinks} />
                     </div>
 
                     <div className="flex flex-col items-start lg:items-end lg:pt-[60px]">
-                        <ul className="flex flex-wrap items-center gap-[15px]">
-                            {settings.socials.map(social => (
-                                <li key={social.label}>
-                                    <a
-                                        aria-label={social.label}
-                                        className="block transition-transform duration-200 hover:scale-125"
-                                        href={social.url}
-                                        rel="noopener noreferrer nofollow"
-                                        target="_blank">
-                                        {social.icon && (
-                                            <Image
-                                                alt={social.label}
-                                                className="size-5"
-                                                height={20}
-                                                src={social.icon}
-                                                width={20}
-                                            />
-                                        )}
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
+                        <FooterSocials socials={settings.socials} />
                         <p className="mt-4 w-full text-right text-base">
                             &quot;{t('followUs')}&quot;
                         </p>
                     </div>
                 </div>
 
-                <div className="mt-10 flex flex-wrap items-center justify-between gap-4 pb-2 text-base">
-                    <p>
-                        Copyright © {new Date().getFullYear()} ACW İstanbul
-                        Reklam Ajansı {t('rights')}
-                    </p>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                        <Link
-                            className="text-brand hover:underline"
-                            href="/gizlilik-politikasi">
-                            {t('privacy')}
-                        </Link>
-                        <CookieSettingsButton label={t('cookieSettings')} />
-                    </div>
-                </div>
+                <FooterBottom />
             </div>
 
             <Image
@@ -153,5 +100,78 @@ export async function SiteFooter({ settings }: { settings: SiteSettings }) {
                 />
             )}
         </footer>
+    )
+}
+
+async function FooterBottom() {
+    const t = await getTranslations('footer')
+
+    return (
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 pb-2 text-base">
+            <p>
+                Copyright © {new Date().getFullYear()} ACW İstanbul Reklam
+                Ajansı {t('rights')}
+            </p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <Link
+                    className="text-brand hover:underline"
+                    href="/gizlilik-politikasi">
+                    {t('privacy')}
+                </Link>
+                <CookieSettingsButton label={t('cookieSettings')} />
+            </div>
+        </div>
+    )
+}
+
+function FooterContact({ contact }: { contact: SiteSettings['contact'] }) {
+    return (
+        <p className="mt-2 text-base leading-[26px]">
+            {contact.phones.map((phone, i) => (
+                <span key={phone}>
+                    {i > 0 && ' | '}
+                    <a
+                        className="text-brand hover:underline"
+                        href={`tel:${phone.replaceAll(/[^0-9+]/g, '')}`}>
+                        {phone}
+                    </a>
+                </span>
+            ))}
+            <br />
+            {contact.address}
+            <br />
+            <a
+                className="text-brand hover:underline"
+                href={`mailto:${contact.email}`}>
+                {contact.email}
+            </a>
+        </p>
+    )
+}
+
+function FooterSocials({ socials }: { socials: SiteSettings['socials'] }) {
+    return (
+        <ul className="flex flex-wrap items-center gap-[15px]">
+            {socials.map(social => (
+                <li key={social.label}>
+                    <a
+                        aria-label={social.label}
+                        className="block transition-transform duration-200 hover:scale-125"
+                        href={social.url}
+                        rel="noopener noreferrer nofollow"
+                        target="_blank">
+                        {social.icon && (
+                            <Image
+                                alt={social.label}
+                                className="size-5"
+                                height={20}
+                                src={social.icon}
+                                width={20}
+                            />
+                        )}
+                    </a>
+                </li>
+            ))}
+        </ul>
     )
 }

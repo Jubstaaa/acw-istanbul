@@ -13,7 +13,12 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
-import { useForm, useWatch } from 'react-hook-form'
+import {
+    type FieldErrors,
+    useForm,
+    type UseFormRegister,
+    useWatch,
+} from 'react-hook-form'
 
 import { Turnstile } from '@/components/turnstile/turnstile'
 import { useTurnstileSubmit } from '@/components/turnstile/use-turnstile-submit'
@@ -64,41 +69,12 @@ export function ContactForm() {
     }
 
     if (isSubmitSuccessful && !errors.root) {
-        return (
-            <div className="flex flex-col items-center justify-center rounded-[30px] border border-[#FFDE00]/40 bg-white p-12 text-center shadow-xl">
-                <FaIcon
-                    className="size-14 text-[#FFDE00]"
-                    icon={faCircleCheck}
-                />
-                <p className="mt-4 text-xl font-bold text-gray-900">
-                    {t('successTitle')}
-                </p>
-                <p className="mt-2 text-sm text-gray-600">{t('successBody')}</p>
-            </div>
-        )
+        return <ContactSuccess />
     }
 
     return (
         <div className="rounded-[30px] bg-white p-8 text-gray-900 shadow-[0_30px_60px_rgba(0,0,0,0.5)] md:p-12">
-            <div className="mb-8 flex items-center gap-4 border-b border-gray-100 pb-6">
-                <div className="flex h-15 w-15 shrink-0 items-center justify-center">
-                    <Image
-                        alt="Form Icon"
-                        className="h-full w-full rounded-full object-cover"
-                        height={60}
-                        src={`${CDN_BASE}/media/form-icon.png`}
-                        width={60}
-                    />
-                </div>
-                <div>
-                    <h3 className="text-xl font-extrabold text-gray-900 md:text-2xl">
-                        {t('title')}
-                    </h3>
-                    <p className="mt-0.5 text-xs text-gray-500 md:text-sm">
-                        {t('intro')}
-                    </p>
-                </div>
-            </div>
+            <ContactHeader />
 
             <form
                 className="grid gap-6 sm:grid-cols-2"
@@ -113,44 +89,7 @@ export function ContactForm() {
                     {...register('website')}
                 />
 
-                <IconField
-                    error={errors.name}
-                    icon={faUser}
-                    label={t('name')}
-                    placeholder={t('namePlaceholder')}
-                    {...register('name')}
-                />
-                <IconField
-                    error={errors.company}
-                    icon={faBuilding}
-                    label={t('company')}
-                    placeholder={t('companyPlaceholder')}
-                    {...register('company')}
-                />
-                <IconField
-                    error={errors.phone}
-                    icon={faPhone}
-                    label={t('phone')}
-                    placeholder="05XX XXX XX XX"
-                    type="tel"
-                    {...register('phone')}
-                />
-                <IconField
-                    error={errors.email}
-                    icon={faEnvelope}
-                    label={t('email')}
-                    placeholder="ornek@firman.com"
-                    type="email"
-                    {...register('email')}
-                />
-                <IconField
-                    className="sm:col-span-2"
-                    error={errors.sector}
-                    icon={faBriefcase}
-                    label={t('sector')}
-                    placeholder={t('sectorPlaceholder')}
-                    {...register('sector')}
-                />
+                <ContactTextFields errors={errors} register={register} />
 
                 <BusinessModelPicker
                     error={errors.businessModel}
@@ -196,5 +135,98 @@ export function ContactForm() {
                 </div>
             </form>
         </div>
+    )
+}
+
+function ContactHeader() {
+    const t = useTranslations('contactForm')
+
+    return (
+        <div className="mb-8 flex items-center gap-4 border-b border-gray-100 pb-6">
+            <div className="flex h-15 w-15 shrink-0 items-center justify-center">
+                <Image
+                    alt="Form Icon"
+                    className="h-full w-full rounded-full object-cover"
+                    height={60}
+                    src={`${CDN_BASE}/media/form-icon.png`}
+                    width={60}
+                />
+            </div>
+            <div>
+                <h3 className="text-xl font-extrabold text-gray-900 md:text-2xl">
+                    {t('title')}
+                </h3>
+                <p className="mt-0.5 text-xs text-gray-500 md:text-sm">
+                    {t('intro')}
+                </p>
+            </div>
+        </div>
+    )
+}
+
+function ContactSuccess() {
+    const t = useTranslations('contactForm')
+
+    return (
+        <div className="flex flex-col items-center justify-center rounded-[30px] border border-[#FFDE00]/40 bg-white p-12 text-center shadow-xl">
+            <FaIcon className="size-14 text-[#FFDE00]" icon={faCircleCheck} />
+            <p className="mt-4 text-xl font-bold text-gray-900">
+                {t('successTitle')}
+            </p>
+            <p className="mt-2 text-sm text-gray-600">{t('successBody')}</p>
+        </div>
+    )
+}
+
+function ContactTextFields({
+    errors,
+    register,
+}: {
+    errors: FieldErrors<ContactInput>
+    register: UseFormRegister<ContactInput>
+}) {
+    const t = useTranslations('contactForm')
+
+    return (
+        <>
+            <IconField
+                error={errors.name}
+                icon={faUser}
+                label={t('name')}
+                placeholder={t('namePlaceholder')}
+                {...register('name')}
+            />
+            <IconField
+                error={errors.company}
+                icon={faBuilding}
+                label={t('company')}
+                placeholder={t('companyPlaceholder')}
+                {...register('company')}
+            />
+            <IconField
+                error={errors.phone}
+                icon={faPhone}
+                label={t('phone')}
+                placeholder="05XX XXX XX XX"
+                type="tel"
+                {...register('phone')}
+            />
+            <IconField
+                error={errors.email}
+                icon={faEnvelope}
+                label={t('email')}
+                placeholder="ornek@firman.com"
+                type="email"
+                {...register('email')}
+            />
+            <IconField
+                className="sm:col-span-2"
+                error={errors.sector}
+                icon={faBriefcase}
+                label={t('sector')}
+                placeholder={t('sectorPlaceholder')}
+                {...register('sector')}
+            />
+        </>
     )
 }

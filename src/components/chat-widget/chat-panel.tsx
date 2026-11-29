@@ -87,25 +87,7 @@ export function ChatPanel({
                 duration: 0.25,
                 ease: [0.16, 1, 0.3, 1],
             }}>
-            <div className="bg-ink-950 flex items-center gap-3 p-4 text-white">
-                <span className="grid size-10 place-items-center rounded-full bg-white shadow-sm ring-1 ring-black/5">
-                    <Image
-                        alt="ACW Robot"
-                        className="size-8 object-contain"
-                        sizes="32px"
-                        src={assistantRobot}
-                    />
-                </span>
-
-                <div>
-                    <div className="font-display text-sm font-bold">
-                        {copy.title[locale]}
-                    </div>
-                    <div className="text-ink-400 text-xs">
-                        {copy.subtitle[locale]}
-                    </div>
-                </div>
-            </div>
+            <ChatHeader locale={locale} />
 
             <div
                 className="flex-1 space-y-4 overflow-y-auto p-4"
@@ -114,28 +96,13 @@ export function ChatPanel({
 
                 <Turnstile key={challenge} onVerify={startSession} />
 
-                {messages.map(m => {
-                    const text = m.parts
-                        .filter(p => p.type === 'text')
-                        .map(p => (p as { text: string }).text)
-                        .join('')
-                    if (!text) return null
-                    const isUser = m.role === 'user'
-                    return (
-                        <Bubble
-                            key={m.id}
-                            speaker={isUser ? 'user' : 'assistant'}>
-                            {isUser ? (
-                                text
-                            ) : (
-                                <MarkdownMessage
-                                    policy={linkPolicy}
-                                    text={text}
-                                />
-                            )}
-                        </Bubble>
-                    )
-                })}
+                {messages.map(m => (
+                    <MessageBubble
+                        key={m.id}
+                        linkPolicy={linkPolicy}
+                        message={m}
+                    />
+                ))}
 
                 {busy && messages[messages.length - 1]?.role === 'user' && (
                     <Bubble speaker="assistant">
@@ -165,30 +132,105 @@ export function ChatPanel({
                 )}
             </div>
 
-            <form
-                className="border-ink-900/10 flex items-center gap-2 border-t p-3"
-                onSubmit={e => {
-                    e.preventDefault()
-                    submit(input)
-                }}>
-                <input
-                    className="text-ink-900 placeholder:text-ink-400 flex-1 bg-transparent px-2 text-sm outline-none"
-                    onChange={e => {
-                        setInput(e.target.value)
-                    }}
-                    placeholder={
-                        (verified ? copy.placeholder : copy.verifying)[locale]
-                    }
-                    value={input}
-                />
-                <button
-                    aria-label="Send"
-                    className="bg-ink-900 hover:bg-ink-800 grid size-9 shrink-0 place-items-center rounded-full text-white transition-colors disabled:opacity-40"
-                    disabled={!input.trim() || busy || !verified}
-                    type="submit">
-                    <FaIcon className="size-4" icon={faPaperPlane} />
-                </button>
-            </form>
+            <ChatInput
+                busy={busy}
+                input={input}
+                locale={locale}
+                onChange={setInput}
+                onSubmit={submit}
+                verified={verified}
+            />
         </motion.div>
+    )
+}
+
+function ChatHeader({ locale }: { locale: Locale }) {
+    return (
+        <div className="bg-ink-950 flex items-center gap-3 p-4 text-white">
+            <span className="grid size-10 place-items-center rounded-full bg-white shadow-sm ring-1 ring-black/5">
+                <Image
+                    alt="ACW Robot"
+                    className="size-8 object-contain"
+                    sizes="32px"
+                    src={assistantRobot}
+                />
+            </span>
+
+            <div>
+                <div className="font-display text-sm font-bold">
+                    {copy.title[locale]}
+                </div>
+                <div className="text-ink-400 text-xs">
+                    {copy.subtitle[locale]}
+                </div>
+            </div>
+        </div>
+    )
+}
+
+function ChatInput({
+    busy,
+    input,
+    locale,
+    onChange,
+    onSubmit,
+    verified,
+}: {
+    busy: boolean
+    input: string
+    locale: Locale
+    onChange: (value: string) => void
+    onSubmit: (text: string) => void
+    verified: boolean
+}) {
+    return (
+        <form
+            className="border-ink-900/10 flex items-center gap-2 border-t p-3"
+            onSubmit={e => {
+                e.preventDefault()
+                onSubmit(input)
+            }}>
+            <input
+                className="text-ink-900 placeholder:text-ink-400 flex-1 bg-transparent px-2 text-sm outline-none"
+                onChange={e => {
+                    onChange(e.target.value)
+                }}
+                placeholder={
+                    (verified ? copy.placeholder : copy.verifying)[locale]
+                }
+                value={input}
+            />
+            <button
+                aria-label="Send"
+                className="bg-ink-900 hover:bg-ink-800 grid size-9 shrink-0 place-items-center rounded-full text-white transition-colors disabled:opacity-40"
+                disabled={!input.trim() || busy || !verified}
+                type="submit">
+                <FaIcon className="size-4" icon={faPaperPlane} />
+            </button>
+        </form>
+    )
+}
+
+function MessageBubble({
+    linkPolicy,
+    message,
+}: {
+    linkPolicy: ChatLinkPolicy
+    message: ReturnType<typeof useChatSession>['messages'][number]
+}) {
+    const text = message.parts
+        .filter(p => p.type === 'text')
+        .map(p => (p as { text: string }).text)
+        .join('')
+    if (!text) return null
+    const isUser = message.role === 'user'
+    return (
+        <Bubble speaker={isUser ? 'user' : 'assistant'}>
+            {isUser ? (
+                text
+            ) : (
+                <MarkdownMessage policy={linkPolicy} text={text} />
+            )}
+        </Bubble>
     )
 }
