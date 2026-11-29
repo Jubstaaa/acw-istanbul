@@ -30,7 +30,6 @@ export type {
     PostsPage,
     TagCount,
 } from './blog.types'
-export { slugifyTag } from './blog.utils'
 
 let cached: Awaited<ReturnType<typeof getPayload>> | null = null
 async function allDocs(depth: number): Promise<PostDoc[]> {
