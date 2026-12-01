@@ -50,7 +50,10 @@ RUN PAYLOAD_SECRET="$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')" \
 FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS runner
 # The server never runs npm, and the copy bundled with the base image carries
 # its own vulnerable dependencies (undici, brace-expansion), so it goes.
+# The openssl upgrade is interim: alpine 3.24.4 in the base image still ships
+# 3.5.9-r0 (CVE-2026-124709); drop it once a base digest carries the fix.
 RUN apk add --no-cache libc6-compat \
+    && apk upgrade --no-cache libssl3 libcrypto3 \
     && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
         /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 WORKDIR /app
