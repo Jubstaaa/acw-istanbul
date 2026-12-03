@@ -65,33 +65,23 @@ jobs:
                       exit 1
                   fi
                   docker buildx imagetools inspect "$IMAGE:$IMAGE_TAG" > /dev/null
-            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-              with:
-                  persist-credentials: false
-                  sparse-checkout: docker-compose.yml
-                  sparse-checkout-cone-mode: false
-            - uses: Jubstaaa/deploy-actions/ssh@859621ddce2e62e26ea282f0c8f0c680c37fe517 # v2.7.0
+            - uses: Jubstaaa/deploy-actions/ssh@7a524d64ab44cd587244138831bdbd190002fc85 # v3.0.0
               with:
                   host: ${{ secrets.DROPLET_HOST }}
                   user: ${{ secrets.DROPLET_USER }}
                   key: ${{ secrets.DROPLET_SSH_KEY }}
                   known-hosts: ${{ secrets.DROPLET_KNOWN_HOSTS }}
-            - uses: Jubstaaa/deploy-actions/compose@859621ddce2e62e26ea282f0c8f0c680c37fe517 # v2.7.0
+            - uses: Jubstaaa/deploy-actions/compose@7a524d64ab44cd587244138831bdbd190002fc85 # v3.0.0
               with:
-                  app-dir: /opt/acw
-                  container: acw
                   image: ${{ env.IMAGE }}
                   tag: ${{ env.IMAGE_TAG }}
-                  health-url: http://127.0.0.1:3000/api/health
-                  sqlite-snapshot: /opt/acw/data/payload-data/acw.db
                   restore-snapshot: ${{ env.RESTORE_SNAPSHOT }}
                   registry-user: ${{ github.actor }}
                   registry-token: ${{ secrets.GITHUB_TOKEN }}
             - name: Warm the page cache
               run: |
-                  ssh droplet 'bash -s' <<'EOF'
                   set -euo pipefail
-                  origin=http://127.0.0.1:3000
+                  origin=https://www.acwistanbul.com
                   sitemap=$(curl -fsS --max-time 30 "$origin/sitemap.xml") || { echo "::error::sitemap.xml failed after a healthy release"; exit 1; }
                   paths=$(grep -oE '(<loc>|href=")https?://[^<"]+' <<<"$sitemap" | sed -E 's#^(<loc>|href=")https?://[^/]+##' | sort -u)
                   [[ -n "$paths" ]] || { echo "::error::sitemap.xml lists no pages"; exit 1; }
@@ -113,4 +103,3 @@ jobs:
                       echo "cached ${path}: $(curl -fsS -o /dev/null --max-time 10 -w '%{time_starttransfer}s' "$origin$path" || echo FAILED)"
                   done
                   ((failed == 0))
-                  EOF

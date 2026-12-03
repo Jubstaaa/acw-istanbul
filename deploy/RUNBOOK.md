@@ -9,7 +9,7 @@ shared Caddy in `/opt/proxy` proxies `acwistanbul.com` to `127.0.0.1:3000`.
 ## How a release works
 
 1. A merged pull request pushes to `main`. CI's `image` job builds the image without any
-   live data, runs it with `docker-compose.yml`, smoke-tests it and pushes
+   live data, runs it with the production compose file from webgooh-stacks, smoke-tests it and pushes
    `ghcr.io/jubstaaa/acw-istanbul:<sha>`.
 2. The `deploy` job (environment `production`) snapshots `acw.db` to
    `/opt/acw/snapshots/acw-<previous sha>-<UTC>.sqlite` (5 kept), starts the new tag, and
@@ -111,4 +111,4 @@ previous version.
 - Container and host: Beszel (CPU, memory, disk, status) and DigitalOcean alert policies.
 - Uptime: UptimeRobot. Point its keyword monitor at
   `https://www.acwistanbul.com/api/health` (expects `"status":"ok"`).
-- The container logs rotate at 10 MB × 3 (`docker-compose.yml`).
+- The container logs rotate at 10 MB × 3 (the compose file in webgooh-stacks `apps/acw/`).
