@@ -3,14 +3,6 @@ name: CI
 on:
     pull_request:
     workflow_call:
-        inputs:
-            skip-check:
-                description: >-
-                    Skip the static checks and only build, smoke-test and push the
-                    image. For a push to main: the ruleset requires branches to be up
-                    to date, so its pull request already ran them on this exact tree.
-                type: boolean
-                default: false
 
 permissions:
     contents: read
@@ -25,8 +17,7 @@ env:
 
 jobs:
     gate:
-        if: ${{ !inputs.skip-check }}
-        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@859621ddce2e62e26ea282f0c8f0c680c37fe517 # v2.7.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@6f660290de83a65ba982911239149d2d9cac2bba # v3.1.0
         with:
             build: false
             node-version-file: .node-version
@@ -35,7 +26,6 @@ jobs:
             lint: false
 
     project:
-        if: ${{ !inputs.skip-check }}
         runs-on: ubuntu-latest
         timeout-minutes: 15
         steps:
@@ -57,19 +47,7 @@ jobs:
             - run: bun run migrate:check
             - run: bun run generated:check
 
-    check:
-        needs: [gate, project]
-        if: ${{ !cancelled() && !inputs.skip-check }}
-        runs-on: ubuntu-latest
-        timeout-minutes: 2
-        steps:
-            - env:
-                  GATE_RESULT: ${{ needs.gate.result }}
-                  PROJECT_RESULT: ${{ needs.project.result }}
-              run: test "$GATE_RESULT" = success && test "$PROJECT_RESULT" = success
-
     email-relay:
-        if: ${{ !inputs.skip-check }}
         runs-on: ubuntu-latest
         timeout-minutes: 5
         defaults:
@@ -88,8 +66,7 @@ jobs:
             - run: bun audit --audit-level=high
 
     image:
-        needs: check
-        if: ${{ !cancelled() && (needs.check.result == 'success' || needs.check.result == 'skipped') }}
+        needs: [gate, project]
         runs-on: ubuntu-latest
         timeout-minutes: 25
         permissions:
@@ -166,14 +143,9 @@ jobs:
                   ACW_DATA_DIR: ${{ runner.temp }}/payload-data
                   ACW_CACHE_DIR: ${{ runner.temp }}/next-cache
               run: docker compose logs app
-            - name: Trivy (image)
-              uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+            - uses: Jubstaaa/deploy-actions/image-scan@6f660290de83a65ba982911239149d2d9cac2bba # v3.1.0
               with:
-                  image-ref: ${{ env.IMAGE }}:candidate
-                  scanners: vuln
-                  severity: HIGH,CRITICAL
-                  ignore-unfixed: true
-                  exit-code: '1'
+                  image: ${{ env.IMAGE }}:candidate
             - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
               if: github.ref == 'refs/heads/main'
               with:
@@ -183,3 +155,13 @@ jobs:
             - name: Push the SHA tag
               if: github.ref == 'refs/heads/main'
               run: docker push "$IMAGE:$GITHUB_SHA"
+
+    check:
+        if: always()
+        needs: [gate, project, email-relay, image]
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        steps:
+            - uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
+              with:
+                  jobs: ${{ toJSON(needs) }}

@@ -81,6 +81,8 @@ CI runs `bun run audit` (`bun audit --audit-level=high`) and fails on any high o
 
 `package.json` overrides `happy-dom` to `^21.0.4`: Payload 3.x pins `@lexical/headless` 0.50, which asks for `happy-dom` 20 (GHSA-834v-8h66-3h79, GHSA-c8p4-j97h-3vg8). Lexical 0.53 already uses `happy-dom` 21, and the site never runs Lexical's server-side HTML conversion, so the newer version is a drop-in. Drop the override once Payload ships `@lexical/headless` ≥ 0.53.
 
+It also overrides `dompurify` to `^3.5.1`: the admin's code editor (`monaco-editor` 0.58, through `@payloadcms/ui`) pins DOMPurify 3.4.17 exactly, which has GHSA-hrxw (`SAFE_FOR_TEMPLATES` bypass). 3.5 is a minor release with the same API. Drop it once `monaco-editor` depends on DOMPurify ≥ 3.5.
+
 ## API protection
 
 All public endpoints are same-origin only, rate-limited per client IP in process (`rate-limiter-flexible`), size-capped while the body streams in, and schema-validated with zod. The client IP is the `X-Real-IP` header the shared Caddy sets from the socket address; nothing client-supplied is trusted for it.
@@ -89,11 +91,11 @@ All public endpoints are same-origin only, rate-limited per client IP in process
 
 A Docker image behind the shared Caddy (`/opt/proxy`) on the DigitalOcean droplet; the SQLite file lives on the host (`/opt/acw/data/payload-data`).
 
-- **CI** (`.github/workflows/ci.yml`, required on every pull request, branches must be up to date):
-    - `check`: format, lint (`--max-warnings 7`; every TypeScript file, scripts and root config included, `.only`/`.skip` banned in tests), typecheck, tests with the coverage floor, knip, dependency-cruiser, jscpd, `migrate:check`, `generated:check`, dependency audit, Trivy (dependencies, secrets, Dockerfile), gitleaks, actionlint.
+- **CI** (`.github/workflows/ci.yml`, on every pull request and again on `main` before a deploy). The required `check` passes only when every job below succeeded (`re-actors/alls-green`):
+    - `gate` and `project`: format, lint (`--max-warnings 7`; every TypeScript file, scripts and root config included, `.only`/`.skip` banned in tests), typecheck, tests with the coverage floor, knip, dependency-cruiser, jscpd, `migrate:check`, `generated:check`, dependency audit, Trivy (dependencies, secrets, Dockerfile), gitleaks, actionlint.
     - `email-relay`: typecheck, tests and audit of the Worker in `deploy/email-relay`.
-    - `image`: builds the production image (no live data, no live secret: it migrates an empty database and uses a throwaway secret), runs it with the production compose file (it lives in [webgooh-stacks](https://github.com/Jubstaaa/webgooh-stacks/tree/main/apps/acw), which installs it on the droplet), runs `bun run smoke` against it and scans it with Trivy. On `main` it pushes exactly that image as `ghcr.io/jubstaaa/acw-istanbul:<sha>`.
-- **Deploy** (`.github/workflows/deploy.yml`, on push to `main`, `production` environment): the push skips `check` (its pull request ran it on the same tree) and runs `image`; then `Jubstaaa/deploy-actions/compose` asks the droplet to release the tag (the deploy key can only run `deploy-app acw` there), which snapshots `acw.db`, runs `docker compose up --wait`, gates on `/api/health`, rolls back image and database together if the release never turns healthy, and finally requests every sitemap URL once so visitors get cached pages.
+    - `image` (after `gate` and `project`): builds the production image (no live data, no live secret: it migrates an empty database and uses a throwaway secret), runs it with the production compose file (it lives in [webgooh-stacks](https://github.com/Jubstaaa/webgooh-stacks/tree/main/apps/acw), which installs it on the droplet), runs `bun run smoke` against it and scans it with Trivy. On `main` it pushes exactly that image as `ghcr.io/jubstaaa/acw-istanbul:<sha>`.
+- **Deploy** (`.github/workflows/deploy.yml`, on push to `main`, `production` environment): the push runs the whole CI on the merged tree, which no pull request ran; then `Jubstaaa/deploy-actions/compose` asks the droplet to release the tag (the deploy key can only run `deploy-app acw` there), which snapshots `acw.db`, runs `docker compose up --wait`, gates on `/api/health`, rolls back image and database together if the release never turns healthy, and finally requests every sitemap URL once so visitors get cached pages.
 - **Rollback**: see `deploy/RUNBOOK.md`. In short: run the Deploy workflow with `image_tag=<full commit sha>`, and add `restore_snapshot=true` when that release predates a migration.
 
 See `deploy/README.md` for the droplet bootstrap.
