@@ -3,14 +3,6 @@ name: CI
 on:
     pull_request:
     workflow_call:
-        inputs:
-            skip-check:
-                description: >-
-                    Skip the static checks and only build, smoke-test and push the
-                    image. For a push to main: the ruleset requires branches to be up
-                    to date, so its pull request already ran them on this exact tree.
-                type: boolean
-                default: false
 
 permissions:
     contents: read
@@ -25,7 +17,6 @@ env:
 
 jobs:
     gate:
-        if: ${{ !inputs.skip-check }}
         uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@6e1ce4a220bb28b25151ac256bebb71d5494b804 # v3.0.4
         with:
             build: false
@@ -35,7 +26,6 @@ jobs:
             lint: false
 
     project:
-        if: ${{ !inputs.skip-check }}
         runs-on: ubuntu-latest
         timeout-minutes: 15
         steps:
@@ -57,19 +47,7 @@ jobs:
             - run: bun run migrate:check
             - run: bun run generated:check
 
-    check:
-        needs: [gate, project]
-        if: ${{ !cancelled() && !inputs.skip-check }}
-        runs-on: ubuntu-latest
-        timeout-minutes: 2
-        steps:
-            - env:
-                  GATE_RESULT: ${{ needs.gate.result }}
-                  PROJECT_RESULT: ${{ needs.project.result }}
-              run: test "$GATE_RESULT" = success && test "$PROJECT_RESULT" = success
-
     email-relay:
-        if: ${{ !inputs.skip-check }}
         runs-on: ubuntu-latest
         timeout-minutes: 5
         defaults:
@@ -88,8 +66,7 @@ jobs:
             - run: bun audit --audit-level=high
 
     image:
-        needs: check
-        if: ${{ !cancelled() && (needs.check.result == 'success' || needs.check.result == 'skipped') }}
+        needs: [gate, project]
         runs-on: ubuntu-latest
         timeout-minutes: 25
         permissions:
@@ -183,3 +160,13 @@ jobs:
             - name: Push the SHA tag
               if: github.ref == 'refs/heads/main'
               run: docker push "$IMAGE:$GITHUB_SHA"
+
+    check:
+        if: always()
+        needs: [gate, project, email-relay, image]
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        steps:
+            - uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
+              with:
+                  jobs: ${{ toJSON(needs) }}
