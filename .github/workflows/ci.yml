@@ -124,6 +124,8 @@ jobs:
                   baked=$(docker run --rm --entrypoint sh "$IMAGE:candidate" -c \
                       'find /app/.next/server/app -name "*.html" ! -name _not-found.html ! -name _global-error.html')
                   [[ -z "$baked" ]] || { echo "::error::pages rendered at build time:"; echo "$baked"; exit 1; }
+            - name: Fetch the production compose file
+              run: curl -fsSL --retry 3 -o docker-compose.yml https://raw.githubusercontent.com/Jubstaaa/webgooh-stacks/main/apps/acw/docker-compose.yml
             - name: Start candidate
               env:
                   IMAGE_TAG: candidate

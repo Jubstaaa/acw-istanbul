@@ -1,6 +1,6 @@
 # Droplet Bootstrap
 
-One-time setup for the DigitalOcean droplet that runs `docker-compose.yml`. After this, every push to `main` runs `.github/workflows/deploy.yml`: CI's `image` job builds, smoke-tests and pushes a SHA-tagged image to GHCR, and `Jubstaaa/deploy-actions/compose` releases it (database snapshot, `docker compose up --wait`, `/api/health` gate, automatic rollback of image and database). Day-to-day operations and incidents: `RUNBOOK.md`.
+One-time setup for the DigitalOcean droplet that runs the app. Its compose file and deploy settings live in webgooh-stacks (`apps/acw/`). After this, every push to `main` runs `.github/workflows/deploy.yml`: CI's `image` job builds, smoke-tests and pushes a SHA-tagged image to GHCR, and `Jubstaaa/deploy-actions/compose` releases it (database snapshot, `docker compose up --wait`, `/api/health` gate, automatic rollback of image and database). Day-to-day operations and incidents: `RUNBOOK.md`.
 
 ## 1. Install Docker
 
@@ -28,7 +28,7 @@ The SQLite DB and Next's image cache are bind-mounted so they survive container 
 
 `/opt/acw/.env` is rendered by `infisical-agent` from the acw project in Infisical (environment prod) and the container is recreated when it changes. Never write the file by hand: add or change the key in Infisical. `.env.example` lists every key the app reads, with what it is for.
 
-The deploy job copies `docker-compose.yml` itself on every release. TLS and the reverse proxy are the shared Caddy in `/opt/proxy` (not part of this repo); its `www.acwistanbul.com` block must keep setting `X-Real-IP` and `X-Forwarded-For` to `{remote_host}`, which the app's rate limiting relies on.
+The deploy key is bound to `deploy-app acw` on the droplet: it can release an image tag and nothing else; webgooh-stacks installs the compose file. TLS and the reverse proxy are the shared Caddy in `/opt/proxy` (not part of this repo); its `www.acwistanbul.com` block must keep setting `X-Real-IP` and `X-Forwarded-For` to `{remote_host}`, which the app's rate limiting relies on.
 
 ## 4. Firewall
 
