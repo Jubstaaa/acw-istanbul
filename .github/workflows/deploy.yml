@@ -65,13 +65,13 @@ jobs:
                       exit 1
                   fi
                   docker buildx imagetools inspect "$IMAGE:$IMAGE_TAG" > /dev/null
-            - uses: Jubstaaa/deploy-actions/ssh@7a524d64ab44cd587244138831bdbd190002fc85 # v3.0.0
+            - uses: Jubstaaa/deploy-actions/ssh@c5c21d0707f8a93dcf1d201e886313addef86301 # v3.0.1
               with:
                   host: ${{ secrets.DROPLET_HOST }}
                   user: ${{ secrets.DROPLET_USER }}
                   key: ${{ secrets.DROPLET_SSH_KEY }}
                   known-hosts: ${{ secrets.DROPLET_KNOWN_HOSTS }}
-            - uses: Jubstaaa/deploy-actions/compose@7a524d64ab44cd587244138831bdbd190002fc85 # v3.0.0
+            - uses: Jubstaaa/deploy-actions/compose@c5c21d0707f8a93dcf1d201e886313addef86301 # v3.0.1
               with:
                   image: ${{ env.IMAGE }}
                   tag: ${{ env.IMAGE_TAG }}
