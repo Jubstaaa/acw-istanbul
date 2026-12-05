@@ -34,6 +34,20 @@ describe('security headers', () => {
     })
 })
 
+describe('client hints', () => {
+    test('asks for the colour-scheme hint on the admin only, so public pages load without a restart', async () => {
+        const rules = (await config.headers?.()) ?? []
+        const keysFor = (source: string) =>
+            rules
+                .filter(rule => rule.source === source)
+                .flatMap(rule => rule.headers.map(h => h.key.toLowerCase()))
+
+        expect(keysFor('/:path*')).not.toContain('critical-ch')
+        expect(keysFor('/:path*')).not.toContain('accept-ch')
+        expect(keysFor('/admin/:path*')).toContain('critical-ch')
+    })
+})
+
 describe('redirects', () => {
     const redirects = async () => (await config.redirects?.()) ?? []
 

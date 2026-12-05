@@ -85,6 +85,8 @@ It also overrides `dompurify` to `^3.5.1`: the admin's code editor (`monaco-edit
 
 ## API protection
 
+`withPayload` adds `Accept-CH`, `Vary` and `Critical-CH: Sec-CH-Prefers-Color-Scheme` to every path so the admin can pick its theme. `Critical-CH` makes Chrome restart a first navigation that lacks the hint (an internal 307, about a second on a phone), so `next.config.ts` narrows that rule to `/admin/:path*`; the public pages do not use the hint.
+
 All public endpoints are same-origin only, rate-limited per client IP in process (`rate-limiter-flexible`), size-capped while the body streams in, and schema-validated with zod. The client IP is the `X-Real-IP` header the shared Caddy sets from the socket address; nothing client-supplied is trusted for it.
 
 ## Deployment
