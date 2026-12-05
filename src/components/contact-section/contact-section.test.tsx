@@ -23,13 +23,14 @@ describe('ContactSection', () => {
         const html = render('h1')
 
         expect(html).toMatch(/<h1[^>]*>MARKANIZ İÇİN/)
-        expect(html).not.toContain('<h2')
+        expect(html).toMatch(/<h2[^>]*>Geniş Bir Mutfak/)
     })
 
     test('is a section heading inside another page', () => {
         const html = render('h2', 'en')
 
         expect(html).toMatch(/<h2[^>]*>FOR YOUR BRAND/)
+        expect(html).toMatch(/<h3[^>]*>A Wide Kitchen/)
         expect(html).not.toContain('<h1')
     })
 

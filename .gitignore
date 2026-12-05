@@ -72,3 +72,4 @@ server.env
 
 .mcp.json
 .claude/
+.lighthouseci

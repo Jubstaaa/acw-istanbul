@@ -108,7 +108,7 @@ function PortfolioCard({
                 style={{
                     padding: 'calc(var(--spacing) * 3)',
                 }}>
-                <h4 className="text-sm font-bold text-gray-900">{title}</h4>
+                <h3 className="text-sm font-bold text-gray-900">{title}</h3>
                 {compact ? (
                     <svg
                         className="h-5 w-5 shrink-0 text-gray-500 transition-colors group-hover:text-black"

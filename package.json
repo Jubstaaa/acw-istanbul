@@ -33,7 +33,8 @@
         "migrate:check": "sh scripts/check-migrations.sh",
         "generated:check": "sh scripts/check-generated.sh",
         "test": "bun test --isolate --coverage",
-        "smoke": "bun scripts/smoke.ts"
+        "smoke": "bun scripts/smoke.ts",
+        "lighthouse:production": "lhci autorun --config=lighthouserc.production.json"
     },
     "dependencies": {
         "@ai-sdk/openai-compatible": "^3.0.93",
@@ -82,6 +83,7 @@
     "devDependencies": {
         "@happy-dom/global-registrator": "^21.0.4",
         "@jubstaa/config": "^3.11.0",
+        "@lhci/cli": "0.16.1",
         "@tailwindcss/postcss": "^4.3.5",
         "@tailwindcss/typography": "^0.5.20",
         "@types/bun": "^1.4.4",

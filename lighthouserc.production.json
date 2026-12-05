@@ -1,0 +1,42 @@
+{
+    "ci": {
+        "assert": {
+            "assertions": {
+                "categories:accessibility": [
+                    "error",
+                    {
+                        "minScore": 0.95
+                    }
+                ],
+                "categories:best-practices": [
+                    "error",
+                    {
+                        "minScore": 0.95
+                    }
+                ],
+                "categories:performance": [
+                    "error",
+                    {
+                        "minScore": 0.9
+                    }
+                ],
+                "categories:seo": [
+                    "error",
+                    {
+                        "minScore": 1
+                    }
+                ]
+            }
+        },
+        "collect": {
+            "numberOfRuns": 3,
+            "url": [
+                "https://www.acwistanbul.com/",
+                "https://www.acwistanbul.com/iletisim",
+                "https://www.acwistanbul.com/web-tasarim-ve-e-ticaret-yazilim",
+                "https://www.acwistanbul.com/blog",
+                "https://www.acwistanbul.com/en"
+            ]
+        }
+    }
+}

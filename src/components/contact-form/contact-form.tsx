@@ -124,7 +124,7 @@ export function ContactForm() {
                             {errors.root.message}
                         </p>
                     )}
-                    <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs text-gray-400">
+                    <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs text-gray-500">
                         <FaIcon
                             className="size-3.5 text-gray-400"
                             icon={faLock}

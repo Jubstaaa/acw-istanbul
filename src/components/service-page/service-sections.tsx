@@ -116,9 +116,9 @@ export function ProcessSection({
                                     />
                                 </div>
                                 <div className="space-y-1">
-                                    <h4 className="text-xl font-bold">
+                                    <h3 className="text-xl font-bold">
                                         {t(`process.step${step}Title`)}
-                                    </h4>
+                                    </h3>
                                     <p className="max-w-[200px] text-xs leading-relaxed text-gray-300">
                                         {t(`process.step${step}Desc`)}
                                     </p>
@@ -195,14 +195,14 @@ export function ServicesSection({
                                             ? 'space-y-2'
                                             : 'flex flex-grow flex-col justify-start space-y-2'
                                     }>
-                                    <h4
+                                    <h3
                                         className={
                                             compact
                                                 ? 'text-lg font-bold text-gray-900 md:text-xl'
                                                 : 'flex min-h-[56px] items-center justify-center text-lg font-bold text-gray-900 md:text-xl'
                                         }>
                                         {t(`services.item${index + 1}Title`)}
-                                    </h4>
+                                    </h3>
                                     <p className="text-xs leading-relaxed text-gray-600">
                                         {t(`services.item${index + 1}Desc`)}
                                     </p>
@@ -278,14 +278,14 @@ export function WhyAcwSection({
                                         ? 'space-y-1'
                                         : 'flex flex-grow flex-col justify-start space-y-1'
                                 }>
-                                <h4
+                                <h3
                                     className={
                                         compact
                                             ? 'text-sm font-bold text-gray-900 md:text-base'
                                             : 'flex min-h-[48px] items-center text-sm font-bold text-gray-900 md:text-base'
                                     }>
                                     {t(`whyAcw.card${index + 1}Title`)}
-                                </h4>
+                                </h3>
                                 <p className="text-xs leading-relaxed text-gray-600">
                                     {t(`whyAcw.card${index + 1}Desc`)}
                                 </p>
