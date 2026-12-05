@@ -17,7 +17,7 @@ env:
 
 jobs:
     gate:
-        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@d635ffd5b122794733a51119d9b2a4cd92805b3c # v3.1.1
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@c1e9773e588c3ab0488d8118cfce3474cd0d54d2 # v4.0.0
         with:
             build: false
             node-version-file: .node-version
@@ -143,7 +143,7 @@ jobs:
                   ACW_DATA_DIR: ${{ runner.temp }}/payload-data
                   ACW_CACHE_DIR: ${{ runner.temp }}/next-cache
               run: docker compose logs app
-            - uses: Jubstaaa/deploy-actions/image-scan@d635ffd5b122794733a51119d9b2a4cd92805b3c # v3.1.1
+            - uses: Jubstaaa/deploy-actions/image-scan@c1e9773e588c3ab0488d8118cfce3474cd0d54d2 # v4.0.0
               with:
                   image: ${{ env.IMAGE }}:candidate
             - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
