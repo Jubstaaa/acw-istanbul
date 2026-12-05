@@ -73,7 +73,9 @@ describe('activeSections', () => {
 describe('InnerNavDesktop', () => {
     test('lists every service and corporate link once, the deck in a new tab', () => {
         pathname = '/'
-        const markup = html(<InnerNavDesktop onOpenMobile={() => {}} />)
+        const markup = html(
+            <InnerNavDesktop mobileOpen={false} onOpenMobile={() => {}} />
+        )
 
         for (const item of [...whatWeDoItems, ...corporateItems]) {
             expect(markup).toContain(`href="${item.href}"`)
@@ -85,7 +87,10 @@ describe('InnerNavDesktop', () => {
 
     test('renders the English labels and marks the current language', () => {
         pathname = '/blog'
-        const markup = html(<InnerNavDesktop onOpenMobile={() => {}} />, 'en')
+        const markup = html(
+            <InnerNavDesktop mobileOpen={false} onOpenMobile={() => {}} />,
+            'en'
+        )
 
         expect(markup).toContain('Our Services')
         expect(markup).toContain('GET A QUOTE')

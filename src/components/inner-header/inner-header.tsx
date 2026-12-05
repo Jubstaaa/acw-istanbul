@@ -30,6 +30,7 @@ export function InnerHeader() {
     return (
         <header className="fixed inset-x-0 top-0 z-[100] bg-black">
             <InnerNavDesktop
+                mobileOpen={mobileOpen}
                 onOpenMobile={() => {
                     setMobileOpen(true)
                 }}
