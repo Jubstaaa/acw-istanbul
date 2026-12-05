@@ -1,7 +1,9 @@
 'use client'
 
 import Autoplay from 'embla-carousel-autoplay'
-import useEmblaCarousel from 'embla-carousel-react'
+import useEmblaCarousel, {
+    type UseEmblaCarouselType,
+} from 'embla-carousel-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
@@ -16,17 +18,18 @@ interface FeaturedCarouselProps {
 }
 
 const AUTOPLAY_MS = 5000
+const FIRST_INTERACTIONS = ['keydown', 'pointerdown', 'scroll', 'touchstart']
 
 export function FeaturedCarousel({ posts }: FeaturedCarouselProps) {
     const t = useTranslations('blog')
     const multiple = posts.length > 1
     const [viewport, embla] = useEmblaCarousel(
         { duration: 40, loop: multiple },
-        multiple
-            ? [Autoplay({ delay: AUTOPLAY_MS, stopOnInteraction: false })]
-            : []
+        multiple ? [autoplay()] : []
     )
     const [i, setI] = useState(0)
+
+    usePlayOnFirstInteraction(embla)
 
     useEffect(() => {
         if (!embla) return
@@ -115,4 +118,30 @@ export function FeaturedCarousel({ posts }: FeaturedCarouselProps) {
             )}
         </div>
     )
+}
+
+function autoplay() {
+    return Autoplay({
+        delay: AUTOPLAY_MS,
+        playOnInit: false,
+        stopOnInteraction: false,
+    })
+}
+
+function usePlayOnFirstInteraction(embla: UseEmblaCarouselType[1]): void {
+    useEffect(() => {
+        const autoplay = embla?.plugins().autoplay
+        if (!autoplay) return
+        const start = () => {
+            autoplay.play()
+            stop()
+        }
+        function stop() {
+            for (const event of FIRST_INTERACTIONS)
+                window.removeEventListener(event, start)
+        }
+        for (const event of FIRST_INTERACTIONS)
+            window.addEventListener(event, start, { passive: true })
+        return stop
+    }, [embla])
 }

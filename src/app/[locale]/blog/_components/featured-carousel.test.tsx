@@ -27,6 +27,21 @@ void mock.module('@/i18n/navigation', () => ({
     ),
 }))
 
+const play = mock(() => undefined)
+const autoplayOptions: unknown[] = []
+void mock.module('embla-carousel-autoplay', () => ({
+    default: (options: unknown) => {
+        autoplayOptions.push(options)
+        return {
+            destroy: () => undefined,
+            init: () => undefined,
+            name: 'autoplay',
+            options,
+            play,
+        }
+    },
+}))
+
 beforeAll(() => GlobalRegistrator.register({ url: 'http://localhost/' }))
 afterAll(() => GlobalRegistrator.unregister())
 
@@ -104,5 +119,19 @@ describe('FeaturedCarousel', () => {
 
         expect(dots[2]!.getAttribute('aria-current')).toBe('true')
         expect(dots[0]!.getAttribute('aria-current')).toBe('false')
+    })
+
+    test('waits for the first interaction before it starts sliding, so the first slide stays the largest paint', async () => {
+        play.mockClear()
+        autoplayOptions.length = 0
+        await renderCarousel([post('a'), post('b')])
+
+        expect(autoplayOptions.at(-1)).toMatchObject({ playOnInit: false })
+        expect(play).not.toHaveBeenCalled()
+
+        window.dispatchEvent(new Event('scroll'))
+        window.dispatchEvent(new Event('pointerdown'))
+
+        expect(play).toHaveBeenCalledTimes(1)
     })
 })

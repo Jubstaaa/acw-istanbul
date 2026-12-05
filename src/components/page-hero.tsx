@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
 import { getLocale } from 'next-intl/server'
+import { preload } from 'react-dom'
 
 import { Link } from '@/i18n/navigation'
 import { cdnStatic } from '@/lib/cdn'
@@ -28,6 +29,8 @@ export async function PageHero({
 }: PageHeroProps) {
     const locale = (await getLocale()) as keyof typeof breadcrumbCopy
     const t = breadcrumbCopy[locale]
+    const poster = cdnStatic('media/video/istanbul-reklam-ajanslari.webp')
+    preload(poster, { as: 'image', fetchPriority: 'high' })
 
     return (
         <section
@@ -41,7 +44,7 @@ export async function PageHero({
                 loop
                 muted
                 playsInline
-                poster={cdnStatic('media/video/istanbul-reklam-ajanslari.webp')}
+                poster={poster}
                 preload="none">
                 <source
                     src={cdnStatic('media/video/istanbul.mp4')}
