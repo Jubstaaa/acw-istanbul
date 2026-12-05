@@ -1,8 +1,4 @@
 #!/bin/sh
-# Fails when src/payload-types.ts or the admin import map no longer match the
-# Payload config. Both are generated and committed: the site's reads are typed
-# from the first, and the admin panel resolves custom components through the
-# second, so a stale copy is either a wrong type or a blank admin field.
 set -eu
 
 files='src/payload-types.ts src/app/(payload)/admin/importMap.js'
