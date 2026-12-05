@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl'
+import Image from 'next/image'
 
 import { QuoteMark } from '@/components/service-page/quote-mark'
 import { iconUrl } from '@/components/service-page/service-media'
@@ -71,10 +72,13 @@ function FutureCard({ card, icon }: { card: number; icon: number }) {
     return (
         <div className="flex items-start space-x-5">
             <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-[#F4F6F8] p-2.5 sm:h-[85px] sm:w-[85px]">
-                <img
+                <Image
                     alt=""
                     className="h-full w-full object-contain"
+                    height={85}
+                    sizes="85px"
                     src={iconUrl(2, icon)}
+                    width={85}
                 />
             </div>
 

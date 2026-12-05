@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl'
+import Image from 'next/image'
 
 import { ScrollNav } from '@/components/scroll-nav'
 
@@ -109,10 +110,13 @@ export function ProcessSection({
                                     {step}
                                 </div>
                                 <div className="flex h-14 w-14 items-center justify-center text-white sm:h-[70px] sm:w-[70px]">
-                                    <img
+                                    <Image
                                         alt=""
                                         className="h-full w-full object-contain"
+                                        height={70}
+                                        sizes="70px"
                                         src={iconUrl(4, step)}
+                                        width={70}
                                     />
                                 </div>
                                 <div className="space-y-1">
@@ -183,10 +187,13 @@ export function ServicesSection({
                                 }
                                 key={icon}>
                                 <div className="flex h-16 w-16 shrink-0 items-center justify-center text-gray-900 sm:h-[70px] sm:w-[70px]">
-                                    <img
+                                    <Image
                                         alt=""
                                         className="h-full w-full object-contain"
+                                        height={70}
+                                        sizes="70px"
                                         src={iconUrl(3, icon)}
+                                        width={70}
                                     />
                                 </div>
                                 <div
@@ -266,10 +273,13 @@ export function WhyAcwSection({
                             }
                             key={index}>
                             <div className="flex h-20 w-20 shrink-0 items-center justify-center bg-[#F4F6F8] p-[5px] text-gray-900 sm:h-[65px] sm:w-[65px]">
-                                <img
+                                <Image
                                     alt=""
                                     className="h-full w-full object-contain"
+                                    height={70}
+                                    sizes="70px"
                                     src={iconUrl(3, icon)}
+                                    width={70}
                                 />
                             </div>
                             <div

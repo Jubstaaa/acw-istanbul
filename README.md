@@ -92,7 +92,7 @@ All public endpoints are same-origin only, rate-limited per client IP in process
 A Docker image behind the shared Caddy (`/opt/proxy`) on the DigitalOcean droplet; the SQLite file lives on the host (`/opt/acw/data/payload-data`).
 
 - **CI** (`.github/workflows/ci.yml`, on every pull request and again on `main` before a deploy). The required `check` passes only when every job below succeeded (`re-actors/alls-green`):
-    - `gate` and `project`: format, lint (`--max-warnings 7`; every TypeScript file, scripts and root config included, `.only`/`.skip` banned in tests), typecheck, tests with the coverage floor, knip, dependency-cruiser, jscpd, `migrate:check`, `generated:check`, dependency audit, Trivy (dependencies, secrets, Dockerfile), gitleaks, actionlint.
+    - `gate` and `project`: format, lint (`--max-warnings 0`; every TypeScript file, scripts and root config included, `.only`/`.skip` banned in tests), typecheck, tests with the coverage floor, knip, dependency-cruiser, jscpd, `migrate:check`, `generated:check`, dependency audit, Trivy (dependencies, secrets, Dockerfile), gitleaks, actionlint.
     - `email-relay`: typecheck, tests and audit of the Worker in `deploy/email-relay`.
     - `image` (after `gate` and `project`): builds the production image (no live data, no live secret: it migrates an empty database and uses a throwaway secret), runs it with the production compose file (it lives in [webgooh-stacks](https://github.com/Jubstaaa/webgooh-stacks/tree/main/apps/acw), which installs it on the droplet), runs `bun run smoke` against it and scans it with Trivy. On `main` it pushes exactly that image as `ghcr.io/jubstaaa/acw-istanbul:<sha>`.
 - **Deploy** (`.github/workflows/deploy.yml`, on push to `main`, `production` environment): the push runs the whole CI on the merged tree, which no pull request ran; then `Jubstaaa/deploy-actions/compose` asks the droplet to release the tag (the deploy key can only run `deploy-app acw` there), which snapshots `acw.db`, runs `docker compose up --wait`, gates on `/api/health`, rolls back image and database together if the release never turns healthy, and finally requests every sitemap URL once so visitors get cached pages.
@@ -106,9 +106,9 @@ See `deploy/README.md` for the droplet bootstrap.
 The workflows carry no comments, by the same rule as the code; what was
 load-bearing is here.
 
-- **Thresholds are ratchets, not opinions.** `--max-warnings 7` holds the
-  `no-img-element` warnings of the shared service page template at today's count
-  until it moves to `next/image`; jscpd's 3 % is the shared ceiling (today:
+- **Thresholds are ratchets, not opinions.** `--max-warnings 0`: the last
+  `no-img-element` warnings went when the service page template moved to
+  `next/image`; jscpd's 3 % is the shared ceiling (today:
   2.21 %, 29 clones, down from 14.61 % and 113 before the five service views
   shared one template). Both only ever go down.
 - **`NEXT_PUBLIC_SITE_URL` is a literal in the workflow**, not a repository

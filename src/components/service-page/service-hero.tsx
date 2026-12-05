@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl'
+import Image from 'next/image'
 import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
@@ -91,9 +92,12 @@ export function ServiceHero({
     return (
         <section className={SECTION[style.layout]}>
             <div className="absolute inset-0 z-0">
-                <img
-                    alt="Background"
+                <Image
+                    alt=""
                     className={IMAGE[style.layout]}
+                    fill
+                    priority
+                    sizes="100vw"
                     src={image}
                 />
             </div>
