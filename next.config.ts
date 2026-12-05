@@ -124,4 +124,19 @@ const nextConfig: NextConfig = {
     },
 }
 
-export default withPayload(withNextIntl(nextConfig))
+function adminOnlyClientHints(config: NextConfig): NextConfig {
+    const { headers } = config
+    if (!headers) return config
+    return {
+        ...config,
+        async headers() {
+            return (await headers()).map(rule =>
+                rule.headers.some(h => h.key === 'Critical-CH')
+                    ? { ...rule, source: '/admin/:path*' }
+                    : rule
+            )
+        },
+    }
+}
+
+export default adminOnlyClientHints(withPayload(withNextIntl(nextConfig)))
