@@ -13,6 +13,7 @@ import {
     faUserGroup,
 } from '@fortawesome/free-solid-svg-icons'
 import { useTranslations } from 'next-intl'
+import { useId } from 'react'
 
 import { FaIcon } from '@/components/ui/fa-icon'
 import { GOALS } from '@/lib/forms/contact-schema'
@@ -136,16 +137,18 @@ export function GoalSelect({
     registration: UseFormRegisterReturn
 }) {
     const t = useTranslations('contactForm')
+    const id = useId()
 
     return (
         <div className="flex flex-col gap-2">
-            <span className="text-sm font-bold text-gray-800">
+            <label className="text-sm font-bold text-gray-800" htmlFor={id}>
                 {t('goal')} <span className="text-red-500">*</span>
-            </span>
+            </label>
             <div className="relative">
                 <select
                     className="w-full cursor-pointer appearance-none rounded-xl border border-gray-200 bg-white py-3.5 pr-10 pl-4 text-sm text-gray-900 transition-all outline-none focus:border-[#FFDE00] focus:ring-2 focus:ring-[#FFDE00]/20"
                     defaultValue=""
+                    id={id}
                     {...registration}>
                     <option disabled value="">
                         {t('goalPlaceholder')}

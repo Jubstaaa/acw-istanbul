@@ -79,6 +79,7 @@ export function ContactSection({
     const isTr = locale === 'tr'
 
     const isPageSubject = Heading === 'h1'
+    const subheading = isPageSubject ? 'h2' : 'h3'
 
     return (
         <section className="relative bg-black py-16 text-white md:py-24">
@@ -109,10 +110,10 @@ export function ContactSection({
 
                             <AgencyIntro isTr={isTr} />
 
-                            <ExpertiseBlock isTr={isTr} />
+                            <ExpertiseBlock heading={subheading} isTr={isTr} />
                         </div>
 
-                        <SocialFollow isTr={isTr} />
+                        <SocialFollow heading={subheading} isTr={isTr} />
                     </div>
 
                     <div className="w-full lg:col-span-7">
@@ -176,16 +177,22 @@ function AgencyIntro({ isTr }: { isTr: boolean }) {
     )
 }
 
-function ExpertiseBlock({ isTr }: { isTr: boolean }) {
+function ExpertiseBlock({
+    heading: Subheading,
+    isTr,
+}: {
+    heading: 'h2' | 'h3'
+    isTr: boolean
+}) {
     return (
         <div className="space-y-3 pt-2">
-            <h3 className="text-base font-bold text-[#FFDE00] md:text-lg">
+            <Subheading className="text-base font-bold text-[#FFDE00] md:text-lg">
                 {isTr ? 'Geniş Bir Mutfak,' : 'A Wide Kitchen,'}
                 <br />
                 {isTr
                     ? 'Her Alanda Ayrı Uzmanlık.'
                     : 'Separate Expertise in Every Field.'}
-            </h3>
+            </Subheading>
             <p className="text-xs leading-relaxed text-[#A0A0A0] md:text-sm">
                 {isTr ? (
                     <>
@@ -255,14 +262,20 @@ function ExpertiseBlock({ isTr }: { isTr: boolean }) {
     )
 }
 
-function SocialFollow({ isTr }: { isTr: boolean }) {
+function SocialFollow({
+    heading: Subheading,
+    isTr,
+}: {
+    heading: 'h2' | 'h3'
+    isTr: boolean
+}) {
     return (
         <div className="space-y-3 pt-5 lg:mt-[60px]">
-            <h4 className="text-[11px] font-bold tracking-widest text-[#FFDE00] uppercase">
+            <Subheading className="text-[11px] font-bold tracking-widest text-[#FFDE00] uppercase">
                 {isTr
                     ? 'SOSYAL MEDYADA BİZİ TAKİP EDİNİZ'
                     : 'FOLLOW US ON SOCIAL MEDIA'}
-            </h4>
+            </Subheading>
             <div className="flex flex-wrap items-center gap-2 pt-1">
                 {SOCIAL_LINKS.map(social => (
                     <a

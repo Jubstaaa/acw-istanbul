@@ -41,8 +41,10 @@ const dropdownItemClass = cn(
 )
 
 export function InnerNavDesktop({
+    mobileOpen,
     onOpenMobile,
 }: {
+    mobileOpen: boolean
     onOpenMobile: () => void
 }) {
     const locale = useLocale() as Locale
@@ -127,7 +129,10 @@ export function InnerNavDesktop({
                 </div>
 
                 <button
-                    aria-controls="acw-inner-mobile-menu"
+                    aria-controls={
+                        mobileOpen ? 'acw-inner-mobile-menu' : undefined
+                    }
+                    aria-expanded={mobileOpen}
                     aria-label={menuLabel[locale]}
                     className="text-brand cursor-pointer p-2 xl:hidden"
                     onClick={onOpenMobile}
