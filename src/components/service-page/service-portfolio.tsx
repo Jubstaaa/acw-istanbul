@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl'
+import Image from 'next/image'
 import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
@@ -96,10 +97,12 @@ function PortfolioCard({
                 onOpen({ src: item.src, title })
             }}
             type="button">
-            <div className="h-48 w-full overflow-hidden bg-gray-100">
-                <img
-                    alt={item.alt}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            <div className="relative h-48 w-full overflow-hidden bg-gray-100">
+                <Image
+                    alt={item.alt ?? ''}
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     src={item.src}
                 />
             </div>
@@ -159,10 +162,13 @@ function PortfolioLightbox({
                     }}>
                     ✕
                 </button>
-                <img
+                <Image
                     alt="Büyük Görsel"
                     className="mb-4 max-h-[75vh] w-auto max-w-full rounded-xl object-contain"
+                    height={1200}
+                    sizes="90vw"
                     src={image.src}
+                    width={1600}
                 />
                 <h3 className="text-center text-lg font-bold text-gray-900">
                     {image.title}
