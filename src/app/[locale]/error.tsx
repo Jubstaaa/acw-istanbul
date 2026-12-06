@@ -5,6 +5,7 @@ import { useEffect } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Link } from '@/i18n/navigation'
+import { reportRenderError } from '@/lib/glitchtip'
 
 export default function ErrorPage({
     error,
@@ -15,6 +16,7 @@ export default function ErrorPage({
 }) {
     useEffect(() => {
         console.error(error)
+        reportRenderError(error)
     }, [error])
     const t = useTranslations('error')
     return (

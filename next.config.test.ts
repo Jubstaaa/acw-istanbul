@@ -27,6 +27,11 @@ describe('security headers', () => {
         )
         expect(connect).not.toContain('*.run.app')
     })
+    test('lets the browser report errors to the GlitchTip ingest path', async () => {
+        const csp = (await headerMap()).get('content-security-policy') ?? ''
+        const connect = csp.split('; ').find(d => d.startsWith('connect-src'))
+        expect(connect).toContain('https://errors.webgooh.tech/api/')
+    })
     test('lets Yandex Metrica open its webvisor frame', async () => {
         const csp = (await headerMap()).get('content-security-policy') ?? ''
         const frame = csp.split('; ').find(d => d.startsWith('frame-src'))

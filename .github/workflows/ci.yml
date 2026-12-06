@@ -96,6 +96,8 @@ jobs:
                   cache-to: type=gha,mode=max
                   build-args: |
                       NEXT_PUBLIC_SITE_URL=${{ env.SITE_URL }}
+                      NEXT_PUBLIC_GLITCHTIP_DSN=${{ vars.NEXT_PUBLIC_GLITCHTIP_DSN }}
+                      NEXT_PUBLIC_GIT_SHA=${{ github.sha }}
             - name: No CMS page rendered at build
               run: |
                   baked=$(docker run --rm --entrypoint sh "$IMAGE:candidate" -c \

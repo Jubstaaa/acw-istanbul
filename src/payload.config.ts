@@ -20,6 +20,7 @@ import { Users } from './collections/users'
 import { SiteSettings } from './globals/site-settings'
 import { CDN_BASE } from './lib/cdn'
 import { emailRelayAdapter } from './lib/email-relay'
+import { reportPayloadError } from './lib/glitchtip'
 import { migrations } from './migrations'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -96,6 +97,9 @@ export default buildConfig({
     globals: [SiteSettings],
 
     graphQL: { disable: true },
+    hooks: {
+        afterError: [reportPayloadError],
+    },
     i18n: {
         fallbackLanguage: 'tr',
         supportedLanguages: { tr },
