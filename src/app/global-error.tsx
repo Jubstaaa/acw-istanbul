@@ -3,6 +3,8 @@
 import Link from 'next/link'
 import { useEffect } from 'react'
 
+import { reportRenderError } from '@/lib/glitchtip'
+
 export default function GlobalError({
     error,
     retry,
@@ -12,6 +14,7 @@ export default function GlobalError({
 }) {
     useEffect(() => {
         console.error(error)
+        reportRenderError(error)
     }, [error])
     return (
         <html lang="tr">

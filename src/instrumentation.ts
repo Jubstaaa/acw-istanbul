@@ -1,8 +1,12 @@
 import type { Instrumentation } from 'next'
 
-import { requestErrorRecord } from './request-error'
+import * as Sentry from '@sentry/nextjs'
+
+import { initGlitchtip } from './lib/glitchtip'
+import { loggablePath, requestErrorRecord } from './request-error'
 
 export async function register() {
+    initGlitchtip(process.env.GLITCHTIP_DSN)
     if (process.env.NEXT_RUNTIME !== 'nodejs') return
 
     if (process.env.NODE_ENV === 'production') {
@@ -24,4 +28,9 @@ export const onRequestError: Instrumentation.onRequestError = (
     context
 ) => {
     console.error(JSON.stringify(requestErrorRecord(error, request, context)))
+    Sentry.captureRequestError(
+        error,
+        { ...request, path: loggablePath(request.path) },
+        context
+    )
 }

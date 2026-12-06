@@ -89,6 +89,25 @@ It also overrides `dompurify` to `^3.5.1`: the admin's code editor (`monaco-edit
 
 All public endpoints are same-origin only, rate-limited per client IP in process (`rate-limiter-flexible`), size-capped while the body streams in, and schema-validated with zod. The client IP is the `X-Real-IP` header the shared Caddy sets from the socket address; nothing client-supplied is trusted for it.
 
+## Error reporting
+
+Errors go to the self-hosted GlitchTip at `errors.webgooh.tech` (project
+`acw-istanbul`) through `@sentry/nextjs`, with the shared privacy options of
+[`@jubstaa/glitchtip`](https://www.npmjs.com/package/@jubstaa/glitchtip). Both
+DSNs are optional: unset, nothing is sent.
+
+- **Server:** `src/instrumentation.ts` initialises from `GLITCHTIP_DSN`
+  (Infisical, rendered into `/opt/acw/.env`). `onRequestError` still logs its
+  JSON line and also reports the error, with the password-reset token masked in
+  the path. Payload API errors with status 500 or above are reported by the
+  `afterError` hook in `src/payload.config.ts`.
+- **Browser:** `src/instrumentation-client.ts` initialises from
+  `NEXT_PUBLIC_GLITCHTIP_DSN`, the repository variable `ci.yml` passes to the
+  image build. The error boundaries report render errors the server did not
+  already report.
+- **What is sent:** errors only, without request details, user, IP, local
+  variables or breadcrumbs. `release` is the commit SHA.
+
 ## Deployment
 
 A Docker image behind the shared Caddy (`/opt/proxy`) on the DigitalOcean droplet; the SQLite file lives on the host (`/opt/acw/data/payload-data`).
