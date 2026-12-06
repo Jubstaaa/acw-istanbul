@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { render } from '@react-email/render'
+import { render } from 'react-email'
 
 import { ResetPasswordEmail } from '../emails/reset-password-email'
 

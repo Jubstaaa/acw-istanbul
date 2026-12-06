@@ -1,7 +1,7 @@
 import config from '@payload-config'
-import { render } from '@react-email/render'
 import { NextResponse } from 'next/server'
 import { getPayload } from 'payload'
+import { render } from 'react-email'
 
 import { CareerEmail } from '@/emails/career-email'
 import { getSiteSettings } from '@/lib/cms/cms'

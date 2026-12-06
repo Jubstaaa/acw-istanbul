@@ -8,7 +8,7 @@ import {
     Preview,
     Section,
     Text,
-} from '@react-email/components'
+} from 'react-email'
 
 const BRAND = '#ffe900'
 const INK = '#101417'
