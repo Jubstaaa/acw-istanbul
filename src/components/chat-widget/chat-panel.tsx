@@ -7,6 +7,8 @@ import type { Locale } from '@/i18n/routing'
 import type { ChatLinkPolicy } from '@/lib/chat/chat-links'
 
 import { Turnstile } from '@/components/turnstile/turnstile'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 
 import type { useChatSession } from './use-chat-session'
 
@@ -189,8 +191,8 @@ function ChatInput({
                 e.preventDefault()
                 onSubmit(input)
             }}>
-            <input
-                className="text-ink-900 placeholder:text-ink-400 flex-1 bg-transparent px-2 text-sm outline-none"
+            <Input
+                className="flex-1 rounded-none border-0 bg-transparent px-2 py-0 text-sm focus-visible:ring-0"
                 onChange={e => {
                     onChange(e.target.value)
                 }}
@@ -199,13 +201,15 @@ function ChatInput({
                 }
                 value={input}
             />
-            <button
+            <Button
                 aria-label="Send"
-                className="bg-ink-900 hover:bg-ink-800 grid size-9 shrink-0 place-items-center rounded-full text-white transition-colors disabled:opacity-40"
+                className="size-9 transition-colors disabled:opacity-40"
                 disabled={!input.trim() || busy || !verified}
-                type="submit">
+                size="icon-sm"
+                type="submit"
+                variant="ink">
                 <SendIcon className="size-4" />
-            </button>
+            </Button>
         </form>
     )
 }
