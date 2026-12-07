@@ -28,7 +28,7 @@ ENV NEXT_PUBLIC_CLARITY_ID=jint5slwej
 ENV NEXT_PUBLIC_YANDEX_METRICA_ID=50424679
 ENV NEXT_PUBLIC_FACEBOOK_PIXEL_ID=419110207626437
 ENV NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAAD7iv0YVe7UOXg0b
-COPY --from=node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 /usr/local/bin/node /opt/node/bin/node
+COPY --from=node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb /usr/local/bin/node /opt/node/bin/node
 SHELL ["/bin/ash", "-o", "pipefail", "-c"]
 RUN PAYLOAD_SECRET="$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')" \
     && export DATABASE_URI=file:/tmp/build.db PAYLOAD_SECRET \
@@ -36,7 +36,7 @@ RUN PAYLOAD_SECRET="$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')" \
     && bun run build \
     && rm -f /tmp/build.db
 
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS runner
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS runner
 RUN apk upgrade --no-cache \
     && apk add --no-cache libc6-compat \
     && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
