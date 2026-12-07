@@ -4,6 +4,7 @@ import type { LucideIcon } from 'lucide-react'
 import type { ComponentProps } from 'react'
 import type { FieldError, UseFormRegisterReturn } from 'react-hook-form'
 
+import { cn } from 'cn'
 import {
     BriefcaseIcon,
     CheckIcon,
@@ -16,7 +17,6 @@ import { useTranslations } from 'next-intl'
 import { useId } from 'react'
 
 import { GOALS } from '@/lib/forms/contact-schema'
-import { cn } from 'cn'
 
 type BusinessModel = 'B2B' | 'B2C' | 'Her İkisi'
 

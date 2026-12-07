@@ -1,10 +1,10 @@
 'use client'
 
+import { cn } from 'cn'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 
 import { cdnStatic } from '@/lib/cdn'
-import { cn } from 'cn'
 
 const MUSIC_OFF = 'acw-music-off'
 

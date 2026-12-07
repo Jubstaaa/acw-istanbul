@@ -1,5 +1,6 @@
-import { Link } from '@/i18n/navigation'
 import { cn } from 'cn'
+
+import { Link } from '@/i18n/navigation'
 
 interface BlogPaginationProps {
     hrefFor: (page: number) => string

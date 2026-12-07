@@ -1,5 +1,6 @@
 'use client'
 
+import { cn } from 'cn'
 import { XIcon } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useLocale } from 'next-intl'
@@ -21,7 +22,6 @@ import {
     services,
 } from '@/content/site-config'
 import { Link, usePathname } from '@/i18n/navigation'
-import { cn } from 'cn'
 
 interface SlideLink extends NavItem {
     bold?: boolean

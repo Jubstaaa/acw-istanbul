@@ -21,9 +21,9 @@ import {
     getRelatedPosts,
     getTagCloud,
 } from '@/lib/blog/blog'
+import { formatDate } from '@/lib/date'
 import { blogPostingSchema, breadcrumbSchema } from '@/lib/seo/json-ld'
 import { blogAlternates, localizedPath, metaDescription } from '@/lib/seo/seo'
-import { formatDate } from '@/lib/date'
 
 export async function generateMetadata({
     params,

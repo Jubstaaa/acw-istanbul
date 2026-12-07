@@ -2,9 +2,9 @@ import { getLocale, getTranslations } from 'next-intl/server'
 
 import type { Locale } from '@/i18n/routing'
 
+import { LeadParagraphs } from '@/components/lead-paragraphs'
 import { PageHero } from '@/components/page-hero'
 import { SubpagePanel } from '@/components/subpage-panel'
-import { LeadParagraphs } from '@/components/lead-paragraphs'
 import { Link } from '@/i18n/navigation'
 import { content, pick, pickList } from '@/lib/content'
 

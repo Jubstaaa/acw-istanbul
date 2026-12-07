@@ -1,6 +1,7 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
+import { cn } from 'cn'
 import {
     BanknoteIcon,
     BriefcaseIcon,
@@ -34,7 +35,6 @@ import {
     TURNSTILE_HEADER,
 } from '@/lib/forms/career-schema'
 import { TR_CITIES } from '@/lib/forms/tr-cities'
-import { cn } from 'cn'
 
 import { Field, FileDrop, inputClass, Select } from './career-fields'
 

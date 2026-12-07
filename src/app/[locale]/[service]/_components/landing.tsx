@@ -4,9 +4,9 @@ import { notFound } from 'next/navigation'
 import type { Locale } from '@/i18n/routing'
 
 import { JsonLd } from '@/components/json-ld/json-ld'
+import { MarkedText } from '@/components/marked-text'
 import { PageHero } from '@/components/page-hero'
 import { SubpagePanel } from '@/components/subpage-panel'
-import { MarkedText } from '@/components/marked-text'
 import { getLandingBySlug } from '@/lib/cms/cms'
 import { breadcrumbSchema, serviceSchema } from '@/lib/seo/json-ld'
 

@@ -3,11 +3,10 @@
 import type { LucideIcon } from 'lucide-react'
 import type { UseFormRegisterReturn } from 'react-hook-form'
 
+import { cn } from 'cn'
 import { ChevronDownIcon, FileUpIcon } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-
-import { cn } from 'cn'
 
 export const inputClass =
     'w-full rounded-xl border border-ink-900/15 bg-white px-4 py-3.5 text-[0.95rem] text-ink-900 outline-none transition-colors placeholder:text-ink-400 focus:border-brand focus:ring-4 focus:ring-brand/10'

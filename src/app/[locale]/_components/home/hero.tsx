@@ -1,5 +1,6 @@
 'use client'
 
+import { cn } from 'cn'
 import { AnimatePresence, motion } from 'motion/react'
 import { useLocale } from 'next-intl'
 import Image from 'next/image'
@@ -20,7 +21,6 @@ import {
 } from '@/content/site-config'
 import { Link } from '@/i18n/navigation'
 import { cdnStatic } from '@/lib/cdn'
-import { cn } from 'cn'
 
 interface HeroBottomLink extends NavItem {
     bold?: boolean
