@@ -72,7 +72,7 @@ export function BusinessModelPicker({
                     return (
                         <ToggleGroupItem
                             className={cn(
-                                'flex cursor-pointer items-center justify-between rounded-xl border px-1.5 py-3 text-xs font-bold',
+                                'flex cursor-pointer items-center justify-between rounded-xl border px-1.5 py-3 text-xs font-bold whitespace-normal',
                                 selected
                                     ? 'border-[#FFDE00] bg-white text-gray-900 shadow-sm ring-1 ring-[#FFDE00]'
                                     : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300'
