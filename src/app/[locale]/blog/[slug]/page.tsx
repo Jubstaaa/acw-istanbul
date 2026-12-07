@@ -23,7 +23,7 @@ import {
 } from '@/lib/blog/blog'
 import { blogPostingSchema, breadcrumbSchema } from '@/lib/seo/json-ld'
 import { blogAlternates, localizedPath, metaDescription } from '@/lib/seo/seo'
-import { formatDate } from '@/lib/utils'
+import { formatDate } from '@/lib/date'
 
 export async function generateMetadata({
     params,

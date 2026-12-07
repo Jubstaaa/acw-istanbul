@@ -21,7 +21,7 @@ import {
     services,
 } from '@/content/site-config'
 import { Link, usePathname } from '@/i18n/navigation'
-import { cn } from '@/lib/utils'
+import { cn } from 'cn'
 
 interface SlideLink extends NavItem {
     bold?: boolean

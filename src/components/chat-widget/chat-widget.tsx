@@ -9,7 +9,7 @@ import { useMemo, useState } from 'react'
 import type { Locale } from '@/i18n/routing'
 
 import { buildChatLinkPolicy } from '@/lib/chat/chat-links'
-import { cn } from '@/lib/utils'
+import { cn } from 'cn'
 
 import assistantRobot from './assistant-robot.webp'
 import { ChatPanel, copy } from './chat-panel'

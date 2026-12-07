@@ -14,7 +14,7 @@ import Image from 'next/image'
 import type { Locale } from '@/i18n/routing'
 
 import { ContactForm } from '@/components/contact-form/contact-form'
-import { FaIcon } from '@/components/ui/fa-icon'
+import { FaIcon } from '@/components/fa-icon'
 
 const SOCIAL_LINKS = [
     {

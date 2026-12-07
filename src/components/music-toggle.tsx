@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 
 import { cdnStatic } from '@/lib/cdn'
-import { cn } from '@/lib/utils'
+import { cn } from 'cn'
 
 const MUSIC_OFF = 'acw-music-off'
 

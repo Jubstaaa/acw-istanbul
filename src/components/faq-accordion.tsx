@@ -3,10 +3,10 @@ import { useLocale, useTranslations } from 'next-intl'
 
 import type { Locale } from '@/i18n/routing'
 
-import { PanelBrand } from '@/components/ui/panel-brand'
-import { Reveal } from '@/components/ui/reveal'
+import { PanelBrand } from '@/components/panel-brand'
+import { Reveal } from '@/components/reveal'
 import { findNav, moreNav } from '@/content/site-config'
-import { cn } from '@/lib/utils'
+import { cn } from 'cn'
 
 interface FaqAccordionProps {
     items: FaqItem[]

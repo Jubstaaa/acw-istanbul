@@ -2,9 +2,9 @@ import { getLocale } from 'next-intl/server'
 
 import type { Locale } from '@/i18n/routing'
 
-import { LeadParagraphs } from '@/components/ui/lead-paragraphs'
-import { PanelBrand } from '@/components/ui/panel-brand'
-import { Reveal } from '@/components/ui/reveal'
+import { LeadParagraphs } from '@/components/lead-paragraphs'
+import { PanelBrand } from '@/components/panel-brand'
+import { Reveal } from '@/components/reveal'
 import { content, pick, pickList } from '@/lib/content'
 
 export async function Philosophy() {

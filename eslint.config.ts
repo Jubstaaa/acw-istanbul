@@ -7,7 +7,10 @@ export default defineConfig([
         'src/migrations/**',
         'src/app/(payload)/**',
     ]),
-    ...next({ tsconfigRootDir: import.meta.dirname }),
+    ...next({
+        generated: ['src/components/ui/**'],
+        tsconfigRootDir: import.meta.dirname,
+    }),
     {
         files: ['src/i18n/locale.ts', 'src/i18n/request.ts'],
         rules: { '@typescript-eslint/no-deprecated': 'off' },

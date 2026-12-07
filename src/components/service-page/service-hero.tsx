@@ -129,13 +129,12 @@ export function ServiceHero({
                             {t('btnQuote')}
                         </Button>
 
-                        <Link href="/referanslar">
-                            <Button
-                                className="cursor-pointer rounded border-white/40 bg-transparent px-8 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-all hover:bg-white hover:text-black"
-                                variant="outline">
-                                {t('btnPortfolio')}
-                            </Button>
-                        </Link>
+                        <Button
+                            asChild
+                            className="cursor-pointer rounded border-white/40 bg-transparent px-8 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-all hover:bg-white hover:text-black"
+                            variant="outline">
+                            <Link href="/referanslar">{t('btnPortfolio')}</Link>
+                        </Button>
                     </div>
 
                     <SocialRow />

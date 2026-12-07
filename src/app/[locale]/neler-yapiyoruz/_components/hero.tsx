@@ -135,18 +135,19 @@ export function Hero({ isTr }: { isTr: boolean }) {
                             </span>
                         </Button>
 
-                        <Link href="/referanslar" target="_blank">
-                            <Button
-                                className="group h-12 min-w-[200px] cursor-pointer rounded-none border-white/30 bg-transparent px-8 py-4 text-sm font-bold text-white backdrop-blur-sm transition-all hover:bg-white hover:text-black"
-                                variant="outline">
+                        <Button
+                            asChild
+                            className="group h-12 min-w-[200px] cursor-pointer rounded-none border-white/30 bg-transparent px-8 py-4 text-sm font-bold text-white backdrop-blur-sm transition-all hover:bg-white hover:text-black"
+                            variant="outline">
+                            <Link href="/referanslar" target="_blank">
                                 <span className="flex items-center justify-center gap-2">
                                     {isTr
                                         ? 'REFERANSLARIMIZ'
                                         : 'OUR REFERENCES'}
                                     <ArrowIcon />
                                 </span>
-                            </Button>
-                        </Link>
+                            </Link>
+                        </Button>
                     </div>
 
                     <div className="grid max-w-3xl grid-cols-2 gap-x-8 gap-y-6 border-t border-white/0 pt-10 sm:flex sm:items-center sm:justify-start">

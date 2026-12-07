@@ -6,7 +6,7 @@ import type { Locale } from '@/i18n/routing'
 import { JsonLd } from '@/components/json-ld/json-ld'
 import { PageHero } from '@/components/page-hero'
 import { SubpagePanel } from '@/components/subpage-panel'
-import { MarkedText } from '@/components/ui/marked-text'
+import { MarkedText } from '@/components/marked-text'
 import { getLandingBySlug } from '@/lib/cms/cms'
 import { breadcrumbSchema, serviceSchema } from '@/lib/seo/json-ld'
 

@@ -1,7 +1,12 @@
 @import 'tailwindcss' source(none);
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fortawesome/fontawesome-svg-core/styles.css' layer(base);
 @source '../../src';
 
 @plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:is(.dark *));
 
 @theme {
     --color-brand: #ffe900;
@@ -37,6 +42,25 @@
 
     --radius-xl: 1.25rem;
     --radius-2xl: 1.75rem;
+}
+
+@theme inline {
+    --color-background: var(--color-paper);
+    --color-foreground: var(--color-ink-900);
+    --color-popover: var(--color-paper);
+    --color-popover-foreground: var(--color-ink-900);
+    --color-primary: var(--color-brand);
+    --color-primary-foreground: var(--color-brand-foreground);
+    --color-secondary: var(--color-ink-50);
+    --color-secondary-foreground: var(--color-ink-900);
+    --color-accent: var(--color-ink-50);
+    --color-accent-foreground: var(--color-ink-900);
+    --color-muted-foreground: var(--color-muted);
+    --color-destructive: var(--color-red-600);
+    --color-border: color-mix(in oklab, var(--color-ink-900) 12%, transparent);
+    --color-input: color-mix(in oklab, var(--color-ink-900) 15%, transparent);
+    --color-ring: var(--color-ink-900);
+    --font-heading: var(--font-display);
 }
 
 :root {

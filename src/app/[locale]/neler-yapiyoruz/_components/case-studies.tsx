@@ -80,16 +80,18 @@ export function CaseStudies({ isTr }: { isTr: boolean }) {
                         </div>
 
                         <div>
-                            <Link href="/referanslar" target="_blank">
-                                <Button className="inline-flex cursor-pointer items-center gap-3 rounded-xl bg-[#FFDE00] px-6 py-6 text-sm font-extrabold text-black shadow-sm transition-all hover:bg-[#e6c800]">
+                            <Button
+                                asChild
+                                className="inline-flex cursor-pointer items-center gap-3 rounded-xl bg-[#FFDE00] px-6 py-6 text-sm font-extrabold text-black shadow-sm transition-all hover:bg-[#e6c800]">
+                                <Link href="/referanslar" target="_blank">
                                     <span>
                                         {isTr
                                             ? 'TÜM VAKA ÇALIŞMALARI'
                                             : 'ALL CASE STUDIES'}
                                     </span>
                                     <ArrowRightIcon className="size-4" />
-                                </Button>
-                            </Link>
+                                </Link>
+                            </Button>
                         </div>
                     </div>
 

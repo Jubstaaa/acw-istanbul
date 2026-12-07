@@ -4,7 +4,7 @@ import type { Category, PostMeta, TagCount } from '@/lib/blog/blog.types'
 
 import { Link } from '@/i18n/navigation'
 import { slugifyTag } from '@/lib/blog/blog.utils'
-import { cn } from '@/lib/utils'
+import { cn } from 'cn'
 
 interface BlogSidebarProps {
     activeSlug?: string | undefined

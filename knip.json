@@ -3,5 +3,10 @@
     "workspaces": {
         ".": {},
         "deploy/email-relay": {}
+    },
+    "ignoreIssues": {
+        "src/components/ui/**": [
+            "exports"
+        ]
     }
 }

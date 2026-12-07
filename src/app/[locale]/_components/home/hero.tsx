@@ -20,7 +20,7 @@ import {
 } from '@/content/site-config'
 import { Link } from '@/i18n/navigation'
 import { cdnStatic } from '@/lib/cdn'
-import { cn } from '@/lib/utils'
+import { cn } from 'cn'
 
 interface HeroBottomLink extends NavItem {
     bold?: boolean

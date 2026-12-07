@@ -4,7 +4,7 @@ import type { Locale } from '@/i18n/routing'
 
 import { PageHero } from '@/components/page-hero'
 import { SubpagePanel } from '@/components/subpage-panel'
-import { LeadParagraphs } from '@/components/ui/lead-paragraphs'
+import { LeadParagraphs } from '@/components/lead-paragraphs'
 import { Link } from '@/i18n/navigation'
 import { content, pick, pickList } from '@/lib/content'
 

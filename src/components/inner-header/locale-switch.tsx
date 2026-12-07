@@ -5,7 +5,7 @@ import { useLocale } from 'next-intl'
 import type { Locale } from '@/i18n/routing'
 
 import { Link, usePathname } from '@/i18n/navigation'
-import { cn } from '@/lib/utils'
+import { cn } from 'cn'
 
 const LANGUAGES: { code: Locale; title: string }[] = [
     { code: 'tr', title: 'Türkçe' },

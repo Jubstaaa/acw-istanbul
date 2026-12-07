@@ -2,9 +2,9 @@ import type { ReactNode } from 'react'
 
 import Image from 'next/image'
 
-import { Reveal } from '@/components/ui/reveal'
+import { Reveal } from '@/components/reveal'
 import { Link } from '@/i18n/navigation'
-import { cn } from '@/lib/utils'
+import { cn } from 'cn'
 
 interface SubpagePanelProps {
     after?: ReactNode

@@ -14,9 +14,9 @@ export default function NotFound() {
                 {t('title')}
             </h1>
             <p className="text-ink-600 mt-3 max-w-md">{t('text')}</p>
-            <Link className="mt-8" href="/">
-                <Button>{t('home')}</Button>
-            </Link>
+            <Button asChild className="mt-8">
+                <Link href="/">{t('home')}</Link>
+            </Button>
         </section>
     )
 }

@@ -1,14 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { cn, formatDate } from './utils'
-
-describe('cn', () => {
-    test('merges conditional classes and lets the later Tailwind class win', () => {
-        const off = false as boolean
-
-        expect(cn('px-2 py-1', off && 'hidden', 'px-4')).toBe('py-1 px-4')
-    })
-})
+import { formatDate } from './date'
 
 describe('formatDate', () => {
     test('formats in Turkish by default', () => {
