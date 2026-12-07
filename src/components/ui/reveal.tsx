@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react'
 
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 
 interface RevealProps {
     as?: 'div' | 'li'
