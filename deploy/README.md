@@ -1,6 +1,6 @@
 # Droplet Bootstrap
 
-One-time setup for the DigitalOcean droplet that runs the app. Its compose file and deploy settings live in webgooh-stacks (`apps/acw/`). After this, every push to `main` runs `.github/workflows/deploy.yml`: CI's `image` job builds, smoke-tests and pushes a SHA-tagged image to GHCR, and `Jubstaaa/deploy-actions/compose` releases it (database snapshot, `docker compose up --wait`, `/api/health` gate, automatic rollback of image and database). Day-to-day operations and incidents: `RUNBOOK.md`.
+One-time setup for the DigitalOcean droplet that runs the app. Its deploy settings are `config/deploy.yml` (Kamal 2). After this, every push to `main` runs `.github/workflows/deploy.yml`: it reuses the image the pull request built, smoke-tested and attested, and the `kamal` action of `Jubstaaa/deploy-actions` releases it (database snapshot through webgooh-stacks' `app-snapshot`, kamal-proxy switch on `/api/health`, automatic rollback of image and database). Day-to-day operations and incidents: `RUNBOOK.md`.
 
 ## 1. Install Docker
 
@@ -8,7 +8,7 @@ One-time setup for the DigitalOcean droplet that runs the app. Its compose file 
 curl -fsSL https://get.docker.com | sh
 ```
 
-Ships the compose plugin. On a small droplet, add swap so builds/runtime don't OOM:
+On a small droplet, add swap so builds/runtime don't OOM:
 
 ```bash
 fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
@@ -22,13 +22,13 @@ mkdir -p /opt/acw/data/payload-data /opt/acw/cache
 chown -R 1001:1001 /opt/acw/data /opt/acw/cache
 ```
 
-The SQLite DB and Next's image cache are bind-mounted so they survive container recreation. Uploaded media lives in the Spaces bucket, not on the droplet. The deploy creates `/opt/acw/snapshots` itself (mode 711; snapshots stay owned by uid 1001) and needs the `sqlite3` CLI on the host (`apt-get install sqlite3`).
+The SQLite DB and Next's image cache are bind-mounted so they survive container recreation. Uploaded media lives in the Spaces bucket, not on the droplet. Snapshots go to `/opt/acw/snapshots` through `app-snapshot` from webgooh-stacks, which needs the `sqlite3` CLI on the host (`apt-get install sqlite3`).
 
 ## 3. Environment
 
-`/opt/acw/.env` is rendered by `infisical-agent` from the acw project in Infisical (environment prod) and the container is recreated when it changes. Never write the file by hand: add or change the key in Infisical. `.env.example` lists every key the app reads, with what it is for.
+`/opt/acw/.env` is rendered by `infisical-agent` from the acw project in Infisical (environment prod) mounted read-only into the container at `/run/secrets/app.env` (owned by uid 1001, mode 0400), and the container restarts when it changes. Never write the file by hand: add or change the key in Infisical. `.env.example` lists every key the app reads, with what it is for.
 
-The deploy key is bound to `deploy-app acw` on the droplet: it can release an image tag and nothing else; webgooh-stacks installs the compose file. TLS and the reverse proxy are the shared Caddy in `/opt/proxy` (not part of this repo); its `www.acwistanbul.com` block must keep setting `X-Real-IP` and `X-Forwarded-For` to `{remote_host}`, which the app's rate limiting relies on.
+Kamal connects as the `deploy` user with the `KAMAL_SSH_KEY` of the `production` environment (a `restrict` key in webgooh-stacks). TLS and the reverse proxy are the shared Caddy in `/opt/proxy` (not part of this repo); its `www.acwistanbul.com` block forwards to kamal-proxy on `127.0.0.1:3100` and must keep setting `X-Real-IP` and `X-Forwarded-For` to `{remote_host}`, which the app's rate limiting relies on; kamal-proxy passes `X-Real-IP` through unchanged.
 
 ## 4. Firewall
 
@@ -38,7 +38,7 @@ There is no CDN in front of the droplet, so Caddy needs 80 and 443 open to the w
 ufw allow OpenSSH && ufw allow 80/tcp && ufw allow 443/tcp && ufw enable
 ```
 
-The app itself is published on `127.0.0.1:3000` only, so it is never reachable except through Caddy.
+The app publishes no port; only kamal-proxy, bound to `127.0.0.1`, reaches it, so it is never reachable except through Caddy.
 
 ## 5. Seed existing data (one-time)
 
@@ -57,7 +57,7 @@ Nameservers stay where they are (`ns1/ns2.medyaportakal.com`); only the records 
 | A     | `@`   | `178.128.204.198` |
 | CNAME | `www` | `acwistanbul.com` |
 
-The `www` CNAME already exists, so in practice only the apex A record has to be repointed. Do this **before** the first `docker compose up`, otherwise Caddy cannot get a certificate and will retry until DNS resolves.
+The `www` CNAME already exists, so in practice only the apex A record has to be repointed. Do this **before** the first deploy, otherwise Caddy cannot get a certificate and will retry until DNS resolves.
 
 Verify after propagation:
 

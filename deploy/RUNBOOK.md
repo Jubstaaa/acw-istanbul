@@ -4,38 +4,44 @@ What to do when production misbehaves. Every path goes through the Deploy workfl
 where it can; hand steps on the droplet are the last resort. Host facts: the app lives
 in `/opt/acw` on the shared droplet, the database is
 `/opt/acw/data/payload-data/acw.db` (owned by uid 1001, the container user), and the
-shared Caddy in `/opt/proxy` proxies `acwistanbul.com` to `127.0.0.1:3000`.
+shared Caddy in `/opt/proxy` proxies `www.acwistanbul.com` to kamal-proxy on `127.0.0.1:3100`,
+which routes it to the live container. The app is released with Kamal (`config/deploy.yml`).
 
 ## How a release works
 
-1. A merged pull request pushes to `main`. CI's `image` job builds the image without any
-   live data, runs it with the production compose file from webgooh-stacks, smoke-tests it and pushes
-   `ghcr.io/jubstaaa/acw-istanbul:<sha>`.
-2. The `deploy` job (environment `production`) snapshots `acw.db` to
-   `/opt/acw/snapshots/acw-<previous sha>-<UTC>.sqlite` (5 kept), starts the new tag, and
-   waits for `/api/health`: 200 only when the database answers and every migration of
-   the release is applied. Pending migrations run at container start.
-3. Not healthy within 120 s: the previous tag starts again on the snapshot. Healthy: the
-   job requests every sitemap URL once (pages render on first request; a URL that
-   fails turns the run red although the release stays live) and moves `:latest`.
+1. A pull request's CI `image` job builds the image without any live data, starts it with the
+   limits of `config/deploy.yml`, smoke-tests it and pushes it under the hash of the commit's
+   tree with a build-provenance attestation.
+2. After the merge, the Deploy workflow reuses that verified image when the tree matches
+   (otherwise it runs the same CI), tags it `ghcr.io/jubstaaa/acw-istanbul:<sha>` and the
+   `deploy` job (environment `production`) releases it with Kamal: it snapshots `acw.db` to
+   `/opt/acw/snapshots/acw-<running sha>-<UTC>.sqlite` (5 kept), boots the new container next
+   to the old one and switches kamal-proxy to it once `/api/health` answers 200, which needs the
+   database and every migration of the release applied. Pending migrations run at container
+   start.
+3. Not healthy within 90 s: the app is stopped, the snapshot restored and the previous release
+   started (`kamal rollback`). Healthy: the old container stops and the job requests every
+   sitemap URL once (pages render on first request; a URL that fails turns the run red although
+   the release stays live).
 
 Migrations are tested in CI on an empty database only; on the real data the deploy's
 snapshot and automatic rollback are the safety net, which is why migrations stay
 additive (expand now, contract in a later release).
 
-Expect a short 502 while the old container stops and the new one starts (one SQLite
-writer, so no overlap). Writes made between the snapshot and an automatic rollback are
-lost; the window is the start-up time.
+There is no downtime: the old container serves until the new one is healthy. For those few
+seconds both use the database, so a release that runs a migration can make a request of the
+old container fail with "database is locked" while the migration commits. Writes made between
+the snapshot and an automatic rollback are lost; the window is the start-up time.
 
 ## A deploy failed
 
 - Read the `deploy` job log: `::error::` lines name the step. `rolled back; production is
 serving <sha>` means the site is up on the previous release and nothing else is needed
   beyond fixing the change.
-- `ROLLBACK TO <sha> FAILED`: production is down. Go to "Roll back by hand" with the last
-  good SHA: `IMAGE_TAG` in `/opt/acw/release.env` (it is only rewritten after a healthy
-  release; `PREVIOUS_TAG` there is one release further back).
-- Container logs: `ssh root@<droplet> docker logs --tail 200 acw`. Failed requests are
+- `ROLLBACK TO <sha> FAILED`: production is down. Go to "Roll back by hand" with that SHA;
+  `docker ps -a --filter label=service=acw` on the droplet lists the release containers Kamal
+  keeps (the last two), named `acw-web-<sha>`.
+- Container logs: `ssh root@<droplet> docker logs --tail 200 $(docker ps -q --filter label=service=acw)`. Failed requests are
   JSON lines with `"msg":"request failed"` and the route.
 
 ## Roll back by hand
@@ -71,15 +77,14 @@ rclone lsf spaces-crypt:encrypted/droplet/$(date -u +%Y/%m)/     # pick the arch
 rclone copy spaces-crypt:encrypted/droplet/YYYY/MM/<archive> /root/restore/
 # unpack it, then check the copy before using it:
 sqlite3 /root/restore/db/acw.db 'pragma integrity_check'           # expect: ok
-cd /opt/acw && docker compose stop app
+docker stop $(docker ps -q --filter label=service=acw)
 mv data/payload-data/acw.db data/payload-data/acw.db.before-restore-$(date -u +%Y%m%dT%H%M%SZ)
 rm -f data/payload-data/acw.db-wal data/payload-data/acw.db-shm data/payload-data/acw.db-journal
 install -o 1001 -g 65533 -m 644 /root/restore/db/acw.db data/payload-data/acw.db
-# Always start a SHA, never :latest: the next deploy names its snapshot after the
-# running tag, and a restore looks snapshots up by SHA.
-IMAGE_TAG=$(sed -n 's/^IMAGE_TAG=//p' release.env) docker compose up -d --wait app
-curl -fsS http://127.0.0.1:3000/api/health
 ```
+
+Then start the release again with the Deploy workflow (`image_tag=<sha of the stopped container>`,
+without `restore_snapshot`) and check `https://www.acwistanbul.com/api/health`.
 
 If the backup predates a migration the running image expects, the container applies it
 at start; if it is newer than the image, deploy the matching SHA first.
@@ -89,13 +94,15 @@ at start; if it is newer than the image, deploy the matching SHA first.
 The server log says which part failed: `health: database check failed` (the file is
 missing, unreadable or locked: check ownership 1001 and free disk with `df -h /`) or
 `health: migrations not applied` (the container started without applying them: look
-for the migration error at the top of `docker logs acw`).
+for the migration error at the top of the container's log).
 
 ## Rotate `PAYLOAD_SECRET`
 
 `/opt/acw/.env` is rendered by `infisical-agent` from the Infisical project for acw
 (environment prod); never edit the file by hand. Change the value in Infisical; the
-agent re-renders the file within a minute and recreates the container. Every admin
+agent re-renders the file within a minute and restarts the container (`env-reload acw 1001`
+in webgooh-stacks; the file is mounted read-only at `/run/secrets/app.env`, owned by uid 1001,
+mode 0400). Every admin
 session ends. The build does not use the secret, so nothing in GitHub changes.
 
 ## Forms or password-reset mail stop arriving
@@ -111,4 +118,4 @@ previous version.
 - Container and host: Beszel (CPU, memory, disk, status) and DigitalOcean alert policies.
 - Uptime: UptimeRobot. Point its keyword monitor at
   `https://www.acwistanbul.com/api/health` (expects `"status":"ok"`).
-- The container logs rotate at 10 MB × 3 (the compose file in webgooh-stacks `apps/acw/`).
+- The container logs rotate at 10 MB × 3 (`logging` in `config/deploy.yml`).
