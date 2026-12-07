@@ -21,7 +21,7 @@ void mock.module('@/i18n/navigation', () => ({
     ),
 }))
 
-void mock.module('framer-motion', () => ({
+void mock.module('motion/react', () => ({
     motion: {
         div: ({
             children,

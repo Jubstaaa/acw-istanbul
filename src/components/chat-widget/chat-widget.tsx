@@ -1,6 +1,6 @@
 'use client'
 
-import { AnimatePresence } from 'framer-motion'
+import { AnimatePresence } from 'motion/react'
 import { XIcon } from 'lucide-react'
 import { useLocale } from 'next-intl'
 import Image from 'next/image'

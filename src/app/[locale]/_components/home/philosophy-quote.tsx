@@ -17,9 +17,9 @@ export async function PhilosophyQuote() {
                     </span>
                 </p>
                 <blockquote className="my-[15px] text-[32px] leading-[48px]">
-                    <QuoteIcon className="relative -top-[15px] mr-2 inline size-[1.2em] rotate-180" />
+                    <QuoteIcon className="relative -top-[15px] mr-2 size-[1.2em] rotate-180" />
                     {t('philosophyQuote')}
-                    <QuoteIcon className="relative -bottom-[20px] ml-2 inline size-[1.2em]" />
+                    <QuoteIcon className="relative -bottom-[20px] ml-2 size-[1.2em]" />
                     <span className="block text-base leading-12">
                         {t('philosophyAuthor')}
                     </span>
