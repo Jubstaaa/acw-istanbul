@@ -1,7 +1,6 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { cn } from 'cn'
 import {
     BanknoteIcon,
     BriefcaseIcon,
@@ -25,6 +24,9 @@ import type { Locale } from '@/i18n/routing'
 
 import { Turnstile } from '@/components/turnstile/turnstile'
 import { useTurnstileSubmit } from '@/components/turnstile/use-turnstile-submit'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
 import { hrPositions } from '@/content/site-config'
 import {
     acceptList,
@@ -36,7 +38,7 @@ import {
 } from '@/lib/forms/career-schema'
 import { TR_CITIES } from '@/lib/forms/tr-cities'
 
-import { Field, FileDrop, inputClass, Select } from './career-fields'
+import { Field, FileDrop, Select } from './career-fields'
 
 const optionalFields = ['sehir', 'maas', 'not', 'portfolioLink'] as const
 
@@ -84,13 +86,14 @@ export function CareerForm() {
                     onVerify={turnstile.setToken}
                     resetKey={turnstile.resetKey}
                 />
-                <button
-                    className="bg-ink-900 hover:bg-ink-800 inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold tracking-wide text-white uppercase transition-colors disabled:opacity-60"
+                <Button
+                    className="h-14 w-full rounded-xl text-sm font-bold tracking-wide uppercase transition-colors disabled:opacity-60"
                     disabled={isSubmitting}
-                    type="submit">
+                    type="submit"
+                    variant="ink">
                     {isSubmitting ? t('sending') : t('submit')}
                     {!isSubmitting && <SendIcon className="size-4" />}
-                </button>
+                </Button>
                 {errors.root && (
                     <p
                         className="mt-3 text-center text-sm text-red-600"
@@ -130,8 +133,8 @@ function CareerAttachments({
                 <span className="text-ink-400 text-xs">{t('or')}</span>
                 <div className="relative flex w-full items-center">
                     <LinkIcon className="text-ink-400 absolute left-3 size-3.5" />
-                    <input
-                        className={cn(inputClass, 'py-2.5 pl-9 text-sm')}
+                    <Input
+                        className="py-2.5 pl-9 text-sm"
                         placeholder={t('portfolioLink')}
                         type="url"
                         {...register('portfolioLink')}
@@ -155,67 +158,88 @@ function CareerFields({
     return (
         <>
             <Field error={errors.ad} icon={UserIcon} label={t('name')}>
-                <input
-                    className={inputClass}
-                    placeholder={t('name')}
-                    {...register('ad')}
-                />
+                {control => (
+                    <Input
+                        {...control}
+                        placeholder={t('name')}
+                        {...register('ad')}
+                    />
+                )}
             </Field>
             <Field error={errors.telefon} icon={PhoneIcon} label={t('phone')}>
-                <input
-                    className={inputClass}
-                    placeholder="0 (5XX) XXX XX XX"
-                    type="tel"
-                    {...register('telefon')}
-                />
+                {control => (
+                    <Input
+                        {...control}
+                        placeholder="0 (5XX) XXX XX XX"
+                        type="tel"
+                        {...register('telefon')}
+                    />
+                )}
             </Field>
             <Field error={errors.email} icon={MailIcon} label={t('email')}>
-                <input
-                    className={inputClass}
-                    placeholder="ornek@eposta.com"
-                    type="email"
-                    {...register('email')}
-                />
+                {control => (
+                    <Input
+                        {...control}
+                        placeholder="ornek@eposta.com"
+                        type="email"
+                        {...register('email')}
+                    />
+                )}
             </Field>
             <Field
                 error={errors.pozisyon}
                 icon={BriefcaseIcon}
                 label={t('position')}>
-                <Select placeholder={t('select')} {...register('pozisyon')}>
-                    {hrPositions.map(p => (
-                        <option key={p.value} value={p.value}>
-                            {p.label[locale]}
-                        </option>
-                    ))}
-                </Select>
+                {control => (
+                    <Select
+                        {...control}
+                        placeholder={t('select')}
+                        {...register('pozisyon')}>
+                        {hrPositions.map(p => (
+                            <option key={p.value} value={p.value}>
+                                {p.label[locale]}
+                            </option>
+                        ))}
+                    </Select>
+                )}
             </Field>
             <Field error={errors.sehir} icon={MapPinIcon} label={t('city')}>
-                <Select placeholder={t('citySelect')} {...register('sehir')}>
-                    {TR_CITIES.map(city => (
-                        <option key={city} value={city}>
-                            {city}
-                        </option>
-                    ))}
-                    <option value={t('cityOther')}>{t('cityOther')}</option>
-                </Select>
+                {control => (
+                    <Select
+                        {...control}
+                        placeholder={t('citySelect')}
+                        {...register('sehir')}>
+                        {TR_CITIES.map(city => (
+                            <option key={city} value={city}>
+                                {city}
+                            </option>
+                        ))}
+                        <option value={t('cityOther')}>{t('cityOther')}</option>
+                    </Select>
+                )}
             </Field>
             <Field error={errors.maas} icon={BanknoteIcon} label={t('salary')}>
-                <input
-                    className={inputClass}
-                    placeholder={t('salaryPlaceholder')}
-                    {...register('maas')}
-                />
+                {control => (
+                    <Input
+                        {...control}
+                        placeholder={t('salaryPlaceholder')}
+                        {...register('maas')}
+                    />
+                )}
             </Field>
             <Field
                 className="sm:col-span-2"
                 error={errors.not}
                 icon={StickyNoteIcon}
                 label={t('note')}>
-                <textarea
-                    className={cn(inputClass, 'h-28 resize-none')}
-                    placeholder={t('notePlaceholder')}
-                    {...register('not')}
-                />
+                {control => (
+                    <Textarea
+                        {...control}
+                        className="h-28 resize-none"
+                        placeholder={t('notePlaceholder')}
+                        {...register('not')}
+                    />
+                )}
             </Field>
 
             <CareerAttachments errors={errors} register={register} />
