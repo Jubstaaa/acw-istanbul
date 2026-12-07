@@ -1,9 +1,8 @@
-import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons'
+import { MinusIcon, PlusIcon } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 
 import type { Locale } from '@/i18n/routing'
 
-import { FaIcon } from '@/components/ui/fa-icon'
 import { PanelBrand } from '@/components/ui/panel-brand'
 import { Reveal } from '@/components/ui/reveal'
 import { findNav, moreNav } from '@/content/site-config'
@@ -105,7 +104,7 @@ function LightItem({ item }: { item: FaqItem }) {
                     {item.q}
                 </span>
                 <span className="border-ink-900/15 group-open:border-brand group-open:bg-brand group-open:text-brand-foreground grid size-8 shrink-0 place-items-center rounded-full border transition-colors group-open:rotate-45">
-                    <FaIcon className="size-4" icon={faPlus} />
+                    <PlusIcon className="size-4" />
                 </span>
             </summary>
             <p className="text-ink-600 pr-14 pb-6 text-sm leading-relaxed">
@@ -151,14 +150,8 @@ function StandaloneItem({ index, item }: { index: number; item: FaqItem }) {
                         {item.q}
                     </span>
                     <span className="text-brand shrink-0">
-                        <FaIcon
-                            className="size-5 group-open:hidden"
-                            icon={faPlus}
-                        />
-                        <FaIcon
-                            className="hidden size-5 group-open:block"
-                            icon={faMinus}
-                        />
+                        <PlusIcon className="size-5 group-open:hidden" />
+                        <MinusIcon className="hidden size-5 group-open:block" />
                     </span>
                 </summary>
                 <p className="px-6 pb-6 text-[15px] leading-relaxed text-white/80 md:px-8 md:text-base">

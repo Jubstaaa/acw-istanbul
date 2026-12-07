@@ -1,10 +1,6 @@
 'use client'
 
-import {
-    faArrowRight,
-    faChevronDown,
-    faXmark,
-} from '@fortawesome/free-solid-svg-icons'
+import { ArrowRightIcon, ChevronDownIcon, XIcon } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useLocale } from 'next-intl'
 import Image from 'next/image'
@@ -12,7 +8,6 @@ import { useState } from 'react'
 
 import type { Locale } from '@/i18n/routing'
 
-import { FaIcon } from '@/components/ui/fa-icon'
 import { homeLink } from '@/content/site-config'
 import { Link, usePathname } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
@@ -130,10 +125,7 @@ export function InnerNavMobile({
                                     data-modal="teklif-al"
                                     onClick={onClose}>
                                     <span>{quoteLabel[locale]}</span>
-                                    <FaIcon
-                                        className="size-3.5"
-                                        icon={faArrowRight}
-                                    />
+                                    <ArrowRightIcon className="size-3.5" />
                                 </button>
                             </li>
                         </ul>
@@ -179,7 +171,7 @@ function MobileHeader({
                     className="text-white"
                     onClick={onClose}
                     type="button">
-                    <FaIcon className="h-6 w-6" icon={faXmark} />
+                    <XIcon className="h-6 w-6" />
                 </button>
             </div>
         </div>
@@ -214,12 +206,11 @@ function Submenu({
                     className="text-brand cursor-pointer p-2"
                     onClick={onToggle}
                     type="button">
-                    <FaIcon
+                    <ChevronDownIcon
                         className={cn(
                             'h-4 w-4 transition-transform duration-300',
                             open && 'rotate-180'
                         )}
-                        icon={faChevronDown}
                     />
                 </button>
             </div>

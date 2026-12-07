@@ -1,18 +1,18 @@
 'use client'
 
-import {
-    faBriefcase,
-    faCircleCheck,
-    faEnvelope,
-    faLink,
-    faLocationDot,
-    faMoneyBillWave,
-    faNoteSticky,
-    faPaperPlane,
-    faPhone,
-    faUser,
-} from '@fortawesome/free-solid-svg-icons'
 import { zodResolver } from '@hookform/resolvers/zod'
+import {
+    BanknoteIcon,
+    BriefcaseIcon,
+    CircleCheckIcon,
+    LinkIcon,
+    MailIcon,
+    MapPinIcon,
+    PhoneIcon,
+    SendIcon,
+    StickyNoteIcon,
+    UserIcon,
+} from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import {
     type FieldErrors,
@@ -24,7 +24,6 @@ import type { Locale } from '@/i18n/routing'
 
 import { Turnstile } from '@/components/turnstile/turnstile'
 import { useTurnstileSubmit } from '@/components/turnstile/use-turnstile-submit'
-import { FaIcon } from '@/components/ui/fa-icon'
 import { hrPositions } from '@/content/site-config'
 import {
     acceptList,
@@ -90,9 +89,7 @@ export function CareerForm() {
                     disabled={isSubmitting}
                     type="submit">
                     {isSubmitting ? t('sending') : t('submit')}
-                    {!isSubmitting && (
-                        <FaIcon className="size-4" icon={faPaperPlane} />
-                    )}
+                    {!isSubmitting && <SendIcon className="size-4" />}
                 </button>
                 {errors.root && (
                     <p
@@ -132,10 +129,7 @@ function CareerAttachments({
                 registration={register('portfolioFile')}>
                 <span className="text-ink-400 text-xs">{t('or')}</span>
                 <div className="relative flex w-full items-center">
-                    <FaIcon
-                        className="text-ink-400 absolute left-3 size-3.5"
-                        icon={faLink}
-                    />
+                    <LinkIcon className="text-ink-400 absolute left-3 size-3.5" />
                     <input
                         className={cn(inputClass, 'py-2.5 pl-9 text-sm')}
                         placeholder={t('portfolioLink')}
@@ -160,14 +154,14 @@ function CareerFields({
 
     return (
         <>
-            <Field error={errors.ad} icon={faUser} label={t('name')}>
+            <Field error={errors.ad} icon={UserIcon} label={t('name')}>
                 <input
                     className={inputClass}
                     placeholder={t('name')}
                     {...register('ad')}
                 />
             </Field>
-            <Field error={errors.telefon} icon={faPhone} label={t('phone')}>
+            <Field error={errors.telefon} icon={PhoneIcon} label={t('phone')}>
                 <input
                     className={inputClass}
                     placeholder="0 (5XX) XXX XX XX"
@@ -175,7 +169,7 @@ function CareerFields({
                     {...register('telefon')}
                 />
             </Field>
-            <Field error={errors.email} icon={faEnvelope} label={t('email')}>
+            <Field error={errors.email} icon={MailIcon} label={t('email')}>
                 <input
                     className={inputClass}
                     placeholder="ornek@eposta.com"
@@ -185,7 +179,7 @@ function CareerFields({
             </Field>
             <Field
                 error={errors.pozisyon}
-                icon={faBriefcase}
+                icon={BriefcaseIcon}
                 label={t('position')}>
                 <Select placeholder={t('select')} {...register('pozisyon')}>
                     {hrPositions.map(p => (
@@ -195,7 +189,7 @@ function CareerFields({
                     ))}
                 </Select>
             </Field>
-            <Field error={errors.sehir} icon={faLocationDot} label={t('city')}>
+            <Field error={errors.sehir} icon={MapPinIcon} label={t('city')}>
                 <Select placeholder={t('citySelect')} {...register('sehir')}>
                     {TR_CITIES.map(city => (
                         <option key={city} value={city}>
@@ -205,10 +199,7 @@ function CareerFields({
                     <option value={t('cityOther')}>{t('cityOther')}</option>
                 </Select>
             </Field>
-            <Field
-                error={errors.maas}
-                icon={faMoneyBillWave}
-                label={t('salary')}>
+            <Field error={errors.maas} icon={BanknoteIcon} label={t('salary')}>
                 <input
                     className={inputClass}
                     placeholder={t('salaryPlaceholder')}
@@ -218,7 +209,7 @@ function CareerFields({
             <Field
                 className="sm:col-span-2"
                 error={errors.not}
-                icon={faNoteSticky}
+                icon={StickyNoteIcon}
                 label={t('note')}>
                 <textarea
                     className={cn(inputClass, 'h-28 resize-none')}
@@ -235,7 +226,7 @@ function CareerFields({
 function CareerSuccess({ message }: { message: string }) {
     return (
         <div className="border-brand/40 shadow-ink-900/10 flex flex-col items-center justify-center rounded-2xl border bg-white p-10 text-center shadow-xl md:rounded-[28px]">
-            <FaIcon className="text-brand-gold size-12" icon={faCircleCheck} />
+            <CircleCheckIcon className="text-brand-gold size-12" />
             <p className="text-ink-900 mt-4 text-lg font-semibold">{message}</p>
         </div>
     )

@@ -53,6 +53,11 @@
         );
     }
 
+    .lucide {
+        display: inline-block;
+        vertical-align: -0.125em;
+    }
+
     html {
         scroll-behavior: smooth;
         -webkit-text-size-adjust: 100%;

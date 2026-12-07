@@ -1,13 +1,12 @@
 'use client'
 
-import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
+import type { LucideIcon } from 'lucide-react'
 import type { UseFormRegisterReturn } from 'react-hook-form'
 
-import { faChevronDown, faFileArrowUp } from '@fortawesome/free-solid-svg-icons'
+import { ChevronDownIcon, FileUpIcon } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
-import { FaIcon } from '@/components/ui/fa-icon'
 import { cn } from '@/lib/utils'
 
 export const inputClass =
@@ -17,7 +16,7 @@ interface FieldProps {
     children: React.ReactNode
     className?: string | undefined
     error?: undefined | { message?: string | undefined }
-    icon?: IconDefinition | undefined
+    icon?: LucideIcon | undefined
     label: string
 }
 
@@ -60,7 +59,7 @@ export function FileDrop({
 
     return (
         <div className="flex flex-col gap-2">
-            <FieldLabel icon={faFileArrowUp} label={label} />
+            <FieldLabel icon={FileUpIcon} label={label} />
             <div
                 className={cn(
                     'flex flex-1 flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-5 text-center',
@@ -117,24 +116,21 @@ export function Select({
                 </option>
                 {children}
             </select>
-            <FaIcon
-                className="text-ink-400 pointer-events-none absolute top-1/2 right-4 size-3.5 -translate-y-1/2"
-                icon={faChevronDown}
-            />
+            <ChevronDownIcon className="text-ink-400 pointer-events-none absolute top-1/2 right-4 size-3.5 -translate-y-1/2" />
         </div>
     )
 }
 
 function FieldLabel({
-    icon,
+    icon: Icon,
     label,
 }: {
-    icon?: IconDefinition | undefined
+    icon?: LucideIcon | undefined
     label: string
 }) {
     return (
         <span className="text-ink-800 flex items-center gap-2 text-sm font-medium">
-            {icon && <FaIcon className="text-ink-900 size-4" icon={icon} />}
+            {Icon && <Icon className="text-ink-900 size-4" />}
             {label}
         </span>
     )

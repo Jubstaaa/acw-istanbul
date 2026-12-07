@@ -1,13 +1,8 @@
 'use client'
 
-import {
-    faChevronLeft,
-    faChevronRight,
-} from '@fortawesome/free-solid-svg-icons'
+import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
 import Image from 'next/image'
 import { useCallback, useState } from 'react'
-
-import { FaIcon } from '@/components/ui/fa-icon'
 
 import type { BrandLogo } from './brand-order'
 
@@ -51,7 +46,7 @@ export function BrandsCarousel({ brands, title }: BrandsCarouselProps) {
                         className="absolute left-[-30px] z-10 cursor-pointer rounded border border-gray-200 bg-white p-2 text-gray-400 shadow-sm transition-all hover:bg-gray-50 hover:text-black active:scale-95 md:left-[-45px]"
                         onClick={previous}
                         type="button">
-                        <FaIcon className="size-5" icon={faChevronLeft} />
+                        <ChevronLeftIcon className="size-5" />
                     </button>
 
                     <div className="w-full overflow-hidden py-[5px]">
@@ -84,7 +79,7 @@ export function BrandsCarousel({ brands, title }: BrandsCarouselProps) {
                         className="absolute right-[-30px] z-10 cursor-pointer rounded border border-gray-200 bg-white p-2 text-gray-400 shadow-sm transition-all hover:bg-gray-50 hover:text-black active:scale-95 md:right-[-45px]"
                         onClick={next}
                         type="button">
-                        <FaIcon className="size-5" icon={faChevronRight} />
+                        <ChevronRightIcon className="size-5" />
                     </button>
                 </div>
             </div>

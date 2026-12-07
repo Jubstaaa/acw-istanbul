@@ -1,14 +1,9 @@
 'use client'
 
-import {
-    faChevronLeft,
-    faChevronRight,
-} from '@fortawesome/free-solid-svg-icons'
 import useEmblaCarousel from 'embla-carousel-react'
+import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
 import Image from 'next/image'
 import { type ReactNode, useCallback, useState } from 'react'
-
-import { FaIcon } from '@/components/ui/fa-icon'
 
 import { type WorkItem, WorkLightbox } from './work-lightbox'
 
@@ -45,10 +40,7 @@ export function WorksCarousel({ heading, isTr, works }: WorksCarouselProps) {
                                 embla?.scrollPrev()
                             }}
                             type="button">
-                            <FaIcon
-                                className="size-[18px]"
-                                icon={faChevronLeft}
-                            />
+                            <ChevronLeftIcon className="size-[18px]" />
                         </button>
                         <button
                             aria-label="Next Work"
@@ -57,10 +49,7 @@ export function WorksCarousel({ heading, isTr, works }: WorksCarouselProps) {
                                 embla?.scrollNext()
                             }}
                             type="button">
-                            <FaIcon
-                                className="size-[18px]"
-                                icon={faChevronRight}
-                            />
+                            <ChevronRightIcon className="size-[18px]" />
                         </button>
                     </div>
                 </div>

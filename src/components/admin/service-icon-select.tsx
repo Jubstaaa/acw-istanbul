@@ -1,6 +1,5 @@
 'use client'
 
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { FieldLabel, useField } from '@payloadcms/ui'
 
 import { listIconByName } from '@/lib/service-icon-map'
@@ -24,7 +23,7 @@ export function ServiceIconSelect({ field, path }: ServiceIconSelectProps) {
                     gap: 8,
                 }}>
                 {SERVICE_ICON_OPTIONS.map(opt => {
-                    const icon = listIconByName[opt.value]
+                    const Icon = listIconByName[opt.value]
                     const active = value === opt.value
                     return (
                         <button
@@ -51,12 +50,7 @@ export function ServiceIconSelect({ field, path }: ServiceIconSelectProps) {
                             }}
                             title={opt.label}
                             type="button">
-                            {icon && (
-                                <FontAwesomeIcon
-                                    icon={icon}
-                                    style={{ fontSize: 20 }}
-                                />
-                            )}
+                            {Icon && <Icon size={20} />}
                             <span
                                 style={{
                                     fontSize: 11,

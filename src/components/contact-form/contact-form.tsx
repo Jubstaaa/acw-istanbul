@@ -1,16 +1,16 @@
 'use client'
 
-import {
-    faBriefcase,
-    faBuilding,
-    faCircleCheck,
-    faEnvelope,
-    faLock,
-    faPaperPlane,
-    faPhone,
-    faUser,
-} from '@fortawesome/free-solid-svg-icons'
 import { zodResolver } from '@hookform/resolvers/zod'
+import {
+    BriefcaseIcon,
+    BuildingIcon,
+    CircleCheckIcon,
+    LockIcon,
+    MailIcon,
+    PhoneIcon,
+    SendIcon,
+    UserIcon,
+} from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import {
@@ -22,7 +22,6 @@ import {
 
 import { Turnstile } from '@/components/turnstile/turnstile'
 import { useTurnstileSubmit } from '@/components/turnstile/use-turnstile-submit'
-import { FaIcon } from '@/components/ui/fa-icon'
 import { type ContactInput, contactSchema } from '@/lib/forms/contact-schema'
 import { trackAdsConversion, trackMetaEvent } from '@/lib/tracking'
 
@@ -112,9 +111,7 @@ export function ContactForm() {
                         className="mt-4 flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-[#FFDE00] px-6 py-4 text-base font-extrabold tracking-wide text-gray-900 uppercase shadow-lg transition-all hover:bg-[#e6c800] hover:shadow-xl disabled:opacity-60"
                         disabled={isSubmitting}
                         type="submit">
-                        {!isSubmitting && (
-                            <FaIcon className="size-5" icon={faPaperPlane} />
-                        )}
+                        {!isSubmitting && <SendIcon className="size-5" />}
                         {isSubmitting ? t('sending') : t('submit')}
                     </button>
                     {errors.root && (
@@ -125,10 +122,7 @@ export function ContactForm() {
                         </p>
                     )}
                     <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs text-gray-500">
-                        <FaIcon
-                            className="size-3.5 text-gray-400"
-                            icon={faLock}
-                        />
+                        <LockIcon className="size-3.5 text-gray-400" />
                         {tContact('privacyNote')}
                     </p>
                 </div>
@@ -168,7 +162,7 @@ function ContactSuccess() {
 
     return (
         <div className="flex flex-col items-center justify-center rounded-[30px] border border-[#FFDE00]/40 bg-white p-12 text-center shadow-xl">
-            <FaIcon className="size-14 text-[#FFDE00]" icon={faCircleCheck} />
+            <CircleCheckIcon className="size-14 text-[#FFDE00]" />
             <p className="mt-4 text-xl font-bold text-gray-900">
                 {t('successTitle')}
             </p>
@@ -190,21 +184,21 @@ function ContactTextFields({
         <>
             <IconField
                 error={errors.name}
-                icon={faUser}
+                icon={UserIcon}
                 label={t('name')}
                 placeholder={t('namePlaceholder')}
                 {...register('name')}
             />
             <IconField
                 error={errors.company}
-                icon={faBuilding}
+                icon={BuildingIcon}
                 label={t('company')}
                 placeholder={t('companyPlaceholder')}
                 {...register('company')}
             />
             <IconField
                 error={errors.phone}
-                icon={faPhone}
+                icon={PhoneIcon}
                 label={t('phone')}
                 placeholder="05XX XXX XX XX"
                 type="tel"
@@ -212,7 +206,7 @@ function ContactTextFields({
             />
             <IconField
                 error={errors.email}
-                icon={faEnvelope}
+                icon={MailIcon}
                 label={t('email')}
                 placeholder="ornek@firman.com"
                 type="email"
@@ -221,7 +215,7 @@ function ContactTextFields({
             <IconField
                 className="sm:col-span-2"
                 error={errors.sector}
-                icon={faBriefcase}
+                icon={BriefcaseIcon}
                 label={t('sector')}
                 placeholder={t('sectorPlaceholder')}
                 {...register('sector')}

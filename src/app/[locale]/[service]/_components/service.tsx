@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react'
+import type { LucideIcon } from 'lucide-react'
 
 import { getLocale, getTranslations } from 'next-intl/server'
 import Image from 'next/image'
@@ -9,7 +9,6 @@ import type { Locale } from '@/i18n/routing'
 import { JsonLd } from '@/components/json-ld/json-ld'
 import { PageHero } from '@/components/page-hero'
 import { SubpagePanel } from '@/components/subpage-panel'
-import { FaIcon } from '@/components/ui/fa-icon'
 import { MarkedText } from '@/components/ui/marked-text'
 import { serviceBySlug } from '@/content/site-config'
 import { Link } from '@/i18n/navigation'
@@ -136,10 +135,10 @@ function cleanSectionBody(body: string, heading: string) {
 
 function FeatureList({
     features,
-    icon,
+    icon: Icon,
 }: {
     features: string[]
-    icon: ComponentProps<typeof FaIcon>['icon'] | undefined
+    icon: LucideIcon | undefined
 }) {
     return (
         <ul className="mt-8 space-y-1.5 text-[15px] leading-[2.2] text-[#ccc] md:text-[17px]">
@@ -149,11 +148,8 @@ function FeatureList({
                 const rest = sep > 0 ? f.slice(sep + 1) : f
                 return (
                     <li className="flex gap-3" key={i}>
-                        {icon && (
-                            <FaIcon
-                                className="text-brand mt-2 size-4 shrink-0 md:mt-2.5"
-                                icon={icon}
-                            />
+                        {Icon && (
+                            <Icon className="text-brand mt-2 size-4 shrink-0 md:mt-2.5" />
                         )}
                         <span>
                             {label && (

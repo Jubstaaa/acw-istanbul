@@ -1,34 +1,33 @@
 'use client'
 
-import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
+import type { LucideIcon } from 'lucide-react'
 import type { ComponentProps } from 'react'
 import type { FieldError, UseFormRegisterReturn } from 'react-hook-form'
 
 import {
-    faBriefcase,
-    faCheck,
-    faChevronDown,
-    faStar,
-    faUser,
-    faUserGroup,
-} from '@fortawesome/free-solid-svg-icons'
+    BriefcaseIcon,
+    CheckIcon,
+    ChevronDownIcon,
+    StarIcon,
+    UserIcon,
+    UsersRoundIcon,
+} from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useId } from 'react'
 
-import { FaIcon } from '@/components/ui/fa-icon'
 import { GOALS } from '@/lib/forms/contact-schema'
 import { cn } from '@/lib/utils'
 
 type BusinessModel = 'B2B' | 'B2C' | 'Her İkisi'
 
 const MODELS: {
-    icon: IconDefinition
+    icon: LucideIcon
     label?: 'modelBoth'
     value: BusinessModel
 }[] = [
-    { icon: faBriefcase, value: 'B2B' },
-    { icon: faUser, value: 'B2C' },
-    { icon: faUserGroup, label: 'modelBoth', value: 'Her İkisi' },
+    { icon: BriefcaseIcon, value: 'B2B' },
+    { icon: UserIcon, value: 'B2C' },
+    { icon: UsersRoundIcon, label: 'modelBoth', value: 'Her İkisi' },
 ]
 
 const PERKS = ['perk1', 'perk2', 'perk3'] as const
@@ -66,14 +65,13 @@ export function BusinessModelPicker({
                             }}
                             type="button">
                             <div className="flex items-center gap-1">
-                                <FaIcon
+                                <model.icon
                                     className={cn(
                                         'size-3.5 shrink-0',
                                         selected
                                             ? 'text-gray-900'
                                             : 'text-gray-400'
                                     )}
-                                    icon={model.icon}
                                 />
                                 <span className="text-[11px] font-semibold">
                                     {model.label ? t(model.label) : model.value}
@@ -106,7 +104,7 @@ export function ConsultationPerks() {
         <div className="grid items-center gap-4 rounded-2xl border border-[#F2D065]/40 bg-[#FFFDF0] p-5 sm:col-span-2 sm:grid-cols-2">
             <div className="flex items-start gap-3">
                 <div className="mt-0.5 text-[#D4AF37]">
-                    <FaIcon className="size-5" icon={faStar} />
+                    <StarIcon className="size-5" />
                 </div>
                 <span className="text-sm font-extrabold whitespace-nowrap text-gray-900">
                     {t('perksTitle')}
@@ -116,10 +114,7 @@ export function ConsultationPerks() {
                 {PERKS.map(perk => (
                     <div className="flex items-center gap-2" key={perk}>
                         <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#FFDE00] text-[10px] text-white">
-                            <FaIcon
-                                className="size-2.5 text-white"
-                                icon={faCheck}
-                            />
+                            <CheckIcon className="size-2.5 text-white" />
                         </span>
                         {t(perk)}
                     </div>
@@ -160,7 +155,7 @@ export function GoalSelect({
                     ))}
                 </select>
                 <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-gray-500">
-                    <FaIcon className="size-3.5" icon={faChevronDown} />
+                    <ChevronDownIcon className="size-3.5" />
                 </span>
             </div>
             {error && (
@@ -175,12 +170,12 @@ export function GoalSelect({
 export function IconField({
     className,
     error,
-    icon,
+    icon: Icon,
     label,
     ...input
 }: ComponentProps<'input'> & {
     error?: FieldError | undefined
-    icon: IconDefinition
+    icon: LucideIcon
     label: string
 }) {
     return (
@@ -190,7 +185,7 @@ export function IconField({
             </span>
             <div className="relative">
                 <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
-                    <FaIcon className="size-4" icon={icon} />
+                    <Icon className="size-4" />
                 </span>
                 <input
                     className="w-full rounded-xl border border-gray-200 bg-white py-3.5 pr-4 pl-11 text-sm text-gray-900 transition-all outline-none placeholder:text-gray-400 focus:border-[#FFDE00] focus:ring-2 focus:ring-[#FFDE00]/20"

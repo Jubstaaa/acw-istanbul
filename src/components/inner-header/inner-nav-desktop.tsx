@@ -1,16 +1,11 @@
 'use client'
 
-import {
-    faArrowRight,
-    faBars,
-    faChevronDown,
-} from '@fortawesome/free-solid-svg-icons'
+import { ArrowRightIcon, ChevronDownIcon, MenuIcon } from 'lucide-react'
 import { useLocale } from 'next-intl'
 import Image from 'next/image'
 
 import type { Locale } from '@/i18n/routing'
 
-import { FaIcon } from '@/components/ui/fa-icon'
 import { homeLink } from '@/content/site-config'
 import { Link, usePathname } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
@@ -117,7 +112,7 @@ export function InnerNavDesktop({
                         data-modal="teklif-al"
                         title={quoteTitle[locale]}>
                         <span>{quoteLabel[locale]}</span>
-                        <FaIcon className="size-3.5" icon={faArrowRight} />
+                        <ArrowRightIcon className="size-3.5" />
                     </button>
 
                     <LocaleSwitch
@@ -138,7 +133,7 @@ export function InnerNavDesktop({
                     onClick={onOpenMobile}
                     title={locale === 'tr' ? 'Menüyü Aç' : 'Open Menu'}
                     type="button">
-                    <FaIcon className="h-7 w-7" icon={faBars} />
+                    <MenuIcon className="h-7 w-7" />
                 </button>
             </div>
         </nav>
@@ -167,7 +162,7 @@ function Dropdown({
                 )}
                 type="button">
                 {label}
-                <FaIcon className="text-xs" icon={faChevronDown} />
+                <ChevronDownIcon className="size-3" />
             </button>
             <div
                 className={cn(
