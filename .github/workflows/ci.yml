@@ -72,26 +72,48 @@ jobs:
         permissions:
             contents: read
             packages: write
+            id-token: write
+            attestations: write
+        env:
+            PUSH: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
-            - id: meta
-              uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+            - if: env.PUSH == 'true'
+              uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
               with:
-                  images: ${{ env.IMAGE }}
-                  tags: |
-                      type=raw,value=candidate
-                      type=sha,format=long,prefix=
-            - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-            - name: Build candidate
+                  registry: ghcr.io
+                  username: ${{ github.actor }}
+                  password: ${{ secrets.GITHUB_TOKEN }}
+            - id: tree
+              if: github.event_name == 'pull_request' && env.PUSH == 'true'
+              uses: Jubstaaa/deploy-actions/image-tag@b08c4e0c6048d84ddbcaeb77a37097b3a4874bae # v4.7.0
+              with:
+                  image: ${{ env.IMAGE }}
+              env:
+                  GH_TOKEN: ${{ github.token }}
+            - id: tag
+              env:
+                  TREE_TAG: ${{ steps.tree.outputs.tag }}
+              run: |
+                  tag=${TREE_TAG:-$GITHUB_SHA}
+                  echo "tag=$tag" >> "$GITHUB_OUTPUT"
+                  {
+                      echo "IMAGE_REF=$IMAGE:$tag"
+                      echo "DATA_DIR=$RUNNER_TEMP/payload-data"
+                      echo "CACHE_DIR=$RUNNER_TEMP/next-cache"
+                  } >> "$GITHUB_ENV"
+            - if: steps.tree.outputs.found != 'true'
+              uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+            - name: Build
+              if: steps.tree.outputs.found != 'true'
               uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
               with:
                   context: .
                   load: true
                   push: false
-                  tags: ${{ steps.meta.outputs.tags }}
-                  labels: ${{ steps.meta.outputs.labels }}
+                  tags: ${{ env.IMAGE_REF }}
                   cache-from: type=gha
                   cache-to: ${{ github.event_name != 'pull_request' && 'type=gha,mode=max' || '' }}
                   build-args: |
@@ -99,64 +121,76 @@ jobs:
                       NEXT_PUBLIC_GLITCHTIP_DSN=${{ vars.NEXT_PUBLIC_GLITCHTIP_DSN }}
                       NEXT_PUBLIC_GIT_SHA=${{ github.sha }}
             - name: No CMS page rendered at build
+              if: steps.tree.outputs.found != 'true'
               run: |
-                  baked=$(docker run --rm --entrypoint sh "$IMAGE:candidate" -c \
+                  baked=$(docker run --rm --entrypoint sh "$IMAGE_REF" -c \
                       'find /app/.next/server/app -name "*.html" ! -name _not-found.html ! -name _global-error.html')
                   [[ -z "$baked" ]] || { echo "::error::pages rendered at build time:"; echo "$baked"; exit 1; }
-            - name: Fetch the production compose file
-              run: curl -fsSL --retry 3 -o docker-compose.yml https://raw.githubusercontent.com/Jubstaaa/webgooh-stacks/main/apps/acw/docker-compose.yml
-            - name: Start candidate
+            - if: steps.tree.outputs.found != 'true'
+              uses: Jubstaaa/deploy-actions/image-scan@b08c4e0c6048d84ddbcaeb77a37097b3a4874bae # v4.7.0
+              with:
+                  image: ${{ env.IMAGE_REF }}
+            - name: Start the image as config/deploy.yml runs it
+              if: steps.tree.outputs.found != 'true'
               env:
-                  IMAGE_TAG: candidate
-                  ACW_DATA_DIR: ${{ runner.temp }}/payload-data
-                  ACW_CACHE_DIR: ${{ runner.temp }}/next-cache
+                  SECRETS: ${{ runner.temp }}/app.env
               run: |
-                  install -d -m 777 "$ACW_DATA_DIR" "$ACW_CACHE_DIR"
-                  umask 077
-                  {
-                      echo "PAYLOAD_SECRET=$(openssl rand -hex 32)"
-                      echo 'DATABASE_URI=file:./payload-data/acw.db'
-                      echo 'PORTAINER_TEAMS=ci'
-                  } > .env
-                  docker compose up -d --wait --wait-timeout 120 app
-            - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+                  install -d -m 777 "$DATA_DIR" "$CACHE_DIR"
+                  echo "PAYLOAD_SECRET=$(openssl rand -hex 32)" > "$SECRETS"
+                  sudo chown 1001 "$SECRETS"
+                  sudo chmod 400 "$SECRETS"
+                  docker run -d --name acw \
+                      --publish 127.0.0.1:3000:3000 \
+                      --memory 768m --pids-limit 256 --cap-drop ALL \
+                      --security-opt no-new-privileges:true \
+                      --env NODE_ENV=production \
+                      --env DATABASE_URI=file:./payload-data/acw.db \
+                      --volume "$DATA_DIR:/app/payload-data" \
+                      --volume "$CACHE_DIR:/app/.next/cache" \
+                      --volume "$SECRETS:/run/secrets/app.env:ro" \
+                      "$IMAGE_REF"
+                  curl --fail --silent --show-error --retry 60 --retry-delay 2 --retry-all-errors \
+                      --max-time 5 http://127.0.0.1:3000/api/health > /dev/null
+            - if: steps.tree.outputs.found != 'true'
+              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
               with:
                   bun-version-file: package.json
+                  no-cache: true
             - name: Smoke test
+              if: steps.tree.outputs.found != 'true'
               env:
                   SMOKE_BASE_URL: http://127.0.0.1:3000
               run: bun run smoke
             - name: Data cache does not survive a restart
-              env:
-                  IMAGE_TAG: candidate
-                  ACW_DATA_DIR: ${{ runner.temp }}/payload-data
-                  ACW_CACHE_DIR: ${{ runner.temp }}/next-cache
+              if: steps.tree.outputs.found != 'true'
               run: |
-                  [[ -n "$(ls -A "$ACW_CACHE_DIR/fetch-cache" 2>/dev/null)" ]] \
+                  [[ -n "$(ls -A "$CACHE_DIR/fetch-cache" 2>/dev/null)" ]] \
                       || { echo "::error::the smoke test left no data cache to check"; exit 1; }
-                  docker compose restart app
-                  docker compose up -d --wait --wait-timeout 120 app
-                  left=$(ls -A "$ACW_CACHE_DIR/fetch-cache" 2>/dev/null || true)
+                  docker restart acw
+                  curl --fail --silent --show-error --retry 60 --retry-delay 2 --retry-all-errors \
+                      --max-time 5 http://127.0.0.1:3000/api/health > /dev/null
+                  left=$(ls -A "$CACHE_DIR/fetch-cache" 2>/dev/null || true)
                   [[ -z "$left" ]] || { echo "::error::data cache entries survived the restart:"; echo "$left"; exit 1; }
-            - name: Candidate logs
+            - name: Logs
               if: failure()
-              env:
-                  IMAGE_TAG: candidate
-                  ACW_DATA_DIR: ${{ runner.temp }}/payload-data
-                  ACW_CACHE_DIR: ${{ runner.temp }}/next-cache
-              run: docker compose logs app
-            - uses: Jubstaaa/deploy-actions/image-scan@b08c4e0c6048d84ddbcaeb77a37097b3a4874bae # v4.7.0
+              run: docker logs acw
+            - id: push
+              if: steps.tree.outputs.found != 'true' && env.PUSH == 'true'
+              uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
               with:
-                  image: ${{ env.IMAGE }}:candidate
-            - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-              if: github.ref == 'refs/heads/main'
+                  context: .
+                  push: true
+                  tags: ${{ env.IMAGE_REF }}
+                  cache-from: type=gha
+                  build-args: |
+                      NEXT_PUBLIC_SITE_URL=${{ env.SITE_URL }}
+                      NEXT_PUBLIC_GLITCHTIP_DSN=${{ vars.NEXT_PUBLIC_GLITCHTIP_DSN }}
+                      NEXT_PUBLIC_GIT_SHA=${{ github.sha }}
+            - if: steps.push.outputs.digest
+              uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
               with:
-                  registry: ghcr.io
-                  username: ${{ github.actor }}
-                  password: ${{ secrets.GITHUB_TOKEN }}
-            - name: Push the SHA tag
-              if: github.ref == 'refs/heads/main'
-              run: docker push "$IMAGE:$GITHUB_SHA"
+                  subject-name: ${{ env.IMAGE }}
+                  subject-digest: ${{ steps.push.outputs.digest }}
 
     check:
         if: always()

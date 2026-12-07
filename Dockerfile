@@ -37,6 +37,7 @@ RUN PAYLOAD_SECRET="$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')" \
     && rm -f /tmp/build.db
 
 FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS runner
+LABEL service=acw
 RUN apk upgrade --no-cache \
     && apk add --no-cache libc6-compat \
     && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
@@ -61,4 +62,4 @@ EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --start-interval=2s --retries=3 \
     CMD ["sh", "-c", "wget -q -O /dev/null -T 3 \"http://$HOSTNAME:3000/api/health\""]
 
-CMD ["sh", "-c", "rm -rf /app/.next/cache/fetch-cache && exec node server.js"]
+CMD ["sh", "-c", "rm -rf /app/.next/cache/fetch-cache && exec node --env-file-if-exists=/run/secrets/app.env server.js"]

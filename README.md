@@ -49,7 +49,7 @@ bun dev
 
 ## Deployment
 
-A push to `main` runs the whole CI on the merged tree, builds the image (migrated on an empty database, smoke-tested and scanned with Trivy) and pushes it to GHCR by commit SHA. `Jubstaaa/deploy-actions/compose` then asks the droplet to release it: it snapshots the database, runs `docker compose up --wait`, gates on `/api/health`, and rolls back image and database together when the release never turns healthy. The compose file lives in [webgooh-stacks](https://github.com/Jubstaaa/webgooh-stacks/tree/main/apps/acw).
+A pull request builds the image (migrated on an empty database, started with the limits of `config/deploy.yml`, smoke-tested and scanned with Trivy) and pushes it under its tree hash with a build-provenance attestation. A push to `main` reuses that verified image when the tree matches, otherwise it runs the same CI, and [Kamal](https://kamal-deploy.org) releases it through `Jubstaaa/deploy-actions/kamal`: it snapshots the database, boots the new container next to the old one, switches kamal-proxy once `/api/health` passes, and rolls back image and database together when the release never turns healthy.
 
 To roll back, run the Deploy workflow with `image_tag=<commit sha>`, adding `restore_snapshot=true` when that release predates a migration. See `deploy/RUNBOOK.md` and `deploy/README.md`.
 

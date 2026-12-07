@@ -1,0 +1,64 @@
+service: acw
+image: jubstaaa/acw-istanbul
+
+servers:
+    web:
+        hosts:
+            - droplet
+        options:
+            memory: 768m
+            cap-drop: ALL
+            security-opt: no-new-privileges:true
+            pids-limit: 256
+
+volumes:
+    - /opt/acw/data/payload-data:/app/payload-data
+    - /opt/acw/cache:/app/.next/cache
+    - /opt/acw/.env:/run/secrets/app.env:ro
+
+logging:
+    driver: json-file
+    options:
+        max-size: 10m
+        max-file: '3'
+
+proxy:
+    host: www.acwistanbul.com
+    app_port: 3000
+    ssl: false
+    forward_headers: true
+    healthcheck:
+        path: /api/health
+        interval: 2
+        timeout: 3
+    run:
+        bind_ips:
+            - 127.0.0.1
+        http_port: 3100
+        https_port: 3143
+        options:
+            memory: 64m
+
+registry:
+    server: ghcr.io
+    username: jubstaaa
+    password:
+        - KAMAL_REGISTRY_PASSWORD
+
+builder:
+    arch: amd64
+
+ssh:
+    user: deploy
+    config: true
+
+env:
+    clear:
+        NODE_ENV: production
+        DATABASE_URI: file:./payload-data/acw.db
+
+retain_containers: 2
+deploy_timeout: 90
+drain_timeout: 10
+
+hooks_path: <%= ENV.fetch("KAMAL_HOOKS_PATH", ".kamal/hooks") %>
