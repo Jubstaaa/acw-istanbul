@@ -8,6 +8,7 @@ import {
     ModalDialog,
     useModalTrigger,
 } from '@/components/modal-dialog/modal-dialog'
+import { DialogClose } from '@/components/ui/dialog'
 
 export function QuoteModal() {
     const t = useTranslations('contact')
@@ -17,19 +18,15 @@ export function QuoteModal() {
 
     return (
         <ModalDialog
-            closeLabel={t('quoteModalClose')}
+            className="max-w-2xl"
             label={t('quoteModalTitle')}
             onClose={close}>
-            <div className="relative w-full max-w-2xl">
-                <button
-                    aria-label={t('quoteModalClose')}
-                    className="absolute -top-9 right-0 z-10 text-white/80 transition-colors hover:text-white"
-                    onClick={close}
-                    type="button">
-                    <XIcon className="size-7" />
-                </button>
-                <ContactForm />
-            </div>
+            <DialogClose
+                aria-label={t('quoteModalClose')}
+                className="absolute -top-9 right-0 z-10 text-white/80 transition-colors hover:text-white">
+                <XIcon className="size-7" />
+            </DialogClose>
+            <ContactForm />
         </ModalDialog>
     )
 }

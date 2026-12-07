@@ -1,12 +1,12 @@
 'use client'
 
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { AnimatePresence, motion } from 'motion/react'
 import { useLocale } from 'next-intl'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
+import { FaIcon } from '@/components/fa-icon'
 import { trackMetaEvent } from '@/lib/tracking'
 
 interface FloatingActionsProps {
@@ -104,9 +104,8 @@ export function FloatingActions({ waNumber }: FloatingActionsProps) {
                     onClick={handleWhatsAppClick}
                     rel="noopener noreferrer"
                     target="_blank">
-                    <FontAwesomeIcon
-                        aria-hidden="true"
-                        className="animate-beat size-6! text-white"
+                    <FaIcon
+                        className="animate-beat size-6 text-white"
                         icon={faWhatsapp}
                     />
                 </a>

@@ -1,5 +1,6 @@
 'use client'
 
+import { cn } from 'cn'
 import { ArrowRightIcon, ChevronDownIcon, MenuIcon } from 'lucide-react'
 import { useLocale } from 'next-intl'
 import Image from 'next/image'
@@ -8,7 +9,6 @@ import type { Locale } from '@/i18n/routing'
 
 import { homeLink } from '@/content/site-config'
 import { Link, usePathname } from '@/i18n/navigation'
-import { cn } from '@/lib/utils'
 
 import {
     activeSections,

@@ -1,5 +1,6 @@
 'use client'
 
+import { cn } from 'cn'
 import { XIcon } from 'lucide-react'
 import { AnimatePresence } from 'motion/react'
 import { useLocale } from 'next-intl'
@@ -9,7 +10,6 @@ import { useMemo, useState } from 'react'
 import type { Locale } from '@/i18n/routing'
 
 import { buildChatLinkPolicy } from '@/lib/chat/chat-links'
-import { cn } from '@/lib/utils'
 
 import assistantRobot from './assistant-robot.webp'
 import { ChatPanel, copy } from './chat-panel'

@@ -5,7 +5,7 @@ import type { Category, PostMeta, TagCount } from '@/lib/blog/blog.types'
 import { BlogPagination } from '@/app/[locale]/blog/_components/blog-pagination'
 import { BlogSidebar } from '@/app/[locale]/blog/_components/blog-sidebar'
 import { PostCard } from '@/app/[locale]/blog/_components/post-card'
-import { Reveal } from '@/components/ui/reveal'
+import { Reveal } from '@/components/reveal'
 
 interface CategoryIndexProps {
     basePath?: string

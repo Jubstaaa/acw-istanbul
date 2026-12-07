@@ -7,7 +7,6 @@ import {
     beforeAll,
     describe,
     expect,
-    spyOn,
     test,
 } from 'bun:test'
 
@@ -18,31 +17,6 @@ const unmounts: (() => Promise<void>)[] = []
 afterEach(async () => {
     for (const unmount of unmounts.splice(0)) await unmount()
 })
-
-function intervals() {
-    const started: { callback: () => void; id: number; ms: number }[] = []
-    const cleared: number[] = []
-    let next = 1000
-    const set = spyOn(globalThis, 'setInterval').mockImplementation(((
-        callback: () => void,
-        ms: number
-    ) => {
-        const id = next++
-        started.push({ callback, id, ms })
-        return id
-    }) as unknown as typeof setInterval)
-    const clear = spyOn(globalThis, 'clearInterval').mockImplementation(((
-        id: number
-    ) => {
-        cleared.push(id)
-    }) as unknown as typeof clearInterval)
-    unmounts.push(async () => {
-        set.mockRestore()
-        clear.mockRestore()
-    })
-    const live = () => started.filter(t => !cleared.includes(t.id))
-    return { live }
-}
 
 async function render(node: ReactNode) {
     Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
@@ -82,24 +56,24 @@ const slides = [
 ]
 
 describe('HeroSlides', () => {
-    test('switches the slide from a keyboard-reachable button', async () => {
+    test('switches the slide from a keyboard-reachable radio', async () => {
         const { HeroSlides } = await import('./hero-slides')
         const { act, container } = await render(
             <HeroSlides isTr slides={slides}>
                 <p>actions</p>
             </HeroSlides>
         )
-        const second = [...container.querySelectorAll('button')].find(
+        const second = [...container.querySelectorAll('[role="radio"]')].find(
             b => b.textContent === '02'
-        )
+        ) as HTMLButtonElement | undefined
 
         expect(container.querySelector('h1')?.textContent).toBe('Bir')
-        expect(second?.getAttribute('aria-pressed')).toBe('false')
+        expect(second?.getAttribute('aria-checked')).toBe('false')
 
         await act(async () => second?.click())
 
         expect(container.querySelector('h1')?.textContent).toBe('İki')
-        expect(second?.getAttribute('aria-pressed')).toBe('true')
+        expect(second?.getAttribute('aria-checked')).toBe('true')
         expect(container.textContent).toContain('actions')
     })
 })
@@ -110,52 +84,24 @@ const brands = ['A', 'B', 'C', 'D', 'E', 'F'].map(name => ({
 }))
 
 describe('BrandsCarousel', () => {
-    test('advances every 3.5 s and stops its timer on unmount', async () => {
-        const timers = intervals()
+    test('puts every brand in a labelled carousel with both controls', async () => {
         const { BrandsCarousel } = await import('./brands-carousel')
-        const { act, container, unmount } = await render(
-            <BrandsCarousel brands={brands} title="Brands" />
-        )
-        const track = () =>
-            container.querySelector<HTMLElement>('[style*="translateX"]')!.style
-                .transform
-
-        expect(timers.live().map(t => t.ms)).toEqual([3500])
-        await act(async () => timers.live()[0]!.callback())
-        expect(track()).toBe('translateX(-180px)')
-
-        await unmount()
-        expect(timers.live()).toHaveLength(0)
-    })
-
-    test('pauses while a control has keyboard focus', async () => {
-        const timers = intervals()
-        const { BrandsCarousel } = await import('./brands-carousel')
-        const { act, container } = await render(
+        const { container } = await render(
             <BrandsCarousel brands={brands} title="Brands" />
         )
 
-        await act(async () =>
-            container.querySelector<HTMLButtonElement>('button')!.focus()
-        )
-
-        expect(timers.live()).toHaveLength(0)
-    })
-
-    test('keeps rotating after a mouse click focuses a control', async () => {
-        const timers = intervals()
-        const { BrandsCarousel } = await import('./brands-carousel')
-        const { act, container } = await render(
-            <BrandsCarousel brands={brands} title="Brands" />
-        )
-        const next = container.querySelector<HTMLButtonElement>(
-            '[aria-label="Next Brand"]'
-        )!
-        spyOn(next, 'matches').mockReturnValue(false)
-
-        await act(async () => next.focus())
-
-        expect(timers.live().map(t => t.ms)).toEqual([3500])
+        expect(
+            container.querySelector('[aria-roledescription="carousel"]')
+        ).not.toBeNull()
+        expect(
+            container.querySelectorAll('[aria-roledescription="slide"]')
+        ).toHaveLength(brands.length)
+        expect(
+            container.querySelector('[aria-label="Previous Brand"]')
+        ).not.toBeNull()
+        expect(
+            container.querySelector('[aria-label="Next Brand"]')
+        ).not.toBeNull()
     })
 })
 
@@ -180,14 +126,15 @@ describe('WorksCarousel', () => {
 
         expect(open.getAttribute('aria-label')).toBe('W1')
         await act(async () => open.click())
-        const dialog = container.querySelector('dialog')!
-        expect(dialog.open).toBe(true)
-        expect(dialog.textContent).toContain('W1 tr')
+        const dialog = () => document.querySelector('[role="dialog"]')
+        expect(dialog()?.textContent).toContain('W1 tr')
 
         await act(async () =>
-            dialog.dispatchEvent(new Event('cancel', { cancelable: true }))
+            document.dispatchEvent(
+                new KeyboardEvent('keydown', { bubbles: true, key: 'Escape' })
+            )
         )
-        expect(container.querySelector('dialog')).toBeNull()
+        expect(dialog()).toBeNull()
     })
 
     test('keeps each work title out of the button so it stays a heading', async () => {
@@ -231,26 +178,22 @@ const testimonials = ['T1', 'T2', 'T3', 'T4', 'T5'].map(name => ({
 }))
 
 describe('TestimonialsCarousel', () => {
-    test('shows four, advances every 6 s and stops on unmount', async () => {
-        const timers = intervals()
+    test('puts every testimonial in a carousel slide', async () => {
         const { TestimonialsCarousel } = await import('./testimonials-carousel')
-        const { act, container, unmount } = await render(
+        const { container } = await render(
             <TestimonialsCarousel
                 heading={<h2>Testimonials</h2>}
                 isTr
                 items={testimonials}
             />
         )
-        const quotes = () =>
-            [...container.querySelectorAll('p')].map(p => p.textContent)
+        const quotes = [...container.querySelectorAll('p')].map(
+            p => p.textContent
+        )
 
-        expect(quotes()).toEqual(['T1 tr', 'T2 tr', 'T3 tr', 'T4 tr'])
-        expect(timers.live().map(t => t.ms)).toEqual([6000])
-
-        await act(async () => timers.live()[0]!.callback())
-        expect(quotes()).toEqual(['T2 tr', 'T3 tr', 'T4 tr', 'T5 tr'])
-
-        await unmount()
-        expect(timers.live()).toHaveLength(0)
+        expect(quotes).toEqual(['T1 tr', 'T2 tr', 'T3 tr', 'T4 tr', 'T5 tr'])
+        expect(
+            container.querySelectorAll('[aria-roledescription="slide"]')
+        ).toHaveLength(testimonials.length)
     })
 })

@@ -4,10 +4,10 @@ import type { LucideIcon } from 'lucide-react'
 import type { ComponentProps } from 'react'
 import type { FieldError, UseFormRegisterReturn } from 'react-hook-form'
 
+import { cn } from 'cn'
 import {
     BriefcaseIcon,
     CheckIcon,
-    ChevronDownIcon,
     StarIcon,
     UserIcon,
     UsersRoundIcon,
@@ -15,8 +15,11 @@ import {
 import { useTranslations } from 'next-intl'
 import { useId } from 'react'
 
+import { FormField } from '@/components/form-field'
+import { Input } from '@/components/ui/input'
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { GOALS } from '@/lib/forms/contact-schema'
-import { cn } from '@/lib/utils'
 
 type BusinessModel = 'B2B' | 'B2C' | 'Her İkisi'
 
@@ -32,6 +35,10 @@ const MODELS: {
 
 const PERKS = ['perk1', 'perk2', 'perk3'] as const
 
+const LABEL_CLASS = 'gap-1 text-sm font-bold text-gray-800'
+const CONTROL_CLASS =
+    'border-gray-200 text-sm text-gray-900 placeholder:text-gray-400'
+
 export function BusinessModelPicker({
     error,
     onChange,
@@ -42,29 +49,37 @@ export function BusinessModelPicker({
     value: BusinessModel
 }) {
     const t = useTranslations('contactForm')
+    const labelId = useId()
 
     return (
         <div>
-            <span className="mb-2 block text-sm font-bold text-gray-800">
+            <span
+                className="mb-2 block text-sm font-bold text-gray-800"
+                id={labelId}>
                 {t('businessModel')} <span className="text-red-500">*</span>
             </span>
-            <div className="grid grid-cols-3 gap-2">
+            <ToggleGroup
+                aria-labelledby={labelId}
+                className="grid w-full grid-cols-3 gap-2"
+                onValueChange={next => {
+                    const model = MODELS.find(item => item.value === next)
+                    if (model) onChange(model.value)
+                }}
+                type="single"
+                value={value}>
                 {MODELS.map(model => {
                     const selected = value === model.value
                     return (
-                        <button
+                        <ToggleGroupItem
                             className={cn(
-                                'flex cursor-pointer items-center justify-between rounded-xl border px-1.5 py-3 text-xs font-bold transition-all',
+                                'flex cursor-pointer items-center justify-between rounded-xl border px-1.5 py-3 text-xs font-bold whitespace-normal',
                                 selected
                                     ? 'border-[#FFDE00] bg-white text-gray-900 shadow-sm ring-1 ring-[#FFDE00]'
                                     : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300'
                             )}
                             key={model.value}
-                            onClick={() => {
-                                onChange(model.value)
-                            }}
-                            type="button">
-                            <div className="flex items-center gap-1">
+                            value={model.value}>
+                            <span className="flex items-center gap-1">
                                 <model.icon
                                     className={cn(
                                         'size-3.5 shrink-0',
@@ -76,7 +91,7 @@ export function BusinessModelPicker({
                                 <span className="text-[11px] font-semibold">
                                     {model.label ? t(model.label) : model.value}
                                 </span>
-                            </div>
+                            </span>
                             {selected ? (
                                 <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#FFDE00] text-[9px] text-white">
                                     ✓
@@ -84,10 +99,10 @@ export function BusinessModelPicker({
                             ) : (
                                 <span className="h-3.5 w-3.5 shrink-0 rounded-full border border-gray-300" />
                             )}
-                        </button>
+                        </ToggleGroupItem>
                     )
                 })}
-            </div>
+            </ToggleGroup>
             {error && (
                 <span className="mt-1 block text-xs text-red-600">
                     {error.message}
@@ -132,38 +147,32 @@ export function GoalSelect({
     registration: UseFormRegisterReturn
 }) {
     const t = useTranslations('contactForm')
-    const id = useId()
 
     return (
-        <div className="flex flex-col gap-2">
-            <label className="text-sm font-bold text-gray-800" htmlFor={id}>
-                {t('goal')} <span className="text-red-500">*</span>
-            </label>
-            <div className="relative">
-                <select
-                    className="w-full cursor-pointer appearance-none rounded-xl border border-gray-200 bg-white py-3.5 pr-10 pl-4 text-sm text-gray-900 transition-all outline-none focus:border-[#FFDE00] focus:ring-2 focus:ring-[#FFDE00]/20"
+        <FormField
+            error={error}
+            label={<RequiredLabel label={t('goal')} />}
+            labelClassName={LABEL_CLASS}>
+            {control => (
+                <NativeSelect
+                    className={cn(
+                        CONTROL_CLASS,
+                        'focus:border-[#FFDE00] focus:ring-2 focus:ring-[#FFDE00]/20'
+                    )}
                     defaultValue=""
-                    id={id}
+                    {...control}
                     {...registration}>
-                    <option disabled value="">
+                    <NativeSelectOption disabled value="">
                         {t('goalPlaceholder')}
-                    </option>
+                    </NativeSelectOption>
                     {GOALS.map(goal => (
-                        <option key={goal.id} value={goal.value}>
+                        <NativeSelectOption key={goal.id} value={goal.value}>
                             {t(`goals.${goal.id}`)}
-                        </option>
+                        </NativeSelectOption>
                     ))}
-                </select>
-                <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-gray-500">
-                    <ChevronDownIcon className="size-3.5" />
-                </span>
-            </div>
-            {error && (
-                <span className="text-xs font-medium text-red-600">
-                    {error.message}
-                </span>
+                </NativeSelect>
             )}
-        </div>
+        </FormField>
     )
 }
 
@@ -179,24 +188,34 @@ export function IconField({
     label: string
 }) {
     return (
-        <label className={cn('flex flex-col gap-2', className)}>
-            <span className="text-sm font-bold text-gray-800">
-                {label} <span className="text-red-500">*</span>
-            </span>
-            <div className="relative">
-                <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
-                    <Icon className="size-4" />
-                </span>
-                <input
-                    className="w-full rounded-xl border border-gray-200 bg-white py-3.5 pr-4 pl-11 text-sm text-gray-900 transition-all outline-none placeholder:text-gray-400 focus:border-[#FFDE00] focus:ring-2 focus:ring-[#FFDE00]/20"
-                    {...input}
-                />
-            </div>
-            {error && (
-                <span className="text-xs font-medium text-red-600">
-                    {error.message}
-                </span>
+        <FormField
+            className={className}
+            error={error}
+            label={<RequiredLabel label={label} />}
+            labelClassName={LABEL_CLASS}>
+            {control => (
+                <div className="relative">
+                    <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+                        <Icon className="size-4" />
+                    </span>
+                    <Input
+                        className={cn(
+                            CONTROL_CLASS,
+                            'pr-4 pl-11 focus-visible:border-[#FFDE00] focus-visible:ring-2 focus-visible:ring-[#FFDE00]/20'
+                        )}
+                        {...control}
+                        {...input}
+                    />
+                </div>
             )}
-        </label>
+        </FormField>
+    )
+}
+
+function RequiredLabel({ label }: { label: string }) {
+    return (
+        <>
+            {label} <span className="text-red-500">*</span>
+        </>
     )
 }

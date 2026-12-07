@@ -7,7 +7,7 @@ import type { Locale } from '@/i18n/routing'
 import type { PostMeta } from '@/lib/blog/blog.types'
 
 import { Link } from '@/i18n/navigation'
-import { formatDate } from '@/lib/utils'
+import { formatDate } from '@/lib/date'
 
 interface PostCardProps {
     post: PostMeta

@@ -1,8 +1,9 @@
 'use client'
 
-import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
-
+import { config, type IconDefinition } from '@fortawesome/fontawesome-svg-core'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+
+config.autoAddCss = false
 
 export function FaIcon({
     className,

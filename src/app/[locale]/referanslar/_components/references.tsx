@@ -3,10 +3,10 @@ import Image from 'next/image'
 
 import type { Locale } from '@/i18n/routing'
 
+import { LeadParagraphs } from '@/components/lead-paragraphs'
 import { PageHero } from '@/components/page-hero'
+import { Reveal } from '@/components/reveal'
 import { SubpagePanel } from '@/components/subpage-panel'
-import { LeadParagraphs } from '@/components/ui/lead-paragraphs'
-import { Reveal } from '@/components/ui/reveal'
 import { getReferences } from '@/lib/cms/cms'
 
 const INTRO: Record<Locale, string[]> = {

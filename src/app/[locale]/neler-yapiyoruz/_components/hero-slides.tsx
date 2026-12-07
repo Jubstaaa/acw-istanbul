@@ -2,6 +2,8 @@
 
 import { type ReactNode, useState } from 'react'
 
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+
 export interface HeroSlide {
     descriptionEn: string
     descriptionTr: string
@@ -27,34 +29,36 @@ export function HeroSlides({ children, isTr, slides }: HeroSlidesProps) {
 
     return (
         <>
-            <div className="hidden flex-col space-y-6 text-sm font-semibold select-none lg:col-span-1 lg:flex">
-                {slides.map((item, index) => {
-                    const isActive = activeIndex === index
-                    return (
-                        <button
-                            aria-pressed={isActive}
-                            className="group flex cursor-pointer items-center space-x-3 transition-all"
-                            key={item.id}
-                            onClick={() => {
-                                setActiveIndex(index)
-                            }}
-                            type="button">
-                            {isActive ? (
-                                <span className="flex items-center space-x-2">
-                                    <span className="h-[2px] w-6 bg-[#FFDE00]"></span>
-                                    <span className="text-base font-bold text-[#FFDE00]">
-                                        {item.id}
-                                    </span>
-                                </span>
-                            ) : (
-                                <span className="pl-8 text-gray-500 transition-colors group-hover:text-gray-300">
+            <ToggleGroup
+                aria-label={isTr ? 'Slaytlar' : 'Slides'}
+                className="hidden w-auto flex-col gap-6 rounded-none text-sm font-semibold select-none lg:col-span-1 lg:flex"
+                onValueChange={value => {
+                    const index = slides.findIndex(item => item.id === value)
+                    if (index >= 0) setActiveIndex(index)
+                }}
+                orientation="vertical"
+                type="single"
+                value={slide.id}>
+                {slides.map(item => (
+                    <ToggleGroupItem
+                        className="group cursor-pointer space-x-3"
+                        key={item.id}
+                        value={item.id}>
+                        {item.id === slide.id ? (
+                            <span className="flex items-center space-x-2">
+                                <span className="h-[2px] w-6 bg-[#FFDE00]"></span>
+                                <span className="text-base font-bold text-[#FFDE00]">
                                     {item.id}
                                 </span>
-                            )}
-                        </button>
-                    )
-                })}
-            </div>
+                            </span>
+                        ) : (
+                            <span className="pl-8 text-gray-500 transition-colors group-hover:text-gray-300">
+                                {item.id}
+                            </span>
+                        )}
+                    </ToggleGroupItem>
+                ))}
+            </ToggleGroup>
 
             <div className="max-w-4xl space-y-6 transition-all duration-500 lg:col-span-11">
                 <div className="inline-block text-xs font-bold tracking-widest text-[#FFDE00] uppercase">

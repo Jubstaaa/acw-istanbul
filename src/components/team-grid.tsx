@@ -1,12 +1,12 @@
+import { cn } from 'cn'
 import { getLocale, getTranslations } from 'next-intl/server'
 import Image from 'next/image'
 
 import type { Locale } from '@/i18n/routing'
 
-import { Reveal } from '@/components/ui/reveal'
+import { Reveal } from '@/components/reveal'
 import { findNav, mainNav } from '@/content/site-config'
 import { getTeam } from '@/lib/cms/cms'
-import { cn } from '@/lib/utils'
 
 interface TeamGridProps {
     subtitle?: string

@@ -1,50 +1,53 @@
 'use client'
 
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
+
+import { cn } from 'cn'
+import { Dialog as DialogPrimitive } from 'radix-ui'
+import { useEffect, useState } from 'react'
+
+import {
+    Dialog,
+    DialogOverlay,
+    DialogPortal,
+    DialogTitle,
+} from '@/components/ui/dialog'
 
 export function ModalDialog({
     children,
-    closeLabel,
+    className,
     label,
     onClose,
 }: {
     children: ReactNode
-    closeLabel: string
-    label: string
+    className?: string
+    label?: string
     onClose: () => void
 }) {
-    const dialog = useRef<HTMLDialogElement>(null)
-
-    useEffect(() => {
-        const element = dialog.current
-        element?.showModal()
-        document.body.style.overflow = 'hidden'
-        return () => {
-            element?.close()
-            document.body.style.overflow = ''
-        }
-    }, [])
-
     return (
-        <dialog
-            aria-label={label}
-            className="m-0 h-full max-h-none w-full max-w-none items-start justify-center overflow-y-auto border-0 bg-black/70 p-4 py-10 backdrop:bg-transparent open:flex"
-            onCancel={event => {
-                event.preventDefault()
-                onClose()
-            }}
-            ref={dialog}>
-            <button
-                aria-label={closeLabel}
-                className="fixed inset-0 cursor-default"
-                onClick={onClose}
-                tabIndex={-1}
-                type="button"
-            />
-            <div className="pointer-events-none relative flex w-full justify-center *:pointer-events-auto">
-                {children}
-            </div>
-        </dialog>
+        <Dialog
+            defaultOpen
+            onOpenChange={open => {
+                if (!open) onClose()
+            }}>
+            <DialogPortal>
+                <DialogOverlay className="z-[1400] flex items-start justify-center overflow-y-auto bg-black/70 p-4 py-10 supports-backdrop-filter:backdrop-blur-none">
+                    <DialogPrimitive.Content
+                        aria-describedby={undefined}
+                        className={cn(
+                            'relative w-full outline-none',
+                            className
+                        )}>
+                        {label ? (
+                            <DialogTitle className="sr-only">
+                                {label}
+                            </DialogTitle>
+                        ) : null}
+                        {children}
+                    </DialogPrimitive.Content>
+                </DialogOverlay>
+            </DialogPortal>
+        </Dialog>
     )
 }
 

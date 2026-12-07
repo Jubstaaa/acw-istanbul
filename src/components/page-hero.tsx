@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
 
+import { cn } from 'cn'
 import { getLocale } from 'next-intl/server'
 import { preload } from 'react-dom'
 
 import { Link } from '@/i18n/navigation'
 import { cdnStatic } from '@/lib/cdn'
-import { cn } from '@/lib/utils'
 
 interface PageHeroProps {
     children?: ReactNode

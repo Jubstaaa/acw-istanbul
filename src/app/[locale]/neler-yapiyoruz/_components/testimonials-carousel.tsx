@@ -1,14 +1,19 @@
 'use client'
 
-import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
+import type { ReactNode } from 'react'
+
+import Autoplay from 'embla-carousel-autoplay'
 import Image from 'next/image'
-import { type ReactNode, useCallback, useState } from 'react'
+
+import {
+    Carousel,
+    CarouselContent,
+    CarouselItem,
+    CarouselNext,
+    CarouselPrevious,
+} from '@/components/ui/carousel'
 
 import { FEATURED_LOGO_SIZE, type FeaturedBrand } from './featured-brands'
-import { rotate } from './rotate'
-import { useAutoAdvance } from './use-auto-advance'
-
-const VISIBLE_TESTIMONIALS = 4
 
 interface TestimonialsCarouselProps {
     heading: ReactNode
@@ -17,61 +22,49 @@ interface TestimonialsCarouselProps {
 }
 
 const navButtonClass =
-    'cursor-pointer rounded-lg border border-gray-300 bg-transparent p-2.5 text-gray-600 shadow-sm transition-all hover:bg-white hover:text-black active:scale-95'
+    'static size-auto cursor-pointer rounded-lg border border-gray-300 bg-transparent p-2.5 text-gray-600 shadow-sm transition-all hover:bg-white hover:text-black active:scale-95 [&_svg]:size-[18px]'
 
 export function TestimonialsCarousel({
     heading,
     isTr,
     items,
 }: TestimonialsCarouselProps) {
-    const [index, setIndex] = useState(0)
-    const count = items.length
-    const next = useCallback(() => {
-        setIndex(prev => (prev + 1) % count)
-    }, [count])
-    const pauseHandlers = useAutoAdvance(next, 6000)
-
     return (
-        <section
-            className="relative w-full overflow-hidden bg-[#f4f5f5] py-14 text-black"
-            {...pauseHandlers}>
-            <div className="mx-auto max-w-7xl px-6 md:px-16">
+        <section className="relative w-full overflow-hidden bg-[#f4f5f5] py-14 text-black">
+            <Carousel
+                className="mx-auto max-w-7xl px-6 md:px-16"
+                opts={{ align: 'start', loop: true }}
+                plugins={[
+                    Autoplay({
+                        delay: 6000,
+                        stopOnFocusIn: true,
+                        stopOnInteraction: false,
+                        stopOnMouseEnter: true,
+                    }),
+                ]}>
                 <div className="relative mb-8 flex flex-col items-center text-center">
                     {heading}
 
                     <div className="mt-4 flex items-center gap-2 md:absolute md:top-2 md:right-0">
-                        <button
+                        <CarouselPrevious
                             aria-label="Previous Testimonial"
                             className={navButtonClass}
-                            onClick={() => {
-                                setIndex(prev => (prev - 1 + count) % count)
-                            }}
-                            type="button">
-                            <ChevronLeftIcon className="size-[18px]" />
-                        </button>
-                        <button
+                            variant="ghost"
+                        />
+                        <CarouselNext
                             aria-label="Next Testimonial"
                             className={navButtonClass}
-                            onClick={next}
-                            type="button">
-                            <ChevronRightIcon className="size-[18px]" />
-                        </button>
+                            variant="ghost"
+                        />
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-                    {rotate(items, index)
-                        .slice(0, VISIBLE_TESTIMONIALS)
-                        .map((item, position) => (
-                            <div
-                                className={`group relative flex flex-col justify-between space-y-8 rounded-2xl border border-gray-200/60 bg-white p-8 shadow-sm ${
-                                    position > 0 ? 'hidden lg:flex' : 'flex'
-                                }`}
-                                key={`slide-${index}-${position}`}
-                                style={{
-                                    animation:
-                                        'fadeInSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-                                }}>
+                <CarouselContent className="-ml-6">
+                    {items.map(item => (
+                        <CarouselItem
+                            className="flex pl-6 lg:basis-1/4"
+                            key={item.name}>
+                            <div className="group relative flex w-full flex-col justify-between space-y-8 rounded-2xl border border-gray-200/60 bg-white p-8 shadow-sm">
                                 <div className="space-y-3">
                                     <span className="font-serif text-3xl leading-none text-gray-300 select-none">
                                         “
@@ -91,9 +84,10 @@ export function TestimonialsCarousel({
                                     />
                                 </div>
                             </div>
-                        ))}
-                </div>
-            </div>
+                        </CarouselItem>
+                    ))}
+                </CarouselContent>
+            </Carousel>
         </section>
     )
 }

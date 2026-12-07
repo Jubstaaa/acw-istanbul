@@ -1,9 +1,9 @@
+import { cn } from 'cn'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 
 import { Link } from '@/i18n/navigation'
 import { type ChatLinkPolicy, isSafeChatLink } from '@/lib/chat/chat-links'
-import { cn } from '@/lib/utils'
 
 export function Bubble({
     children,

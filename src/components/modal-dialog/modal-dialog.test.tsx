@@ -34,10 +34,7 @@ async function renderHost() {
                     other
                 </a>
                 {open && (
-                    <ModalDialog
-                        closeLabel="Close"
-                        label="Demo"
-                        onClose={close}>
+                    <ModalDialog label="Demo" onClose={close}>
                         <p>content</p>
                     </ModalDialog>
                 )}
@@ -52,10 +49,12 @@ async function renderHost() {
     return { act, container }
 }
 
+const dialog = () => document.querySelector('[role="dialog"]')
+
 describe('ModalDialog with useModalTrigger', () => {
-    test('opens a native modal dialog from a data-modal trigger and locks scroll', async () => {
+    test('opens a labelled modal dialog from a data-modal trigger and locks scroll', async () => {
         const { act, container } = await renderHost()
-        expect(container.querySelector('dialog')).toBeNull()
+        expect(dialog()).toBeNull()
 
         await act(async () =>
             container
@@ -63,10 +62,9 @@ describe('ModalDialog with useModalTrigger', () => {
                 .click()
         )
 
-        const dialog = container.querySelector('dialog')!
-        expect(dialog.open).toBe(true)
-        expect(dialog.getAttribute('aria-label')).toBe('Demo')
-        expect(document.body.style.overflow).toBe('hidden')
+        const titleId = dialog()!.getAttribute('aria-labelledby')!
+        expect(document.getElementById(titleId)?.textContent).toBe('Demo')
+        expect(document.body.hasAttribute('data-scroll-locked')).toBe(true)
     })
 
     test('ignores triggers for another modal', async () => {
@@ -78,39 +76,51 @@ describe('ModalDialog with useModalTrigger', () => {
                 .click()
         )
 
-        expect(container.querySelector('dialog')).toBeNull()
+        expect(dialog()).toBeNull()
     })
 
-    test('closes on Escape (cancel) and restores scrolling', async () => {
+    test('closes on Escape and restores scrolling', async () => {
         const { act, container } = await renderHost()
         await act(async () =>
             container.querySelector<HTMLElement>('[data-modal="demo"]')!.click()
         )
 
         await act(async () =>
-            container
-                .querySelector('dialog')!
-                .dispatchEvent(new Event('cancel', { cancelable: true }))
+            document.dispatchEvent(
+                new KeyboardEvent('keydown', { bubbles: true, key: 'Escape' })
+            )
         )
 
-        expect(container.querySelector('dialog')).toBeNull()
-        expect(document.body.style.overflow).toBe('')
+        expect(dialog()).toBeNull()
+        expect(document.body.hasAttribute('data-scroll-locked')).toBe(false)
     })
 
-    test('closes on a backdrop button click but not on a click inside the content', async () => {
+    test('closes on a click outside the content but not inside it', async () => {
         const { act, container } = await renderHost()
         await act(async () =>
             container.querySelector<HTMLElement>('[data-modal="demo"]')!.click()
         )
-
-        await act(async () => container.querySelector('p')!.click())
-        expect(container.querySelector('dialog')).not.toBeNull()
-
-        await act(async () =>
-            container
-                .querySelector<HTMLElement>('[aria-label="Close"]')!
-                .click()
+        await act(
+            () =>
+                new Promise(resolve => {
+                    setTimeout(resolve, 0)
+                })
         )
-        expect(container.querySelector('dialog')).toBeNull()
+        const press = (target: HTMLElement) =>
+            act(async () => {
+                target.dispatchEvent(
+                    new PointerEvent('pointerdown', { bubbles: true })
+                )
+                target.click()
+                await Promise.resolve()
+            })
+
+        await press(dialog()!.querySelector('p')!)
+        expect(dialog()).not.toBeNull()
+
+        await press(
+            document.querySelector<HTMLElement>('[data-slot="dialog-overlay"]')!
+        )
+        expect(dialog()).toBeNull()
     })
 })

@@ -3,17 +3,16 @@
 import type { LucideIcon } from 'lucide-react'
 import type { UseFormRegisterReturn } from 'react-hook-form'
 
-import { ChevronDownIcon, FileUpIcon } from 'lucide-react'
+import { cn } from 'cn'
+import { FileUpIcon } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { type ComponentProps, useState } from 'react'
 
-import { cn } from '@/lib/utils'
-
-export const inputClass =
-    'w-full rounded-xl border border-ink-900/15 bg-white px-4 py-3.5 text-[0.95rem] text-ink-900 outline-none transition-colors placeholder:text-ink-400 focus:border-brand focus:ring-4 focus:ring-brand/10'
+import { type FormControlProps, FormField } from '@/components/form-field'
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 
 interface FieldProps {
-    children: React.ReactNode
+    children: (control: FormControlProps) => React.ReactNode
     className?: string | undefined
     error?: undefined | { message?: string | undefined }
     icon?: LucideIcon | undefined
@@ -29,20 +28,19 @@ interface FileDropProps {
     registration: UseFormRegisterReturn
 }
 
-interface SelectProps extends UseFormRegisterReturn {
-    children: React.ReactNode
+interface SelectProps extends ComponentProps<typeof NativeSelect> {
     placeholder: string
 }
 
 export function Field({ children, className, error, icon, label }: FieldProps) {
     return (
-        <label className={cn('flex flex-col gap-2', className)}>
-            <FieldLabel icon={icon} label={label} />
+        <FormField
+            className={className}
+            error={error}
+            label={<LabelText icon={icon} label={label} />}
+            labelClassName="text-ink-800 text-sm font-medium">
             {children}
-            {error && (
-                <span className="text-xs text-red-600">{error.message}</span>
-            )}
-        </label>
+        </FormField>
     )
 }
 
@@ -59,7 +57,9 @@ export function FileDrop({
 
     return (
         <div className="flex flex-col gap-2">
-            <FieldLabel icon={FileUpIcon} label={label} />
+            <span className="text-ink-800 flex items-center gap-2 text-sm font-medium">
+                <LabelText icon={FileUpIcon} label={label} />
+            </span>
             <div
                 className={cn(
                     'flex flex-1 flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-5 text-center',
@@ -97,31 +97,18 @@ export function FileDrop({
     )
 }
 
-export function Select({
-    children,
-    placeholder,
-    ...registration
-}: SelectProps) {
+export function Select({ children, placeholder, ...props }: SelectProps) {
     return (
-        <div className="relative">
-            <select
-                className={cn(
-                    inputClass,
-                    'cursor-pointer appearance-none pr-10'
-                )}
-                defaultValue=""
-                {...registration}>
-                <option disabled value="">
-                    {placeholder}
-                </option>
-                {children}
-            </select>
-            <ChevronDownIcon className="text-ink-400 pointer-events-none absolute top-1/2 right-4 size-3.5 -translate-y-1/2" />
-        </div>
+        <NativeSelect defaultValue="" {...props}>
+            <NativeSelectOption disabled value="">
+                {placeholder}
+            </NativeSelectOption>
+            {children}
+        </NativeSelect>
     )
 }
 
-function FieldLabel({
+function LabelText({
     icon: Icon,
     label,
 }: {
@@ -129,9 +116,9 @@ function FieldLabel({
     label: string
 }) {
     return (
-        <span className="text-ink-800 flex items-center gap-2 text-sm font-medium">
+        <>
             {Icon && <Icon className="text-ink-900 size-4" />}
             {label}
-        </span>
+        </>
     )
 }

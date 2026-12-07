@@ -1,17 +1,20 @@
 'use client'
 
+import { cn } from 'cn'
 import Autoplay from 'embla-carousel-autoplay'
-import useEmblaCarousel, {
-    type UseEmblaCarouselType,
-} from 'embla-carousel-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
 import type { PostMeta } from '@/lib/blog/blog.types'
 
+import {
+    Carousel,
+    type CarouselApi,
+    CarouselContent,
+    CarouselItem,
+} from '@/components/ui/carousel'
 import { Link } from '@/i18n/navigation'
-import { cn } from '@/lib/utils'
 
 interface FeaturedCarouselProps {
     posts: PostMeta[]
@@ -23,10 +26,7 @@ const FIRST_INTERACTIONS = ['keydown', 'pointerdown', 'scroll', 'touchstart']
 export function FeaturedCarousel({ posts }: FeaturedCarouselProps) {
     const t = useTranslations('blog')
     const multiple = posts.length > 1
-    const [viewport, embla] = useEmblaCarousel(
-        { duration: 40, loop: multiple },
-        multiple ? [autoplay()] : []
-    )
+    const [embla, setEmbla] = useState<CarouselApi>()
     const [i, setI] = useState(0)
 
     usePlayOnFirstInteraction(embla)
@@ -45,13 +45,15 @@ export function FeaturedCarousel({ posts }: FeaturedCarouselProps) {
     if (posts.length === 0) return null
 
     return (
-        <div
-            className="relative mb-5 h-[480px] overflow-hidden rounded-2xl"
-            ref={viewport}>
-            <div className="flex h-full">
+        <Carousel
+            className="mb-5 h-[480px] overflow-hidden rounded-2xl *:data-[slot=carousel-content]:h-full"
+            opts={{ duration: 40, loop: multiple }}
+            plugins={multiple ? [autoplay()] : []}
+            setApi={setEmbla}>
+            <CarouselContent className="ml-0 h-full">
                 {posts.map((post, idx) => (
-                    <div
-                        className="relative h-full min-w-0 flex-[0_0_100%]"
+                    <CarouselItem
+                        className="relative h-full pl-0"
                         key={post.slug}>
                         <Link
                             className="group relative block h-full w-full"
@@ -84,9 +86,9 @@ export function FeaturedCarousel({ posts }: FeaturedCarouselProps) {
                                 </span>
                             </div>
                         </Link>
-                    </div>
+                    </CarouselItem>
                 ))}
-            </div>
+            </CarouselContent>
 
             {posts.length > 1 && (
                 <div className="absolute top-[25%] right-10 z-10 flex flex-col gap-0.5">
@@ -116,7 +118,7 @@ export function FeaturedCarousel({ posts }: FeaturedCarouselProps) {
                     ))}
                 </div>
             )}
-        </div>
+        </Carousel>
     )
 }
 
@@ -128,7 +130,7 @@ function autoplay() {
     })
 }
 
-function usePlayOnFirstInteraction(embla: UseEmblaCarouselType[1]): void {
+function usePlayOnFirstInteraction(embla: CarouselApi): void {
     useEffect(() => {
         const autoplay = embla?.plugins().autoplay
         if (!autoplay) return

@@ -1,11 +1,11 @@
 'use client'
 
+import { cn } from 'cn'
 import { useLocale } from 'next-intl'
 
 import type { Locale } from '@/i18n/routing'
 
 import { Link, usePathname } from '@/i18n/navigation'
-import { cn } from '@/lib/utils'
 
 const LANGUAGES: { code: Locale; title: string }[] = [
     { code: 'tr', title: 'Türkçe' },

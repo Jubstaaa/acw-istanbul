@@ -3,6 +3,12 @@ import Image from 'next/image'
 import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
+import {
+    Dialog,
+    DialogClose,
+    DialogContent,
+    DialogTitle,
+} from '@/components/ui/dialog'
 import { Link } from '@/i18n/navigation'
 
 export interface PortfolioItem {
@@ -57,13 +63,12 @@ export function ServicePortfolio({
                 </div>
 
                 <div className="flex justify-center pt-2">
-                    <Link href="/referanslar">
-                        <Button
-                            className="cursor-pointer rounded-lg border-gray-300 px-10 py-4 text-sm font-bold text-gray-900 shadow-sm transition-all hover:bg-black hover:text-white"
-                            variant="outline">
-                            {t('portfolio.btnAll')}
-                        </Button>
-                    </Link>
+                    <Button
+                        asChild
+                        className="cursor-pointer rounded-lg border-gray-300 px-10 py-4 text-sm font-bold text-gray-900 shadow-sm transition-all hover:bg-black hover:text-white"
+                        variant="outline">
+                        <Link href="/referanslar">{t('portfolio.btnAll')}</Link>
+                    </Button>
                 </div>
             </div>
 
@@ -143,25 +148,19 @@ function PortfolioLightbox({
     onClose: () => void
 }) {
     return (
-        <button
-            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
-            onClick={() => {
-                onClose()
-            }}
-            type="button">
-            <button
-                className="relative flex max-h-[90vh] max-w-5xl flex-col items-center overflow-hidden rounded-2xl bg-white p-4 shadow-2xl"
-                onClick={e => {
-                    e.stopPropagation()
-                }}
-                type="button">
-                <button
-                    className="absolute top-4 right-4 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white transition-all hover:bg-black"
-                    onClick={() => {
-                        onClose()
-                    }}>
+        <Dialog
+            defaultOpen
+            onOpenChange={open => {
+                if (!open) onClose()
+            }}>
+            <DialogContent
+                aria-describedby={undefined}
+                className="z-[1400] flex max-h-[90vh] w-auto max-w-5xl flex-col items-center overflow-hidden rounded-2xl bg-white p-4 shadow-2xl ring-0 sm:max-w-5xl"
+                overlayClassName="z-[1400] bg-black/85 supports-backdrop-filter:backdrop-blur-sm"
+                showCloseButton={false}>
+                <DialogClose className="absolute top-4 right-4 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white transition-all hover:bg-black">
                     ✕
-                </button>
+                </DialogClose>
                 <Image
                     alt="Büyük Görsel"
                     className="mb-4 max-h-[75vh] w-auto max-w-full rounded-xl object-contain"
@@ -170,10 +169,12 @@ function PortfolioLightbox({
                     src={image.src}
                     width={1600}
                 />
-                <h3 className="text-center text-lg font-bold text-gray-900">
-                    {image.title}
-                </h3>
-            </button>
-        </button>
+                <DialogTitle asChild>
+                    <h3 className="text-center text-lg font-bold text-gray-900">
+                        {image.title}
+                    </h3>
+                </DialogTitle>
+            </DialogContent>
+        </Dialog>
     )
 }

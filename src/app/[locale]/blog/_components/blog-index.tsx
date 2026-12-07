@@ -7,7 +7,7 @@ import { BlogPagination } from '@/app/[locale]/blog/_components/blog-pagination'
 import { BlogSidebar } from '@/app/[locale]/blog/_components/blog-sidebar'
 import { FeaturedCarousel } from '@/app/[locale]/blog/_components/featured-carousel'
 import { PostCard } from '@/app/[locale]/blog/_components/post-card'
-import { Reveal } from '@/components/ui/reveal'
+import { Reveal } from '@/components/reveal'
 import { Link } from '@/i18n/navigation'
 
 interface BlogIndexProps {

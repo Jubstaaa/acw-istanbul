@@ -22,6 +22,7 @@ import {
 
 import { Turnstile } from '@/components/turnstile/turnstile'
 import { useTurnstileSubmit } from '@/components/turnstile/use-turnstile-submit'
+import { Button } from '@/components/ui/button'
 import { type ContactInput, contactSchema } from '@/lib/forms/contact-schema'
 import { trackAdsConversion, trackMetaEvent } from '@/lib/tracking'
 
@@ -107,13 +108,13 @@ export function ContactForm() {
                         onVerify={turnstile.setToken}
                         resetKey={turnstile.resetKey}
                     />
-                    <button
-                        className="mt-4 flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-[#FFDE00] px-6 py-4 text-base font-extrabold tracking-wide text-gray-900 uppercase shadow-lg transition-all hover:bg-[#e6c800] hover:shadow-xl disabled:opacity-60"
+                    <Button
+                        className="mt-4 h-auto w-full cursor-pointer gap-3 rounded-xl bg-[#FFDE00] px-6 py-4 text-base font-extrabold tracking-wide text-gray-900 uppercase shadow-lg hover:bg-[#e6c800] hover:shadow-xl disabled:opacity-60"
                         disabled={isSubmitting}
                         type="submit">
                         {!isSubmitting && <SendIcon className="size-5" />}
                         {isSubmitting ? t('sending') : t('submit')}
-                    </button>
+                    </Button>
                     {errors.root && (
                         <p
                             className="mt-3 text-center text-sm text-red-600"
