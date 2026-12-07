@@ -83,21 +83,19 @@ jobs:
                   sitemap=$(curl -fsS --max-time 30 "$origin/sitemap.xml") || { echo "::error::sitemap.xml failed after a healthy release"; exit 1; }
                   paths=$(grep -oE '(<loc>|href=")https?://[^<"]+' <<<"$sitemap" | sed -E 's#^(<loc>|href=")https?://[^/]+##' | sort -u)
                   [[ -n "$paths" ]] || { echo "::error::sitemap.xml lists no pages"; exit 1; }
-                  total=0 slow=0 failed=0
-                  for path in $paths; do
-                      total=$((total + 1))
-                      if ! t=$(curl -fsS -o /dev/null --max-time 30 -w '%{time_starttransfer}' "$origin${path:-/}"); then
-                          failed=$((failed + 1))
-                          echo "::error::${path:-/} failed to render"
-                          continue
-                      fi
-                      if awk -v t="$t" 'BEGIN { exit !(t > 1) }'; then
-                          slow=$((slow + 1))
-                          echo "slow first render: ${path:-/} ${t}s"
-                      fi
-                  done
-                  echo "warmed $total pages: $failed failed, $slow over 1s on first render"
+                  config=$(mktemp)
+                  while IFS= read -r path; do
+                      printf 'url = "%s"\noutput = "/dev/null"\n' "$origin${path:-/}"
+                  done <<<"$paths" >"$config"
+                  results=$(curl -sS --parallel --parallel-max 4 --max-time 30 --config "$config" -w '%{response_code} %{url}\n' || true)
+                  failed=$(awk '$1 == "000" || $1 >= 400' <<<"$results")
+                  if [[ -n "$failed" ]]; then
+                      while read -r code url; do
+                          echo "::error::${url#"$origin"} failed to render (HTTP $code)"
+                      done <<<"$failed"
+                  fi
+                  echo "warmed $(grep -c . <<<"$results") pages, $(grep -c . <<<"$failed" || true) failed"
                   for path in / /en /iletisim /blog; do
                       echo "cached ${path}: $(curl -fsS -o /dev/null --max-time 10 -w '%{time_starttransfer}s' "$origin$path" || echo FAILED)"
                   done
-                  ((failed == 0))
+                  [[ -z "$failed" ]]
