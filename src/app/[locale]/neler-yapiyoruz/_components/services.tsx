@@ -1,6 +1,5 @@
-import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
+import { ArrowRightIcon } from 'lucide-react'
 
-import { FaIcon } from '@/components/ui/fa-icon'
 import { Link } from '@/i18n/navigation'
 
 const SERVICES = [
@@ -198,10 +197,7 @@ export function Services({ isTr }: { isTr: boolean }) {
                                             ? 'DETAYLI İNCELE'
                                             : 'VIEW DETAILS'}
                                     </span>
-                                    <FaIcon
-                                        className="size-3 transition-transform group-hover:translate-x-1"
-                                        icon={faArrowRight}
-                                    />
+                                    <ArrowRightIcon className="size-3 transition-transform group-hover:translate-x-1" />
                                 </Link>
                             </div>
                         </div>

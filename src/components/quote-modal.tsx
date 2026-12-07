@@ -1,6 +1,6 @@
 'use client'
 
-import { faXmark } from '@fortawesome/free-solid-svg-icons'
+import { XIcon } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
 import { ContactForm } from '@/components/contact-form/contact-form'
@@ -8,7 +8,6 @@ import {
     ModalDialog,
     useModalTrigger,
 } from '@/components/modal-dialog/modal-dialog'
-import { FaIcon } from '@/components/ui/fa-icon'
 
 export function QuoteModal() {
     const t = useTranslations('contact')
@@ -27,7 +26,7 @@ export function QuoteModal() {
                     className="absolute -top-9 right-0 z-10 text-white/80 transition-colors hover:text-white"
                     onClick={close}
                     type="button">
-                    <FaIcon className="size-7" icon={faXmark} />
+                    <XIcon className="size-7" />
                 </button>
                 <ContactForm />
             </div>

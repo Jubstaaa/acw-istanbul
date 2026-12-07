@@ -1,7 +1,6 @@
-import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
+import { ArrowRightIcon } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
-import { FaIcon } from '@/components/ui/fa-icon'
 import { Link } from '@/i18n/navigation'
 
 const CASE_STUDIES = [
@@ -88,10 +87,7 @@ export function CaseStudies({ isTr }: { isTr: boolean }) {
                                             ? 'TÜM VAKA ÇALIŞMALARI'
                                             : 'ALL CASE STUDIES'}
                                     </span>
-                                    <FaIcon
-                                        className="size-4"
-                                        icon={faArrowRight}
-                                    />
+                                    <ArrowRightIcon className="size-4" />
                                 </Button>
                             </Link>
                         </div>

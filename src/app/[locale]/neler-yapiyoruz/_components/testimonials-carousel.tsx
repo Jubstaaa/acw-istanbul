@@ -1,13 +1,8 @@
 'use client'
 
-import {
-    faChevronLeft,
-    faChevronRight,
-} from '@fortawesome/free-solid-svg-icons'
+import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
 import Image from 'next/image'
 import { type ReactNode, useCallback, useState } from 'react'
-
-import { FaIcon } from '@/components/ui/fa-icon'
 
 import { FEATURED_LOGO_SIZE, type FeaturedBrand } from './featured-brands'
 import { rotate } from './rotate'
@@ -52,20 +47,14 @@ export function TestimonialsCarousel({
                                 setIndex(prev => (prev - 1 + count) % count)
                             }}
                             type="button">
-                            <FaIcon
-                                className="size-[18px]"
-                                icon={faChevronLeft}
-                            />
+                            <ChevronLeftIcon className="size-[18px]" />
                         </button>
                         <button
                             aria-label="Next Testimonial"
                             className={navButtonClass}
                             onClick={next}
                             type="button">
-                            <FaIcon
-                                className="size-[18px]"
-                                icon={faChevronRight}
-                            />
+                            <ChevronRightIcon className="size-[18px]" />
                         </button>
                     </div>
                 </div>

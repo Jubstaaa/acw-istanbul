@@ -1,8 +1,7 @@
-import { faChevronLeft } from '@fortawesome/free-solid-svg-icons'
+import { ChevronLeftIcon } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import Image from 'next/image'
 
-import { FaIcon } from '@/components/ui/fa-icon'
 import { Link } from '@/i18n/navigation'
 
 export async function BlogTopbar() {
@@ -15,7 +14,7 @@ export async function BlogTopbar() {
                     aria-label={t('home')}
                     className="text-ink-900 border-ink-900/60 hover:bg-ink-900 hover:text-brand absolute left-4 inline-flex items-center gap-1 rounded-lg border-2 px-2.5 py-[5px] text-sm font-semibold transition-colors sm:px-3"
                     href="/">
-                    <FaIcon className="size-4" icon={faChevronLeft} />
+                    <ChevronLeftIcon className="size-4" />
                     <span aria-hidden="true" className="hidden sm:inline">
                         {t('home')}
                     </span>

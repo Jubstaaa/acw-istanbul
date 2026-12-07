@@ -1,14 +1,13 @@
 'use client'
 
-import { faXmark } from '@fortawesome/free-solid-svg-icons'
 import { AnimatePresence } from 'framer-motion'
+import { XIcon } from 'lucide-react'
 import { useLocale } from 'next-intl'
 import Image from 'next/image'
 import { useMemo, useState } from 'react'
 
 import type { Locale } from '@/i18n/routing'
 
-import { FaIcon } from '@/components/ui/fa-icon'
 import { buildChatLinkPolicy } from '@/lib/chat/chat-links'
 import { cn } from '@/lib/utils'
 
@@ -72,7 +71,7 @@ export function ChatWidget({
                         setOpen(v => !v)
                     }}>
                     {open ? (
-                        <FaIcon className="size-6" icon={faXmark} />
+                        <XIcon className="size-6" />
                     ) : (
                         <span className="animate-breathet size-14.2 grid place-items-center rounded-full bg-transparent shadow-sm">
                             <Image

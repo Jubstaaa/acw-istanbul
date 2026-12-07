@@ -1,7 +1,7 @@
 'use client'
 
-import { faXmark } from '@fortawesome/free-solid-svg-icons'
 import { AnimatePresence, motion } from 'framer-motion'
+import { XIcon } from 'lucide-react'
 import { useLocale } from 'next-intl'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
@@ -12,7 +12,6 @@ import type { SiteSettings } from '@/lib/cms/cms'
 
 import { InnerHeader } from '@/components/inner-header/inner-header'
 import { MusicToggle } from '@/components/music-toggle'
-import { FaIcon } from '@/components/ui/fa-icon'
 import {
     findNav,
     homeLink,
@@ -238,7 +237,7 @@ function SlideMenu({
                     onClose()
                 }}
                 type="button">
-                <FaIcon className="size-5" icon={faXmark} />
+                <XIcon className="size-5" />
             </button>
 
             {slideLinks.map(item => (

@@ -1,16 +1,12 @@
 'use client'
 
-import {
-    faChevronLeft,
-    faChevronRight,
-} from '@fortawesome/free-solid-svg-icons'
+import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useRef } from 'react'
 
 import type { PostMeta } from '@/lib/blog/blog.types'
 
 import { PostCard } from '@/app/[locale]/blog/_components/post-card'
-import { FaIcon } from '@/components/ui/fa-icon'
 
 interface RelatedCarouselProps {
     posts: PostMeta[]
@@ -41,7 +37,7 @@ export function RelatedCarousel({ posts }: RelatedCarouselProps) {
                             scrollBy(-1)
                         }}
                         type="button">
-                        <FaIcon className="size-4" icon={faChevronLeft} />
+                        <ChevronLeftIcon className="size-4" />
                     </button>
                     <button
                         aria-label={t('next')}
@@ -50,7 +46,7 @@ export function RelatedCarousel({ posts }: RelatedCarouselProps) {
                             scrollBy(1)
                         }}
                         type="button">
-                        <FaIcon className="size-4" icon={faChevronRight} />
+                        <ChevronRightIcon className="size-4" />
                     </button>
                 </div>
             </div>

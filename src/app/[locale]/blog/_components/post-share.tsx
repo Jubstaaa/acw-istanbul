@@ -4,8 +4,8 @@ import {
     faPinterestP,
     faXTwitter,
 } from '@fortawesome/free-brands-svg-icons'
-import { faEnvelope } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { MailIcon } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 
 interface PostShareProps {
@@ -57,7 +57,7 @@ export async function PostShare({ url }: PostShareProps) {
                     aria-label="email"
                     className="bg-brand text-ink-900 hover:bg-ink-900 hover:text-brand grid size-[30px] place-items-center rounded-full transition-colors"
                     href={`mailto:?body=${e}`}>
-                    <FontAwesomeIcon className="size-3.5!" icon={faEnvelope} />
+                    <MailIcon className="size-3.5!" />
                 </a>
             </div>
         </div>

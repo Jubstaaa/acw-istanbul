@@ -1,5 +1,5 @@
-import { faPaperPlane } from '@fortawesome/free-solid-svg-icons'
 import { motion } from 'framer-motion'
+import { SendIcon } from 'lucide-react'
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 
@@ -7,7 +7,6 @@ import type { Locale } from '@/i18n/routing'
 import type { ChatLinkPolicy } from '@/lib/chat/chat-links'
 
 import { Turnstile } from '@/components/turnstile/turnstile'
-import { FaIcon } from '@/components/ui/fa-icon'
 
 import type { useChatSession } from './use-chat-session'
 
@@ -205,7 +204,7 @@ function ChatInput({
                 className="bg-ink-900 hover:bg-ink-800 grid size-9 shrink-0 place-items-center rounded-full text-white transition-colors disabled:opacity-40"
                 disabled={!input.trim() || busy || !verified}
                 type="submit">
-                <FaIcon className="size-4" icon={faPaperPlane} />
+                <SendIcon className="size-4" />
             </button>
         </form>
     )
