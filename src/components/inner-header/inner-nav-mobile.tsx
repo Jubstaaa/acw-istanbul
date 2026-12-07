@@ -1,7 +1,7 @@
 'use client'
 
-import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRightIcon, ChevronDownIcon, XIcon } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 import { useLocale } from 'next-intl'
 import Image from 'next/image'
 import { useState } from 'react'

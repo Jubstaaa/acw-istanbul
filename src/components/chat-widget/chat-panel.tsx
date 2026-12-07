@@ -1,5 +1,5 @@
-import { motion } from 'motion/react'
 import { SendIcon } from 'lucide-react'
+import { motion } from 'motion/react'
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 
