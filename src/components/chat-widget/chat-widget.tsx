@@ -1,7 +1,7 @@
 'use client'
 
 import { faXmark } from '@fortawesome/free-solid-svg-icons'
-import { AnimatePresence } from 'framer-motion'
+import { AnimatePresence } from 'motion/react'
 import { useLocale } from 'next-intl'
 import Image from 'next/image'
 import { useMemo, useState } from 'react'

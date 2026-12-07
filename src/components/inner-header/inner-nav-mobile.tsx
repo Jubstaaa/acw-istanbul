@@ -5,7 +5,7 @@ import {
     faChevronDown,
     faXmark,
 } from '@fortawesome/free-solid-svg-icons'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'motion/react'
 import { useLocale } from 'next-intl'
 import Image from 'next/image'
 import { useState } from 'react'
