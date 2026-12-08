@@ -34,7 +34,8 @@
         "generated:check": "sh scripts/check-generated.sh",
         "test": "bun test --isolate --coverage",
         "smoke": "bun scripts/smoke.ts",
-        "lighthouse:production": "lhci autorun --config=lighthouserc.production.json"
+        "lighthouse:production": "lhci autorun --config=lighthouserc.production.json",
+        "verify": "bun run format:check && bun run lint && bun run typecheck && bun run test && bun run knip && bun run jscpd && bun run depcruise"
     },
     "dependencies": {
         "@ai-sdk/openai-compatible": "^3.0.93",
@@ -98,6 +99,7 @@
         "eslint-config-next": "16.4.6",
         "jscpd": "^5.4.3",
         "knip": "^6.46.1",
+        "lefthook": "^2.3.2",
         "prettier": "^3.10.1",
         "prettier-plugin-tailwindcss": "^0.8.1",
         "shadcn": "^4.24.1",
