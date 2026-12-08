@@ -36,6 +36,19 @@ RUN PAYLOAD_SECRET="$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')" \
     && bun run build \
     && rm -f /tmp/build.db
 
+# hadolint ignore=DL3057
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS dev
+COPY --from=oven/bun:1-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b /usr/local/bin/bun /usr/local/bin/bun
+RUN apk add --no-cache libc6-compat git \
+    && ln -s bun /usr/local/bin/bunx \
+    && git config --system safe.directory /workspace \
+    && install -d -o node -g node /workspace/node_modules /workspace/deploy/email-relay/node_modules /workspace/.next /workspace/payload-data
+WORKDIR /workspace
+USER node
+EXPOSE 3000
+ENTRYPOINT ["sh", "-c", "bun install --frozen-lockfile && bun install --frozen-lockfile --cwd deploy/email-relay && exec \"$@\"", "--"]
+CMD ["bun", "run", "dev"]
+
 FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS runner
 LABEL service=acw
 RUN apk upgrade --no-cache \

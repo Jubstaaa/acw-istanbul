@@ -21,12 +21,21 @@ flowchart LR
 
 ## Getting started
 
-Requirements: Bun, and Node 26 for the Payload CLI.
+Requires Docker only.
 
 ```sh
-bun install
-cp .env.example .env.local
-bun dev
+cp .env.example .env
+docker compose up --watch
+```
+
+Set `PAYLOAD_SECRET` in `.env` first (`openssl rand -hex 32`); Payload does not start without it. This installs the dependencies of the app and of `deploy/email-relay` inside the container and starts `next dev` on `http://localhost:3000`; saving a file reloads the page, and changing `package.json` or `bun.lock` restarts the container. The SQLite database lives in the `payload-data` volume at `/workspace/payload-data/acw.db`.
+
+Open `http://localhost:3000/admin`, create the first admin user and fill in the site settings. Known issue: on a new database the public pages answer 500 until the settings have a contact email. `/api/health` answers 503 in development, because it requires the committed migrations and development pushes the schema instead.
+
+Install the lefthook `pre-push` hook once; it runs `bun run verify` (format, lint, typecheck, test, knip, jscpd and depcruise) in the container before every push:
+
+```sh
+docker compose run --rm dev bunx lefthook install
 ```
 
 ### Environment
@@ -35,10 +44,16 @@ bun dev
 
 ## Development
 
-`bun run lint`, `typecheck`, `test`, `knip`, `depcruise`, `jscpd`, `migrate:check`, `generated:check` and `audit` are the CI gate. A production build needs an empty migrated database first: `NODE_ENV=production bun run migrate` under Node 26, then `bun run build`.
+```sh
+docker compose run --rm dev bun run verify
+docker compose run --rm dev bun run migrate:check
+docker compose run --rm dev bun run generated:check
+```
+
+`verify`, `migrate:check`, `generated:check` and `audit` are the CI gate. A production build needs an empty migrated database first: `NODE_ENV=production bun run migrate` under Node 26, then `bun run build`.
 
 - **Tests** sit next to their code and run with `--isolate`, so a `mock.module` never leaks between files. `bunfig.toml` holds the per-file coverage floor.
-- **Migrations.** Production never pushes schema: `src/migrations` is the only way a change reaches the live database, and pending migrations run at server start. After a Payload upgrade or a collection change, run `bun run migrate:create <name>` under Node 26, review the SQL and commit it; `migrate:check` fails when config and migrations disagree. Keep migrations additive (expand, then contract) so the previous image still runs. Never run `migrate` against a database that development pushed to.
+- **Migrations.** Production never pushes schema: `src/migrations` is the only way a change reaches the live database, and pending migrations run at server start. After a Payload upgrade or a collection change, run `docker compose run --rm dev bun run migrate:create <name>`, review the SQL and commit it; `migrate:check` fails when config and migrations disagree. Keep migrations additive (expand, then contract) so the previous image still runs. Never run `migrate` against a database that development pushed to.
 - **Payload's CLI runs on Node 26**, not Bun, because its `tsx` loader hooks fail under Bun.
 - **API protection.** Public endpoints are same-origin only, rate-limited per client IP in process, size-capped while the body streams and validated with Zod. The client IP is the `CF-Connecting-IP` header, set by the shared Caddy today and by Cloudflare behind the tunnel.
 - **`Critical-CH`** is narrowed to `/admin`: on public pages it would make Chrome restart the first navigation.
