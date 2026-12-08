@@ -43,12 +43,9 @@ RUN apk add --no-cache libc6-compat git \
     && ln -s bun /usr/local/bin/bunx \
     && git config --system safe.directory /workspace \
     && install -d -o node -g node /workspace/node_modules /workspace/deploy/email-relay/node_modules /workspace/.next /workspace/payload-data
-# Not /app: eslint-plugin-next skips its app-directory rules for any path containing /app/,
-# so lint in the container would check less than lint in CI.
 WORKDIR /workspace
 USER node
 EXPOSE 3000
-# The email relay Worker has its own lockfile; lint and knip resolve its imports.
 ENTRYPOINT ["sh", "-c", "bun install --frozen-lockfile && bun install --frozen-lockfile --cwd deploy/email-relay && exec \"$@\"", "--"]
 CMD ["bun", "run", "dev"]
 
