@@ -29,9 +29,9 @@ const post = (body: string, headers: Record<string, string> = {}) =>
     new Request(`${SITE}/api/contact`, {
         body,
         headers: {
+            'cf-connecting-ip': '198.51.100.2',
             'content-type': 'application/json',
             'origin': SITE,
-            'x-real-ip': '198.51.100.2',
             ...headers,
         },
         method: 'POST',
@@ -75,7 +75,7 @@ describe('POST /api/contact', () => {
         for (let i = 0; i < 7; i++) {
             const res = await POST(
                 post(JSON.stringify(validLead), {
-                    'x-real-ip': '198.51.100.20',
+                    'cf-connecting-ip': '198.51.100.20',
                 })
             )
             statuses.push(res.status)
@@ -90,7 +90,7 @@ describe('POST /api/contact', () => {
         for (let i = 0; i < 12; i++) {
             const res = await POST(
                 post(JSON.stringify({ ...validLead, turnstileToken: 'bad' }), {
-                    'x-real-ip': '198.51.100.25',
+                    'cf-connecting-ip': '198.51.100.25',
                 })
             )
             statuses.push(res.status)
@@ -107,7 +107,7 @@ describe('POST /api/contact', () => {
         for (let i = 0; i < 6; i++) {
             const res = await POST(
                 post(JSON.stringify(validLead), {
-                    'x-real-ip': '198.51.100.26',
+                    'cf-connecting-ip': '198.51.100.26',
                 })
             )
             statuses.push(res.status)
@@ -118,7 +118,7 @@ describe('POST /api/contact', () => {
     test('answers a validation failure with flat field errors only', async () => {
         const res = await POST(
             post(JSON.stringify({ ...validLead, email: 'nope' }), {
-                'x-real-ip': '198.51.100.21',
+                'cf-connecting-ip': '198.51.100.21',
             })
         )
         expect(res.status).toBe(422)
@@ -133,7 +133,9 @@ describe('POST /api/contact', () => {
     test('reports a missing recipient as a configuration error', async () => {
         const logged = spyOn(console, 'error').mockImplementation(() => {})
         const res = await POST(
-            post(JSON.stringify(validLead), { 'x-real-ip': '198.51.100.22' })
+            post(JSON.stringify(validLead), {
+                'cf-connecting-ip': '198.51.100.22',
+            })
         )
         expect(res.status).toBe(500)
         expect(await res.json()).toEqual({
@@ -151,7 +153,9 @@ describe('POST /api/contact', () => {
             throw new Error('db down')
         })
         const res = await POST(
-            post(JSON.stringify(validLead), { 'x-real-ip': '198.51.100.23' })
+            post(JSON.stringify(validLead), {
+                'cf-connecting-ip': '198.51.100.23',
+            })
         )
         expect(res.status).toBe(502)
         expect(logged).toHaveBeenCalled()
@@ -161,7 +165,9 @@ describe('POST /api/contact', () => {
     test('sends the lead to the configured recipient', async () => {
         process.env.FORM_TO_EMAIL = 'sales@example.com'
         const res = await POST(
-            post(JSON.stringify(validLead), { 'x-real-ip': '198.51.100.24' })
+            post(JSON.stringify(validLead), {
+                'cf-connecting-ip': '198.51.100.24',
+            })
         )
         expect(res.status).toBe(200)
         expect(sendEmail).toHaveBeenCalledTimes(1)
@@ -181,7 +187,7 @@ describe('POST /api/contact outcomes', () => {
         process.env.FORM_TO_EMAIL = 'sales@example.com'
         const res = await POST(
             post(JSON.stringify({ ...validLead, website: 'spam.example' }), {
-                'x-real-ip': '198.51.100.40',
+                'cf-connecting-ip': '198.51.100.40',
             })
         )
         expect(res.status).toBe(200)
@@ -198,7 +204,9 @@ describe('POST /api/contact outcomes', () => {
             throw new Error('smtp auth rejected for noreply')
         })
         const res = await POST(
-            post(JSON.stringify(validLead), { 'x-real-ip': '198.51.100.41' })
+            post(JSON.stringify(validLead), {
+                'cf-connecting-ip': '198.51.100.41',
+            })
         )
         expect(res.status).toBe(502)
         expect(await res.json()).toEqual({ error: 'send_failed', ok: false })
@@ -215,7 +223,7 @@ describe('POST /api/contact outcomes', () => {
         const send = () =>
             POST(
                 post(JSON.stringify(validLead), {
-                    'x-real-ip': '198.51.100.42',
+                    'cf-connecting-ip': '198.51.100.42',
                 })
             )
         for (let i = 0; i < 5; i++) expect((await send()).status).toBe(200)

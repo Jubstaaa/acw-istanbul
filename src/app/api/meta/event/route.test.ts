@@ -31,11 +31,11 @@ function post(
     return new NextRequest(`${SITE}/api/meta/event`, {
         body: typeof body === 'string' ? body : JSON.stringify(body),
         headers: {
+            'cf-connecting-ip': ip,
             'content-type': 'application/json',
             'cookie': consentCookie(['necessary', 'analytics', 'marketing']),
             'origin': SITE,
             'user-agent': 'test-agent',
-            'x-real-ip': ip,
             ...headers,
         },
         method: 'POST',

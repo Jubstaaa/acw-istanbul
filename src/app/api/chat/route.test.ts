@@ -34,9 +34,9 @@ function post(body: unknown, headers: Record<string, string> = {}) {
     return new NextRequest(`${SITE}/api/chat`, {
         body: typeof body === 'string' ? body : JSON.stringify(body),
         headers: {
+            'cf-connecting-ip': `198.51.100.${ipCounter}`,
             'content-type': 'application/json',
             'origin': SITE,
-            'x-real-ip': `198.51.100.${ipCounter}`,
             ...headers,
         },
         method: 'POST',
@@ -164,7 +164,7 @@ describe('POST /api/chat', () => {
     })
 
     test('rate-limits one IP', async () => {
-        const headers = { 'x-real-ip': '203.0.113.200' }
+        const headers = { 'cf-connecting-ip': '203.0.113.200' }
         const statuses: number[] = []
         for (let i = 0; i < 14; i++) {
             statuses.push((await POST(post(ask('Hi'), headers))).status)
@@ -186,7 +186,7 @@ describe('GET /api/chat (boot warm-up)', () => {
     test('is not reachable through the proxy', async () => {
         const res = await GET(
             new NextRequest(`${SITE}/api/chat`, {
-                headers: { 'x-real-ip': '203.0.113.9' },
+                headers: { 'cf-connecting-ip': '203.0.113.9' },
             })
         )
         expect(res.status).toBe(404)

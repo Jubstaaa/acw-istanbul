@@ -28,7 +28,7 @@ The SQLite DB and Next's image cache are bind-mounted so they survive container 
 
 `/opt/acw/.env` is rendered by `infisical-agent` from the acw project in Infisical (environment prod) mounted read-only into the container at `/run/secrets/app.env` (owned by uid 1001, mode 0400), and the container restarts when it changes. Never write the file by hand: add or change the key in Infisical. `.env.example` lists every key the app reads, with what it is for.
 
-Kamal connects as the `deploy` user with the `KAMAL_SSH_KEY` of the `production` environment (a `restrict` key in webgooh-stacks). TLS and the reverse proxy are the shared Caddy in `/opt/proxy` (not part of this repo); its `www.acwistanbul.com` block forwards to kamal-proxy on `127.0.0.1:3100` and must keep setting `X-Real-IP` and `X-Forwarded-For` to `{remote_host}`, which the app's rate limiting relies on; kamal-proxy passes `X-Real-IP` through unchanged.
+Kamal connects as the `deploy` user with the `KAMAL_SSH_KEY` of the `production` environment (a `restrict` key in webgooh-stacks). TLS and the reverse proxy are the shared Caddy in `/opt/proxy` (not part of this repo); its `www.acwistanbul.com` block forwards to kamal-proxy on `127.0.0.1:3100` and must keep setting `Cf-Connecting-IP` to `{remote_host}`, which the app's rate limiting relies on; kamal-proxy passes it through unchanged.
 
 ## 4. Firewall
 

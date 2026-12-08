@@ -20,7 +20,11 @@ const stubSiteverify = (success: boolean) =>
 const post = (headers: Record<string, string>) =>
     new Request(`${SITE}/api/careers`, {
         body: new FormData(),
-        headers: { 'origin': SITE, 'x-real-ip': '198.51.100.1', ...headers },
+        headers: {
+            'cf-connecting-ip': '198.51.100.1',
+            'origin': SITE,
+            ...headers,
+        },
         method: 'POST',
     })
 
@@ -50,9 +54,9 @@ describe('POST /api/careers body cap', () => {
                 body: stream,
                 duplex: 'half',
                 headers: {
+                    'cf-connecting-ip': '198.51.100.4',
                     'content-type': 'multipart/form-data; boundary=x',
                     'origin': SITE,
-                    'x-real-ip': '198.51.100.4',
                 },
                 method: 'POST',
             } as RequestInit)
@@ -81,7 +85,7 @@ describe('POST /api/careers Turnstile gate', () => {
         process.env.TURNSTILE_SECRET = 'server-secret'
         const request = new Request(`${SITE}/api/careers`, {
             body: application(),
-            headers: { 'origin': SITE, 'x-real-ip': '198.51.100.30' },
+            headers: { 'cf-connecting-ip': '198.51.100.30', 'origin': SITE },
             method: 'POST',
         })
         const res = await POST(request)
@@ -93,7 +97,9 @@ describe('POST /api/careers Turnstile gate', () => {
         process.env.TURNSTILE_SECRET = 'server-secret'
         const statuses: number[] = []
         for (let i = 0; i < 5; i++) {
-            const res = await POST(post({ 'x-real-ip': '198.51.100.31' }))
+            const res = await POST(
+                post({ 'cf-connecting-ip': '198.51.100.31' })
+            )
             statuses.push(res.status)
         }
         expect(statuses.every(status => status === 403)).toBe(true)
@@ -108,7 +114,7 @@ describe('POST /api/careers throttling', () => {
         for (let i = 0; i < 12; i++) {
             const res = await POST(
                 post({
-                    'x-real-ip': '198.51.100.35',
+                    'cf-connecting-ip': '198.51.100.35',
                     'x-turnstile-token': 'bad',
                 })
             )
@@ -127,7 +133,10 @@ describe('POST /api/careers throttling', () => {
             const res = await POST(
                 new Request(`${SITE}/api/careers`, {
                     body: application(),
-                    headers: { 'origin': SITE, 'x-real-ip': '198.51.100.36' },
+                    headers: {
+                        'cf-connecting-ip': '198.51.100.36',
+                        'origin': SITE,
+                    },
                     method: 'POST',
                 })
             )
@@ -146,8 +155,8 @@ describe('POST /api/careers delivery', () => {
             new Request(`${SITE}/api/careers`, {
                 body: application(),
                 headers: {
+                    'cf-connecting-ip': '198.51.100.34',
                     'origin': SITE,
-                    'x-real-ip': '198.51.100.34',
                     'x-turnstile-token': 'widget-token',
                 },
                 method: 'POST',
@@ -166,7 +175,10 @@ describe('POST /api/careers delivery', () => {
         const res = await POST(
             new Request(`${SITE}/api/careers`, {
                 body: application(),
-                headers: { 'origin': SITE, 'x-real-ip': '198.51.100.32' },
+                headers: {
+                    'cf-connecting-ip': '198.51.100.32',
+                    'origin': SITE,
+                },
                 method: 'POST',
             })
         )
@@ -188,7 +200,10 @@ describe('POST /api/careers delivery', () => {
         const res = await POST(
             new Request(`${SITE}/api/careers`, {
                 body: application(),
-                headers: { 'origin': SITE, 'x-real-ip': '198.51.100.33' },
+                headers: {
+                    'cf-connecting-ip': '198.51.100.33',
+                    'origin': SITE,
+                },
                 method: 'POST',
             })
         )
@@ -207,8 +222,8 @@ describe('POST /api/careers application handling', () => {
                 method: 'POST',
                 ...init,
                 headers: {
+                    'cf-connecting-ip': `198.51.100.${lastIp++}`,
                     'origin': SITE,
-                    'x-real-ip': `198.51.100.${lastIp++}`,
                     ...(init.headers as Record<string, string> | undefined),
                 },
             })
@@ -225,9 +240,9 @@ describe('POST /api/careers application handling', () => {
             new Request(`${SITE}/api/careers`, {
                 body: 'not multipart',
                 headers: {
+                    'cf-connecting-ip': '198.51.100.60',
                     'content-type': 'multipart/form-data; boundary=x',
                     'origin': SITE,
-                    'x-real-ip': '198.51.100.60',
                 },
                 method: 'POST',
             })
@@ -325,7 +340,9 @@ describe('POST /api/careers application handling', () => {
     test('tells a throttled sender when to retry and sends nothing more', async () => {
         process.env.FORM_TO_EMAIL = 'hr@example.com'
         const send = () =>
-            submit(application(), { headers: { 'x-real-ip': '198.51.100.61' } })
+            submit(application(), {
+                headers: { 'cf-connecting-ip': '198.51.100.61' },
+            })
         for (let i = 0; i < 3; i++) expect((await send()).status).toBe(200)
         const res = await send()
         expect(res.status).toBe(429)
