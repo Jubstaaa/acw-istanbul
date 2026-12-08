@@ -17,7 +17,7 @@ env:
 
 jobs:
     gate:
-        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@e36bf09109fff85c36fce6cb92fadce51d5adacc # v4.8.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@5e150264384c1658b750b02ae6e191ee8c8cf92f # v4.9.1
         with:
             build: false
             node-version-file: .node-version
@@ -88,7 +88,7 @@ jobs:
                   password: ${{ secrets.GITHUB_TOKEN }}
             - id: tree
               if: github.event_name == 'pull_request' && env.PUSH == 'true'
-              uses: Jubstaaa/deploy-actions/image-tag@e36bf09109fff85c36fce6cb92fadce51d5adacc # v4.8.0
+              uses: Jubstaaa/deploy-actions/image-tag@5e150264384c1658b750b02ae6e191ee8c8cf92f # v4.9.1
               with:
                   image: ${{ env.IMAGE }}
               env:
@@ -127,7 +127,7 @@ jobs:
                       'find /app/.next/server/app -name "*.html" ! -name _not-found.html ! -name _global-error.html')
                   [[ -z "$baked" ]] || { echo "::error::pages rendered at build time:"; echo "$baked"; exit 1; }
             - if: steps.tree.outputs.found != 'true'
-              uses: Jubstaaa/deploy-actions/image-scan@e36bf09109fff85c36fce6cb92fadce51d5adacc # v4.8.0
+              uses: Jubstaaa/deploy-actions/image-scan@5e150264384c1658b750b02ae6e191ee8c8cf92f # v4.9.1
               with:
                   image: ${{ env.IMAGE_REF }}
             - name: Start the image as config/deploy.yml runs it
