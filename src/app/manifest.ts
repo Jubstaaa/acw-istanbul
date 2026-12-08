@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
         background_color: '#fafaf7',
         description:
             'İstanbul merkezli 360° reklam ajansı — web yazılım, tasarım, sosyal medya ve film prodüksiyonu.',
-        display: 'standalone',
+        display: 'browser',
 
         icons: [
             { sizes: '50x50', src: '/icon.png', type: 'image/png' },
