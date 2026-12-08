@@ -43,8 +43,8 @@ RUN apk add --no-cache libc6-compat git \
     && ln -s bun /usr/local/bin/bunx \
     && git config --system safe.directory /workspace \
     && install -d -o node -g node /workspace/node_modules /workspace/deploy/email-relay/node_modules /workspace/.next /workspace/payload-data
-# Not /app: eslint-plugin-next skips its beforeInteractive rule for any path containing /app/,
-# which would flag the repository's eslint-disable for that rule as unused.
+# Not /app: eslint-plugin-next skips its app-directory rules for any path containing /app/,
+# so lint in the container would check less than lint in CI.
 WORKDIR /workspace
 USER node
 EXPOSE 3000

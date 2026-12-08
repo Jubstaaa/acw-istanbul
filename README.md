@@ -30,7 +30,7 @@ docker compose up --watch
 
 Set `PAYLOAD_SECRET` in `.env` first (`openssl rand -hex 32`); Payload does not start without it. This installs the dependencies of the app and of `deploy/email-relay` inside the container and starts `next dev` on `http://localhost:3000`; saving a file reloads the page, and changing `package.json` or `bun.lock` restarts the container. The SQLite database lives in the `payload-data` volume at `/workspace/payload-data/acw.db`.
 
-Open `http://localhost:3000/admin`, create the first admin user and fill in the site settings: on a new database the public pages answer 500 until the settings have a contact email. `/api/health` answers 503 in development, because it requires the committed migrations and development pushes the schema instead.
+Open `http://localhost:3000/admin`, create the first admin user and fill in the site settings. Known issue: on a new database the public pages answer 500 until the settings have a contact email. `/api/health` answers 503 in development, because it requires the committed migrations and development pushes the schema instead.
 
 Install the lefthook `pre-push` hook once; it runs `bun run verify` (format, lint, typecheck, test, knip, jscpd and depcruise) in the container before every push:
 
