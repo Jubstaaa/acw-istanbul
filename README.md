@@ -40,7 +40,7 @@ bun dev
 - **Tests** sit next to their code and run with `--isolate`, so a `mock.module` never leaks between files. `bunfig.toml` holds the per-file coverage floor.
 - **Migrations.** Production never pushes schema: `src/migrations` is the only way a change reaches the live database, and pending migrations run at server start. After a Payload upgrade or a collection change, run `bun run migrate:create <name>` under Node 26, review the SQL and commit it; `migrate:check` fails when config and migrations disagree. Keep migrations additive (expand, then contract) so the previous image still runs. Never run `migrate` against a database that development pushed to.
 - **Payload's CLI runs on Node 26**, not Bun, because its `tsx` loader hooks fail under Bun.
-- **API protection.** Public endpoints are same-origin only, rate-limited per client IP in process, size-capped while the body streams and validated with Zod. The client IP is the `X-Real-IP` header the shared Caddy sets.
+- **API protection.** Public endpoints are same-origin only, rate-limited per client IP in process, size-capped while the body streams and validated with Zod. The client IP is the `CF-Connecting-IP` header, set by the shared Caddy today and by Cloudflare behind the tunnel.
 - **`Critical-CH`** is narrowed to `/admin`: on public pages it would make Chrome restart the first navigation.
 - **No CMS page may be rendered at build**, or it would serve the build's empty database; the image job fails when it finds one.
 - **Overrides.** `happy-dom` (Payload pins a vulnerable Lexical dependency) and `dompurify` (Monaco pins 3.4.17). Drop them once Payload ships `@lexical/headless` 0.53 or later and Monaco depends on DOMPurify 3.5 or later.

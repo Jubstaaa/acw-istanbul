@@ -35,7 +35,7 @@ const perIpDaily = createLimiter({ duration: DAY, points: 100 })
 const globalDaily = createLimiter({ duration: DAY, points: 500 })
 
 export async function GET(req: NextRequest) {
-    if (req.headers.has('x-real-ip')) {
+    if (req.headers.has('cf-connecting-ip')) {
         return new Response(null, { status: 404 })
     }
     if (chatAvailable()) await warmDocVectors()

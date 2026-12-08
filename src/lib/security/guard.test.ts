@@ -48,7 +48,7 @@ describe('guardRequest', () => {
 
     test('returns the ip and falls back to unknown as limiter key', async () => {
         const known = await guardRequest(
-            req({ 'origin': SITE, 'x-real-ip': '198.51.100.9' })
+            req({ 'cf-connecting-ip': '198.51.100.9', 'origin': SITE })
         )
         expect(known).toEqual({
             ip: '198.51.100.9',

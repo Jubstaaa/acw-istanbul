@@ -12,9 +12,9 @@ const post = (headers: Record<string, string> = {}) =>
     new Request(`${SITE}/api/turnstile`, {
         body: JSON.stringify({ token: 't' }),
         headers: {
+            'cf-connecting-ip': '198.51.100.3',
             'content-type': 'application/json',
             'origin': SITE,
-            'x-real-ip': '198.51.100.3',
             ...headers,
         },
         method: 'POST',
