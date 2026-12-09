@@ -17,7 +17,7 @@ env:
 
 jobs:
     gate:
-        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@3ce19a37c595d20ba351a5ee97a060daaf795ef1 # v6.2.1
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@08752edf1246f81a73973464fb42757ef7032ab5 # v6.3.0
         with:
             build: false
             node-version-file: .node-version
@@ -92,7 +92,7 @@ jobs:
     smoke:
         needs: pages-changed
         if: ${{ needs.pages-changed.outputs.pages == 'true' }}
-        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@2ca2eb26c771d599b82e78dceffff6f10d6b7e13 # v6.2.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@08752edf1246f81a73973464fb42757ef7032ab5 # v6.3.0
         with:
             node-version-file: .node-version
             build-script: build
@@ -136,7 +136,7 @@ jobs:
                   password: ${{ secrets.GITHUB_TOKEN }}
             - id: tree
               if: env.PUSH == 'true'
-              uses: Jubstaaa/deploy-actions/image-tag@3ce19a37c595d20ba351a5ee97a060daaf795ef1 # v6.2.1
+              uses: Jubstaaa/deploy-actions/image-tag@08752edf1246f81a73973464fb42757ef7032ab5 # v6.3.0
               with:
                   image: ${{ env.IMAGE }}
               env:
@@ -174,7 +174,7 @@ jobs:
                       'find /app/.next/server/app -name "*.html" ! -name _not-found.html ! -name _global-error.html')
                   [[ -z "$baked" ]] || { echo "::error::pages rendered at build time:"; echo "$baked"; exit 1; }
             - if: steps.tree.outputs.found != 'true'
-              uses: Jubstaaa/deploy-actions/image-scan@3ce19a37c595d20ba351a5ee97a060daaf795ef1 # v6.2.1
+              uses: Jubstaaa/deploy-actions/image-scan@08752edf1246f81a73973464fb42757ef7032ab5 # v6.3.0
               with:
                   image: ${{ env.IMAGE_REF }}
             - name: Start the image as config/deploy.yml runs it
