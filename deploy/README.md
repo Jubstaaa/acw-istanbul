@@ -72,6 +72,6 @@ The bot challenge is a Cloudflare product but does not require the domain to be 
 
 ## GitHub settings (for the deploy workflow)
 
-- Environment `production` (deployment branches: `main` only); the deploy job runs in it.
-- Secrets: `DROPLET_HOST`, `DROPLET_USER`, `DROPLET_SSH_KEY` (a dedicated deploy keypair whose public key is in the droplet's `~/.ssh/authorized_keys`), `DROPLET_KNOWN_HOSTS` (the pinned host key). The build reads no secret: `NEXT_PUBLIC_SITE_URL` is a literal in `ci.yml`.
+- Environment `production` (deployment branches: `main` only); the deploy job of the reusable `kamal-deploy` workflow runs in it.
+- Environment secrets, under the names `kamal-deploy` requires: `DO_HOST`, `DO_KNOWN_HOSTS` (the pinned host key) and `KAMAL_SSH_KEY` (a dedicated key of the droplet's `deploy` user, listed in `host/home/deploy/.ssh/authorized_keys` of webgooh-stacks). The build reads no secret: `NEXT_PUBLIC_SITE_URL` is a literal in `ci.yml` and `deploy.yml`.
 - GHCR push/pull uses the built-in `GITHUB_TOKEN`; no registry secret needed.

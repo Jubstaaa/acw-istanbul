@@ -50,13 +50,13 @@ Image only (the older release runs on the current schema, the usual case with ad
 migrations):
 
 ```bash
-gh workflow run deploy.yml --ref main -f image_tag=<full 40-char sha>
+gh workflow run deploy.yml --ref main -f version=<full 40-char sha>
 ```
 
 Across a migration (the older release cannot run on the newer schema):
 
 ```bash
-gh workflow run deploy.yml --ref main -f image_tag=<full sha> -f restore_snapshot=true
+gh workflow run deploy.yml --ref main -f version=<full sha> -f restore-snapshot=true
 ```
 
 This puts back the newest snapshot taken while `<sha>` was live and **discards every
@@ -83,8 +83,8 @@ rm -f data/payload-data/acw.db-wal data/payload-data/acw.db-shm data/payload-dat
 install -o 1001 -g 65533 -m 644 /root/restore/db/acw.db data/payload-data/acw.db
 ```
 
-Then start the release again with the Deploy workflow (`image_tag=<sha of the stopped container>`,
-without `restore_snapshot`) and check `https://www.acwistanbul.com/api/health`.
+Then start the release again with the Deploy workflow (`version=<sha of the stopped container>`,
+without `restore-snapshot`) and check `https://www.acwistanbul.com/api/health`.
 
 If the backup predates a migration the running image expects, the container applies it
 at start; if it is newer than the image, deploy the matching SHA first.

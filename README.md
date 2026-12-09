@@ -32,7 +32,7 @@ Set `PAYLOAD_SECRET` in `.env` first (`openssl rand -hex 32`); Payload does not 
 
 Open `http://localhost:3000/admin`, create the first admin user and fill in the site settings. Known issue: on a new database the public pages answer 500 until the settings have a contact email. `/api/health` answers 503 in development, because it requires the committed migrations and development pushes the schema instead.
 
-Install the lefthook `pre-push` hook once; it runs `bun run verify` (format, lint, typecheck, test, knip, jscpd and depcruise) in the container before every push:
+Install the lefthook hooks of [`@jubstaa/config`](https://github.com/Jubstaaa/configs) once; in the container they run `generate` (`next typegen`), then ESLint and Prettier on the staged files before each commit, and `typecheck` before each push:
 
 ```sh
 docker compose run --rm dev bunx lefthook install
@@ -64,9 +64,9 @@ docker compose run --rm dev bun run generated:check
 
 ## Deployment
 
-A pull request builds the image (migrated on an empty database, started with the limits of `config/deploy.yml`, smoke-tested and scanned with Trivy) and pushes it under its tree hash with a build-provenance attestation. A push to `main` reuses that verified image when the tree matches, otherwise it runs the same CI, and [Kamal](https://kamal-deploy.org) releases it through `Jubstaaa/deploy-actions/kamal`: it snapshots the database, boots the new container next to the old one, switches kamal-proxy once `/api/health` passes, and rolls back image and database together when the release never turns healthy.
+A pull request builds the image (migrated on an empty database, started with the limits of `config/deploy.yml`, smoke-tested and scanned with Trivy) and pushes it under its tree hash with a build-provenance attestation. A push to `main` runs CI again, then the reusable `kamal-deploy` workflow of [deploy-actions](https://github.com/Jubstaaa/deploy-actions) reuses that verified image when the tree matches (otherwise it builds and attests it on `main`), and [Kamal](https://kamal-deploy.org) releases it under a lock shared by every app on the droplet. A commit that changes nothing the image is built from deploys nothing. After a release a job warms the page cache from the sitemap. Kamal snapshots the database, boots the new container next to the old one, switches kamal-proxy once `/api/health` passes, and rolls back image and database together when the release never turns healthy.
 
-To roll back, run the Deploy workflow with `image_tag=<commit sha>`, adding `restore_snapshot=true` when that release predates a migration. See `deploy/RUNBOOK.md` and `deploy/README.md`.
+To roll back, run the Deploy workflow with `version=<commit sha>`, adding `restore-snapshot=true` when that release predates a migration. See `deploy/RUNBOOK.md` and `deploy/README.md`.
 
 Pipeline decisions the workflows cannot explain:
 
