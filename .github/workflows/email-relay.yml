@@ -36,7 +36,7 @@ jobs:
             - run: bun install --frozen-lockfile
             - run: bun run typecheck
             - run: bun run test
-            - uses: Jubstaaa/deploy-actions/cloudflare@b6f549b2d8c919fbab2c20120e10f535bb47a3c0 # v6.2.0
+            - uses: Jubstaaa/deploy-actions/cloudflare@3ce19a37c595d20ba351a5ee97a060daaf795ef1 # v6.2.1
               with:
                   api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
                   account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -44,7 +44,7 @@ jobs:
 
     rollback:
         if: ${{ inputs.rollback }}
-        uses: Jubstaaa/deploy-actions/.github/workflows/cloudflare-rollback.yml@b6f549b2d8c919fbab2c20120e10f535bb47a3c0 # v6.2.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/cloudflare-rollback.yml@3ce19a37c595d20ba351a5ee97a060daaf795ef1 # v6.2.1
         with:
             working-directory: deploy/email-relay
         secrets:
