@@ -17,7 +17,7 @@ env:
 
 jobs:
     gate:
-        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@3ce19a37c595d20ba351a5ee97a060daaf795ef1 # v6.2.1
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@08752edf1246f81a73973464fb42757ef7032ab5 # v6.3.0
         with:
             build: false
             node-version-file: .node-version
@@ -65,9 +65,56 @@ jobs:
             - run: bun run test
             - run: bun audit --audit-level=high
 
+    pages-changed:
+        if: ${{ github.event_name == 'pull_request' }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 2
+        permissions:
+            pull-requests: read
+        outputs:
+            pages: ${{ steps.filter.outputs.pages }}
+        steps:
+            - id: filter
+              uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+              with:
+                  filters: |
+                      pages:
+                        - src/**
+                        - public/**
+                        - messages/**
+                        - next.config.ts
+                        - postcss.config.mjs
+                        - tsconfig.json
+                        - package.json
+                        - bun.lock
+                        - .github/workflows/ci.yml
+
+    smoke:
+        needs: pages-changed
+        if: ${{ needs.pages-changed.outputs.pages == 'true' }}
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@08752edf1246f81a73973464fb42757ef7032ab5 # v6.3.0
+        with:
+            node-version-file: .node-version
+            build-script: build
+            env: |
+                NODE_ENV=production
+                DATABASE_URI=file:/tmp/acw-smoke.db
+                PAYLOAD_SECRET=smoke-placeholder-not-a-secret
+                NEXT_PUBLIC_SITE_URL=https://localhost:3000
+            start-command: DATABASE_URI=file:/tmp/acw-smoke.db PAYLOAD_SECRET=smoke-placeholder-not-a-secret bun run start -p 3001
+            start-url: http://localhost:3001
+            base-urls: https://localhost:3000
+            ignored-errors: Cookie “__cf_bm” has been rejected for invalid domain.
+            paths: |
+                /
+                /iletisim
+                /web-tasarim-ve-e-ticaret-yazilim
+                /blog
+                /en
+
     image:
         needs: [gate, project]
-        if: ${{ github.event_name == 'pull_request' }}
+        if: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
         runs-on: ubuntu-latest
         timeout-minutes: 25
         permissions:
@@ -76,7 +123,7 @@ jobs:
             id-token: write
             attestations: write
         env:
-            PUSH: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+            PUSH: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository }}
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
@@ -89,7 +136,7 @@ jobs:
                   password: ${{ secrets.GITHUB_TOKEN }}
             - id: tree
               if: env.PUSH == 'true'
-              uses: Jubstaaa/deploy-actions/image-tag@3ce19a37c595d20ba351a5ee97a060daaf795ef1 # v6.2.1
+              uses: Jubstaaa/deploy-actions/image-tag@08752edf1246f81a73973464fb42757ef7032ab5 # v6.3.0
               with:
                   image: ${{ env.IMAGE }}
               env:
@@ -127,7 +174,7 @@ jobs:
                       'find /app/.next/server/app -name "*.html" ! -name _not-found.html ! -name _global-error.html')
                   [[ -z "$baked" ]] || { echo "::error::pages rendered at build time:"; echo "$baked"; exit 1; }
             - if: steps.tree.outputs.found != 'true'
-              uses: Jubstaaa/deploy-actions/image-scan@3ce19a37c595d20ba351a5ee97a060daaf795ef1 # v6.2.1
+              uses: Jubstaaa/deploy-actions/image-scan@08752edf1246f81a73973464fb42757ef7032ab5 # v6.3.0
               with:
                   image: ${{ env.IMAGE_REF }}
             - name: Start the image as config/deploy.yml runs it
@@ -194,11 +241,11 @@ jobs:
 
     check:
         if: always()
-        needs: [gate, project, email-relay, image]
+        needs: [gate, project, email-relay, pages-changed, smoke, image]
         runs-on: ubuntu-latest
         timeout-minutes: 5
         steps:
             - uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
               with:
-                  allowed-skips: image
+                  allowed-skips: pages-changed, smoke, image
                   jobs: ${{ toJSON(needs) }}

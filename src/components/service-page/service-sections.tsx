@@ -160,7 +160,7 @@ export function ServicesSection({
                         className={
                             compact
                                 ? 'text-sm font-semibold tracking-wide text-gray-500 uppercase'
-                                : 'text-sm font-semibold tracking-wide text-[#FFDE00] uppercase'
+                                : 'bg-[#FFDE00] px-1.5 text-sm font-semibold tracking-wide text-gray-900 uppercase'
                         }>
                         {t('services.subtitle')}
                     </span>
@@ -176,8 +176,12 @@ export function ServicesSection({
 
                 <div className="group relative">
                     <div
+                        aria-label={t('services.title')}
                         className="flex scrollbar-none gap-6 overflow-x-auto scroll-smooth pb-6 2xl:grid 2xl:grid-cols-6 2xl:overflow-visible 2xl:pb-0"
-                        id="services-scroll-container">
+                        id="services-scroll-container"
+                        role="region"
+                        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- WCAG 2.1.1: keyboard users must reach this scrollable region, which has no focusable children
+                        tabIndex={0}>
                         {[5, 6, 7, 8, 9, 10].map((icon, index) => (
                             <div
                                 className={
@@ -245,11 +249,13 @@ export function WhyAcwSection({
                     <div className="flex items-center justify-center space-x-1.5 text-sm font-semibold tracking-wide text-gray-500 uppercase">
                         <span
                             className={
-                                compact ? undefined : 'font-bold text-[#FFDE00]'
+                                compact
+                                    ? undefined
+                                    : 'bg-[#FFDE00] px-1.5 font-bold text-gray-900'
                             }>
                             {tCommon('ctaSection.why')}
                         </span>
-                        <span className="font-bold text-[#FFDE00]">
+                        <span className="bg-[#FFDE00] px-1.5 font-bold text-gray-900">
                             ACW İstanbul
                         </span>
                     </div>

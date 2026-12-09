@@ -30,7 +30,7 @@ docker compose up --watch
 
 Set `PAYLOAD_SECRET` in `.env` first (`openssl rand -hex 32`); Payload does not start without it. This installs the dependencies of the app and of `deploy/email-relay` inside the container and starts `next dev` on `http://localhost:3000`; saving a file reloads the page, and changing `package.json` or `bun.lock` restarts the container. The SQLite database lives in the `payload-data` volume at `/workspace/payload-data/acw.db`.
 
-Open `http://localhost:3000/admin`, create the first admin user and fill in the site settings. Known issue: on a new database the public pages answer 500 until the settings have a contact email. `/api/health` answers 503 in development, because it requires the committed migrations and development pushes the schema instead.
+Open `http://localhost:3000/admin`, create the first admin user and fill in the site settings. `/api/health` answers 503 in development, because it requires the committed migrations and development pushes the schema instead.
 
 Install the lefthook hooks of [`@jubstaa/config`](https://github.com/Jubstaaa/configs) once; in the container they run `generate` (`next typegen`), then ESLint and Prettier on the staged files before each commit, and `typecheck` before each push:
 

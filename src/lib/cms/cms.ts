@@ -232,17 +232,20 @@ export const getSiteSettings = cachedRead(
             depth: 1,
             slug: 'site-settings',
         })
+        const contact: Partial<typeof g.contact> = g.contact
 
         return {
             contact: {
-                address: g.contact.address,
-                email: g.contact.email,
-                mapEmbedUrl: g.contact.mapEmbedUrl ?? '',
-                mapLat: g.contact.mapLat ?? 0,
-                mapLng: g.contact.mapLng ?? 0,
-                mapUrl: g.contact.mapUrl ?? '',
-                phones: g.contact.phones.map(p => p.number).filter(Boolean),
-                whatsapp: g.contact.whatsapp ?? '',
+                address: contact.address ?? '',
+                email: contact.email ?? '',
+                mapEmbedUrl: contact.mapEmbedUrl ?? '',
+                mapLat: contact.mapLat ?? 0,
+                mapLng: contact.mapLng ?? 0,
+                mapUrl: contact.mapUrl ?? '',
+                phones: (contact.phones ?? [])
+                    .map(p => p.number)
+                    .filter(Boolean),
+                whatsapp: contact.whatsapp ?? '',
             },
             socials: (g.socials ?? [])
                 .map(s => ({
