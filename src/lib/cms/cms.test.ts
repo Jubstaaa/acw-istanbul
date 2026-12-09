@@ -154,4 +154,20 @@ describe('mapping CMS documents', () => {
             },
         ])
     })
+
+    test('site settings that were never saved fall back to empty values', async () => {
+        findGlobal.mockResolvedValueOnce({ contact: {} } as never)
+        const settings = await cms.getSiteSettings()
+        expect(settings.contact).toEqual({
+            address: '',
+            email: '',
+            mapEmbedUrl: '',
+            mapLat: 0,
+            mapLng: 0,
+            mapUrl: '',
+            phones: [],
+            whatsapp: '',
+        })
+        expect(settings.socials).toEqual([])
+    })
 })

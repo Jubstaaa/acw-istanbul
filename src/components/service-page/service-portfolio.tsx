@@ -38,7 +38,7 @@ export function ServicePortfolio({
             <div className="mx-auto max-w-7xl space-y-16">
                 {!compact && (
                     <div className="space-y-2 text-center">
-                        <span className="text-sm font-semibold tracking-wide text-[#FFDE00] uppercase">
+                        <span className="bg-[#FFDE00] px-1.5 text-sm font-semibold tracking-wide text-gray-900 uppercase">
                             {t('portfolio.sectionTopTitle')}
                         </span>
                         <h2 className="text-3xl font-extrabold text-gray-900 md:text-5xl">

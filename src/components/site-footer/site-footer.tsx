@@ -139,12 +139,16 @@ function FooterContact({ contact }: { contact: SiteSettings['contact'] }) {
             ))}
             <br />
             {contact.address}
-            <br />
-            <a
-                className="text-brand hover:underline"
-                href={`mailto:${contact.email}`}>
-                {contact.email}
-            </a>
+            {contact.email && (
+                <>
+                    <br />
+                    <a
+                        className="text-brand hover:underline"
+                        href={`mailto:${contact.email}`}>
+                        {contact.email}
+                    </a>
+                </>
+            )}
         </p>
     )
 }

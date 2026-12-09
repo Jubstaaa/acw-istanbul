@@ -51,7 +51,6 @@ export function InnerNavDesktop({
         <nav className="h-20 border-b border-white/10 bg-[rgba(16,20,23,0.9)] bg-[url('/assets/images/hr-yellow.webp')] bg-bottom bg-no-repeat backdrop-blur-[5px]">
             <div className="container flex h-full max-w-[100rem] items-center justify-between gap-4 px-6 md:px-12">
                 <Link
-                    aria-label={homeLink.label[locale]}
                     className="flex shrink-0 items-center gap-3"
                     href="/"
                     title={locale === 'tr' ? 'Ana Sayfa' : 'Home'}>
