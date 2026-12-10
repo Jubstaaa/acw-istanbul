@@ -94,6 +94,7 @@ jobs:
         with:
             base-urls: https://www.acwistanbul.com
             wait-for-url: 60
+            ignored-errors: Cookie “__cf_bm” has been rejected for invalid domain.
             paths: |
                 /
                 /iletisim
