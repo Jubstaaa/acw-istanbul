@@ -31,7 +31,7 @@ jobs:
     deploy:
         needs: ci
         if: ${{ !cancelled() }}
-        uses: Jubstaaa/deploy-actions/.github/workflows/kamal-deploy.yml@e36d3e3e6cf19216687886570530bd54fd468fa1 # v6.3.3
+        uses: Jubstaaa/deploy-actions/.github/workflows/kamal-deploy.yml@9aa13499d2d2d49bc3994a87456b7347c8bf4ffc # v7.0.0
         permissions:
             contents: read
             packages: write
@@ -84,3 +84,20 @@ jobs:
                       echo "cached ${path}: $(curl -fsS -o /dev/null --max-time 10 -w '%{time_starttransfer}s' "$origin$path" || echo FAILED)"
                   done
                   [[ -z "$failed" ]]
+
+    smoke:
+        needs: deploy
+        if: ${{ needs.deploy.result == 'success' }}
+        permissions:
+            contents: read
+        uses: Jubstaaa/deploy-actions/.github/workflows/playwright-smoke.yml@9aa13499d2d2d49bc3994a87456b7347c8bf4ffc # v7.0.0
+        with:
+            base-urls: https://www.acwistanbul.com
+            wait-for-url: 60
+            ignored-errors: Cookie “__cf_bm” has been rejected for invalid domain.
+            paths: |
+                /
+                /iletisim
+                /web-tasarim-ve-e-ticaret-yazilim
+                /blog
+                /en
