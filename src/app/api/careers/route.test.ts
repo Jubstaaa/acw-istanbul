@@ -289,6 +289,21 @@ describe('POST /api/careers application handling', () => {
         expect(sendEmail).not.toHaveBeenCalled()
     })
 
+    test('refuses a file whose bytes do not match its extension with 415', async () => {
+        process.env.FORM_TO_EMAIL = 'hr@example.com'
+        const res = await submit(
+            withCv(
+                new File(['MZ\x90\x00'], 'cv.pdf', { type: 'application/pdf' })
+            )
+        )
+        expect(res.status).toBe(415)
+        expect(await res.json()).toEqual({
+            error: 'unsupported_file_type',
+            ok: false,
+        })
+        expect(sendEmail).not.toHaveBeenCalled()
+    })
+
     test('relays the CV as a base64 attachment under a sanitised name', async () => {
         process.env.FORM_TO_EMAIL = 'hr@example.com'
         const cv = new File(['%PDF-1.4'], '../../tmp/Ada CV.pdf', {

@@ -130,10 +130,11 @@ function MenuToggle({
             aria-expanded={open}
             aria-label={open ? closeLabel[locale] : menuLabel[locale]}
             className={cn(
-                'fixed top-4 right-4 h-8 w-[33px] opacity-100 transition-opacity duration-300 md:top-[50px] md:right-5',
+                'fixed top-4 right-4 h-8 w-[33px] opacity-100 transition-[opacity,visibility] duration-300 md:top-[50px] md:right-5',
 
                 open ? 'z-[1320]' : 'z-[1150]',
-                !(scrolled || open) && 'md:pointer-events-none md:opacity-0'
+                // invisible, not just transparent: keeps the hidden toggle out of the tab order
+                !(scrolled || open) && 'md:invisible md:opacity-0'
             )}
             onClick={() => {
                 onToggle()

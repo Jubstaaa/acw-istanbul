@@ -163,6 +163,7 @@ jobs:
                   push: false
                   tags: ${{ env.IMAGE_REF }}
                   cache-from: type=gha
+                  cache-to: type=gha,mode=max
                   build-args: |
                       NEXT_PUBLIC_SITE_URL=${{ env.SITE_URL }}
                       NEXT_PUBLIC_GLITCHTIP_DSN=${{ vars.NEXT_PUBLIC_GLITCHTIP_DSN }}

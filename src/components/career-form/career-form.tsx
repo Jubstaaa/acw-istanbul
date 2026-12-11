@@ -135,6 +135,7 @@ function CareerAttachments({
                     <LinkIcon className="text-ink-400 absolute left-3 size-3.5" />
                     <Input
                         className="py-2.5 pl-9 text-sm"
+                        aria-label={t('portfolioLink')}
                         placeholder={t('portfolioLink')}
                         type="url"
                         {...register('portfolioLink')}

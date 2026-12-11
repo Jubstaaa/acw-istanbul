@@ -1,6 +1,5 @@
 import type { MetadataRoute } from 'next'
 
-import { siteConfig } from '@/content/site-config'
 import { services } from '@/content/site-config'
 import {
     getAllPosts,
@@ -8,7 +7,7 @@ import {
     getPostSlugs,
 } from '@/lib/blog/blog'
 import { getLandings } from '@/lib/cms/cms'
-import { localizedPath } from '@/lib/seo/seo'
+import { absoluteUrl as abs } from '@/lib/seo/seo'
 
 const staticPaths = [
     '',
@@ -22,10 +21,6 @@ const staticPaths = [
     'blog',
 ]
 
-function abs(locale: 'en' | 'tr', path: string) {
-    return `${siteConfig.domain}${localizedPath(locale, path)}`
-}
-
 export const dynamic = 'force-dynamic'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -38,15 +33,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const postDates = new Map(allPosts.map(p => [p.slug, p.modified || p.date]))
     const landingSlugs = new Set(landings.map(l => l.slug))
 
-    const paths = [
+    // A service slug can also be a static path (neler-yapiyoruz), so dedupe.
+    const paths = new Set([
         ...staticPaths,
         ...services.map(s => s.slug),
         ...landings.map(l => l.slug),
         ...cats.map(c => `blog/kategori/${c.slug}`),
         ...slugs.map(slug => `blog/${slug}`),
-    ]
+    ])
 
-    return paths.map(path => {
+    return [...paths].map(path => {
         const slug =
             path.startsWith('blog/') && !path.startsWith('blog/kategori/')
                 ? path.slice('blog/'.length)
@@ -61,7 +57,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
                     : { en: abs('en', path), tr: abs('tr', path) },
             },
             changeFrequency: isPost ? 'monthly' : 'weekly',
-            lastModified: isPost ? postDates.get(slug) : new Date(),
+            // Only posts have a real modification date; a request-time date
+            // would tell crawlers every page changed on every fetch.
+            ...(isPost ? { lastModified: postDates.get(slug) } : {}),
             priority: path === '' ? 1 : isPost ? 0.6 : 0.8,
             url: abs('tr', path),
         }

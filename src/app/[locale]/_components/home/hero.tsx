@@ -2,7 +2,7 @@
 
 import { cn } from 'cn'
 import { AnimatePresence, motion } from 'motion/react'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
@@ -237,6 +237,7 @@ function HeroNav({
     mapUrl: string
     socials: SiteSettings['socials']
 }) {
+    const t = useTranslations('common')
     return (
         <nav
             aria-label="ACW İstanbul"
@@ -291,7 +292,7 @@ function HeroNav({
                 <ul className="col-span-1 flex justify-end">
                     <li>
                         <a
-                            aria-label="Location"
+                            aria-label={t('address')}
                             className="block"
                             href={mapUrl}
                             rel="noopener noreferrer nofollow"
