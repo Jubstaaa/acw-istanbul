@@ -9,3 +9,9 @@ coveragePathIgnorePatterns = ["src/migrations/**", "src/components/ui/**"]
 # imports: it is a per-file floor for tested code, not a share of the codebase.
 # Set just under the weakest loaded file (analytics.tsx); raise it, never lower.
 coverageThreshold = { lines = 0.65, functions = 0.35 }
+
+[install]
+# Hold back versions published in the last week; Renovate cannot age lock
+# file maintenance, so Bun enforces it. Own packages are exempt.
+minimumReleaseAge = 604800
+minimumReleaseAgeExcludes = ["@jubstaa/config", "@jubstaa/glitchtip"]
