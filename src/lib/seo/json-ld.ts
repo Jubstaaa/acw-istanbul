@@ -3,7 +3,7 @@ import type { SiteSettings } from '@/lib/cms/cms'
 
 import { siteConfig } from '@/content/site-config'
 import { cdnStatic } from '@/lib/cdn'
-import { absoluteUrl } from '@/lib/seo/seo'
+import { absoluteUrl, assetUrl } from '@/lib/seo/seo'
 
 const LOGO = cdnStatic('media/images/logo.webp')
 
@@ -73,7 +73,7 @@ export function blogPostingSchema(post: ArticleInput) {
         'datePublished': post.date,
         'description': post.description,
         'headline': post.title,
-        'image': post.cover ? `${siteConfig.domain}${post.cover}` : LOGO,
+        'image': post.cover ? assetUrl(post.cover) : LOGO,
         'inLanguage': post.locale,
         'mainEntityOfPage': { '@id': url, '@type': 'WebPage' },
         'publisher': {
@@ -144,7 +144,7 @@ export function teamSchema(members: TeamMember[]) {
             '@type': 'ListItem',
             'item': {
                 '@type': 'Person',
-                ...(m.photo ? { image: `${siteConfig.domain}${m.photo}` } : {}),
+                ...(m.photo ? { image: assetUrl(m.photo) } : {}),
                 'jobTitle': m.role,
                 'name': m.name,
                 'worksFor': { '@id': ORG_ID },
@@ -164,11 +164,11 @@ export function videoSchema(opts: {
     return {
         '@context': 'https://schema.org',
         '@type': 'VideoObject',
-        'contentUrl': `${siteConfig.domain}${opts.contentUrl}`,
+        'contentUrl': assetUrl(opts.contentUrl),
         'description': opts.description,
         'name': opts.name,
         'publisher': { '@id': ORG_ID },
-        'thumbnailUrl': `${siteConfig.domain}${opts.thumbnail}`,
+        'thumbnailUrl': assetUrl(opts.thumbnail),
         'uploadDate': opts.uploadDate,
     }
 }

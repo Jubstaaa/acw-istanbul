@@ -63,6 +63,7 @@
         "embla-carousel-autoplay": "^8.6.0",
         "embla-carousel-react": "^8.6.0",
         "feed": "^6.0.0",
+        "file-type": "^22.3.0",
         "fuse.js": "^7.5.0",
         "graphql": "^16.15.0",
         "jose": "^6.2.18",

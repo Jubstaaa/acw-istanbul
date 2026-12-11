@@ -14,6 +14,7 @@ import {
     safeFileName,
     TURNSTILE_HEADER,
 } from '@/lib/forms/career-schema'
+import { hasMatchingSignature } from '@/lib/forms/file-signature'
 import { consumeOrReject, forbidden, guardRequest } from '@/lib/security/guard'
 import { createLimiter } from '@/lib/security/rate-limit'
 import { readBody } from '@/lib/security/read-json'
@@ -179,6 +180,9 @@ async function readAttachment(
         return reject('unsupported_file_type', 415)
     }
     const buffer = Buffer.from(await entry.arrayBuffer())
+    if (!(await hasMatchingSignature(entry.name, buffer))) {
+        return reject('unsupported_file_type', 415)
+    }
     return {
         attachment: {
             content: buffer.toString('base64'),

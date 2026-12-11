@@ -45,10 +45,24 @@ function patchChunkedWrite(mailer: WorkerMailer) {
     }
 }
 
+const encoder = new TextEncoder()
+
+function isAuthorized(header: null | string, token: string): boolean {
+    if (!token || !header) return false
+    const given = encoder.encode(header)
+    const expected = encoder.encode(`Bearer ${token}`)
+    // timingSafeEqual needs equal lengths; the length itself is not secret.
+    return (
+        given.byteLength === expected.byteLength &&
+        crypto.subtle.timingSafeEqual(given, expected)
+    )
+}
+
 const relay = {
     async fetch(request: Request, env: Env): Promise<Response> {
-        const auth = request.headers.get('authorization')
-        if (!env.RELAY_TOKEN || auth !== `Bearer ${env.RELAY_TOKEN}`) {
+        if (
+            !isAuthorized(request.headers.get('authorization'), env.RELAY_TOKEN)
+        ) {
             return Response.json(
                 { error: 'unauthorized', ok: false },
                 { status: 401 }

@@ -1,4 +1,8 @@
 import { beforeEach, describe, expect, mock, spyOn, test } from 'bun:test'
+import { timingSafeEqual } from 'node:crypto'
+
+// Workers adds crypto.subtle.timingSafeEqual; Bun has the node:crypto one.
+Object.assign(crypto.subtle, { timingSafeEqual })
 
 interface MailerWithWrite {
     write: (data: string) => Promise<void>
