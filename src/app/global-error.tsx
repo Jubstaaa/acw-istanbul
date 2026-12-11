@@ -1,9 +1,8 @@
 'use client'
 
+import { reportRenderError } from '@jubstaa/glitchtip/next'
 import Link from 'next/link'
 import { useEffect } from 'react'
-
-import { reportRenderError } from '@/lib/glitchtip'
 
 export default function GlobalError({
     error,

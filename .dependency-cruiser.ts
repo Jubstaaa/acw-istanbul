@@ -15,7 +15,7 @@ const config: IConfiguration = {
                     '^src/app/.*/(page|layout|not-found|error|global-error|route|loading|template|default)\\.tsx?$',
                     '^src/app/(page|layout|not-found|error|global-error|robots|sitemap|manifest|opengraph-image|icon|apple-icon)\\.tsx?$',
                     '^src/app/.*/(opengraph-image|icon|apple-icon)\\.tsx?$',
-                    '^src/(instrumentation|proxy|payload\\.config|payload-types)\\.ts$',
+                    '^src/(instrumentation(-client)?|proxy|payload\\.config|payload-types)\\.ts$',
                     '^src/app/\\(payload\\)/',
                     '^src/migrations/',
                 ],
