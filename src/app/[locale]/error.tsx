@@ -1,11 +1,11 @@
 'use client'
 
+import { reportRenderError } from '@jubstaa/glitchtip/next'
 import { useTranslations } from 'next-intl'
 import { useEffect } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Link } from '@/i18n/navigation'
-import { reportRenderError } from '@/lib/glitchtip'
 
 export default function ErrorPage({
     error,
