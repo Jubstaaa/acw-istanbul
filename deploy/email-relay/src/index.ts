@@ -51,7 +51,6 @@ function isAuthorized(header: null | string, token: string): boolean {
     if (!token || !header) return false
     const given = encoder.encode(header)
     const expected = encoder.encode(`Bearer ${token}`)
-    // timingSafeEqual needs equal lengths; the length itself is not secret.
     return (
         given.byteLength === expected.byteLength &&
         crypto.subtle.timingSafeEqual(given, expected)

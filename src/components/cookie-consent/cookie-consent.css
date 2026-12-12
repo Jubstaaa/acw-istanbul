@@ -1,4 +1,3 @@
-/* Brand the library's theme through its own custom properties. */
 #cc-main {
     --cc-font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
     --cc-modal-border-radius: 0.75rem;

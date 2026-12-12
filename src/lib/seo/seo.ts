@@ -7,7 +7,6 @@ export function absoluteUrl(locale: Locale, path = '/'): string {
     return `${siteConfig.domain}${localizedPath(locale, path)}`
 }
 
-/** Resolves a site path or an absolute (CDN) URL to an absolute URL; absolute input passes through unchanged. */
 export function assetUrl(pathOrUrl: string): string {
     return new URL(pathOrUrl, siteConfig.domain).href
 }
