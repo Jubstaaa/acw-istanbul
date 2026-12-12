@@ -133,7 +133,6 @@ function MenuToggle({
                 'fixed top-4 right-4 h-8 w-[33px] opacity-100 transition-[opacity,visibility] duration-300 md:top-[50px] md:right-5',
 
                 open ? 'z-[1320]' : 'z-[1150]',
-                // invisible, not just transparent: keeps the hidden toggle out of the tab order
                 !(scrolled || open) && 'md:invisible md:opacity-0'
             )}
             onClick={() => {

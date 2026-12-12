@@ -33,7 +33,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const postDates = new Map(allPosts.map(p => [p.slug, p.modified || p.date]))
     const landingSlugs = new Set(landings.map(l => l.slug))
 
-    // A service slug can also be a static path (neler-yapiyoruz), so dedupe.
     const paths = new Set([
         ...staticPaths,
         ...services.map(s => s.slug),
@@ -57,8 +56,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
                     : { en: abs('en', path), tr: abs('tr', path) },
             },
             changeFrequency: isPost ? 'monthly' : 'weekly',
-            // Only posts have a real modification date; a request-time date
-            // would tell crawlers every page changed on every fetch.
             ...(isPost ? { lastModified: postDates.get(slug) } : {}),
             priority: path === '' ? 1 : isPost ? 0.6 : 0.8,
             url: abs('tr', path),
